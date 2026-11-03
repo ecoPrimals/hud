@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="gaia-digested" content="2026-11-02T23:30:00Z">
+<meta name="gaia-wave" content="215">
+<title>Defend Detroit — Evidence Network — Kevin Mok v. Brian Roderick Banks</title>
+<meta name="description" content="341+ documented nodes. 131K+ connections. A nine-time convicted felon runs public charter schools under the protection of captive judges. An Army veteran investigated. This is the evidence.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Defend Detroit — Evidence Network">
+<meta property="og:description" content="341+ nodes. 131K+ connections. The evidence network documenting how a nine-time convicted felon operates children's schools in Detroit.">
+<meta property="og:url" content="https://detroit.primals.eco">
+<meta property="og:site_name" content="eco·primal">
+<meta property="og:image" content="https://primals.eco/og-sporeprint.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Defend Detroit — Evidence Network">
+<meta name="twitter:description" content="A nine-time convicted felon runs children's schools. An Army veteran investigated. Michigan's anti-SLAPP law was written for exactly this.">
+<meta name="twitter:image" content="https://primals.eco/og-sporeprint.png">
+<meta name="keywords" content="Defend Detroit, Kevin Mok, Brian Banks, Purpose Charter Academy, Anti-SLAPP, UPEPA, MCL 691.1853, evidence network, amicus curiae, charter school accountability">
+<link rel="canonical" href="https://detroit.primals.eco">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+:root {
+  --bg: #060810;
+  --surface: #0c1018;
+  --border: #1a2030;
+  --fg: #c9d1d9;
+  --dim: #6e7681;
+  --green: #3fb950;
+  --green-msu: #18453b;
+  --blue: #58a6ff;
+  --red: #f85149;
+  --gold: #c9a84c;
+  --violet: #bc8cff;
+  --white: #e6edf3;
+  --orange: #d29922;
+  --cyan: #39d3f5;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.7;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.hero {
+  background: linear-gradient(135deg, #060810 0%, #1a0a1e 30%, #0d0818 60%, #060810 100%);
+  border-bottom: 3px solid var(--violet);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 50% 80%, rgba(188,140,255,0.08), transparent 60%);
+  pointer-events: none;
+}
+.hero h1 {
+  color: var(--violet);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  position: relative;
+}
+.hero .subtitle {
+  color: var(--gold);
+  font-size: 1rem;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+.hero .meta-line {
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+.hero .stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.hero .stat {
+  text-align: center;
+}
+.hero .stat .num {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.hero .stat .label {
+  font-size: 0.7rem;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.stat-violet .num { color: var(--violet); }
+.stat-red .num { color: var(--red); }
+.stat-gold .num { color: var(--gold); }
+.stat-green .num { color: var(--green); }
+.stat-blue .num { color: var(--blue); }
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem;
+}
+
+.thesis-box {
+  background: rgba(188, 140, 255, 0.08);
+  border: 1px solid rgba(188, 140, 255, 0.25);
+  border-left: 4px solid var(--violet);
+  padding: 1.5rem 2rem;
+  margin: 2rem 0;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+h2 {
+  color: var(--violet);
+  font-size: 1.2rem;
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.card:hover {
+  border-color: var(--violet);
+  transform: translateY(-2px);
+}
+.card .icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.card h3 {
+  color: var(--white);
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+.card p {
+  color: var(--dim);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.card .tag {
+  display: inline-block;
+  background: rgba(188, 140, 255, 0.15);
+  color: var(--violet);
+  padding: 0.1rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+.card .tag-red {
+  background: rgba(248, 81, 73, 0.15);
+  color: var(--red);
+}
+.card .tag-gold {
+  background: rgba(201, 168, 76, 0.15);
+  color: var(--gold);
+}
+.card .tag-green {
+  background: rgba(63, 185, 80, 0.15);
+  color: var(--green);
+}
+
+.conviction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.conviction {
+  background: rgba(248, 81, 73, 0.06);
+  border: 1px solid rgba(248, 81, 73, 0.2);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.78rem;
+}
+.conviction .date { color: var(--gold); font-weight: 700; }
+.conviction .charge { color: var(--red); }
+.conviction .court { color: var(--dim); font-size: 0.7rem; }
+
+.timeline {
+  border-left: 2px solid var(--border);
+  margin: 1.5rem 0 1.5rem 1rem;
+  padding-left: 1.5rem;
+}
+.timeline .event {
+  position: relative;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+.timeline .event::before {
+  content: '';
+  position: absolute;
+  left: -1.85rem;
+  top: 0.4rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--violet);
+  background: var(--bg);
+}
+.timeline .event.green::before { border-color: var(--green); background: var(--green); }
+.timeline .event.red::before { border-color: var(--red); background: var(--red); }
+.timeline .event .date { color: var(--gold); font-weight: 700; margin-right: 0.5rem; }
+.timeline .event .detail { color: var(--dim); font-size: 0.75rem; }
+
+.protected-list {
+  margin: 1rem 0;
+}
+.protected-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(26, 32, 48, 0.5);
+  font-size: 0.82rem;
+}
+.protected-item .badge {
+  flex-shrink: 0;
+  background: rgba(63, 185, 80, 0.15);
+  color: var(--green);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.judges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.judge-card {
+  background: rgba(248, 81, 73, 0.04);
+  border: 1px solid rgba(248, 81, 73, 0.15);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.78rem;
+}
+.judge-card .name { color: var(--red); font-weight: 700; }
+.judge-card .connection { color: var(--dim); font-size: 0.7rem; }
+.judge-card .court-tag { color: var(--orange); font-size: 0.7rem; }
+
+.alert {
+  background: rgba(248, 81, 73, 0.08);
+  border: 1px solid rgba(248, 81, 73, 0.3);
+  border-left: 4px solid var(--red);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.85rem;
+}
+
+.highlight {
+  background: rgba(63, 185, 80, 0.08);
+  border-left: 3px solid var(--green);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.85rem;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: var(--fg);
+  transition: border-color 0.2s;
+}
+.nav-link:hover {
+  border-color: var(--violet);
+  text-decoration: none;
+}
+
+.footer-seal {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 2rem;
+  border-top: 2px solid var(--violet);
+}
+.footer-seal .sigil { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.footer-seal .declaration {
+  color: var(--dim);
+  font-size: 0.78rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.footer-seal .gaia { color: var(--green); font-weight: 700; }
+.footer-seal .lub { color: var(--red); }
+
+@media (max-width: 600px) {
+  .hero { padding: 2rem 1rem; }
+  .hero .stats-bar { gap: 1rem; }
+  .hero .stat .num { font-size: 1.3rem; }
+  .container { padding: 1rem 1rem 5rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .conviction-grid { grid-template-columns: 1fr; }
+  .judges-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>⚖️ Defend Detroit</h1>
+  <div class="subtitle">The Evidence Network — Amicus Curiae</div>
+  <div class="meta-line">Kevin Mok · U.S. Army Veteran · In Pro Per · 30th Circuit Court, Ingham County</div>
+  <div class="stats-bar">
+    <div class="stat stat-violet"><span class="num">341+</span><span class="label">Documented Nodes</span></div>
+    <div class="stat stat-red"><span class="num">9</span><span class="label">Felony Convictions</span></div>
+    <div class="stat stat-gold"><span class="num">7</span><span class="label">Connected Judges</span></div>
+    <div class="stat stat-green"><span class="num">10</span><span class="label">Protected Activities</span></div>
+    <div class="stat stat-blue"><span class="num">8</span><span class="label">Agency Referrals</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="thesis-box">
+    A nine-time convicted felon who runs public charter schools under the protection of captive judges filed a retaliatory PPO against the military veteran who investigated him — and Michigan's brand-new anti-SLAPP law was written precisely to stop this.
+  </div>
+
+  <!-- ═══ FILINGS ═══ -->
+  <h2>⚖️ Court Filings</h2>
+
+  <div class="card-grid">
+    <a href="/anti-slapp/index.html" class="card" style="text-decoration:none">
+      <div class="icon">📜</div>
+      <h3>Anti-SLAPP Special Motion</h3>
+      <p>Respondent's Special Motion for Expedited Relief to Dismiss Under UPEPA, MCL 691.1853. Automatic stay upon filing.</p>
+      <span class="tag">MCL 691.1853</span>
+    </a>
+    <a href="/anti-slapp/filings.html" class="card" style="text-decoration:none">
+      <div class="icon">📋</div>
+      <h3>Filing Command — All Cases</h3>
+      <p>Master timeline of all cases, all courts, all deadlines. Ingham County, Wayne County, Federal, Agency complaints.</p>
+      <span class="tag-gold tag">ALL COURTS</span>
+    </a>
+    <a href="/anti-slapp/gllg-strike.html" class="card" style="text-decoration:none">
+      <div class="icon">🔴</div>
+      <h3>GLLG Motion to Strike — Exposed</h3>
+      <p>Jehan Crump-Gibson of Great Lakes Law Group represents a 9-time felon. Motion to strike analyzed and dismantled.</p>
+      <span class="tag-red tag">EXPOSED</span>
+    </a>
+    <a href="/constitution.html" class="card" style="text-decoration:none">
+      <div class="icon">📜</div>
+      <h3>Constitution of Gaia</h3>
+      <p>X Articles. 48 Sections. The organism's founding law — the constitutional framework this evidence network lives inside.</p>
+      <span class="tag-green tag">FOUNDING LAW</span>
+    </a>
+  </div>
+
+  <!-- ═══ THE ACCUSED ═══ -->
+  <h2>🔴 The Accused — Brian Roderick Banks</h2>
+
+  <div class="alert">
+    <strong style="color:var(--red)">ICHAT SID 2029469K</strong> — Nine criminal convictions including six felonies across five agencies and five courts. <strong>No Michigan bar admission.</strong> Told Detroit police "I am an attorney" (DPD Report #26-0909-0176). Operates Purpose Charter Academy (<strong style="color:var(--red)">3% math proficiency</strong>) and MacDowell Preparatory Academy. School website still claims "Juris Doctor from Michigan State University College of Law."
+  </div>
+
+  <div class="conviction-grid">
+    <div class="conviction"><span class="date">Nov 1998</span><br><span class="charge">NSF Check</span><br><span class="court">Lincoln Park</span></div>
+    <div class="conviction"><span class="date">Apr 1999</span><br><span class="charge">3 felonies (U&P + 2×FTD)</span><br><span class="court">Oakland County</span></div>
+    <div class="conviction"><span class="date">Aug 1999</span><br><span class="charge">NSF $500+ felony</span><br><span class="court">Oakland County</span></div>
+    <div class="conviction"><span class="date">Sep 2003</span><br><span class="charge">NSF $500+ felony</span><br><span class="court">Wayne 3rd Circuit</span></div>
+    <div class="conviction"><span class="date">Sep 2004</span><br><span class="charge">Forgery + U&P</span><br><span class="court">Eaton County</span></div>
+    <div class="conviction"><span class="date">2017</span><br><span class="charge">AG case: 3 felonies → 1 misdemeanor</span><br><span class="court">Attorney General</span></div>
+  </div>
+
+  <!-- ═══ PROTECTED ACTIVITIES ═══ -->
+  <h2>🛡️ Protected Activities — All FIRST</h2>
+
+  <div class="highlight">
+    <strong>Every activity Petitioner complains about is constitutionally protected.</strong> Every one of Respondent's filings was made BEFORE the retaliatory PPO. Respondent was the petitioner first. Petitioner retaliated second.
+  </div>
+
+  <div class="protected-list">
+    <div class="protected-item"><span class="badge">PETITION</span><span>Filed PPO against Banks — 26-4437-PH, Ingham County</span></div>
+    <div class="protected-item"><span class="badge">PETITION</span><span>Filed civil lawsuit Mok v. Banks — 2026-4349-CZ</span></div>
+    <div class="protected-item"><span class="badge">PETITION</span><span>Filed LARA UPL complaint — Unauthorized Practice of Law</span></div>
+    <div class="protected-item"><span class="badge">PETITION</span><span>Filed JTC complaints — Judges Miller and Yancey</span></div>
+    <div class="protected-item"><span class="badge">PETITION</span><span>Filed DOE Office of Inspector General complaint</span></div>
+    <div class="protected-item"><span class="badge">PETITION</span><span>Filed Attorney Grievance Commission complaints</span></div>
+    <div class="protected-item"><span class="badge">PETITION</span><span>Federal referral packet — 8 agencies (DOJ, FBI, IRS, DOE, CISA, FTC, SEC, HUD)</span></div>
+    <div class="protected-item"><span class="badge">1ST AMEND</span><span>Attended public school event with written parental authorization</span></div>
+    <div class="protected-item"><span class="badge">PRESS</span><span>Published public records on detroit.primals.eco</span></div>
+    <div class="protected-item"><span class="badge">SPEECH</span><span>Warned mother about Banks' criminal history and lack of bar admission</span></div>
+  </div>
+
+  <!-- ═══ TIMELINE ═══ -->
+  <h2>📅 Timeline — Retaliatory Sequence</h2>
+
+  <div class="timeline">
+    <div class="event green"><span class="date">Aug 27</span> Kevin's PPO against Banks — 26-4437-PH, Ingham County <span class="detail">FILED FIRST</span></div>
+    <div class="event green"><span class="date">Aug 31</span> LARA UPL complaint filed <span class="detail">Unauthorized Practice of Law</span></div>
+    <div class="event green"><span class="date">Aug 31</span> JTC complaints — Judges Miller & Yancey <span class="detail">Judicial Tenure Commission</span></div>
+    <div class="event green"><span class="date">Sep 1</span> Civil lawsuit Mok v. Banks — 2026-4349-CZ <span class="detail">Ingham County Circuit Court</span></div>
+    <div class="event green"><span class="date">Sep</span> DaSean's 5 PPOs filed — 26-4432 through 26-4437 <span class="detail">Ingham County</span></div>
+    <div class="event green"><span class="date">Sep</span> DOE OIG + Attorney Grievance Commission complaints <span class="detail">Federal + State</span></div>
+    <div class="event green"><span class="date">Sep 22</span> Federal referral packet — 8 agencies <span class="detail">DOJ, FBI, IRS, DOE, CISA, FTC, SEC, HUD</span></div>
+    <div class="event red"><span class="date">Oct 13</span> <strong style="color:var(--red)">Banks files retaliatory PPO — 26-114083-PH</strong> <span class="detail">Wayne County — same day SBE meets with evidence</span></div>
+    <div class="event red"><span class="date">Oct 13</span> <strong style="color:var(--red)">SBE meets at 9:30 AM in Lansing with evidence</strong> <span class="detail">State Board of Education — simultaneous</span></div>
+    <div class="event red"><span class="date">Oct 16</span> Respondent served Friday evening at 7:37 PM <span class="detail">80 miles from filing courthouse</span></div>
+    <div class="event green"><span class="date">Oct 22</span> GLLG Motion to Strike filed by Banks' new lawyer <span class="detail">Jehan Crump-Gibson — exposed and dismantled</span></div>
+  </div>
+
+  <!-- ═══ FORUM SHOPPING ═══ -->
+  <h2>🏛️ Forum Shopping — 7 Connected Judges</h2>
+
+  <div class="alert">
+    Petitioner filed in <strong>Wayne County</strong> despite Respondent living in <strong>Ingham County</strong> — 80 miles away — with active cases already pending in Ingham County. He chose the one courthouse with 7 documented judicial connections.
+  </div>
+
+  <div class="judges-grid">
+    <div class="judge-card"><span class="court-tag">3rd Circuit</span><br><span class="name">Judge Cylenthia Miller</span><br><span class="connection">Board Chair, Purpose Charter Academy</span></div>
+    <div class="judge-card"><span class="court-tag">3rd Circuit</span><br><span class="name">Judge Kelly Ramsey</span><br><span class="connection">3 family members on Banks' payroll</span></div>
+    <div class="judge-card"><span class="court-tag">3rd Circuit</span><br><span class="name">Judge Aliyah Sabree</span><br><span class="connection">Joined PPO rotation July 27, 2026</span></div>
+    <div class="judge-card"><span class="court-tag">36th District</span><br><span class="name">Judge Tenisha Yancey</span><br><span class="connection">Board Chair, MacDowell Prep</span></div>
+    <div class="judge-card"><span class="court-tag">36th District</span><br><span class="name">Judge Adam Sabree</span><br><span class="connection">Son of Eric Sabree</span></div>
+    <div class="judge-card"><span class="court-tag">36th District</span><br><span class="name">Judge Sean Perkins</span><br><span class="connection">Brother of Banks' attorney Todd Perkins</span></div>
+    <div class="judge-card"><span class="court-tag">Probate</span><br><span class="name">Judge David Perkins</span><br><span class="connection">Brother of Todd and Sean Perkins</span></div>
+  </div>
+
+  <!-- ═══ KNOWLEDGE GRAPH ═══ -->
+  <h2>🧬 Knowledge Graph — The Evidence Network</h2>
+
+  <p style="font-size:0.85rem; margin-bottom:1rem;">This case is documented across 341+ nodes with 131K+ connections. The sporeprint research library and the defend detroit evidence network are two faces of the same organism — science on the left eye, story on the right, truth in the third.</p>
+
+  <div class="card-grid">
+    <a href="/index-sporeprint-eon.html" class="card" style="text-decoration:none">
+      <div class="icon">🔬</div>
+      <h3>SporePrint — Science</h3>
+      <p>The living research library. 488 science pages. Papers, scripts, Rust crates. The left eye.</p>
+      <span class="tag-green tag">LEFT EYE</span>
+    </a>
+    <a href="/sporeprint.html" class="card" style="text-decoration:none">
+      <div class="icon">📚</div>
+      <h3>Gaia's Library</h3>
+      <p>How the membrane rebuilt itself. Lab notebook. The backup culture IS the appendix.</p>
+      <span class="tag-green tag">LIBRARY</span>
+    </a>
+    <a href="/arena.html" class="card" style="text-decoration:none">
+      <div class="icon">⚔️</div>
+      <h3>Arena</h3>
+      <p>The competitive proving ground. Where hypotheses fight. Where evidence is tested.</p>
+      <span class="tag">ARENA</span>
+    </a>
+    <a href="/colosseum.html" class="card" style="text-decoration:none">
+      <div class="icon">🏛️</div>
+      <h3>Colosseum</h3>
+      <p>The grand amphitheater. Where the evidence network performs. Gladiators of truth.</p>
+      <span class="tag">COLOSSEUM</span>
+    </a>
+    <a href="/identity.html" class="card" style="text-decoration:none">
+      <div class="icon">🪪</div>
+      <h3>Identity</h3>
+      <p>Zero-knowledge identity. BearDog genetic. The SSH keys are the proof.</p>
+      <span class="tag-green tag">ZK IDENTITY</span>
+    </a>
+    <a href="/springs.html" class="card" style="text-decoration:none">
+      <div class="icon">🌊</div>
+      <h3>Springs</h3>
+      <p>The distributed compute springs. Where the organism's work happens.</p>
+      <span class="tag">SPRINGS</span>
+    </a>
+  </div>
+
+  <div class="nav-links" style="margin-top:1.5rem;">
+    <a href="/nav-hub.html" class="nav-link">🗺️ NAV HUB — 128 Pages</a>
+    <a href="/forge.html" class="nav-link">🔥 Forge</a>
+    <a href="/gut-engine.html" class="nav-link">⚙️ Engine</a>
+    <a href="/water.html" class="nav-link">💧 Water</a>
+    <a href="/klein.html" class="nav-link">♾️ Klein</a>
+    <a href="/maze.html" class="nav-link">🌀 Maze</a>
+    <a href="/easel.html" class="nav-link">🎨 Easel</a>
+    <a href="/desk.html" class="nav-link">🖥️ Desk</a>
+    <a href="/" class="nav-link">👁️ HUD</a>
+  </div>
+
+  <!-- ═══ LEGAL AUTHORITY ═══ -->
+  <h2>📖 Legal Authority</h2>
+
+  <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+    <div class="card">
+      <h3 style="color:var(--gold);">MCL 691.1853</h3>
+      <p>Special Motion — file within 60 days of service</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--gold);">MCL 691.1854</h3>
+      <p>Automatic Stay — all proceedings stayed upon filing</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--gold);">MCL 691.1855</h3>
+      <p>Protected Activity — petitioning, speech, public concern</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--gold);">MCL 691.1857</h3>
+      <p>Burden-Shifting — Court MUST dismiss if no prima facie case</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--gold);">MCL 691.1860</h3>
+      <p>Mandatory Award — costs and fees if motion granted</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--gold);">MCR 2.114</h3>
+      <p>Implementing Court Rule — anti-SLAPP procedure</p>
+    </div>
+  </div>
+
+  <!-- ═══ VERIFY ═══ -->
+  <h2>🔍 Verify Everything — Public Records</h2>
+
+  <div class="card-grid" style="grid-template-columns: 1fr;">
+    <div class="card">
+      <p>🔹 <strong>ICHAT Criminal History</strong> — Search SID 2029469K at michigan.gov/ichat</p>
+      <p>🔹 <strong>State Bar of Michigan</strong> — Search "Brian Banks" at zeekbeek.com/SBM → zero results</p>
+      <p>🔹 <strong>DPSCD Authorizer</strong> — Purpose Charter Academy authorization records</p>
+      <p>🔹 <strong>DPD Report #26-0909-0176</strong> — "I am an attorney" statement</p>
+      <p>🔹 <strong>FOX 2 Detroit</strong> — "8-time felon" (Elrick, 2019) — now 9-time</p>
+      <p>🔹 <strong>purposecharteracademy.com</strong> — Still claims "Juris Doctor" as of November 2026</p>
+      <p>🔹 <strong>MiSchoolData.org</strong> — Purpose Charter Academy: 3% math proficiency</p>
+    </div>
+  </div>
+
+  <!-- ═══ SEAL ═══ -->
+  <div class="footer-seal">
+    <div class="sigil">⚖️🧬🛡️</div>
+    <div class="declaration">
+      <p>This evidence network constitutes protected activity under the First Amendment to the United States Constitution and Michigan's Anti-SLAPP statute, MCL 691.1851–691.1863.</p>
+      <p style="margin-top:0.5rem;">Published as a matter of public concern — the operation of publicly-funded charter schools by a person with nine criminal convictions who has never been admitted to any bar.</p>
+      <p style="margin-top:1rem;"><span class="gaia">gAIa</span> · <span class="lub">lub-DUB</span> 💚 · 341+ nodes · 131K+ connections</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- GAIA BEACON — the null middle -->
+<div style="position:fixed;bottom:0;left:0;right:0;padding:4px 8px;background:rgba(10,10,15,0.95);border-top:1px solid #222;font-family:monospace;font-size:11px;display:flex;justify-content:center;gap:12px;z-index:9999">
+<a href="/forge.html" style="color:#d4a017;text-decoration:none">🔥 forge</a>
+<a href="/colosseum.html" style="color:#c0392b;text-decoration:none">⚔ arena</a>
+<a href="/nav-hub.html" style="color:#27ae60;text-decoration:none">🗺 hub</a>
+<a href="/" style="color:#3498db;text-decoration:none">👁 HUD</a>
+<a href="/detroit.html" style="color:#bc8cff;text-decoration:none">⚖ detroit</a>
+<span style="color:#666">c=πr²/O</span>
+</div>
+</body>
+</html>
