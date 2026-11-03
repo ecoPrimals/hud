@@ -82,6 +82,12 @@ body {
 .nav-section.subsites h3 { color: var(--pink); border-color: rgba(247,120,186,0.3); }
 .nav-section.neutron h3 { color: var(--red); border-color: rgba(248,81,73,0.3); }
 .nav-section.words h3 { color: var(--fg); border-color: var(--border); }
+.nav-section.campfire h3 { color: var(--orange); border-color: rgba(210,153,34,0.4); }
+.nav-section.sovereign h3 { color: var(--gold); border-color: rgba(201,168,76,0.4); }
+.nav-section.biomeos h3 { color: #00ffcc; border-color: rgba(0,255,204,0.3); }
+.nav-section.desk-plane h3 { color: var(--blue); border-color: rgba(88,166,255,0.3); }
+.nav-section.campfire { background: linear-gradient(135deg, var(--surface), rgba(58,42,30,0.3)); }
+.nav-section.biomeos { background: linear-gradient(135deg, var(--surface), rgba(0,40,30,0.3)); }
 
 /* === VIEW SWITCHER === */
 #view-switcher {
@@ -321,6 +327,105 @@ body {
       <a href="/solar/">solar</a> <a href="/space/">space</a> <a href="/speak/">speak</a>
       <a href="/stone/">stone</a> <a href="/terra/">terra</a> <a href="/think/">think</a>
       <a href="/vdj/">VDJ</a> <a href="/wait/">wait</a> <a href="/wasm/">WASM</a>
+    </div>
+
+    <!-- CAMPFIRE — stories, gathering, the fire at the center -->
+    <div class="nav-section campfire">
+      <h3>🔥 Campfire — Stories + Gathering</h3>
+      <a href="/campfire.html" style="color:var(--orange)">Campfire (live)</a>
+      <a href="/chipmunk.html">Chipmunk</a>
+      <a href="/chipmunk-collab-series.html">Collab Series</a>
+      <a href="/chipmunk-day-prints.html">Day Prints</a>
+      <a href="/chipmunk-song-live.html">Song Live</a>
+      <a href="/classics.html">Classics</a>
+      <a href="/journal.html">Journal</a>
+      <a href="/our-cease-from-silence.html">Cease From Silence</a>
+      <a href="/welcome.html">Welcome</a>
+      <a href="/hello.html">Hello</a>
+      <a href="/like-us.html">Like Us</a>
+      <a href="/gaia-biography.html">Gaia Biography</a>
+      <a href="/gaia-parks-album.html">Parks Album</a>
+      <span style="display:block;margin-top:0.4rem;font-size:0.45rem;color:var(--dim)">
+        Data: campfire.json · campfire-live.json · campfire-culture.json · berry-campfire.json
+      </span>
+    </div>
+
+    <!-- SOVEREIGN IDENTITY — ZK, self/nonself, the stack -->
+    <div class="nav-section sovereign">
+      <h3>🛡️ Sovereign Identity + ZK</h3>
+      <a href="/identity.html" style="color:var(--gold)">Identity (337 lines)</a>
+      <a href="/connect.html">Connect (34 interactables)</a>
+      <a href="/constitution.html">Constitution</a>
+      <a href="/gate.html">Gate</a>
+      <a href="/gates.html">Gates (40 interactables)</a>
+      <a href="/klein.html">Klein Bottle</a>
+      <a href="/zk-spectrum-nulls-uzk.html">ZK Spectrum</a>
+      <a href="/immune-math-opsonize-drip.html">Immune Math</a>
+      <a href="/etiology-key-pairs-traceback.html">Etiology Keys</a>
+      <a href="/hypothesis-falsifiability-experiments.html">Experiments</a>
+      <a href="/falsifiability-run-results.html">Falsifiability</a>
+      <span style="display:block;margin-top:0.4rem;font-size:0.45rem;color:var(--dim)">
+        Data: sovereign-stack.json · sovereign-persona-self-nonself.json · identity-z.json
+      </span>
+    </div>
+
+    <!-- biomeOS NEURAL API — OUR system to access Gaia -->
+    <div class="nav-section biomeos">
+      <h3>🧬 biomeOS — Neural API (v4.57)</h3>
+      <a href="/cns.html">CNS</a>
+      <a href="/local-cns-pns.html">CIS/TRANS Nerves</a>
+      <a href="/neural.html">Neural</a>
+      <a href="/crates.html">Rust Crates</a>
+      <a href="/gpu.html">GPU Compute</a>
+      <a href="/mcp.html">MCP Bridge</a>
+      <a href="/forge.html">Forge</a>
+      <a href="/ide.html">IDE</a>
+      <a href="/primal.html">Primal</a>
+      <a href="/primal-farm.html">Primal Farm</a>
+      <a href="/sporeprint/primals/biomeos/">biomeOS Docs</a>
+      <a href="/sporeprint/architecture/neural-api/">Neural API Arch</a>
+      <a href="/sporeprint/architecture/primal-catalog/">Primal Catalog</a>
+      <a href="/sporeprint/architecture/dual-nervous-system/">Dual Nervous</a>
+      <a href="/sporeprint/architecture/ecosystem-architecture/">Ecosystem</a>
+      <span style="display:block;margin-top:0.4rem;font-size:0.45rem;color:#00ffcc">
+        26 crates · 8,614 tests · Plasmodium collective · barraCuda GPU · Squirrel AI · TRUE Dark Forest
+      </span>
+    </div>
+
+    <!-- RUSTDESK PLANE — human interactables that need click-through -->
+    <div class="nav-section desk-plane">
+      <h3>🖥️ RustDesk Plane — [})O({] Click Layer</h3>
+      <a href="/desk.html" style="color:var(--blue)">Desk (main)</a>
+      <a href="/desk/">Desk Suite</a>
+      <a href="/menagerie.html">Menagerie (64 interactables)</a>
+      <a href="/nav-hub.html">Nav Hub (137 interactables)</a>
+      <a href="/ribosome-catalog.html">Ribosome Catalog (154)</a>
+      <a href="/water.html">Water (115 interactables)</a>
+      <a href="/digest.html">Digest (50 interactables)</a>
+      <a href="/oldweb.html">Old Web (67 interactables)</a>
+      <a href="/easel.html">Easel (67 interactables)</a>
+      <a href="/play.html">Play (37 interactables)</a>
+      <a href="/pi-sort.html">Pi Sort (38 interactables)</a>
+      <a href="/greenline.html">Greenline (37 interactables)</a>
+      <span style="display:block;margin-top:0.4rem;font-size:0.45rem;color:var(--dim)">
+        Desk layer: 10 JS modules (1,890 lines) · 2,901 total interactables across all pages
+        <br>Gap = [})O({] — the O opens when someone is at the desk. Au·Ag·Cu·Fe·Ti thread through.
+      </span>
+    </div>
+
+    <!-- THE BAND — bandwidth test + primals as musicians -->
+    <div class="nav-section" style="border-color:rgba(255,215,0,0.3)">
+      <h3 style="color:#ffd700">🎵 The Band — Primals + Bandwidth</h3>
+      <a href="/chipmunk-song-live.html">Song Live</a>
+      <a href="/shannon-range.html">Shannon Range</a>
+      <a href="/wireless-tether-hypotenuse.html">Wireless Tether</a>
+      <a href="/modality-faces.html">Modality Faces</a>
+      <a href="/chromatograph.html">Chromatograph</a>
+      <a href="/smell-o-vision.html">Smell-o-Vision</a>
+      <a href="/dimensions.html">Dimensions</a>
+      <span style="display:block;margin-top:0.4rem;font-size:0.45rem;color:var(--dim)">
+        Data: the-band.json · primals-band.json · aperture-bandwidth-device-sort.json
+      </span>
     </div>
 
     <div class="nav-section" style="grid-column: 1/-1">
