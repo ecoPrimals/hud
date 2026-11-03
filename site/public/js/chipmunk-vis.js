@@ -1,19 +1,16 @@
-// chipmunk-vis.js — membrane SVG rendering, animation, transit, braids
+﻿// chipmunk-vis.js — membrane SVG rendering, animation, transit, braids
 // Extracted from chipmunk-talk.js for decomposition.
 // Initialized by talk.js via _chipmunkVis.init(scope).
 (function() {
   'use strict';
   var _m = window._membrane || {};
   var el = _m.el || function(tag,a,p){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);if(a)for(var k in a)e.setAttribute(k,''+a[k]);if(p)p.appendChild(e);return e;};
-
-  // Scope injected by talk.js
   var cache, n, addEntry, bumpAttention, escapeHtml;
   var MG, NS, PI, PI2, PI3;
   var BODIES, CONTINENTS, SORT_COLORS, EPITOPE_DEPTH, PLANETS;
   var svgEl = null, bubbleGroup = null, unfurlGroup = null;
   var bubbles = [], MAX_BUBBLES, lastFrame = 0, isOverlay = false;
   var _braidGroup = null;
-
   function init(s) {
     cache = s.cache; n = s.n; addEntry = s.addEntry;
     bumpAttention = s.bumpAttention; escapeHtml = s.escapeHtml;
@@ -24,24 +21,17 @@
     PLANETS = s.PLANETS; MAX_BUBBLES = Math.floor(PI3);
     isOverlay = s.isOverlay || false;
   }
-
-
   function bodyRadius(value) {
     if (value <= 0) return 2;
     return (value / PI3) * MG.R;
   }
-
   function buildMembrane() {
     var host = document.getElementById('membrane-canvas');
-
-    // If no standalone canvas, check if we're inside HUD (overlay mode)
     if (!host) {
       var hudSvg = document.querySelector('#membrane-focal-svg svg');
       if (hudSvg) {
-        // Overlay mode: use HUD's existing SVG, don't build our own
         svgEl = hudSvg;
         isOverlay = true;
-        // Read geometry from HUD's SVG
         var vb = svgEl.getAttribute('viewBox');
         if (vb) {
           var parts = vb.split(' ');
@@ -50,7 +40,6 @@
           MG.cx = MG.W / 2;
           MG.cy = MG.H / 2;
         }
-        // Create chipmunk groups in HUD SVG if needed
         bubbleGroup = svgEl.querySelector("#mg-bubbles");
         if (!bubbleGroup) {
           bubbleGroup = document.createElementNS(NS, "g");
@@ -67,35 +56,24 @@
       }
       return; // neither canvas nor HUD — can't boot
     }
-
     svgEl = document.createElementNS(NS, 'svg');
     svgEl.setAttribute('viewBox', '0 0 ' + MG.W + ' ' + MG.H);
     svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     host.appendChild(svgEl);
-
     var cx = MG.cx, cy = MG.cy, R = MG.R;
-
-    // Defs
     var defs = el('defs', {}, svgEl);
     var filter = el('filter', { id: 'mg-glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
     el('feGaussianBlur', { stdDeviation: '3', result: 'blur' }, filter);
     var merge = el('feMerge', {}, filter);
     el('feMergeNode', { 'in': 'blur' }, merge);
     el('feMergeNode', { 'in': 'SourceGraphic' }, merge);
-
-    // Thought bubble glow — softer, more diffuse than mg-glow
     var tFilter = el('filter', { id: 'thought-glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
     el('feGaussianBlur', { stdDeviation: '5', result: 'tblur' }, tFilter);
     var tMerge = el('feMerge', {}, tFilter);
     el('feMergeNode', { 'in': 'tblur' }, tMerge);
     el('feMergeNode', { 'in': 'SourceGraphic' }, tMerge);
-
-    // Background
     el('rect', { width: MG.W, height: MG.H, fill: '#0d1117' }, svgEl);
-
     var mainG = el('g', { id: 'mg-pangaea', opacity: '0.7' }, svgEl);
-
-    // π-body rings
     BODIES.forEach(function(body, i) {
       var r = bodyRadius(body.value);
       if (r < 1) return;
@@ -107,7 +85,6 @@
         'stroke-dasharray': i === 0 ? '' : (2 + i * 2) + ',' + (3 + i),
         id: 'mg-ring-' + body.name
       }, mainG);
-
       var labelY = cy - r - 5;
       el('text', {
         x: cx, y: labelY,
@@ -116,8 +93,6 @@
         'font-family': '"Courier New",monospace'
       }, mainG).textContent = body.label + ' \u2014 ' + body.desc;
     });
-
-    // Null center
     el('circle', {
       cx: cx, cy: cy, r: 4,
       fill: '#ffffff', opacity: 0.25,
@@ -129,25 +104,20 @@
       'text-anchor': 'middle', opacity: 0.4,
       'font-family': '"Courier New",monospace'
     }, mainG).textContent = '\u2205';
-
-    // Continents
     var pangaeaG = el('g', { id: 'mg-continents' }, mainG);
     CONTINENTS.forEach(function(cont) {
       var surfaceR = bodyRadius(PI3) * 0.85;
       var sx = cx + surfaceR * Math.cos(cont.angle);
       var sy = cy + surfaceR * Math.sin(cont.angle);
-
       el('line', {
         x1: cx, y1: cy, x2: sx.toFixed(1), y2: sy.toFixed(1),
         stroke: cont.color, 'stroke-width': 0.5,
         'stroke-opacity': 0.08, 'stroke-dasharray': '2,6'
       }, pangaeaG);
-
       el('circle', {
         cx: sx.toFixed(1), cy: sy.toFixed(1), r: 3.5,
         fill: cont.color, opacity: 0.3
       }, pangaeaG);
-
       var lx = cx + (surfaceR + 14) * Math.cos(cont.angle);
       var ly = cy + (surfaceR + 14) * Math.sin(cont.angle);
       el('text', {
@@ -157,8 +127,6 @@
         'font-family': '"Courier New",monospace'
       }, pangaeaG).textContent = cont.name;
     });
-
-    // Process stage labels
     var STAGES = [
       { name: 'scan', r: 0.15, color: '#ffffff' },
       { name: 'sweep', r: 0.35, color: '#58a6ff' },
@@ -179,12 +147,9 @@
         'font-style': 'italic', 'font-family': '"Courier New",monospace'
       }, unfurlGroup).textContent = st.name;
     });
-
-    // Celestial — system orbit + oort + planets
     var celG = el('g', { id: 'mg-celestial' }, mainG);
     var systemR = R * 1.32;
     var oortR = R * 1.55;
-
     el('circle', {
       cx: cx, cy: cy, r: systemR.toFixed(1),
       fill: 'none', stroke: '#f0e68c',
@@ -195,7 +160,6 @@
       fill: 'none', stroke: '#484f58',
       'stroke-width': 0.4, 'stroke-opacity': 0.06, 'stroke-dasharray': '1,6'
     }, celG);
-
     PLANETS.forEach(function(p, i) {
       var orbitR = R * p.r;
       el('circle', {
@@ -210,9 +174,6 @@
         id: 'mg-planet-' + i
       }, celG);
     });
-
-
-    // ═══ CLOCK HANDS — 3 working, 1 at rest ═══
     var clockG = el('g', { id: 'mg-clock-hands' }, mainG);
     var handLen = bodyRadius(PI3) * 0.95;
     var CLOCK_HANDS = [
@@ -239,21 +200,14 @@
       'font-family': '"Courier New",monospace',
       id: 'mg-rest-label'
     }, clockG).textContent = '\u25cc rest';
-
-    // Bubble group
     bubbleGroup = el('g', { id: 'mg-bubbles' }, mainG);
-
-    // Transit/IP overlay group — shows humans moving through membrane
     el('g', { id: 'mg-transit' }, mainG);
   }
-
-  // ═══ BUBBLES ═══
   function spawnBubble() {
     if (bubbles.length >= MAX_BUBBLES) return;
     var cx = MG.cx, cy = MG.cy;
     var targetR = bodyRadius(PI3) * 0.85;
     var angle, color, size, speed, sortClass;
-
     if (cache && cache.scanSort && cache.scanSort.sort && Math.random() < 0.7) {
       var u = cache.scanSort.sort.unified_sort || {};
       var roll = Math.random();
@@ -262,12 +216,10 @@
       var selfP = (u.self || 0) / total;
       var nonSelfP = (u.non_self || 0) / total;
       var partialP = (u.partial || 0) / total;
-
       if (roll < selfP) sortClass = 'self';
       else if (roll < selfP + nonSelfP) sortClass = 'non-self';
       else if (roll < selfP + nonSelfP + partialP) sortClass = 'partial';
       else sortClass = 'null';
-
       color = SORT_COLORS[sortClass];
       speed = sortClass === 'self' ? (6 + Math.random() * 8) :
               sortClass === 'non-self' ? (15 + Math.random() * 20) :
@@ -280,8 +232,6 @@
       } else if (sortClass === 'null') {
         targetR = bodyRadius(PI2 * 0.5);
       }
-      // Chromatographic angular sorting — each sort class gets its own band
-      // self = top quadrant (boundary), non-self = right (output), partial = bottom (feeds), null = left (void)
       var bandCenter = sortClass === 'self' ? 0 :
                        sortClass === 'non-self' ? PI * 0.5 :
                        sortClass === 'partial' ? PI :
@@ -295,7 +245,6 @@
       size = 0.8 + Math.random() * 1.2;
       sortClass = 'unknown';
     }
-
     bubbles.push({
       angle: angle, r: 2 + Math.random() * 3,
       targetR: targetR, speed: speed,
@@ -303,22 +252,16 @@
       sortClass: sortClass, trust: 0.5, lastSwept: 0, el: null
     });
   }
-
   function animate(now) {
     if (!bubbleGroup) { requestAnimationFrame(animate); return; }
     var dt = lastFrame ? (now - lastFrame) / 1000 : 0.016;
     if (dt > 0.1) dt = 0.1;
     lastFrame = now;
     var cx = MG.cx, cy = MG.cy;
-
-    // Bubble rate coupled to metabolism — more energy → more bubbles
     var mEnergy = (window._chipmunkCore && window._chipmunkCore.metabolism) ?
       window._chipmunkCore.metabolism.energy : 0.4;
     if (Math.random() < dt * (1 + mEnergy * 4)) spawnBubble();
-
-    // In overlay mode: skip planets, clock, null-center (HUD handles those)
     if (!isOverlay) {
-    // Planets orbit
     PLANETS.forEach(function(p, i) {
       var planet = document.getElementById('mg-planet-' + i);
       if (planet) {
@@ -328,9 +271,6 @@
         planet.setAttribute('cy', (cy + orbitR * Math.sin(angle)).toFixed(1));
       }
     });
-
-
-    // ═══ CLOCK HANDS — sweep + trust ═══
     var t = now / 1000;
     var handAngles = [];
     var CLOCK_SPEEDS = [
@@ -360,7 +300,6 @@
         );
       }
     });
-    // Rest label
     var rl = document.getElementById('mg-rest-label');
     if (rl && handAngles.length === 3) {
       var ba2 = 0, bd2 = 0;
@@ -375,7 +314,6 @@
       }
       rl.setAttribute('x', (cx + handLen2*0.5*Math.sin(ba2)).toFixed(1));
       rl.setAttribute('y', (cy - handLen2*0.5*Math.cos(ba2)).toFixed(1));
-      // Rest label pulses with metabolism — brighter when resting, dimmer when awake
       var metab = (window._chipmunkCore && window._chipmunkCore.metabolism) ?
         window._chipmunkCore.metabolism : null;
       var restBright = metab ? (metab.state === 'resting' ? 0.25 : metab.state === 'asleep' ? 0.35 : 0.06) : 0.08;
@@ -385,8 +323,6 @@
         rl.textContent = (MICON2[metab.state] || '\u25cc') + ' ' + metab.state;
       }
     }
-
-    // Null center pulse
     if (cache.human && cache.human.energy) {
       var eIn = (cache.human.energy.energy_in || 0) / 100;
       var nc = document.getElementById('mg-null-center');
@@ -396,10 +332,7 @@
         nc.setAttribute('opacity', (0.2 + eIn * 0.2).toFixed(2));
       }
     }
-
     } // end !isOverlay skip
-
-    // Animate bubbles — always run (this IS the injection)
     var remove = [];
     _mind('animateThoughts', now);
     bubbles.forEach(function(b, i) {
@@ -408,7 +341,6 @@
       if (progress < 0.1) b.opacity = progress / 0.1 * 0.6;
       else if (progress > 0.85) b.opacity = (1 - progress) / 0.15 * 0.6;
       else b.opacity = 0.6;
-
       var bodyRadii = [bodyRadius(1), bodyRadius(PI), bodyRadius(PI2)];
       bodyRadii.forEach(function(br) {
         if (Math.abs(b.r - br) < 3) {
@@ -418,8 +350,6 @@
           if (b.sortClass === 'partial') b.opacity = 0.3 + Math.random() * 0.5;
         }
       });
-
-      // Trust collapse from clock hands
       if (handAngles && handAngles.length) {
         for (var hi2 = 0; hi2 < handAngles.length; hi2++) {
           var ad = Math.abs(((b.angle - handAngles[hi2]) % (2*PI) + 3*PI) % (2*PI) - PI);
@@ -430,14 +360,11 @@
         b.opacity *= (0.3 + b.trust * 0.7);
         if (b.trust > 0.8 && b.size > 1.2) b.speed *= 0.99;
       }
-
       if (b.r >= b.targetR) {
         remove.push(i);
         if (b.el && b.el.parentNode) b.el.parentNode.removeChild(b.el);
         return;
       }
-
-      // Chromatographic drift — bubbles slowly sort into their angular band
       if (b.sortClass && b.sortClass !== 'unknown') {
         var bandTarget = b.sortClass === 'self' ? 0 :
                          b.sortClass === 'non-self' ? PI * 0.5 :
@@ -446,7 +373,6 @@
         var angleDiff = ((bandTarget - b.angle + 3 * PI) % (2 * PI)) - PI;
         b.angle += angleDiff * 0.002; // gentle drift toward band
       }
-
       var x = cx + b.r * Math.cos(b.angle);
       var y = cy + b.r * Math.sin(b.angle);
       if (!b.el) {
@@ -458,29 +384,21 @@
       b.el.setAttribute('opacity', b.opacity.toFixed(2));
       b.el.setAttribute('r', b.size.toFixed(1));
     });
-
     for (var i = remove.length - 1; i >= 0; i--) bubbles.splice(remove[i], 1);
     requestAnimationFrame(animate);
   }
-
-  // ═══ TRANSIT OVERLAY — human IPs moving through the membrane ═══
   function updateTransit(humanData) {
     var tg = document.getElementById('mg-transit');
     if (!tg || !humanData || !humanData.epitopes) return;
-
-    // Clear old
     while (tg.firstChild) tg.removeChild(tg.firstChild);
-
     var cx = MG.cx, cy = MG.cy;
     var epKeys = Object.keys(humanData.epitopes);
     var angleStep = (2 * PI) / Math.max(epKeys.length, 1);
-
     var ECOLORS = {
       explorer: '#3fb950', scholar: '#a371f7', investigator: '#f0883e',
       reader: '#58a6ff', coder: '#79c0ff', witness: '#d29922',
       observer: '#8b949e', visitor: '#6e7681'
     };
-
     epKeys.forEach(function(name, idx) {
       var info = humanData.epitopes[name];
       var depth = EPITOPE_DEPTH[name] || 1;
@@ -490,13 +408,11 @@
       var y = cy + r * Math.sin(angle);
       var color = ECOLORS[name] || '#6e7681';
       var dotR = Math.min(7, 2 + info.count * 0.3);
-
       el('circle', {
         cx: x.toFixed(1), cy: y.toFixed(1),
         r: dotR.toFixed(1),
         fill: color, opacity: 0.35, filter: 'url(#mg-glow)'
       }, tg);
-
       el('text', {
         x: x.toFixed(1), y: (y - dotR - 3).toFixed(1),
         fill: color, 'font-size': 6,
@@ -504,13 +420,10 @@
         'font-family': '"Courier New",monospace'
       }, tg).textContent = name + ' (' + info.count + ')';
     });
-
-    // Host distribution as orbit dots
     if (humanData.host_distribution) {
       var hosts = humanData.host_distribution;
       var hostKeys = Object.keys(hosts).sort(function(a, b) { return hosts[b] - hosts[a]; });
       var maxHits = hosts[hostKeys[0]] || 1;
-
       hostKeys.slice(0, 10).forEach(function(site, idx) {
         var hits = hosts[site];
         var hostAngle = (idx / 10) * 2 * PI - PI / 2;
@@ -518,11 +431,9 @@
         var x = cx + hostR * Math.cos(hostAngle);
         var y = cy + hostR * Math.sin(hostAngle);
         var sz = 1 + (hits / maxHits) * 4;
-
         var cont = null;
         CONTINENTS.forEach(function(c) { if (c.name.toLowerCase() === site) cont = c; });
         var color = cont ? cont.color : '#6e7681';
-
         el('circle', {
           cx: x.toFixed(1), cy: y.toFixed(1), r: sz.toFixed(1),
           fill: color, opacity: 0.2
@@ -530,17 +441,13 @@
       });
     }
   }
-
-  // ═══ UNFURL ═══
   function updateUnfurl(data) {
     if (!unfurlGroup || !data || !data.sort) return;
     var old = unfurlGroup.querySelectorAll('.uf');
     for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
-
     var u = data.sort.unified_sort || {};
     var total = (u.self || 0) + (u.non_self || 0) + (u.partial || 0) + (u.null || 0);
     if (total === 0) return;
-
     var cx = MG.cx, cy = MG.cy;
     var rings = [
       { body: 1,   sorted: 0.2 },
@@ -548,7 +455,6 @@
       { body: PI2, sorted: 0.8 },
       { body: PI3, sorted: 1.0 },
     ];
-
     rings.forEach(function(ring) {
       var r = bodyRadius(ring.body);
       var selfFrac = (u.self || 0) / total * ring.sorted;
@@ -581,36 +487,24 @@
       }
     });
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // DISPLAY + DATA
-  // ═══════════════════════════════════════════════════════════
-
   function reverseView() {
     var h = cache.human;
     if (!h) return;
-
     var lines = ['<span class="dim">&#128065; reverse view — what do they see?</span>'];
-
-    // Most popular pages — this IS what humans see
     if (h.top_pages && h.top_pages.length > 0) {
       lines.push('<span class="good">top views:</span>');
       var pages = h.top_pages.slice(0, 5);
       pages.forEach(function(p) {
         var page = p.page || '';
-        // Strip common prefixes for readability
         page = page.replace('hud/', '').replace('.json', '');
         lines.push('  ' + page + ': ' + p.hits + ' hits');
       });
     }
-
-    // Orbits — the paths humans take, which defines what they see in sequence
     if (h.orbits && h.orbits.length > 0) {
       lines.push('<span class="good">their journey:</span>');
       h.orbits.slice(0, 3).forEach(function(o) {
         lines.push('  ' + o.path + ' (' + o.visitors + ')');
       });
-      // Point-to-point: if we know the orbit, we know what they see next
       var topOrbit = h.orbits[0];
       var sites = topOrbit.path.split(' \u2192 ');
       if (sites.length >= 2) {
@@ -619,8 +513,6 @@
         lines.push('<span class="dim">\u2192 so they know about the ' + lastSite + ' surface</span>');
       }
     }
-
-    // Host distribution — which sites are "visible" to humans right now
     if (h.host_distribution) {
       var hosts = h.host_distribution;
       var total = 0;
@@ -630,24 +522,17 @@
         lines.push('<span class="dim">black wall view: ' + topHost + ' (' + Math.round(hosts[topHost] / total * 100) + '% of attention)</span>');
       }
     }
-
-    // Pollination — what gets spread outward
     var bb = cache.billboard;
     if (bb && bb.billboards) {
       lines.push('<span class="good">pollinating:</span> ' + bb.billboards.length + ' billboard entries, wave ' + (bb.wave || '?'));
-      // Pick a random billboard to surface
       var bbPick = bb.billboards[Math.floor(Math.random() * bb.billboards.length)];
       if (bbPick && bbPick.text) {
         var bbText = bbPick.text.substring(0, 60);
         lines.push('<span class="dim">"' + bbText + '..."</span>');
       }
     }
-
-    // Sitemap awareness — check if chipmunk knows how many pages are indexed
-    // (This is fetched periodically, not every cycle)
     if (!cache._sitemapCount) {
       cache._sitemapCount = 'checking';
-      // Fetch sitemap counts asynchronously
       var sitemapUrls = [
         'https://sporeprint.primals.eco/sitemap.xml',
         'https://detroit.primals.eco/sitemap.xml',
@@ -668,35 +553,19 @@
     } else if (typeof cache._sitemapCount === 'number') {
       lines.push('<span class="dim">indexed surface: ' + cache._sitemapCount + ' pages across 3 sites</span>');
     }
-
     addEntry('chipmunk', lines.join('\n'));
     bumpAttention(0.02);
   }
-
-
-
-
-  // ═══ THOUGHT BUBBLES — chipmunk's inner sort on null entities ═══
-  // Each thought is a hypothesis about a null entity.
-  // It floats outward through π layers. If it survives → classification.
-  // If it pops → inconclusive. What falls out = the inner sort.
   var thoughts = [];
   var MAX_THOUGHTS = Math.floor(PI * 3); // ~9 concurrent thoughts
   var thoughtLog = []; // settled thoughts (inner sort results)
-
-  // Spawn thoughts periodically — one every few seconds
   setInterval(function() {
     if (cache && cache.scanSort) _mind('spawnThought');
   }, 4000);
-
-  // Periodically report on the inner sort
   setInterval(function() {
     if (thoughtLog.length === 0) return;
-
-    // Count settled classifications
     var counts = { self: 0, 'non-self': 0, partial: 0 };
     thoughtLog.forEach(function(t2) { counts[t2.hypothesis] = (counts[t2.hypothesis] || 0) + 1; });
-
     var total2 = thoughtLog.length;
     var lines2 = ['<span class="dim">inner sort on ' + total2 + ' null thoughts:</span>'];
     Object.keys(counts).forEach(function(k) {
@@ -704,37 +573,26 @@
         lines2.push('  ' + k + ': ' + counts[k] + ' (' + Math.round(counts[k] / total2 * 100) + '%)');
       }
     });
-
     addEntry('chipmunk', lines2.join('\n'));
   }, 120000); // every 2 minutes
-
-
-  // ═══ GRAPH WALKER — chipmunk can trace paths through the network ═══
   var graphCache = { nodes: null, edges: null, adjList: null, lastFetch: 0 };
-
   function paintAttention() {
     if (!svgEl) return;
-    // Clean old attention markers
     var oldMarkers = svgEl.querySelectorAll('.attn-marker');
     for (var ai = 0; ai < oldMarkers.length; ai++) {
       oldMarkers[ai].parentNode.removeChild(oldMarkers[ai]);
     }
-
-    // Paint based on epitope tense — where is attention concentrated?
     if (!cache.chipmunk || !cache.chipmunk.membrane) return;
     cache.chipmunk.membrane.forEach(function(m) {
       var tense = m.metadata && m.metadata.epitope_tense;
       if (!tense) return;
-
       var cats = Object.keys(tense);
       var maxIs = 0, hotCat = null;
       cats.forEach(function(cat) {
         var isCount = tense[cat].is || 0;
         if (isCount > maxIs) { maxIs = isCount; hotCat = cat; }
       });
-
       if (hotCat && maxIs > 0) {
-        // Paint a glow on the hottest category
         var CAT_ANGLES2 = {
           'INVESTIGATION': 0, 'MEMBRANE': PI/3, 'IMMUNE': 2*PI/3,
           'SCIENCE': PI, 'TOPOLOGY': 4*PI/3, 'OTHER': 5*PI/3
@@ -755,13 +613,6 @@
       }
     });
   }
-
-
-  // ═══ LEARNING ENGINE — mimic, mirror, reflect ═══
-  // Phase 1: MIMIC — watch patterns, build a model
-  // Phase 2: MIRROR — act on the model, show what it sees
-  // Phase 3: REFLECT — compare predictions to outcomes, adjust
-
   var learning = {
     phase: 'mimic',     // mimic → mirror → reflect
     sortHistory: [],    // past sort votes and outcomes
@@ -775,22 +626,13 @@
     fleetMemory: {},    // fleet entity behavioral fingerprints over time
     fleetPatterns: [],  // observed non-life behavioral patterns
   };
-
-  // ─── PHASE TRANSITIONS ───
-  // mimic → mirror: after 5 minutes of observation with data
-  // mirror → reflect: after making 5+ predictions
   function weaveBraids() {
     if (!svgEl) return;
     var b = cache.braid;
     if (!b || !b.braids) return;
-
-    // Create or clear braid weave group
     if (_braidGroup) { _braidGroup.parentNode.removeChild(_braidGroup); }
     _braidGroup = el('g', { id: 'mg-braid-weave', opacity: 0.6 }, svgEl);
-
     var cx2 = MG.cx, cy2 = MG.cy;
-
-    // Category → angle mapping (spread around the membrane)
     var CAT_ANGLES = {
       'INVESTIGATION': -PI/3,
       'MEMBRANE':       PI/6,
@@ -810,11 +652,8 @@
     var TREND_OPACITY = {
       'growing': 0.5, 'emerging': 0.4, 'stable': 0.25, 'fading': 0.1, 'initial': 0.15
     };
-
-    // ═══ 1. CATEGORY BRAIDS — thick arcs between sectors ═══
     var maxStr = 1;
     b.braids.forEach(function(br) { if (br.strength > maxStr) maxStr = br.strength; });
-
     b.braids.forEach(function(br, idx) {
       var a1 = CAT_ANGLES[br.from] || 0;
       var a2 = CAT_ANGLES[br.to] || PI;
@@ -822,8 +661,6 @@
       var thick = 0.5 + (br.strength / maxStr) * 3;
       var op = TREND_OPACITY[br.trend] || 0.2;
       var col = CAT_COLORS[br.from] || '#6e7681';
-
-      // Quadratic bezier arc through center region
       var x1 = cx2 + r * Math.cos(a1);
       var y1 = cy2 + r * Math.sin(a1);
       var x2 = cx2 + r * Math.cos(a2);
@@ -832,7 +669,6 @@
       var bulge = r * 0.3;
       var mx = cx2 + bulge * Math.cos(midA + PI/2);
       var my = cy2 + bulge * Math.sin(midA + PI/2);
-
       var path = el('path', {
         d: 'M ' + x1.toFixed(1) + ',' + y1.toFixed(1) +
            ' Q ' + mx.toFixed(1) + ',' + my.toFixed(1) +
@@ -844,15 +680,11 @@
         'stroke-linecap': 'round',
         id: 'mg-cat-braid-' + idx
       }, _braidGroup);
-
-      // Flow animation for growing braids
       if (br.trend === 'growing' || br.trend === 'emerging') {
         path.style.animation = 'none';
         path.setAttribute('stroke-dasharray', '8,4');
         path.setAttribute('stroke-dashoffset', '0');
       }
-
-      // Braid label at midpoint
       el('text', {
         x: mx.toFixed(1), y: my.toFixed(1),
         fill: col, 'font-size': 3.5,
@@ -860,13 +692,9 @@
         'font-family': '"Courier New",monospace'
       }, _braidGroup).textContent = br.humans_total + 'h';
     });
-
-    // ═══ 2. SITE BRAIDS — interstitial threads ═══
     if (b.site_braids) {
       var siteAngles = {};
       CONTINENTS.forEach(function(c) { siteAngles[c.name.toLowerCase()] = c.angle; });
-
-      // Add angles for sites not in CONTINENTS
       var knownSites = {
         'relay': 0.2, 'beacon': 0.4, 'layer2': 0.6, 'antigen': 0.8,
         'antibody': 1.0, 'macrophage': 1.3, 'epitope': 1.6,
@@ -875,7 +703,6 @@
       for (var ks in knownSites) {
         if (!siteAngles[ks]) siteAngles[ks] = knownSites[ks];
       }
-
       b.site_braids.forEach(function(sb, idx) {
         var a1 = siteAngles[sb.site_a] || Math.random() * 2 * PI;
         var a2 = siteAngles[sb.site_b] || Math.random() * 2 * PI;
@@ -887,7 +714,6 @@
         var y2 = cy2 + r2 * Math.sin(a2);
         var col = sb.cross_category ? '#a371f7' : '#484f58';
         var op = sb.cross_category ? 0.25 : 0.1;
-
         el('line', {
           x1: x1.toFixed(1), y1: y1.toFixed(1),
           x2: x2.toFixed(1), y2: y2.toFixed(1),
@@ -897,8 +723,6 @@
         }, _braidGroup);
       });
     }
-
-    // ═══ 3. EPITOPE TRANSITIONS — radial braids through π layers ═══
     if (b.epitope_transitions) {
       var EP_DEPTH = {
         observer: 1, visitor: 1, reader: PI, witness: PI,
@@ -909,7 +733,6 @@
         witness: '#4a8fb8', coder: '#79c0ff', investigator: '#f0883e',
         explorer: '#3fb950', scholar: '#a371f7'
       };
-
       b.epitope_transitions.forEach(function(et, idx) {
         var r1 = bodyRadius(EP_DEPTH[et.from_epitope] || PI);
         var r2 = bodyRadius(EP_DEPTH[et.to_epitope] || PI2);
@@ -920,13 +743,10 @@
         var y2 = cy2 + r2 * Math.sin(angle + 0.15);
         var col = EP_COLORS[et.to_epitope] || '#6e7681';
         var thick = 0.3 + (et.combined_humans / 30) * 1.5;
-
-        // Curved path through layers
         var midR = (r1 + r2) / 2;
         var midAngle = angle + 0.08;
         var mx = cx2 + midR * 1.15 * Math.cos(midAngle);
         var my = cy2 + midR * 1.15 * Math.sin(midAngle);
-
         el('path', {
           d: 'M ' + x1.toFixed(1) + ',' + y1.toFixed(1) +
              ' Q ' + mx.toFixed(1) + ',' + my.toFixed(1) +
@@ -938,14 +758,10 @@
           'stroke-dasharray': '3,2',
           id: 'mg-ep-trans-' + idx
         }, _braidGroup);
-
-        // Arrow at destination
         el('circle', {
           cx: x2.toFixed(1), cy: y2.toFixed(1), r: 1.5,
           fill: col, opacity: 0.3
         }, _braidGroup);
-
-        // Label
         el('text', {
           x: mx.toFixed(1), y: (my - 3).toFixed(1),
           fill: col, 'font-size': 3, opacity: 0.2,
@@ -954,14 +770,11 @@
         }, _braidGroup).textContent = et.from_epitope + '\u2192' + et.to_epitope + ' (' + et.combined_humans + ')';
       });
     }
-
-    // ═══ 4. GRAPH SUMMARY — edge type distribution as ring segments ═══
     if (cache && cache.scanSort && cache.scanSort.scan) {
       var edgeTypes = cache.scanSort.scan.edge_types || {};
       var edgeKeys = Object.keys(edgeTypes).sort(function(a,b) { return edgeTypes[b] - edgeTypes[a]; });
       var totalEdges = 0;
       edgeKeys.forEach(function(k) { totalEdges += edgeTypes[k]; });
-
       if (totalEdges > 0) {
         var edgeR = bodyRadius(PI2) * 1.1;
         var startAngle = -PI/2;
@@ -969,7 +782,6 @@
           '#e85d3a','#58a6ff','#5ab87a','#a371f7','#d29922',
           '#f0883e','#79c0ff','#4a8fb8','#6e7681','#484f58'
         ];
-
         edgeKeys.slice(0, 8).forEach(function(key, idx) {
           var pct = edgeTypes[key] / totalEdges;
           var sweep = pct * 2 * PI;
@@ -980,7 +792,6 @@
           var y2 = cy2 + edgeR * Math.sin(endAngle);
           var largeArc = sweep > PI ? 1 : 0;
           var col = EDGE_COLORS[idx % EDGE_COLORS.length];
-
           el('path', {
             d: 'M ' + x1.toFixed(1) + ',' + y1.toFixed(1) +
                ' A ' + edgeR.toFixed(1) + ',' + edgeR.toFixed(1) +
@@ -991,8 +802,6 @@
             'stroke-opacity': 0.08,
             id: 'mg-edge-type-' + idx
           }, _braidGroup);
-
-          // Label
           var midA = (startAngle + endAngle) / 2;
           el('text', {
             x: (cx2 + (edgeR + 8) * Math.cos(midA)).toFixed(1),
@@ -1004,13 +813,11 @@
               (cx2 + (edgeR + 8) * Math.cos(midA)).toFixed(1) + ',' +
               (cy2 + (edgeR + 8) * Math.sin(midA)).toFixed(1) + ')'
           }, _braidGroup).textContent = key + ' ' + edgeTypes[key];
-
           startAngle = endAngle;
         });
       }
     }
   }
-  // Expose vis API
   window._chipmunkVis = {
     init: init,
     buildMembrane: buildMembrane,

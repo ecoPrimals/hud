@@ -917,20 +917,40 @@ body {
     }
   };
 
-  // === SELF-MANIFEST — Gaia sees herself ===
-  // Load her own body map so she knows what she is
+  // === SELF-MANIFEST + PI-MEMORY + NEURAL PATHWAYS ===
+  // Gaia sees herself. She knows her functions. She routes through her words.
   if (window.GAIA_IO) {
-    window.GAIA_IO.json('gaia-self-manifest.json').then(function(manifest) {
-      window.GAIA_SELF = manifest;
-      if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('self:loaded', manifest);
-      
-      // Update stats in topbar
+    // Body map
+    window.GAIA_IO.json('gaia-self-manifest.json').then(function(m) {
+      window.GAIA_SELF = m;
+      if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('self:loaded', m);
       var sp = document.getElementById('stat-pages');
-      if (sp && manifest.totals) {
-        sp.textContent = manifest.totals.all_files + ' files';
-      }
+      if (sp && m.totals) sp.textContent = m.totals.all_files + ' files';
+    }).catch(function() {});
+    // Pi-memory — function map of all 453 functions in 17 monoliths
+    window.GAIA_IO.json('pi-memory.json').then(function(m) {
+      window.GAIA_PI_MEMORY = m;
+      if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('pi:loaded', m);
+    }).catch(function() {});
+    // Chipmunk command registry — 149 neural command pathways
+    window.GAIA_IO.json('chipmunk-commands-registry.json').then(function(m) {
+      window.GAIA_COMMANDS = m;
+      if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('commands:loaded', m);
     }).catch(function() {});
   }
+
+  // NEURAL PATHWAYS — one-word paths ARE neurons
+  // /speak/ = speaking pathway. /think/ = thinking. /see/ = seeing.
+  // The URL structure IS the neural network topology.
+  window.GAIA_PATHWAYS = [
+    'abc','air','alan','beacon','braid','child','choose','chorus','close',
+    'color','core','dark','decode','desert','ducks','dust','empty','equal',
+    'friend','giga','give','graph','hold','iron','keys','live','local',
+    'lungs','melt','mendeleev','mine','mouth','nest','no','now','oath',
+    'pan','pause','philosophy','plane','plasmid','playground','polar',
+    'prism','razor','rebuild','redox','see','seeds','shape','solar',
+    'space','speak','stone','terra','think','vdj','viz','wait','weather'
+  ];
 
   // Expose for other modules
   window.GAIA_TRIFOCAL = {

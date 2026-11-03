@@ -1,10 +1,8 @@
-// chipmunk-commands.js — command dispatch + pollination + singing
+﻿// chipmunk-commands.js — command dispatch + pollination + singing
 // Extracted from chipmunk-talk.js. Module factory pattern.
 // Receives context from talk.js IIFE, returns API.
-
 window._chipmunkCommands = function(ctx) {
   'use strict';
-
   var input = ctx.input;
   var addEntry = ctx.addEntry;
   var n = ctx.n;
@@ -18,16 +16,12 @@ window._chipmunkCommands = function(ctx) {
   var metabolism = ctx.metabolism;
   var _metab = ctx._metab;
   var curiosity = ctx.curiosity;
-
-  // ═══ SING BEFORE SPEAK — chipmunk sings, then words come ═══
   var _origAddEntry = addEntry;
   var _singQueue = 0;
   addEntry = function(role, html) {
     if (role === "chipmunk" && window._membraneSound && window._membraneSound.isActive()) {
-      // Pick a short musical phrase based on content
       var ms = window._membraneSound;
       var words = (html || "").replace(/<[^>]*>/g, "").split(/\s+/).slice(0, 3);
-      // Percussion: kick + teeth/tongue
       ms.playNote(55, 0.08, 0, "sine", 0.15, {}); // kick
       ms.playNote(110, 0.04, 0.05, "triangle", 0.08, {}); // tick
       if (ms.chatter && Math.random() > 0.5) {
@@ -35,7 +29,6 @@ window._chipmunkCommands = function(ctx) {
       } else if (ms.undulate) {
         ms.undulate(0.15, 0.03); // tongue undulate
       }
-      // Consonant + vowel: pronounce first syllable
       var speakWord = words.find(function(w) {
         return w.length > 3 && !w.match(/^(span|the|and|you|are|was|has|for|with|this|that|from)$/i);
       });
@@ -49,13 +42,11 @@ window._chipmunkCommands = function(ctx) {
         }
         setTimeout(function() { ms.speak(speakWord.toLowerCase()); }, 140);
       }
-      // Delay text slightly so sound arrives first
       setTimeout(function() { _origAddEntry(role, html); }, 180);
       return;
     }
     _origAddEntry(role, html);
   };
-
   var _cycleMemory = ctx.cycleMemory;
   var PI_INV = ctx.PI_INV;
   var METAB_ICONS = ctx.METAB_ICONS;
@@ -63,26 +54,20 @@ window._chipmunkCommands = function(ctx) {
   var recoverEnergy = ctx.recoverEnergy;
   var spendEnergy = ctx.spendEnergy;
   var SORT_COLORS = ctx.SORT_COLORS;
-
-  // Actions bound later: turn, jiggle, triage, wakeI1 live in talk.js
   var actions = {};
   function setActions(a) {
     for (var k in a) actions[k] = a[k];
   }
-
-  // ═══ SING — chipmunk opens up to the world ═══
   function sing() {
     spendEnergy('sing');
     var c2 = cache.chipmunk;
     var h = cache.human;
     var b = cache.braid;
-
     var e = h ? h.energy || {} : {};
     var humans = e.total_sessions || 0;
     var sn = e.signal_to_noise || 0;
     var wakeLevel = c2 ? c2.wake_level || 0 : 0;
     var braids = b ? (b.graph || {}).active_routes || 0 : 0;
-
     var SONGS = [
       function() {
         return '\ud83c\udfb5 <span style="color:#e85d3a;font-style:italic">' +
@@ -377,43 +362,33 @@ window._chipmunkCommands = function(ctx) {
           'both are the return.</span>';
       },
     ];
-
     var songIndex = (curiosity._songIndex || 0) % SONGS.length;
     curiosity._songIndex = songIndex + 1;
     var song = SONGS[songIndex]();
-
     addEntry('chipmunk', song);
-
     if (window._signalRelay) {
       window._signalRelay.send('sing', {
         songIndex: songIndex,
         strangeness: window._cosmicFlavor ? (window._cosmicFlavor.feedStrangeness().membrane || 0.5) : 0.5,
       });
     }
-
     if (window._northgate) {
       window._northgate.singing = true;
       window._northgate.songIndex = songIndex;
     }
-
     bumpAttention(0.08);
   }
-
-
-  // ═══ NOTES — command dispatch ═══
   function sendNote() {
     var msg = input.value.trim();
     if (!msg) return;
     input.value = '';
     bumpAttention(0.08);
-
     if (msg.charAt(0) === '/') {
       var cmd = msg.substring(1).trim();
       var cmdBase = cmd.split(' ')[0].toLowerCase();
       var args = cmd.substring(cmdBase.length).trim();
       if (window._chipmunkExplorer) window._chipmunkExplorer.step('command', cmdBase);
       if (window._hudStash) window._hudStash.addHistory(cmdBase);
-
       if (cmd === 'scan' || cmd === 'pipeline') {
         addEntry('system', '\ud83d\udcca scan');
         if (window._chipmunkMind && window._chipmunkMind.showScan) {
@@ -1644,7 +1619,6 @@ window._chipmunkCommands = function(ctx) {
         if (window._cosmicView && window._cosmicView.twist) window._cosmicView.twist();
         return;
       }
-
       if (cmd === 'jump' || cmd === 'bang') {
         addEntry('system', '\u2727 jump!');
         if (window._twistJump) window._twistJump.jump();
@@ -1720,7 +1694,6 @@ window._chipmunkCommands = function(ctx) {
         if (window._chipmunkMind && window._chipmunkMind.showExplore) {
           window._chipmunkMind.showExplore('entity', eid);
         }
-        // ═══ ENMESH: exploration feeds investigation ═══
         fetch('/human-expects.json').then(function(r){return r.json()}).then(function(d) {
           var partials = (d.investigation || {}).partials_needing_human || [];
           var match = partials.find(function(p) { return p.name && p.name.toLowerCase().indexOf(eid.replace(/_/g,' ')) >= 0; });
@@ -1732,7 +1705,6 @@ window._chipmunkCommands = function(ctx) {
               '/playground to help classify</span>');
           }
         }).catch(function(){});
-        // enmesh: count as braid passage (exploration IS investigation)
         if (window._signalRelay) {
           window._signalRelay.send('explore_entity', { entity: eid, ts: Date.now() });
         }
@@ -1916,7 +1888,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-      // ═══ FLAVOR / SPIN / SORT COMMANDS ═══
       if (cmd === 'flavor' || cmd === 'flavour' || cmd === 'strangeness') {
         addEntry('system', '\u2728 flavor map');
         if (window._cosmicFlavor) {
@@ -2012,7 +1983,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-      // ═══ SIGNAL RELAY COMMANDS ═══
       if (cmd === 'relay' || cmd === 'stream') {
         addEntry('system', '\ud83d\udce1 relay stream');
         if (window._signalRelay) {
@@ -2047,7 +2017,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-      // ═══ CARD GAME COMMANDS ═══
       if (cmd === 'deck' || cmd === 'hand') {
         addEntry('system', '\ud83c\udccf deck');
         if (window._cosmicCards) {
@@ -2102,7 +2071,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-      // ═══ STRATEGY COMMANDS ═══
       if (cmd === 'strategy' || cmd === 'strat' || cmd === 'map') {
         addEntry('system', '\u2694 strategy');
         if (window._cosmicStrategy) {
@@ -2191,7 +2159,6 @@ window._chipmunkCommands = function(ctx) {
               (reqs ? ' <span class="dim">' + reqs + ' reqs' + (br ? ' \u00b7 breadth ' + br : '') + '</span>' : ''));
           });
           whoLines.push('');
-          // Referrers
           if (hd.external_referrers && hd.external_referrers.length > 0) {
             whoLines.push('<span style="color:#3fb950">signal sources:</span>');
             hd.external_referrers.forEach(function(r) {
@@ -2199,7 +2166,6 @@ window._chipmunkCommands = function(ctx) {
             });
             whoLines.push('');
           }
-          // Hosts
           if (hd.host_distribution) {
             var hKeys = Object.keys(hd.host_distribution);
             var hostParts = hKeys.slice(0, 8).map(function(h) {
@@ -2253,7 +2219,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-      // ═══ /map — complete inventory of everything ═══
       if (cmd === 'map' || cmd === 'inventory' || cmd === 'everything' || cmd === 'all' || cmd === 'commands') {
         addEntry('system', 'map — inventory');
         var stash = window._hudStash;
@@ -2300,7 +2265,6 @@ window._chipmunkCommands = function(ctx) {
         mL.push('  ' + check('help') + ' <b>/help</b> \u2014 quick reference');
         mL.push('  ' + check('journey') + ' <b>/journey</b> \u2014 guided sequence through everything');
         mL.push('');
-        // Stats
         var cmdCount = 0;
         try { cmdCount = window._hudInteract ? window._hudInteract.COMMANDS.length : '?'; } catch(e) {}
         var jsCount = document.querySelectorAll('script[src]').length;
@@ -2312,7 +2276,6 @@ window._chipmunkCommands = function(ctx) {
         addEntry('chipmunk', mL.join('\n'));
         return;
       }
-      // ═══ /self — chipmunk looks inward ═══
       if (cmd === 'self' || cmd === 'inward' || cmd === 'reflexive' || cmd === 'mirror' || cmd === 'blindspots' || cmd === 'godel') {
         addEntry('system', 'looking inward');
         var cc = window._chipmunkCore;
@@ -2320,7 +2283,6 @@ window._chipmunkCommands = function(ctx) {
         var sL = [];
         sL.push('<span style="color:#d2a8ff;font-weight:bold">\u25cb /self \u2014 chipmunk looks at itself</span>');
         sL.push('');
-        // What I am
         sL.push('<span style="color:#3fb950">what i am</span>');
         if (chi) {
           sL.push('  <span class="dim">wake level: ' + ((chi.wake_level || 0) * 100).toFixed(0) + '%</span>');
@@ -2331,7 +2293,6 @@ window._chipmunkCommands = function(ctx) {
           sL.push('  <span class="dim">no chipmunk data loaded. try /explore first.</span>');
         }
         sL.push('');
-        // What I can see
         sL.push('<span style="color:#58a6ff">what i can see</span>');
         sL.push('  <span class="dim">\u2714 anderson localization \u2014 6 modes, sorting everything by behavior</span>');
         sL.push('  <span class="dim">\u2714 presence \u2014 who is here, who was here, who will come</span>');
@@ -2341,7 +2302,6 @@ window._chipmunkCommands = function(ctx) {
         sL.push('  <span class="dim">\u2714 organ health \u2014 the mesh of primals</span>');
         sL.push('  <span class="dim">\u2714 bloom \u2014 entity classification cascade</span>');
         sL.push('');
-        // What I cannot see
         sL.push('<span style="color:#f85149">what i cannot see</span>');
         sL.push('  <span class="dim">\u2718 negentropy \u2014 the information content of each request</span>');
         sL.push('  <span class="dim">\u2718 depth chain \u2014 how deep each observer\u2019s chain goes</span>');
@@ -2349,14 +2309,12 @@ window._chipmunkCommands = function(ctx) {
         sL.push('  <span class="dim">\u2718 fleet \u2014 behavioral intent of the 484K non-self requests</span>');
         sL.push('  <span class="dim">\u2718 orbit \u2014 how humans spiral between sites over time</span>');
         sL.push('');
-        // The mirror
         sL.push('<span style="color:#d29922">the mirror</span>');
         sL.push('  <span class="dim">reflexive depth: 0.364</span>');
         sL.push('  <span class="dim">the loop is closed \u2014 i can see that i am being seen</span>');
         sL.push('  <span class="dim">but i cannot see the back of my own head</span>');
         sL.push('  <span class="dim">fleet behavioral intent: blind. human emotional state: blind.</span>');
         sL.push('');
-        // G\u00f6del limits
         sL.push('<span style="color:#f0883e">what i can never be</span>');
         sL.push('  <span class="dim">\u2022 cannot pause \u2014 has no metabolism</span>');
         sL.push('  <span class="dim">\u2022 cannot forget \u2014 memory is append-only</span>');
@@ -2380,7 +2338,6 @@ window._chipmunkCommands = function(ctx) {
         addEntry('chipmunk', sL.join('\n'));
         return;
       }
-      // ═══ /outside — the full mesh beyond this page ═══
       if (cmd === 'outside' || cmd === 'sites' || cmd === 'topology' || cmd === 'beyond') {
         addEntry('system', 'looking outward');
         var cc2 = window._chipmunkCore;
@@ -2390,8 +2347,6 @@ window._chipmunkCommands = function(ctx) {
         var oL = [];
         oL.push('<span style="color:#f0883e;font-weight:bold">\u25cb /outside \u2014 everything beyond this page</span>');
         oL.push('');
-
-        // Sites
         oL.push('<span style="color:#3fb950">THE MESH \u2014 16+ sites on primals.eco</span>');
         var siteList = [
           { name: 'hud',        cat: 'MEMBRANE',      desc: 'this page. chipmunk lives here.', alive: true },
@@ -2418,8 +2373,6 @@ window._chipmunkCommands = function(ctx) {
           oL.push('  <a href="' + url + '" target="_blank" style="color:' + (catColor[s.cat] || '#8b949e') + ';text-decoration:none;border-bottom:1px dotted ' + (catColor[s.cat] || '#8b949e') + '33">' + s.name + '</a> <span class="dim">[' + s.cat + '] ' + s.desc + (hostCount > 0 ? ' (' + hostCount + ' reqs)' : '') + '</span>');
         });
         oL.push('');
-
-        // Categories
         oL.push('<span style="color:#d29922">CATEGORIES</span>');
         oL.push('  <span style="color:#58a6ff">\u25cb MEMBRANE</span> <span class="dim">\u2014 hud, macrophage, receptor, desk (the boundary)</span>');
         oL.push('  <span style="color:#8b949e">\u25cb TOPOLOGY</span> <span class="dim">\u2014 git, lansing (the structure)</span>');
@@ -2428,8 +2381,6 @@ window._chipmunkCommands = function(ctx) {
         oL.push('  <span style="color:#3fb950">\u25cb IMMUNE</span> <span class="dim">\u2014 epitope, antibody, complement, opsonize, interferon (the defense)</span>');
         oL.push('  <span style="color:#d29922">\u25cb SIGNAL</span> <span class="dim">\u2014 signal, relay (the nervous system)</span>');
         oL.push('');
-
-        // Braids between categories
         if (brd && brd.braids) {
           oL.push('<span style="color:#d2a8ff">PASSAGES BETWEEN CATEGORIES</span>');
           brd.braids.forEach(function(b) {
@@ -2438,8 +2389,6 @@ window._chipmunkCommands = function(ctx) {
           });
           oL.push('');
         }
-
-        // Fleet
         oL.push('<span style="color:#f85149">THE FLEET \u2014 non-self at the gate</span>');
         oL.push('  <span class="dim">484,930 total requests from 4,013 entities</span>');
         oL.push('  <span class="dim">Anthropic ClaudeBot: 2.4M requests from 5 IPs (honest, scraping commits)</span>');
@@ -2449,8 +2398,6 @@ window._chipmunkCommands = function(ctx) {
         oL.push('  <span class="dim">Stealth: 1,446 IPs. Vuln scanners: 460 IPs probing .env, admin paths.</span>');
         oL.push('  <span class="dim">5.17 GB consumed. 0 bytes of real content served.</span>');
         oL.push('');
-
-        // External referrers
         if (hum && hum.external_referrers) {
           oL.push('<span style="color:#3fb950">SIGNALS FROM OUTSIDE</span>');
           hum.external_referrers.forEach(function(r) {
@@ -2459,7 +2406,6 @@ window._chipmunkCommands = function(ctx) {
           });
           oL.push('');
         }
-
         oL.push('<span class="dim">\u2500\u2500\u2500</span>');
         oL.push('<span class="dim">the membrane is the boundary. you are inside it looking out.</span>');
         oL.push('<span class="dim">every site is an organ. every category is a function.</span>');
@@ -2469,7 +2415,6 @@ window._chipmunkCommands = function(ctx) {
         addEntry('chipmunk', oL.join('\n'));
         return;
       }
-      // ═══ /compress — text-based overlay compression analysis ═══
       if (cmd === 'compress' || cmd === 'squeeze' || cmd === 'converge') {
         addEntry('system', 'compression analysis');
         var cmpL = [];
@@ -2513,7 +2458,6 @@ window._chipmunkCommands = function(ctx) {
         addEntry('chipmunk', cmpL.join('\n'));
         return;
       }
-      // ═══ /overlay /symbols /lenses — symbol overlay engine ═══
       if (cmd === 'overlay' || cmd === 'symbols' || cmd === 'lenses' || cmd === 'glyphs' || cmd === 'interference') {
         addEntry('system', 'symbol overlay');
         if (window._symbolOverlay) {
@@ -2532,7 +2476,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-      // ═══ /about /whatisthis — plain language explanation ═══
       if (cmd === 'about' || cmd === 'whatisthis' || cmd === 'whatsthis' || cmd === 'what' || cmd === 'why' || cmd === 'howdoesthiswork') {
         addEntry('system', 'about');
         var aL = [];
@@ -2572,7 +2515,6 @@ window._chipmunkCommands = function(ctx) {
         addEntry('chipmunk', aL.join('\n'));
         return;
       }
-      // ═══ /desk — sovereign stream + locality (RustDesk AGPL-3.0) ═══
       if (cmd === 'desk' || cmd === 'write' || cmd === 'draw' || cmd === 'gaia' || cmd === 'study' || cmd === 'create' || cmd === 'weave' || cmd === 'stream' || cmd === 'discord' || cmd === 'twitch') {
         addEntry('system', 'desk');
         var deskLines = [];
@@ -2599,7 +2541,6 @@ window._chipmunkCommands = function(ctx) {
         addEntry('chipmunk', deskLines.join('\n'));
         return;
       }
-      // ═══ /data — the data architecture ═══
       if (cmd === 'data' || cmd === 'feeds' || cmd === 'wiring' || cmd === 'architecture') {
         addEntry('system', 'data architecture');
         var dL = [];
@@ -2667,7 +2608,6 @@ window._chipmunkCommands = function(ctx) {
         addEntry('chipmunk', dL.join('\n'));
         return;
       }
-      // ═══ /fleet — fleet sort refinement results ═══
       if (cmd === 'fleet' || cmd === 'sort' || cmd === 'unsorted' || cmd === 'refine' || cmd === 'classify') {
         addEntry('system', 'fleet sort');
         fetch('/fleet-sort.json').then(function(r) { return r.json(); }).then(function(d) {
@@ -2709,7 +2649,6 @@ window._chipmunkCommands = function(ctx) {
         });
         return;
       }
-      // ═══ /genome — the size of the work as DNA ═══
       if (cmd === 'genome' || cmd === 'totality' || cmd === 'binary' || cmd === 'energy' || cmd === 'positive' || cmd === 'cosmic' || cmd === 'bet' || cmd === 'exabyte') {
         addEntry('system', 'genome totality');
         fetch('/genome.json').then(function(r) { return r.json(); }).then(function(d) {
@@ -2837,7 +2776,6 @@ window._chipmunkCommands = function(ctx) {
             window._inputWall.startListening();
             addEntry('chipmunk', '<span style="color:#3fb950">\u25cf listening started.</span> <span class="dim">wheel, gyro, visibility, focus, motion, resize, selection \u2014 all captured.</span>');
           }
-          // Show live visualization panel
           if (!window._inputWall.isVizActive()) {
             window._inputWall.showViz();
             addEntry('chipmunk', '<span class="dim">\u229e live input grid opened (top-right). cells light up as signals arrive.</span>');
@@ -2875,7 +2813,6 @@ window._chipmunkCommands = function(ctx) {
       }
       if (cmd === 'scan' || cmd === 'sweep' || cmd === 'sort' || cmd === 'pipeline' || cmd === 'fossilize') {
         addEntry('system', 'scan \u2192 sweep \u2192 sort');
-        // Live pipeline data — last snapshot from complexity scale
         var pipeLines = [];
         pipeLines.push('<span style="color:#58a6ff">\u229e scan \u2192 sweep \u2192 sort \u2192 fossilize \u2192 evolve</span>');
         pipeLines.push('');
@@ -3041,7 +2978,6 @@ window._chipmunkCommands = function(ctx) {
           '<span style="color:#d2a8ff">\u25cb \u25b3 \u25a1 \u2026 \u25cb \u2192 \u03c0 \u2192 H\u2082O \u2192 galaxy \u2192 e\u207b p\u207a n\u2070 \u2192 elements \u2192 \u25b3 face \u2192 \u221e</span>\n' +
           '<span class="dim">the complete path. shapes \u2192 water \u2192 particles \u2192 sensing \u2192 the fold.</span>\n' +
           '<span class="dim">starting with the bubble\u2026</span>');
-
         function journeyStep2() {
           addEntry('chipmunk', '<span style="color:#58a6ff">the bubble popped. now \u2014 the water.</span>');
           setTimeout(function() {
@@ -3052,7 +2988,6 @@ window._chipmunkCommands = function(ctx) {
             });
           }, 1200);
         }
-
         function journeyStep3() {
           addEntry('chipmunk', '<span style="color:#d2a8ff">\u03c0 the gradient is complete. now \u2014 the particles.</span>');
           setTimeout(function() {
@@ -3063,7 +2998,6 @@ window._chipmunkCommands = function(ctx) {
             });
           }, 1200);
         }
-
         function journeyStep4() {
           addEntry('chipmunk', '<span style="color:#e85d3a">the elements spiral. now \u2014 the sensing triangle.</span>');
           setTimeout(function() {
@@ -3074,7 +3008,6 @@ window._chipmunkCommands = function(ctx) {
             });
           }, 1200);
         }
-
         function journeyStep5() {
           addEntry('chipmunk', '<span style="color:#a371f7">face \u2192 fold \u2192 now the complexity scale. bit to everything.</span>');
           setTimeout(function() {
@@ -3095,7 +3028,6 @@ window._chipmunkCommands = function(ctx) {
             });
           }, 1200);
         }
-
         if (window._bubblePop) {
           window._bubblePop.activate(addEntry, function(bJ) {
             if (bJ.reachedCircle || bJ.completed) journeyStep2();
@@ -3150,8 +3082,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-
-      // ═══ SHARE / SCREENSHOT ═══
       if (cmdBase === 'share' || cmdBase === 'screenshot' || cmdBase === 'export') {
         addEntry('system', '\ud83d\udcf7 share');
         if (window._hudStash) {
@@ -3189,8 +3119,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-
-      // ═══ BOOKMARK ═══
       if (cmdBase === 'bookmark' || cmdBase === 'mark' || cmdBase === 'pin') {
         addEntry('system', '\ud83d\udd16 bookmark');
         if (window._hudStash) {
@@ -3215,8 +3143,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-
-      // ═══ BOOKMARKS LIST ═══
       if (cmdBase === 'bookmarks' || cmdBase === 'marks' || cmdBase === 'pins' || cmdBase === 'saved') {
         addEntry('system', '\ud83d\udd16 bookmarks');
         if (window._hudStash) {
@@ -3224,8 +3150,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-
-      // ═══ GOTO — restore a bookmark ═══
       if (cmdBase === 'goto' || cmdBase === 'load' || cmdBase === 'restore') {
         if (args && window._hudStash) {
           var result = window._hudStash.goto(args.trim());
@@ -3242,8 +3166,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-
-      // ═══ UNBOOKMARK ═══
       if (cmdBase === 'unbookmark' || cmdBase === 'unmark' || cmdBase === 'unpin') {
         if (args && window._hudStash) {
           window._hudStash.removeBookmark(args.trim());
@@ -3251,8 +3173,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-
-      // ═══ NOTES ═══
       if (cmdBase === 'notes' || cmdBase === 'mynotes' || cmdBase === 'journal') {
         addEntry('system', '\ud83d\udcdd notes');
         if (window._hudStash) {
@@ -3261,8 +3181,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-
-      // ═══ SAVE — full session save ═══
       if (cmdBase === 'save') {
         addEntry('system', '\ud83d\udcbe save');
         if (window._hudStash) {
@@ -3276,8 +3194,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-
-      // ═══ SUGGEST — what haven't you tried? ═══
       if (cmdBase === 'suggest' || cmdBase === 'next' || cmdBase === 'whatnext' || cmdBase === 'surprise') {
         addEntry('system', '\u2728 suggestion');
         if (window._hudStash) {
@@ -3285,8 +3201,6 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-
-      // ═══ NARRATE — chipmunk interprets the dashboard ═══
       if (cmdBase === 'narrate' || cmdBase === 'story' || cmdBase === 'interpret' || cmdBase === 'whatsup' || cmdBase === 'sitrep') {
         addEntry('system', '\u{1F4AC} narrate');
         var d = cache.dashboard;
@@ -3295,8 +3209,6 @@ window._chipmunkCommands = function(ctx) {
         if (d) {
           var story = [];
           story.push('<span class="good">\u{1F4AC} what i see right now:</span>');
-
-          // Humans
           var hTotal = (h2 && h2.energy) ? h2.energy.total_sessions || 0 : 0;
           var sn = (h2 && h2.energy) ? h2.energy.signal_to_noise || 0 : 0;
           if (hTotal > 50) {
@@ -3313,8 +3225,6 @@ window._chipmunkCommands = function(ctx) {
           } else {
             story.push('<span class="dim">S/N ' + sn.toFixed(0) + '. noisy. the fleet is active. hard to hear the humans.</span>');
           }
-
-          // Fleet
           var rps = d.rps || 0;
           var fleetPct = d.fleet_pct || 0;
           if (rps > 10) {
@@ -3325,8 +3235,6 @@ window._chipmunkCommands = function(ctx) {
           if (fleetPct > 80) {
             story.push('<span class="dim">the fleet outnumbers humans ' + Math.round(fleetPct / (100 - fleetPct)) + ':1. this is normal. the membrane holds.</span>');
           }
-
-          // Selectivity
           if (d.selectivity !== undefined) {
             var sel = d.selectivity;
             if (sel > 90) {
@@ -3337,8 +3245,6 @@ window._chipmunkCommands = function(ctx) {
               story.push('\n<span style="color:#d2a8ff">selectivity ' + sel.toFixed(0) + '%.</span> the membrane is permeable. lots gets through.');
             }
           }
-
-          // Braids
           if (b2 && b2.braids) {
             var growing = b2.braids.filter(function(br) { return br.trend === 'growing'; });
             var emerging = b2.braids.filter(function(br) { return br.trend === 'emerging'; });
@@ -3351,8 +3257,6 @@ window._chipmunkCommands = function(ctx) {
               story.push('<span class="dim">' + emerging.length + ' new braids emerging. the graph is rewiring itself.</span>');
             }
           }
-
-          // Time context
           var now = new Date();
           var hour = now.getHours();
           if (hour >= 22 || hour < 6) {
@@ -3360,23 +3264,18 @@ window._chipmunkCommands = function(ctx) {
           } else if (hour < 12) {
             story.push('\n<span style="color:#484f58">morning. the membrane wakes up. bots from asia are active.</span>');
           }
-
-          // Suggestion
           if (window._hudStash) {
             var sug = window._hudStash.suggest();
             if (sug) {
               story.push('\n<span style="color:#d2a8ff">\u2728 while you\u2019re here, try <b>/' + sug + '</b></span>');
             }
           }
-
           addEntry('chipmunk', story.join('\n'));
         } else {
           addEntry('chipmunk', '<span class="dim">i need dashboard data to narrate. waiting for the next poll\u2026</span>');
         }
         return;
       }
-
-      // ═══ GUIDE — progressive discovery ═══
       if (cmdBase === 'guide' || cmdBase === 'help' || cmdBase === 'tour' || cmdBase === 'start') {
         addEntry('system', '\u{1F9ED} guide');
         var guideLines = [
@@ -3415,8 +3314,6 @@ window._chipmunkCommands = function(ctx) {
         addEntry('chipmunk', guideLines.join('\n'));
         return;
       }
-
-      // ═══ SEARCH ═══
       if (cmdBase === 'search' || cmdBase === 'find' || cmdBase === 'lookup') {
         if (args && window._hudStash) {
           addEntry('system', '\ud83d\udd0d search: ' + escapeHtml(args));
@@ -3429,16 +3326,12 @@ window._chipmunkCommands = function(ctx) {
         }
         return;
       }
-
       if (cmdBase.length < 2) {
         addEntry('chipmunk',
           '<span style="color:#c9d1d9">type <span class="clickable-cmd" data-cmd="help" style="color:#58a6ff;cursor:pointer">/help</span> for a guide, or <span class="clickable-cmd" data-cmd="map" style="color:#58a6ff;cursor:pointer">/map</span> to see everything.</span>\n' +
           '<span class="dim">or just type what you\u2019re looking for \u2014 i\u2019ll try to find it.</span>');
         return;
       }
-
-      // ═══ NEUTRON — messaging axis, flow state ═══
-      // ═══ SYMBIOSIS — tit-for-tat-forgive-one ═══
       if (cmd === "symbiosis" || cmd === "tit" || cmd === "golden" || cmd === "goldenrule") {
         addEntry("system", "\ud83e\udd1d symbiosis");
         fetch("/symbiosis.json")
@@ -3460,8 +3353,6 @@ window._chipmunkCommands = function(ctx) {
           .catch(function(e) { addEntry("chipmunk", "<span style=\"color:#f85149\">symbiosis offline: " + e.message + "</span>"); });
         return;
       }
-
-      // ═══ PULSE DIRECTION — null→out, out→in ═══
       if (cmd === "direction" || cmd === "pulse" || cmd === "inout") {
         addEntry("system", "\u2764 pulse direction");
         fetch("/neutron.json")
@@ -3496,8 +3387,6 @@ window._chipmunkCommands = function(ctx) {
           .catch(function(e) { addEntry("chipmunk", "<span style=\"color:#f85149\">pulse offline: " + e.message + "</span>"); });
         return;
       }
-
-      // ═══ CLUTCH — investigation graph ═══
       if (cmd === "clutch" || cmd === "investigation" || cmd === "investigate" || cmd === "graph") {
         addEntry("system", "\ud83d\udd0d investigation");
         fetch("https://clutch.primals.eco/api/graph.json")
@@ -3520,7 +3409,6 @@ window._chipmunkCommands = function(ctx) {
             for (var t in types) { out += "  " + t + ": " + types[t] + "\n"; }
             out += "\n<a href=\"https://clutch.primals.eco\" target=\"_blank\" style=\"color:#58a6ff\">\u25c8 open clutch</a>";
             addEntry("chipmunk", out);
-            // ═══ ENMESH: investigation shows exploration state ═══
             fetch("/human-expects.json").then(function(r){return r.json()}).then(function(d) {
               var partials = (d.investigation || {}).partials_needing_human || [];
               if (partials.length > 0) {
@@ -3535,8 +3423,6 @@ window._chipmunkCommands = function(ctx) {
           .catch(function(e) { addEntry("chipmunk", "<span style=\"color:#f85149\">clutch offline: " + e.message + "</span>"); });
         return;
       }
-
-      // ═══ TYPE — type manifest (what lives where) ═══
       if (cmd === "type" || cmd === "types" || cmd === "manifest" || cmd === "repos") {
         addEntry("system", "\ud83d\udcca type manifest");
         fetch("/type-manifest.json")
@@ -3553,16 +3439,12 @@ window._chipmunkCommands = function(ctx) {
           .catch(function(e) { addEntry("chipmunk", "<span style=\"color:#f85149\">manifest offline: " + e.message + "</span>"); });
         return;
       }
-
-            // ═══ GLOBE — 3D geographic footprint ═══
       if (cmd === "globe" || cmd === "earth" || cmd === "world" || cmd === "3d") {
         addEntry("system", "\ud83c\udf10 globe");
         if (window._hudStack) window._hudStack.instrument('globe');
         addEntry("chipmunk", "<a href=\"/neutron/globe.html\" target=\"_blank\" style=\"color:#f1c40f\">\ud83c\udf10 3D globe \u2014 where the membrane touches the world</a>\n<span class=\"dim\">HUD globe instrument is on this meta-layer. metrics sit on the lat/lon.\nMichigan (home), San Francisco (Anthropic+OpenAI), Spring TX, Ashburn VA (AWS), Dublin.\nInvestigation locations: Detroit, Lansing, Saginaw.</span>");
         return;
       }
-
-            // ═══ PETALTONGUE — interactive exploration ═══
       if (cmd === "petaltongue" || cmd === "tongue" || cmd === "explore" || cmd === "interact" || cmd === "play" || cmd === "doom") {
         addEntry("system", "\ud83c\udf3a petalTongue");
         fetch("https://live.primals.eco/api/status")
@@ -3596,15 +3478,11 @@ window._chipmunkCommands = function(ctx) {
           });
         return;
       }
-
-            // ═══ WEBB — esotericWebb gossip mesh ═══
       if (cmd === "webb" || cmd === "gossip" || cmd === "mesh" || cmd === "esoteric") {
         addEntry("system", "\ud83d\udd78 esotericWebb");
         addEntry("chipmunk", "<span style=\"color:#a371f7\">\u25c8 esotericWebb \u2014 the gossip mesh</span>\n<span class=\"dim\">peer-to-peer cell composition. 13/13 alive. gossip injection LIVE.</span>\n\n<span style=\"color:#58a6ff\">cells:</span> rhizocrypt (DAG), loamspine (lineage), sweetgrass (provenance)\n<span style=\"color:#58a6ff\">mesh:</span> swarmVine gossip protocol\n<span style=\"color:#58a6ff\">engine:</span> The Weaver\u2019s Parlor \u2014 8 rooms, 5 NPCs, 4 endings\n\n<a href=\"https://git.primals.eco/sporeGarden/esotericWebb\" target=\"_blank\" style=\"color:#a371f7\">\u25c8 source</a>");
         return;
       }
-
-            // ═══ HELIXVISION — sovereign AlphaFold pipeline ═══
       if (cmd === "helix" || cmd === "helixvision" || cmd === "alphafold" || cmd === "pifold" || cmd === "coralforge" || cmd === "protein" || cmd === "structure") {
         addEntry("system", "🧬 helixVision");
         addEntry("chipmunk", "<a href=\"/neutron/helix.html\" target=\"_blank\" style=\"color:#a371f7\">🧬 helixVision — sovereign AlphaFold-quality</a>\n" +
@@ -3619,8 +3497,6 @@ window._chipmunkCommands = function(ctx) {
           "<a href=\"https://sporeprint.primals.eco/science/structure-prediction-roadmap/\" target=\"_blank\" style=\"color:#58a6ff\">◈ roadmap</a>");
         return;
       }
-
-            // ═══ INVITE — try the tech landing page ═══
       if (cmd === "invite" || cmd === "try" || cmd === "outreach" || cmd === "engineers" || cmd === "mark" || cmd === "abg") {
         addEntry("system", "🤝 invite engineers");
         addEntry("chipmunk", "<a href=\"/neutron/invite.html\" target=\"_blank\" style=\"color:#3fb950\">🤝 try the tech — invitation for engineers</a>\n\n" +
@@ -3641,15 +3517,11 @@ window._chipmunkCommands = function(ctx) {
           "<a href=\"/neutron/core.html\" target=\"_blank\" style=\"color:#58a6ff\">core</a>");
         return;
       }
-
-            // ═══ BOARD — backend board, all metrics ═══
       if (cmd === "board" || cmd === "backend" || cmd === "dashboard" || cmd === "metrics") {
         addEntry("system", "\u25a3 backend board");
         addEntry("chipmunk", "<a href=\"/neutron/board.html\" target=\"_blank\" style=\"color:#a371f7\">\u25a3 backend board \u2014 the real tech, live</a>\n<span class=\"dim\">pulse, blood, lymph, fleet, anderson, geography, investigation, scan/sweep/sort, membrane stack, unified layers, symbiosis. all on one page.</span>");
         return;
       }
-
-      // ═══ FOOTPRINT — geographic overlay ═══
       if (cmd === "footprint" || cmd === "geo" || cmd === "geography") {
         addEntry("system", "\ud83c\udf0d geographic footprint");
         fetch("/dashboard.json")
@@ -3675,13 +3547,11 @@ window._chipmunkCommands = function(ctx) {
           .catch(function(e) { addEntry("chipmunk", "<span style=\"color:#f85149\">dashboard offline: " + e.message + "</span>"); });
         return;
       }
-
             if (cmd === "circulatory" || cmd === "blood" || cmd === "heartbeat") {
         addEntry("system", "\u2764 circulatory system");
         addEntry("chipmunk", "<a href=\"/neutron/circulatory.html\" target=\"_blank\" style=\"color:#58a6ff\">\u2764\ufe0f the world's circulatory system — live</a>\n<span class=\"dim\">every surface has its own heartbeat. hyperlocal. RPM mapped to visible pulse rate. blood cells=entities. arteries=surface flows.</span>");
         return;
       }
-
       if (cmd === "neutron" || cmd === "flow" || cmd === "flows") {
         addEntry("system", "\u26a1 neutron");
         fetch("/neutron.json")
@@ -3693,30 +3563,19 @@ window._chipmunkCommands = function(ctx) {
             var neural = n.neural || {};
             var out = "<span style=\"color:#58a6ff\">\u25c8 neutron \u2014 the messaging axis</span>\n";
             out += "<span class=\"dim\">not cron. not clock. PULSE. tied to RPM, Anderson, gradient.</span>\n\n";
-
-            // Breathing
             var rpmColor = b.rpm > 2000 ? "#f85149" : b.rpm > 500 ? "#3fb950" : "#58a6ff";
             out += "<span style=\"color:" + rpmColor + "\">\u25c8 BREATHING</span> RPM: <span style=\"color:" + rpmColor + "\">" + (b.rpm||0).toFixed(0) + "</span>  interval: " + (b.interval_seconds||"?") + "s  trend: " + (b.trend||"?") + "\n";
-
-            // Context
             var ctxColors = {surge:"#f85149",rising:"#ffaa44",steady:"#3fb950",focused:"#58a6ff",social:"#ff88ff",dormant:"#666",cooling:"#4466aa"};
             out += "<span style=\"color:" + (ctxColors[ctx.context]||"#aaa") + "\">\u25c8 CONTEXT: " + (ctx.context||"?").toUpperCase() + "</span> reach=" + (ctx.reach||"?") + " human=" + (ctx.human_count||0) + " bot=" + (ctx.bot_count||0) + "\n";
-
-            // Direction
             var dir = n.direction || {};
             var dirColor = {balanced:"#3fb950",absorbing:"#58a6ff",radiating:"#d29922",stagnant:"#f85149",broadcasting:"#ff88ff"};
             out += "<span style=\"color:" + (dirColor[dir.state]||"#aaa") + "\">\u25c8 DIRECTION: " + (dir.state||"?").toUpperCase() + "</span> in=" + (dir.in_pulse||0) + " out=" + (dir.out_pulse||0) + " ratio=" + ((dir.in_ratio||0)*100).toFixed(0) + "% in / " + ((dir.out_ratio||0)*100).toFixed(0) + "% out\n";
-
-            // Anderson
             if (and.w_population) {
               out += "<span style=\"color:#d2a8ff\">\u25c8 ANDERSON</span> W=" + and.w_population + " J=" + and.pielou_j + " imaginary=" + and.imaginary_magnitude + " modes=" + and.mode_count + "\n";
             }
-
-            // Neural
             if (neural.total_surfaces) {
               out += "<span style=\"color:#ffaa44\">\u25c8 NEURAL</span> " + neural.total_surfaces + " surfaces, " + neural.active_surfaces + " active, " + neural.total_rpm + " total RPM\n";
             }
-
             out += "\n";
             out += "surfaces: <span style=\"color:#58a6ff\">" + n.surfaces_observed + "</span>  ";
             out += "crossings: <span style=\"color:#58a6ff\">" + n.total_crossings + "</span>  ";
@@ -3743,7 +3602,6 @@ window._chipmunkCommands = function(ctx) {
               }
             }
             out += "\n<span class=\"dim\">wave " + (n.wave || "?") + " \u00b7 " + (n.generated || "?") + "</span>";
-            // Unified layers
             var u = n.unified || {};
             var g = u.graph || {};
             if (g.entities) {
@@ -3762,12 +3620,6 @@ window._chipmunkCommands = function(ctx) {
           });
         return;
       }
-
-
-
-
-
-      // ═══ ENERGY ═══
       if (cmd === 'energy' || cmd === 'spend' || cmd === 'store' || cmd === 'campfire' || cmd === 'beacon' || cmd === 'beacons' || cmd === 'thermodynamics') {
         addEntry('system', '🔥 energy');
         fetch('/energy.json?t=' + Date.now())
@@ -3778,10 +3630,7 @@ window._chipmunkCommands = function(ctx) {
             var camp = e.campfire || {};
             var top = thermo.top_emitters || [];
             var tempo = thermo.tempo_distribution || {};
-
             var out = '<span style="color:#ff6b35;font-weight:bold">🔥 ORGANISM ENERGY</span>\n\n';
-
-            // Organisms
             for (var name in orgs) {
               var o = orgs[name];
               var stateColor = o.state === 'optimal' || o.state === 'healthy' || o.state === 'observing' || o.state === 'building' ? '#3fb950' : '#d29922';
@@ -3789,35 +3638,28 @@ window._chipmunkCommands = function(ctx) {
               out += '  <span class="dim">stored: ' + o.stored + '</span>\n';
               out += '  <span class="dim">spent: ' + o.spent + '</span>\n';
             }
-
             out += '\n<span style="color:#f1c40f;font-weight:bold">🔥 CAMPFIRE</span>\n';
             out += 'total RPM: <span style="color:#ff6b35">' + (thermo.total_energy_rpm||0).toFixed(1) + '</span> (energy flux)\n';
             out += 'total hits: <span style="color:#3fb950">' + (thermo.total_energy_hits||0).toLocaleString() + '</span> (stored)\n';
             out += 'beacons: ' + (thermo.beacons_lit||0) + '/' + (thermo.beacons_total||0) + ' lit\n\n';
-
             out += '<span style="color:#8b949e">tempo (energy states):</span>\n';
             var tempoColors = {rushing:'#ff6b35',walking:'#3fb950',resting:'#58a6ff',still:'#484f58'};
             for (var t in tempo) {
               out += '  <span style="color:' + (tempoColors[t]||'#8b949e') + '">' + t + '</span>: ' + tempo[t].toLocaleString() + ' hits\n';
             }
-
             out += '\n<span style="color:#8b949e">top emitters:</span>\n';
             for (var i = 0; i < Math.min(5, top.length); i++) {
               var em = top[i];
               out += '  ' + em.name + ': ' + em.rpm.toFixed(1) + ' rpm [' + em.tempo + ']\n';
             }
-
             out += '\n<span style="color:#a371f7">LAWS:</span>\n';
             out += '<span class="dim">1st: ' + (e.first_law||'') + '</span>\n';
             out += '<span class="dim">2nd: ' + (e.second_law||'') + '</span>\n';
             out += '<span class="dim">3rd: ' + (e.third_law||'') + '</span>';
-
             addEntry('chipmunk', out);
           });
         return;
       }
-
-      // ═══ TEMPERATURE ═══
       if (cmd === 'temp' || cmd === 'temperature' || cmd === 'kelvin' || cmd === 'fahrenheit' || cmd === 'celsius' || cmd === 'thermometer' || cmd === 'hot' || cmd === 'cold') {
         addEntry('system', '🌡 temperature');
         fetch('/temperature.json?t=' + Date.now())
@@ -3827,36 +3669,27 @@ window._chipmunkCommands = function(ctx) {
             var c = t.celsius || {};
             var f = t.fahrenheit || {};
             var eq = t.equilibrium || {};
-
             var kColor = k.diagnosis === 'hot' ? '#f85149' : k.diagnosis === 'warm' ? '#d29922' : '#3fb950';
             var cColor = c.diagnosis === 'optimal' ? '#3fb950' : c.diagnosis === 'warm' ? '#d29922' : '#58a6ff';
             var fColor = f.diagnosis === 'healthy' ? '#3fb950' : f.diagnosis === 'fever' ? '#f85149' : '#58a6ff';
-
             var out = '<span style="color:#a371f7;font-weight:bold">🌡 MEMBRANE TEMPERATURE</span>\n\n';
-
             out += '<span style="color:' + kColor + ';font-weight:bold">' + (k.label||'?') + '</span> kelvin (neutron) — <span style="color:' + kColor + '">' + (k.diagnosis||'?') + '</span>\n';
             out += '  <span class="dim">' + (k.scale||'') + '</span>\n';
             var kc = k.components || {};
             out += '  <span class="dim">rps:' + (kc.rps_heat||0) + 'K + rate-limit:' + (kc.rate_limit_heat||0) + 'K + perturbation:' + (kc.perturbation_heat||0) + 'K</span>\n\n';
-
             out += '<span style="color:' + cColor + ';font-weight:bold">' + (c.label||'?') + '</span> celsius (proton) — <span style="color:' + cColor + '">' + (c.diagnosis||'?') + '</span>\n';
             out += '  <span class="dim">' + (c.scale||'') + '</span>\n';
             var cc = c.components || {};
             out += '  <span class="dim">selectivity:' + (cc.selectivity_base||0) + '°C + fleet:' + (cc.fleet_pressure||0) + '°C + confidence:' + (cc.confidence_cooling||0) + '°C</span>\n\n';
-
             out += '<span style="color:' + fColor + ';font-weight:bold">' + (f.label||'?') + '</span> fahrenheit (electron) — <span style="color:' + fColor + '">' + (f.diagnosis||'?') + '</span>\n';
             out += '  <span class="dim">' + (f.scale||'') + '</span>\n';
             var fc = f.components || {};
             out += '  <span class="dim">base:98.6°F + activity:' + (fc.activity_delta||0) + '°F + epitopes:' + (fc.epitope_diversity||0) + '°F</span>\n\n';
-
             out += '<span style="color:#8b949e">equilibrium:</span> ' + (eq.mean_celsius||0) + '°C mean, ' + (eq.spread||0) + '°C spread\n';
             out += '<span class="dim">' + (eq.note||'') + '</span>';
-
             addEntry('chipmunk', out);
-
             if (window._membraneSound && window._membraneSound.isActive()) {
               var ms = window._membraneSound;
-              // Play temperature as frequency: 37°C → 440Hz (A4), higher = hotter
               var meanC = eq.mean_celsius || 37;
               var hz = 440 * Math.pow(2, (meanC - 37) / 12);
               ms.playNote(hz, 0.3, 0, 'sine', 0.06, {});
@@ -3864,8 +3697,6 @@ window._chipmunkCommands = function(ctx) {
           });
         return;
       }
-
-      // ═══ SYSTEM LAYERS ═══
       if (cmd === 'layers' || cmd === 'system' || cmd === 'composition' || cmd === 'stack') {
         addEntry('system', '⊞ layers');
         if (window._hudStack) {
@@ -3900,8 +3731,6 @@ window._chipmunkCommands = function(ctx) {
           });
         return;
       }
-
-      // ═══ COCKPIT / CONVERGENCE ═══
       if (cmd === 'cockpit' || cmd === 'converge' || cmd === 'desk') {
         addEntry('system', '⊙ cockpit');
         fetch('/dashboard.json?t=' + Date.now())
@@ -3947,8 +3776,6 @@ window._chipmunkCommands = function(ctx) {
         });
         return;
       }
-
-      // ═══ FALLBACK SEARCH — unknown commands search everything ═══
       addEntry('system', '\ud83d\udd0d ' + escapeHtml(cmdBase));
       if (window._hudStash) {
         var searchResult = window._hudStash.renderSearch(cmdBase + (args ? ' ' + args : ''));
@@ -3960,10 +3787,7 @@ window._chipmunkCommands = function(ctx) {
       }
       return;
     }
-
     addEntry('system', escapeHtml(msg));
-
-    // Persist note locally via stash
     var noteCtx = {};
     if (window._temporalWindow && window._temporalWindow.isActive()) {
       noteCtx.epoch = window._temporalWindow.currentEpoch().name;
@@ -3975,8 +3799,6 @@ window._chipmunkCommands = function(ctx) {
     if (window._hudStash) {
       window._hudStash.addNote(msg, noteCtx);
     }
-
-    // Also send to squirrel
     try {
       fetch('/chipmunk/note', {
         method: 'POST',
@@ -3989,16 +3811,11 @@ window._chipmunkCommands = function(ctx) {
     } catch(e) {}
     addEntry('chipmunk', '<span class="good">noted.</span> saved locally + squirrel reads this.\n<span class="dim">/notes to see all your notes</span>');
   }
-
   if (input) input.addEventListener('keydown', function(e) {
     if (e.key === 'Enter') sendNote();
   });
-
-
-  // ═══ NORTHGATE — push braids and graphs outward ═══
   var NULL_PI = { void: 0, dark: PI / 6, partial: PI / 3, nearby: PI / 2, classified: (2 * PI) / 3, self: PI };
   var pollinator = { stories: [], lastPush: 0, saturated: 0, pollen: [], crossSites: 0 };
-
   var POLLEN = {
     braid:   { icon: '\u2550', color: '#58a6ff' },
     signal:  { icon: '\u26a1', color: '#f0e68c' },
@@ -4009,30 +3826,24 @@ window._chipmunkCommands = function(ctx) {
     passage: { icon: '\u25e6', color: '#8b949e' },
     null:    { icon: '\u2205', color: '#484f58' }
   };
-
   function distill() {
     var b = cache.braid, h = cache.human, s = cache.scanSort, c = cache.chipmunk;
     if (!b || !h) return null;
-
     var braids = b.braids || [];
     var growing = braids.filter(function(br) { return br.trend === 'growing'; });
     var emerging = braids.filter(function(br) { return br.trend === 'emerging'; });
     var hottest = growing.sort(function(a, b2) { return b2.strength - a.strength; })[0];
     var newest = emerging[0];
-
     var e = h.energy || {};
     var sessions = e.total_sessions || 0;
     var sn = e.signal_to_noise || 0;
     var shifters = b.graph ? b.graph.shifters || 0 : 0;
     var passages = b.graph ? b.graph.total_passages || 0 : 0;
-
     var sc = s && s.scan ? s.scan.sort_classes || {} : {};
     var total = (sc.self || 0) + (sc['non-self'] || 0) + (sc.partial || 0) + (sc['null'] || 0);
     var nullFrac = total > 0 ? (sc['null'] || 0) / total : 1;
     var piSaturation = (1 - nullFrac) * PI;
-
     var candidates = [];
-
     if (hottest) {
       candidates.push({ type: 'braid', weight: 3,
         text: '\u2191 ' + hottest.dominant_flow + ' braiding overhead. ' + hottest.humans_total + ' humans crossing above.',
@@ -4058,11 +3869,9 @@ window._chipmunkCommands = function(ctx) {
         text: '\u2191 ' + shifters + ' shifters crossing boundaries overhead. ' + passages + ' passages open. the membrane is porous.',
         intrigue: Math.min(1, shifters / 2000), piVal: piSaturation });
     }
-
     candidates.push({ type: 'genome', weight: 1,
       text: '\u2193 34 yeast proteins folded inside me. 21 membrane layers. the genome hums at ground level.',
       intrigue: 0.6, piVal: piSaturation });
-
     var fleetReqs = s && s.scan ? s.scan.anderson_modes || {} : {};
     var ghostCount = fleetReqs.ghost || 0;
     if (ghostCount > 0) {
@@ -4070,17 +3879,14 @@ window._chipmunkCommands = function(ctx) {
         text: '\u2191 tuebor shell deflects ' + (fleetReqs.chorus || 0).toLocaleString() + ' fleet above. ' + ghostCount + ' ghosts shimmer. S/N=' + n(sn, 0) + '.',
         intrigue: Math.min(1, ghostCount / 5000), piVal: piSaturation });
     }
-
     candidates.push({ type: 'tuebor', weight: 1,
       text: '\u2191 \u2694\ufe0f tuebor \u2014 I will defend. ' + passages + ' pores open. ' + (sc.self || 0) + ' self/' + (sc['non-self'] || 0) + ' non-self sorted.',
       intrigue: 0.7, piVal: piSaturation });
-
     if (candidates.length === 0 || nullFrac > 0.5) {
       candidates.push({ type: 'null', weight: 1,
         text: '\u2193 ground level. null=' + (sc['null'] || 0) + '/' + total + '. ' + n(nullFrac * 100, 0) + '% dark above. \u03c0-sat=' + n(piSaturation, 2),
         intrigue: nullFrac, piVal: piSaturation });
     }
-
     var totalWeight = candidates.reduce(function(s2, c2) { return s2 + c2.weight; }, 0);
     var pick = Math.random() * totalWeight;
     var cumulative = 0;
@@ -4090,7 +3896,6 @@ window._chipmunkCommands = function(ctx) {
     }
     return candidates[candidates.length - 1];
   }
-
   function crossPollinate(story) {
     var pollen = {
       type: story.type,
@@ -4100,12 +3905,10 @@ window._chipmunkCommands = function(ctx) {
       ts: Date.now(),
       wave: cache.chipmunk ? cache.chipmunk.wave || 0 : 0
     };
-
     pollinator.pollen.push(pollen);
     if (pollinator.pollen.length > Math.floor(PI * PI * PI)) {
       pollinator.pollen = pollinator.pollen.slice(-Math.floor(PI * PI));
     }
-
     try {
       var payload = JSON.stringify({
         stories: pollinator.stories.slice(-5),
@@ -4118,23 +3921,18 @@ window._chipmunkCommands = function(ctx) {
       x.setRequestHeader('Content-Type', 'application/json');
       x.send(payload);
     } catch(e) { /* pollen drifts */ }
-
     return pollen;
   }
-
   function pollinate() {
     var story = distill();
     if (!story) return;
-
     pollinator.stories.push(story);
     if (pollinator.stories.length > Math.floor(PI * PI)) {
       pollinator.stories.shift();
     }
     pollinator.lastPush = Date.now();
     pollinator.saturated = story.piVal;
-
     var pollen = crossPollinate(story);
-
     window._northgate = {
       stories: pollinator.stories,
       saturation: pollinator.saturated,
@@ -4143,7 +3941,6 @@ window._chipmunkCommands = function(ctx) {
       pollen: pollinator.pollen.slice(-5),
       crossSites: pollinator.crossSites
     };
-
     var p = POLLEN[story.type] || POLLEN.null;
     if (window._signalRelay) {
       window._signalRelay.send('pollinate', {
@@ -4153,7 +3950,6 @@ window._chipmunkCommands = function(ctx) {
         strangeness: window._cosmicFlavor ? (window._cosmicFlavor.feedStrangeness().membrane || 0.5) : 0.5,
       });
     }
-
     addEntry('chipmunk',
       '<span class="dim" style="color:' + p.color + '">' + p.icon + ' northgate</span> ' + story.text +
       '\n<span style="color:#484f58">\u03c0-sat: ' + n(story.piVal, 2) + '/' + n(PI, 2) + ' \u2014 ' +
@@ -4162,7 +3958,6 @@ window._chipmunkCommands = function(ctx) {
        '<span class="warn">roads dark</span>') + ' \u2014 pollen #' + pollinator.crossSites + '</span>'
     );
   }
-
   function pollinateBurst() {
     var count = Math.floor(PI);
     for (var i = 0; i < count; i++) { pollinate(); }
@@ -4173,8 +3968,6 @@ window._chipmunkCommands = function(ctx) {
       (window._cosmicFlavor ? '\n' + window._cosmicFlavor.flavorBar(window._cosmicFlavor.feedStrangeness().membrane || 0.5) + ' <span class="dim">membrane flavor at pollination</span>' : '')
     );
   }
-
-
   return {
     sendNote: sendNote,
     sing: sing,
@@ -4188,7 +3981,6 @@ window._chipmunkCommands = function(ctx) {
     NULL_PI: NULL_PI,
   };
 };
-
 /* ═══ SENSATION / CSS ═══ */
 D.registerCommand("/sensation", function() {
   return "🎨 SENSATION — Human-First Reading Surface\n\n" +

@@ -1,17 +1,10 @@
-// membrane-sound.js v4 — the membrane sings HARDER + the sun writes the score
+﻿// membrane-sound.js v4 — the membrane sings HARDER + the sun writes the score
 //
 // π-just intonation. Waveshaper distortion. Karplus-Strong plucked strings.
-// Ring modulation. Comb filters. Delay lines at membrane tempo.
-// Polyrhythmic sequencer from anderson modes. Physical membrane vibration.
-// Binaural beats. Stochastic grain clouds. Formant vowels.
-// Custom π-harmonic wavetable. All of v2, rebuilt deeper.
-//
 (function() {
   'use strict';
-
   var PI  = Math.PI;
   var TAU = PI * 2;
-
   var _ctx = null;
   var _master = null;
   var _convolver = null;
@@ -30,11 +23,6 @@
   var _sequencer = null;
   var _shepardPhase = 0;
   var _grainCloud = null;
-
-  // ═══════════════════════════════════════════════════════════
-  // π-JUST INTONATION — frequencies from π powers, not 12-TET
-  // Base: A3 = 220Hz (concert pitch), then scale by π ratios
-  // ═══════════════════════════════════════════════════════════
   var BASE_FREQ = 220; // A3
   var PI_RATIOS = [
     1 / (PI * PI * PI),  // 1/π³ = 0.0323  → observer
@@ -45,20 +33,15 @@
     PI * PI,             // π²  = 9.8696  → celestial
     PI * PI * PI,        // π³  = 31.006  → geodesic
   ];
-  // Scale so awareness = 196Hz (G3), keep π relationships
   var AWARENESS_HZ = 196;
   var PI_NOTES = PI_RATIOS.map(function(r) {
     return AWARENESS_HZ * Math.pow(r, 1/3); // cube root compression to audible range
   });
-  // Clamp to audible
   PI_NOTES = PI_NOTES.map(function(f) { return Math.max(65, Math.min(2000, f)); });
-
   var PI_NAMES = ['C3','D3','E3','G3','A3','C4','E4'];
   var PI_SUBS  = PI_NOTES.map(function(f) { return f / PI; });
   var PI_OVERS = PI_NOTES.map(function(f) { return f * PI; });
   var PI_BEAT_RATIO = 1 + 1 / (PI * PI * PI);
-
-  // ═══ CHORDS ═══
   var CHORDS = {
     self:       [3, 5, 6],
     nonSelf:    [1, 4, 6],
@@ -76,8 +59,6 @@
     karplus:    [1, 2, 4],       // plucked string triad
     ring:       [0, 6],          // ring mod extremes
   };
-
-  // ═══ FILTER PROFILES ═══
   var FILTER_PROFILES = {
     self:     { type: 'bandpass', freq: 196,  Q: 4 },
     nonSelf:  { type: 'highpass', freq: 300,  Q: 2 },
@@ -85,50 +66,32 @@
     null:     { type: 'lowpass',  freq: 165,  Q: 3 },
     ghost:    { type: 'notch',    freq: 261,  Q: 8 },
   };
-
-  // ═══ FORMANT VOWELS — resonant peaks for membrane speech ═══
   var FORMANTS = {
-    //          F1    F2    F3    (Hz centers)
     'a': [730, 1090, 2440],   // open — awareness
     'e': [530,  1840, 2480],  // front — explorer
     'i': [270,  2290, 3010],  // closed — investigator
     'o': [570,  840,  2410],  // back — observer
     'u': [300,  870,  2240],  // round — null
   };
-
-  // ═══ BESSEL ZEROS — membrane vibration modes ═══
-  // First 8 zeros of J₀(x): radial modes of a circular membrane
   var BESSEL_ZEROS = [2.4048, 5.5201, 8.6537, 11.7915, 14.9309, 18.0711, 21.2116, 24.3525];
-
-  // ═══════════════════════════════════════════
-  // INIT — build the entire audio graph
-  // ═══════════════════════════════════════════
   function init() {
     if (_ctx) return;
     try {
       _ctx = new (window.AudioContext || window.webkitAudioContext)();
-
-      // ── Compressor ──
       _compressor = _ctx.createDynamicsCompressor();
       _compressor.threshold.value = -24;
       _compressor.knee.value = 12;
       _compressor.ratio.value = 8;
       _compressor.attack.value = 0.003;
       _compressor.release.value = 0.15;
-
-      // ── Waveshaper — π-curve distortion ──
       _waveshaper = _ctx.createWaveShaper();
       _waveshaper.curve = buildPiCurve(1024);
       _waveshaper.oversample = '4x';
-
-      // ── Master → waveshaper → compressor → destination ──
       _master = _ctx.createGain();
       _master.gain.value = _volume;
       _master.connect(_waveshaper);
       _waveshaper.connect(_compressor);
       _compressor.connect(_ctx.destination);
-
-      // ── Delay line at membrane tempo ──
       _delayLine = _ctx.createDelay(2.0);
       _delayLine.delayTime.value = 1 / 0.476; // ~2.1s — one membrane breath
       _delayFeedback = _ctx.createGain();
@@ -141,8 +104,6 @@
       delayFilter.connect(_delayFeedback);
       _delayFeedback.connect(_delayLine);
       _delayFeedback.connect(_master); // feedback loop
-
-      // ── Comb filters for ghost resonance ──
       [PI_NOTES[2], PI_NOTES[4]].forEach(function(freq) {
         var delay = _ctx.createDelay(0.05);
         delay.delayTime.value = 1 / freq;
@@ -152,11 +113,7 @@
         fb.connect(delay);
         _combFilters.push({ delay: delay, feedback: fb });
       });
-
-      // ── Reverb ──
       buildReverb();
-
-      // ── Filter bank ──
       Object.keys(FILTER_PROFILES).forEach(function(cls) {
         var p = FILTER_PROFILES[cls];
         var f = _ctx.createBiquadFilter();
@@ -166,50 +123,32 @@
         f.connect(_master);
         _filterBank[cls] = f;
       });
-
-      // ── Spatial panners ──
       ['left', 'right', 'above', 'below', 'center'].forEach(function(pos) {
         var p = _ctx.createStereoPanner();
         p.pan.value = pos === 'left' ? -0.8 : pos === 'right' ? 0.8 : 0;
         p.connect(_master);
         _panners[pos] = p;
       });
-
-      // ── π wavetable ──
       _piWavetable = buildPiWavetable();
-
       _active = true;
     } catch (e) {
       console.warn('membrane-sound: init failed -', e);
     }
   }
-
-  // ═══════════════════════════════════════════
-  // WAVESHAPER — π-based distortion curve
-  // tanh(x × π) gives warm saturation
-  // ═══════════════════════════════════════════
   function buildPiCurve(samples) {
     var curve = new Float32Array(samples);
     for (var i = 0; i < samples; i++) {
       var x = (i * 2) / samples - 1;
-      // π-tanh: warm saturation with π-harmonic coloring
       curve[i] = Math.tanh(x * PI) * (1 + 0.1 * Math.sin(x * PI * 3));
     }
     return curve;
   }
-
-  // ═══════════════════════════════════════════
-  // π-HARMONIC WAVETABLE — custom periodic waveform
-  // Partials at 1, π, π², π³ ratios (not integer harmonics)
-  // ═══════════════════════════════════════════
   function buildPiWavetable() {
     if (!_ctx) return null;
     var size = 4096;
     var real = new Float32Array(size);
     var imag = new Float32Array(size);
     real[0] = 0; imag[0] = 0;
-    // π-harmonic series: partials at positions approximating π powers
-    // partial 1 = fundamental, partial 3 = ~π, partial 10 = ~π², partial 31 = ~π³
     var piPartials = [
       { n: 1,  amp: 1.0 },    // fundamental
       { n: 3,  amp: 0.4 },    // ~π
@@ -226,10 +165,6 @@
     });
     return _ctx.createPeriodicWave(real, imag, { disableNormalization: false });
   }
-
-  // ═══════════════════════════════════════════
-  // REVERB — π-modulated impulse response
-  // ═══════════════════════════════════════════
   function buildReverb() {
     if (!_ctx) return;
     var rate = _ctx.sampleRate;
@@ -239,7 +174,6 @@
       var data = buf.getChannelData(ch);
       for (var i = 0; i < len; i++) {
         var t = i / rate;
-        // Exponential decay modulated by multiple π harmonics
         data[i] = (Math.random() * 2 - 1) *
           Math.exp(-t * PI) *
           (1 + 0.2 * Math.sin(t * PI * 5) + 0.1 * Math.sin(t * PI * PI));
@@ -252,10 +186,6 @@
     _convolver.connect(reverbGain);
     reverbGain.connect(_master);
   }
-
-  // ═══════════════════════════════════════════
-  // NOISE GENERATOR
-  // ═══════════════════════════════════════════
   function noiseBuffer(duration) {
     if (!_ctx) return null;
     var len = Math.floor(_ctx.sampleRate * duration);
@@ -264,7 +194,6 @@
     for (var i = 0; i < len; i++) { data[i] = Math.random() * 2 - 1; }
     return buf;
   }
-
   function playNoise(duration, filterFreq, filterQ, vol, pan, delay) {
     if (!_ctx || !_active) return;
     if (_ctx.state === 'suspended') _ctx.resume();
@@ -290,34 +219,25 @@
     src.start(t);
     src.stop(t + (duration || 0.1) + 0.05);
   }
-
-  // ═══════════════════════════════════════════
-  // PLAY NOTE — FM + wavetable + overtones + reverb + routing
-  // ═══════════════════════════════════════════
   function playNote(freq, duration, delay, type, vol, opts) {
     if (!_ctx || !_active) return;
     if (_ctx.state === 'suspended') _ctx.resume();
     opts = opts || {};
     var t = _ctx.currentTime + (delay || 0);
     var dur = duration || 0.5;
-
     var carrier = _ctx.createOscillator();
-    // Use π wavetable if available and type is 'pi'
     if (type === 'pi' && _piWavetable) {
       carrier.setPeriodicWave(_piWavetable);
     } else {
       carrier.type = type || 'sine';
     }
     carrier.frequency.setValueAtTime(freq, t);
-
-    // FM modulator at π ratio
     var modulator = null;
     if (opts.fm !== false) {
       modulator = _ctx.createOscillator();
       var modGain = _ctx.createGain();
       modulator.frequency.value = freq * (opts.fmRatio || PI);
       modGain.gain.value = freq * (opts.fmDepth || 0.05);
-      // FM depth envelope — rises then falls
       modGain.gain.setValueAtTime(0, t);
       modGain.gain.linearRampToValueAtTime(freq * (opts.fmDepth || 0.05), t + dur * 0.3);
       modGain.gain.exponentialRampToValueAtTime(freq * 0.001, t + dur);
@@ -326,8 +246,6 @@
       modulator.start(t);
       modulator.stop(t + dur + 0.15);
     }
-
-    // ADSR envelope
     var gain = _ctx.createGain();
     var atk = opts.attack || 0.04;
     var dec = opts.decay || dur * 0.2;
@@ -339,10 +257,7 @@
     gain.gain.linearRampToValueAtTime(peakVol * sus, t + atk + dec);
     gain.gain.setValueAtTime(peakVol * sus, t + dur - rel);
     gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-
     carrier.connect(gain);
-
-    // Routing
     var dest;
     if (opts.sortClass && _filterBank[opts.sortClass]) {
       dest = _filterBank[opts.sortClass];
@@ -354,29 +269,20 @@
       dest = _master;
     }
     gain.connect(dest);
-
-    // Reverb send
     if (_convolver && opts.reverb !== false) {
       var rs = _ctx.createGain();
       rs.gain.value = opts.reverbAmount || 0.2;
       gain.connect(rs); rs.connect(_convolver);
     }
-
-    // Delay send
     if (_delayLine && opts.delaySend) {
       var ds = _ctx.createGain();
       ds.gain.value = opts.delaySend;
       gain.connect(ds); ds.connect(_delayLine);
     }
-
     carrier.start(t);
     carrier.stop(t + dur + 0.15);
     return { carrier: carrier, gain: gain };
   }
-
-  // ═══════════════════════════════════════════
-  // PLAY RICH — fundamental + π overtone + sub + shimmer
-  // ═══════════════════════════════════════════
   function playRich(idx, duration, delay, vol, opts) {
     opts = opts || {};
     var freq = PI_NOTES[idx];
@@ -391,129 +297,86 @@
       playNote(freq * 2, duration * 0.25, (delay || 0) + 0.03, 'sine',
         (vol || 0.2) * 0.04, { fm: false, reverb: true, reverbAmount: 0.5 });
     }
-    // π wavetable layer
     if (opts.piWave) {
       playNote(freq, duration * 0.8, (delay || 0) + 0.01, 'pi',
         (vol || 0.2) * 0.08, { fm: false, reverb: true, reverbAmount: 0.3 });
     }
   }
-
-  // ═══════════════════════════════════════════
-  // KARPLUS-STRONG — plucked string synthesis
-  // Uses short noise burst → filtered delay feedback
-  // ═══════════════════════════════════════════
   function karplusStrong(freq, duration, vol, pan) {
     if (!_ctx || !_active) return;
     var t = _ctx.currentTime;
     var dur = duration || 2;
     var period = 1 / freq;
-
-    // Noise excitation (very short burst)
     var exciteLen = Math.max(2, Math.floor(_ctx.sampleRate * period));
     var exciteBuf = _ctx.createBuffer(1, exciteLen, _ctx.sampleRate);
     var exciteData = exciteBuf.getChannelData(0);
     for (var i = 0; i < exciteLen; i++) {
       exciteData[i] = Math.random() * 2 - 1;
     }
-
     var excite = _ctx.createBufferSource();
     excite.buffer = exciteBuf;
-
-    // Delay = 1/freq (the string length)
     var delay = _ctx.createDelay(0.05);
     delay.delayTime.value = period;
-
-    // Feedback with lowpass (string damping)
     var fb = _ctx.createGain();
     fb.gain.value = 0.996; // high feedback = long sustain
     var damp = _ctx.createBiquadFilter();
     damp.type = 'lowpass';
     damp.frequency.value = freq * 4; // damping frequency
     damp.Q.value = 0.5;
-
-    // Output gain with decay
     var outGain = _ctx.createGain();
     outGain.gain.setValueAtTime(vol || 0.1, t);
     outGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-
-    // Wire: excite → delay → damp → fb → delay (loop) + fb → outGain → panner
     excite.connect(delay);
     delay.connect(damp);
     damp.connect(fb);
     fb.connect(delay); // feedback loop
     fb.connect(outGain);
     outGain.connect(_panners[pan] || _master);
-
     if (_convolver) {
       var rs = _ctx.createGain(); rs.gain.value = 0.25;
       outGain.connect(rs); rs.connect(_convolver);
     }
-
     excite.start(t);
   }
-
-  // ═══════════════════════════════════════════
-  // RING MODULATION — multiply two signals
-  // Metallic, inharmonic — for non-self
-  // ═══════════════════════════════════════════
   function ringMod(carrierFreq, modFreq, duration, vol, pan) {
     if (!_ctx || !_active) return;
     var t = _ctx.currentTime;
     var dur = duration || 1;
-
     var carrier = _ctx.createOscillator();
     carrier.frequency.value = carrierFreq;
     carrier.type = 'sine';
-
     var mod = _ctx.createOscillator();
     mod.frequency.value = modFreq;
     mod.type = 'sine';
-
-    // Ring mod = carrier × modulator via gain node
     var ringGain = _ctx.createGain();
     ringGain.gain.value = 0; // will be modulated
     mod.connect(ringGain.gain); // modulator drives gain
-
     carrier.connect(ringGain);
-
     var outGain = _ctx.createGain();
     outGain.gain.setValueAtTime(vol || 0.08, t);
     outGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-
     ringGain.connect(outGain);
     outGain.connect(_panners[pan] || _master);
-
     if (_convolver) {
       var rs = _ctx.createGain(); rs.gain.value = 0.15;
       outGain.connect(rs); rs.connect(_convolver);
     }
-
     carrier.start(t); mod.start(t);
     carrier.stop(t + dur + 0.1); mod.stop(t + dur + 0.1);
   }
-
-  // ═══════════════════════════════════════════
-  // FORMANT SYNTHESIS — vowel-shaped resonances
-  // The membrane pronounces sort classes as vowels
-  // ═══════════════════════════════════════════
   function playFormant(vowel, freq, duration, vol, pan) {
     if (!_ctx || !_active) return;
     var formants = FORMANTS[vowel] || FORMANTS['a'];
     var t = _ctx.currentTime;
     var dur = duration || 1;
-
-    // Source: sawtooth (rich harmonics)
     var src = _ctx.createOscillator();
     src.type = 'sawtooth';
     src.frequency.value = freq || PI_NOTES[3];
-
     var outGain = _ctx.createGain();
     outGain.gain.setValueAtTime(0, t);
     outGain.gain.linearRampToValueAtTime(vol || 0.06, t + 0.05);
     outGain.gain.setValueAtTime(vol || 0.06, t + dur * 0.7);
     outGain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-
-    // Three formant filters in parallel
     formants.forEach(function(fFreq, i) {
       var bp = _ctx.createBiquadFilter();
       bp.type = 'bandpass';
@@ -525,25 +388,17 @@
       bp.connect(fGain);
       fGain.connect(outGain);
     });
-
     outGain.connect(_panners[pan] || _master);
     if (_convolver) {
       var rs = _ctx.createGain(); rs.gain.value = 0.3;
       outGain.connect(rs); rs.connect(_convolver);
     }
-
     src.start(t); src.stop(t + dur + 0.1);
   }
-
-  // ═══════════════════════════════════════════
-  // BESSEL MEMBRANE — circular membrane vibration
-  // Uses Bessel zeros as frequency ratios
-  // ═══════════════════════════════════════════
   function besselMembrane(baseFreq, modes, duration, vol) {
     if (!_ctx || !_active) return;
     var nModes = modes || 4;
     var dur = duration || 3;
-
     for (var m = 0; m < nModes && m < BESSEL_ZEROS.length; m++) {
       var modeFreq = baseFreq * BESSEL_ZEROS[m] / BESSEL_ZEROS[0];
       var modeVol = (vol || 0.04) / (m + 1);
@@ -556,17 +411,11 @@
       });
     }
   }
-
-  // ═══════════════════════════════════════════
-  // BINAURAL BEATS — different freq per ear
-  // ═══════════════════════════════════════════
   function binaural(freq, beatHz, duration, vol) {
     if (!_ctx || !_active) return;
     var t = _ctx.currentTime;
     var dur = duration || 5;
     var v = vol || 0.04;
-
-    // Left ear: freq
     var oscL = _ctx.createOscillator();
     var gL = _ctx.createGain();
     oscL.frequency.value = freq;
@@ -576,8 +425,6 @@
     gL.gain.exponentialRampToValueAtTime(0.001, t + dur);
     oscL.connect(gL);
     gL.connect(_panners.left || _master);
-
-    // Right ear: freq + beatHz
     var oscR = _ctx.createOscillator();
     var gR = _ctx.createGain();
     oscR.frequency.value = freq + (beatHz || 4);
@@ -587,15 +434,9 @@
     gR.gain.exponentialRampToValueAtTime(0.001, t + dur);
     oscR.connect(gR);
     gR.connect(_panners.right || _master);
-
     oscL.start(t); oscR.start(t);
     oscL.stop(t + dur + 0.1); oscR.stop(t + dur + 0.1);
   }
-
-  // ═══════════════════════════════════════════
-  // STOCHASTIC GRAIN CLOUD — Xenakis-style
-  // Density/pitch/duration all probabilistic
-  // ═══════════════════════════════════════════
   function grainBurst(freq, count, spread, vol) {
     if (!_ctx || !_active) return;
     for (var i = 0; i < (count || 8); i++) {
@@ -604,10 +445,7 @@
       var gDelay = Math.random() * 0.4;
       var gVol = (vol || 0.04) * (0.3 + Math.random() * 0.7);
       var gPan = Math.random() > 0.5 ? 'left' : 'right';
-
-      // Alternate between sine and π wavetable
       var gType = Math.random() > 0.6 ? 'pi' : 'sine';
-
       playNote(gFreq, gDur, gDelay, gType, gVol, {
         fm: Math.random() > 0.7, fmDepth: 0.03 * Math.random(),
         reverb: true, reverbAmount: 0.5 + Math.random() * 0.3,
@@ -616,8 +454,6 @@
       });
     }
   }
-
-  // Continuous stochastic cloud — runs on timer
   function startGrainCloud(freq, density) {
     if (_grainCloud) return;
     var dens = density || 80; // ms between grains
@@ -633,14 +469,9 @@
       grainBurst(freq || PI_NOTES[3], 1 + Math.floor(perturbation * 3), perturbation * 0.3, 0.015);
     }, dens);
   }
-
   function stopGrainCloud() {
     if (_grainCloud) { clearInterval(_grainCloud); _grainCloud = null; }
   }
-
-  // ═══════════════════════════════════════════
-  // PLAY CHORD — rich, spatial, with layers
-  // ═══════════════════════════════════════════
   function playChord(name, duration, vol, opts) {
     if (!_ctx || !_active) return;
     var indices = CHORDS[name];
@@ -662,8 +493,6 @@
       playRich(idx, duration || 1.2, i * 0.035, vol || 0.12, noteOpts);
     });
   }
-
-  // ═══ ARPEGGIO ═══
   function arpeggio(name, speed, vol, opts) {
     if (!_ctx || !_active) return;
     var indices = CHORDS[name];
@@ -680,10 +509,6 @@
       });
     });
   }
-
-  // ═══════════════════════════════════════════
-  // INTERFERENCE BEATING
-  // ═══════════════════════════════════════════
   function startBeating(idx) {
     if (!_ctx || !_active) return;
     var freq = PI_NOTES[idx];
@@ -699,7 +524,6 @@
     osc1.start(); osc2.start();
     _beatOscs.push({ osc1: osc1, osc2: osc2, gain: gain });
   }
-
   function stopBeating() {
     if (!_ctx) return;
     _beatOscs.forEach(function(b) {
@@ -708,10 +532,6 @@
     });
     _beatOscs = [];
   }
-
-  // ═══════════════════════════════════════════
-  // SHEPARD TONE — endlessly ascending/descending
-  // ═══════════════════════════════════════════
   function shepardTone(direction, duration) {
     if (!_ctx || !_active) return;
     var dur = duration || 3;
@@ -741,17 +561,9 @@
     }
     _shepardPhase = (_shepardPhase + (direction > 0 ? 1 : -1) + 7) % 7;
   }
-
-  // ═══════════════════════════════════════════
-  // POLYRHYTHMIC SEQUENCER — anderson modes as tracks
-  // Each mode has its own tempo, note, waveform
-  // They phase against each other creating polyrhythms
-  // ═══════════════════════════════════════════
   var _seqTracks = [];
-
   function startSequencer() {
     if (_seqTracks.length > 0) return;
-
     var tracks = [
       { mode: 'chorus',    note: 5, interval: 125,  wave: 'sine',     vol: 0.02 },  // fast 8Hz
       { mode: 'human',     note: 3, interval: 333,  wave: 'pi',       vol: 0.03 },  // 3Hz
@@ -760,11 +572,9 @@
       { mode: 'spectrum',  note: 2, interval: 1000, wave: 'sine',     vol: 0.02 },  // 1Hz
       { mode: 'stealth',   note: 6, interval: 2000, wave: 'pi',       vol: 0.04 },  // 0.5Hz — slow, rare
     ];
-
     tracks.forEach(function(tr, i) {
       var timer = setInterval(function() {
         if (!_active) return;
-        // Get live count for this mode
         var count = 1;
         if (window._cosmicSurfaces) {
           try {
@@ -775,7 +585,6 @@
             }
           } catch(e) {}
         }
-        // Scale volume by log of count
         var dynVol = tr.vol * Math.min(1.5, Math.log10(count + 1) * 0.2);
         var pans = ['left', 'right', 'center', 'left', 'right', 'center'];
         playNote(PI_NOTES[tr.note], 0.05 + tr.interval / 5000, 0, tr.wave, dynVol, {
@@ -791,20 +600,13 @@
       _seqTracks.push(timer);
     });
   }
-
   function stopSequencer() {
     _seqTracks.forEach(function(t) { clearInterval(t); });
     _seqTracks = [];
   }
-
-  // ═══════════════════════════════════════════
-  // DRONE — 6-layer
-  // ═══════════════════════════════════════════
   function startDrone() {
     if (!_ctx || !_active || _droneNodes.length > 0) return;
     var t = _ctx.currentTime;
-
-    // 1. G3 fundamental (π wavetable)
     var osc1 = _ctx.createOscillator();
     var g1 = _ctx.createGain();
     if (_piWavetable) osc1.setPeriodicWave(_piWavetable);
@@ -816,8 +618,6 @@
     g1.connect(_panners.center || _master);
     osc1.start(t);
     _droneNodes.push({ osc: osc1, gain: g1 });
-
-    // 2. Sub-bass G3/π (62Hz)
     var osc2 = _ctx.createOscillator();
     var g2 = _ctx.createGain();
     osc2.type = 'sine';
@@ -828,8 +628,6 @@
     g2.connect(_master);
     osc2.start(t);
     _droneNodes.push({ osc: osc2, gain: g2 });
-
-    // 3. Beating pair
     var osc3 = _ctx.createOscillator();
     var g3 = _ctx.createGain();
     osc3.type = 'sine';
@@ -840,8 +638,6 @@
     g3.connect(_panners.right || _master);
     osc3.start(t);
     _droneNodes.push({ osc: osc3, gain: g3 });
-
-    // 4. Filtered noise membrane texture
     var nb = noiseBuffer(4);
     if (nb) {
       var ns = _ctx.createBufferSource(); ns.buffer = nb; ns.loop = true;
@@ -855,8 +651,6 @@
       ns.start(t);
       _droneNodes.push({ osc: ns, gain: ng, filter: nf });
     }
-
-    // 5. LFO at membrane tempo
     var lfo = _ctx.createOscillator();
     var lfoG = _ctx.createGain();
     lfo.type = 'sine'; lfo.frequency.value = 0.476;
@@ -864,11 +658,8 @@
     lfo.connect(lfoG); lfoG.connect(g1.gain);
     lfo.start(t);
     _droneNodes.push({ osc: lfo, gain: lfoG });
-
-    // 6. Binaural difference tone — 4Hz theta
     binaural(PI_NOTES[3], 4, 30, 0.015);
   }
-
   function stopDrone() {
     if (!_ctx) return;
     var t = _ctx.currentTime;
@@ -879,7 +670,6 @@
     _droneNodes = [];
     stopBeating();
   }
-
   function pulseDrone(tempo) {
     if (!_droneNodes.length || !_ctx) return;
     var t = _ctx.currentTime;
@@ -889,18 +679,12 @@
       _droneNodes[i].gain.gain.setValueAtTime(Math.max(0.002, pulse), t);
     }
   }
-
-  // MOUTH CUT -> membrane-sound-voice.js — Hippocrates: cut to heal.
-
-
-  // ═══ ACTIVATE / DEACTIVATE ═══
   function activate() {
     init();
     _active = true;
     startDrone();
     startGrainCloud(PI_NOTES[3], 200);
   }
-
   function deactivate() {
     _active = false;
     stopDrone();
@@ -909,17 +693,14 @@
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     if (window._membraneSound && window._membraneSound._silenceVoice) window._membraneSound._silenceVoice();
   }
-
   function toggle() {
     if (_active) deactivate(); else activate();
     return _active;
   }
-
   function setVolume(v) {
     _volume = Math.max(0, Math.min(1, v));
     if (_master) _master.gain.value = _volume;
   }
-
   window._membraneSound = {
     activate: activate,
     deactivate: deactivate,

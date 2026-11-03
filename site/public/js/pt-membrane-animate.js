@@ -1,20 +1,13 @@
-// pt-membrane-animate.js — animation loop for the membrane.
+﻿// pt-membrane-animate.js — animation loop for the membrane.
 // RPS IS rotation. π/rate = flip time. Null and ∞ are the same through π.
 // Each helper animates one observation system per frame.
-
 (function() {
-  // ═══════════════════════════════════════════════════════════
-  // Shared animate context — set by _membraneAnimate each frame.
-  // ═══════════════════════════════════════════════════════════
   var mc, PI, TAU, cx, cy, R;
-
   function lerp(a, b, t) {
     if (typeof b !== 'number') return a;
     if (typeof a !== 'number') return b;
     return a + (b - a) * t;
   }
-
-  // ═══ PARTICLES: spawn + transit + pulse ═══
   function animParticles(dt) {
     var CATS = mc.CATS, rates = mc.rates, catAccum = mc.catAccum;
     var particles = mc.particles, MAX_P = mc.MAX_P;
@@ -54,14 +47,10 @@
     });
     for (var i=rm.length-1; i>=0; i--) particles.splice(rm[i], 1);
   }
-
-  // ═══ PERTURBATION: breathing, temporal interpolation, jitter ═══
-  // Returns the animate context (ac) with all computed values.
   function computeContext(now) {
     var tSec = now * 0.001;
     var breathRate = TAU / 12;
     var sinePerturb = (Math.sin(now * 0.001 * breathRate - PI/2) + 1) / 2;
-
     var wasDash = mc.wasDash ? mc.wasDash() : null;
     var isDash = mc.isDash ? mc.isDash() : null;
     var fetchTs = mc.fetchTs ? mc.fetchTs() : 0;
@@ -84,16 +73,10 @@
       perturb = sinePerturb;
     }
     var BR = R * (PI/8) * perturb;
-
-    // Jitter: perturbation-driven tremor per layer, coprime frequencies
     var jitterAmp = perturb * 1.2;
     var focalJitterX = Math.sin(tSec * 2.3) * jitterAmp * 0.4;
     var focalJitterY = Math.cos(tSec * 3.1) * jitterAmp * 0.4;
-
-    // Null space breathing
     var breathScale = 1.0 + sinePerturb * perturb * 0.6;
-
-    // Body angular velocities
     var omega_is = PI / 7, omega_willbe = PI / 11, omega_was = PI / 17;
     var t = tSec;
     var baseAngles = [-PI/2, -PI/2 + TAU/3, -PI/2 + 2*TAU/3];
@@ -102,13 +85,10 @@
       baseAngles[1] + omega_was * t,
       baseAngles[2] + omega_willbe * t
     ];
-
-    // Reflexive angles
     var reflexive01 = ((bodyAngles[0] - bodyAngles[1]) % TAU + TAU) % TAU;
     var reflexive12 = ((bodyAngles[1] - bodyAngles[2]) % TAU + TAU) % TAU;
     var reflexive20 = ((bodyAngles[2] - bodyAngles[0]) % TAU + TAU) % TAU;
     var meanReflexive = (reflexive01 + reflexive12 + reflexive20) / 3;
-
     return {
       cx:cx, cy:cy, R:R, BR:BR, PI:PI, TAU:TAU, t:t, tSec:tSec,
       perturb:perturb, sinePerturb:sinePerturb,
@@ -123,8 +103,6 @@
       prevDash:mc.prevDashVal, rps:mc.rpsVal
     };
   }
-
-  // ═══ LAYER ROTATION + BREATHING ═══
   function animLayers(ac, now) {
     var tSec = ac.tSec;
     var ringOmega = PI / 31;
@@ -134,7 +112,6 @@
     var wasJitter = Math.sin(tSec * 3.7) * ac.jitterAmp;
     var isJitter = Math.sin(tSec * 5.3 + 1.0) * ac.jitterAmp;
     var willbeJitter = Math.sin(tSec * 4.1 + 2.0) * ac.jitterAmp;
-
     var wasEl = document.getElementById('mg-was');
     if (wasEl) wasEl.setAttribute('transform',
       'rotate('+(wasRot + wasJitter).toFixed(1)+' '+cx+' '+cy+')');
@@ -144,8 +121,6 @@
     var willbeEl = document.getElementById('mg-willbe');
     if (willbeEl) willbeEl.setAttribute('transform',
       'rotate('+(willbeRot + willbeJitter).toFixed(1)+' '+cx+' '+cy+')');
-
-    // Pin breathing
     var pinEl = document.getElementById('mg-pin');
     if (pinEl) pinEl.setAttribute('r', (1.5 * ac.breathScale).toFixed(2));
     var pinRingEl = document.getElementById('mg-pin-ring');
@@ -158,13 +133,9 @@
       nullLabel.setAttribute('x', (cx + ac.focalJitterX).toFixed(1));
       nullLabel.setAttribute('y', (cy - 48 + ac.focalJitterY).toFixed(1));
     }
-
-    // Coil rotation
     var coilRot = (now * 0.003) % 360;
     var coilEl = document.getElementById('mg-coil');
     if (coilEl) coilEl.setAttribute('transform', 'rotate('+coilRot.toFixed(1)+' '+cx+' '+cy+')');
-
-    // Tier alive status
     var livePerturb = mc.livePerturb, prevDash = ac.prevDash, liveStats = ac.liveStats;
     var TIERS = mc.TIERS;
     TIERS[0].alive = livePerturb >= 0 ? 1 : 0;
@@ -173,14 +144,11 @@
     TIERS[7].alive = prevDash && prevDash.membrane_geometry ? 1 : 0;
     TIERS[8].alive = liveStats.aliveCount > 14 ? 1 : 0;
   }
-
-  // ═══ BODIES: position + anti-bodies + null-tense ═══
   function animBodies(ac) {
     var bodyAngles = ac.bodyAngles, BR = ac.BR;
     var perturb = ac.perturb;
     var bodyIds = ['is','was','willbe'];
     var bodyPositions = [];
-
     for (var bi = 0; bi < 3; bi++) {
       var bx = cx + BR * Math.cos(bodyAngles[bi]);
       var by = cy + BR * Math.sin(bodyAngles[bi]);
@@ -201,8 +169,6 @@
                    val.setAttribute('opacity', (0.45 * perturb).toFixed(2)); }
     }
     ac.bodyPositions = bodyPositions;
-
-    // Anti-bodies: reflected through [∅]D
     var antiBR = BR / PI;
     var antiPositions = [];
     var antiIds = ['anti-is', 'anti-was', 'anti-willbe'];
@@ -230,21 +196,14 @@
     }
     ac.antiPositions = antiPositions;
     ac.antiBR = antiBR;
-
-    // ═══ CONGA LINE — tense echoes flowing outward to membrane ═══
-    // WAS→IS→WILLBE trail like a conga line from center to surface
-    // Each echo gets its own ring. Trail refreshes at π³ (~31s)
     if (!mc._congaEchoes) {
       mc._congaEchoes = [];
       mc._congaTimer = 0;
     }
     var congaT = ac.tSec || 0;
     var PI3_INTERVAL = 31; // π³
-
-    // Spawn new echoes every π³ seconds
     if (congaT - mc._congaTimer > PI3_INTERVAL || mc._congaEchoes.length === 0) {
       mc._congaTimer = congaT;
-      // Each body spawns an echo at its current position
       for (var ci = 0; ci < 3; ci++) {
         var bp = bodyPositions[ci];
         if (bp) {
@@ -263,11 +222,8 @@
           });
         }
       }
-      // Limit total echoes (π³ budget = 31)
       while (mc._congaEchoes.length > 31) mc._congaEchoes.shift();
     }
-
-    // Animate echoes — flow outward from body toward membrane
     var svg = document.getElementById('membrane-focal-svg');
     var congaSvg = svg ? svg.querySelector('svg') : null;
     var congaG = congaSvg ? congaSvg.querySelector('#mg-conga') : null;
@@ -277,34 +233,24 @@
       var willbeG = congaSvg.querySelector('#mg-willbe');
       if (willbeG) willbeG.appendChild(congaG);
     }
-
     if (congaG) {
-      // Remove old elements and rebuild (simpler than tracking)
       while (congaG.firstChild) congaG.removeChild(congaG.firstChild);
-
       var deadEchoes = [];
       mc._congaEchoes.forEach(function(echo, ei) {
-        // Move outward from origin
         var age = congaT - echo.born;
         var dist = echo.speed * age * 60; // approximate frames
         if (dist > echo.maxR) {
           deadEchoes.push(ei);
           return;
         }
-
-        // Direction: outward from center
         var dx = echo.originX - cx;
         var dy = echo.originY - cy;
         var len = Math.sqrt(dx*dx + dy*dy) || 1;
         var ex = echo.originX + (dx/len) * dist;
         var ey = echo.originY + (dy/len) * dist;
-
-        // Fade with distance
         var fade = 1 - (dist / echo.maxR);
         var op = echo.opacity * fade * fade;
         if (op < 0.01) { deadEchoes.push(ei); return; }
-
-        // Ring around the echo
         var ringEl = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         ringEl.setAttribute('cx', ex.toFixed(1));
         ringEl.setAttribute('cy', ey.toFixed(1));
@@ -315,8 +261,6 @@
         ringEl.setAttribute('stroke-opacity', (op * 0.3).toFixed(3));
         ringEl.setAttribute('stroke-dasharray', '2,3');
         congaG.appendChild(ringEl);
-
-        // Echo dot
         var dotEl = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         dotEl.setAttribute('cx', ex.toFixed(1));
         dotEl.setAttribute('cy', ey.toFixed(1));
@@ -325,15 +269,10 @@
         dotEl.setAttribute('opacity', op.toFixed(3));
         congaG.appendChild(dotEl);
       });
-
-      // Clean up dead echoes (reverse order)
       for (var di = deadEchoes.length - 1; di >= 0; di--) {
         mc._congaEchoes.splice(deadEchoes[di], 1);
       }
     }
-
-
-    // Null-tense: on the pin ring at body angle + π/2
     var nullTenseIds = ['null-is', 'null-was', 'null-willbe'];
     var pinR = 4 * ac.breathScale;
     for (var ni = 0; ni < 3; ni++) {
@@ -352,8 +291,6 @@
         nLabel.setAttribute('opacity', nullOp);
       }
     }
-
-    // Anti-body triangle
     var antiTri = document.getElementById('mg-anti-body-tri');
     if (antiTri && antiPositions.length === 3) {
       antiTri.setAttribute('d',
@@ -363,34 +300,24 @@
       antiTri.setAttribute('stroke-opacity', (0.06 * perturb).toFixed(3));
     }
   }
-
-  // ═══ NORTHGATE — stories radiate from center, null-π field brightens ═══
   function animNorthgate(ac) {
     var ng = window._northgate;
     var piField = document.getElementById('mg-null-pi-field');
     var piRim = document.getElementById('mg-null-pi-rim');
     var pulseG = document.getElementById('mg-northgate-pulse');
-
     if (piField) {
-      // Null-π field opacity scales with saturation: 0→black(opaque), π→white(transparent)
       var sat = ng ? ng.saturation / PI : 0;
       var fieldOp = 0.3 + sat * 0.4;  // brighter as π-sat increases
       piField.setAttribute('opacity', fieldOp.toFixed(3));
-      // Pulse the rim when stories are fresh
       if (ng && ng.lastStory && Date.now() - ng.lastPush < 5000) {
         var pulse = Math.sin(ac.t * 3) * 0.15 + 0.25;
         if (piRim) piRim.setAttribute('opacity', pulse.toFixed(3));
       }
     }
-
-    // Radiate story pulses outward from center
     if (pulseG && ng && ng.stories && ng.stories.length > 0) {
-      // Remove old pulse rings
       while (pulseG.childNodes.length > 9) {
         pulseG.removeChild(pulseG.firstChild);
       }
-
-      // Each story gets an expanding ring
       var now = Date.now();
       ng.stories.forEach(function(story, si) {
         var age = (now - (ng.lastPush - (ng.stories.length - si) * 3000)) / 1000;
@@ -398,7 +325,6 @@
         var pulseR = 3 + age * 8;  // expand outward
         var pulseOp = Math.max(0, 0.2 - age * 0.015);
         if (pulseOp <= 0) return;
-
         var ringId = 'mg-ng-pulse-' + si;
         var ring = document.getElementById(ringId);
         if (!ring) {
@@ -420,8 +346,6 @@
       });
     }
   }
-
-  // ═══ TUEBOR SHELL — the hard surface pulses with passage ═══
   function animTuebor(ac) {
     var tG = document.getElementById('mg-tuebor-shell');
     if (!tG) return;
@@ -429,20 +353,14 @@
     var ng = window._northgate;
     var piSat = ng ? ng.saturation / PI : 0;
     var perturb = ac.perturb || 0.5;
-
-    // Shell visibility — harder when more humans present
     var shellOp = 0.15 + piSat * 0.25 + perturb * 0.1;
     tG.setAttribute('opacity', shellOp.toFixed(3));
-
-    // Ring pulses with a slow heartbeat
     var ring = document.getElementById('mg-tuebor-ring');
     if (ring) {
       var rOp = 0.3 + Math.sin(t * 0.5) * 0.1 + piSat * 0.15;
       ring.setAttribute('opacity', rOp.toFixed(3));
       ring.setAttribute('stroke-width', (1.0 + Math.sin(t * 0.3) * 0.3).toFixed(2));
     }
-
-    // Pores pulse — passages through tuebor
     for (var ti = 0; ti < 5; ti++) {
       var pore = document.getElementById('mg-tuebor-pore-' + ti);
       if (pore) {
@@ -452,8 +370,6 @@
         pore.setAttribute('opacity', (0.2 + Math.sin(pPhase) * 0.15).toFixed(3));
       }
     }
-
-    // Labels fade in/out in sequence
     ['tuebor','i','will','defend'].forEach(function(word, wi) {
       var lbl = document.getElementById('mg-tuebor-label-' + word);
       if (lbl) {
@@ -462,22 +378,15 @@
       }
     });
   }
-
-  // ═══ FLEET QUIET — outer dampener breathes opposite to membrane ═══
   function animFleetQuiet(ac) {
     var fG = document.getElementById('mg-fleet-quiet');
     if (!fG) return;
     var t = ac.t;
     var perturb = ac.perturb || 0.5;
-
-    // Quiet layer is MORE visible when fleet is active (perturb high)
-    // and LESS visible when humans dominate (piSat high)
     var ng = window._northgate;
     var piSat = ng ? ng.saturation / PI : 0;
     var fOp = 0.04 + perturb * 0.08 - piSat * 0.02;
     fG.setAttribute('opacity', Math.max(0.02, fOp).toFixed(3));
-
-    // Absorption dots shimmer
     for (var fi = 0; fi < 8; fi++) {
       var dot = document.getElementById('mg-fleet-dot-' + fi);
       if (dot) {
@@ -486,8 +395,6 @@
       }
     }
   }
-
-  // ═══ GEO INTRA-LAYER — geography substrate breathing ═══
   function animGeoIntra(ac) {
     var geoG = document.getElementById('mg-geo-intra');
     if (!geoG) return;
@@ -495,49 +402,35 @@
     var perturb = ac.perturb || 0.5;
     var ng = window._northgate;
     var piSat = ng ? ng.saturation / PI : 0;
-
-    // Substrate visibility scales with perturb + piSat
     var geoOp = 0.12 + perturb * 0.15 + piSat * 0.15;
     geoG.setAttribute('opacity', geoOp.toFixed(3));
-
-    // Michigan beacon pulses
     var mi = document.getElementById('mg-geo-state_mi');
     if (mi) {
       var miPulse = 2.5 + Math.sin(t * 1.2) * 0.8;
       mi.setAttribute('r', miPulse.toFixed(1));
       mi.setAttribute('opacity', (0.4 + perturb * 0.3).toFixed(3));
     }
-
-    // Geo ring breathes
     var ring = document.getElementById('mg-geo-ring');
     if (ring) {
       var rOp = 0.1 + Math.sin(t * 0.3) * 0.05 + piSat * 0.1;
       ring.setAttribute('opacity', rOp.toFixed(3));
     }
   }
-
-  // ═══ MÖBIUS TWIST — flow particle + breathing + saturation ═══
   var _mobiusFrame = 0;
   function animMobius(ac) {
     var pts = window._mobiusPath;
     if (!pts || pts.length < 2) return;
-
     var twistG = document.getElementById('mg-mobius-twist');
     var flowEl = document.getElementById('mg-mobius-flow');
     var bandEl = document.getElementById('mg-mobius-band');
     var piEl   = document.getElementById('mg-mobius-pi');
     if (!twistG) return;
-
     var t = ac.t;
     var perturb = ac.perturb || 0.5;
     var ng = window._northgate;
     var piSat = ng ? ng.saturation / PI : 0;
-
-    // Band opacity scales with π-saturation: more saturated = more visible
     var baseOp = 0.25 + piSat * 0.45;
     twistG.setAttribute('opacity', baseOp.toFixed(3));
-
-    // Flow particle — travels along the lemniscate path
     _mobiusFrame = (_mobiusFrame + 0.4) % pts.length;
     var idx = Math.floor(_mobiusFrame);
     var frac = _mobiusFrame - idx;
@@ -548,14 +441,10 @@
       var fy = p0.y + (p1.y - p0.y) * frac;
       flowEl.setAttribute('cx', fx.toFixed(1));
       flowEl.setAttribute('cy', fy.toFixed(1));
-
-      // Flow particle color shifts: white in actuality lobe, purple at twist, gray in modality
       var halfLen = pts.length / 2;
       var lobePos = _mobiusFrame < halfLen ? _mobiusFrame / halfLen : (pts.length - _mobiusFrame) / halfLen;
       var flowOp = 0.3 + perturb * 0.5;
       flowEl.setAttribute('opacity', flowOp.toFixed(3));
-
-      // Near the twist point (center), flash purple
       var distToCenter = Math.sqrt((fx - cx) * (fx - cx) + (fy - cy) * (fy - cy));
       var nearTwist = Math.max(0, 1 - distToCenter / 15);
       if (nearTwist > 0.5) {
@@ -569,33 +458,24 @@
         flowEl.setAttribute('r', '1.5');
       }
     }
-
-    // π twist marker — pulses with the crossing
     if (piEl) {
       var piPulse = 2.5 + Math.sin(t * 1.5) * 0.8;
       piEl.setAttribute('r', piPulse.toFixed(1));
       piEl.setAttribute('opacity', (0.4 + piSat * 0.4).toFixed(3));
     }
-
-    // Band stroke breathes
     if (bandEl) {
       var sw = 0.8 + Math.sin(t * 0.7) * 0.3 + perturb * 0.4;
       bandEl.setAttribute('stroke-width', sw.toFixed(2));
     }
-
-    // State labels: "is" brightens when flow particle is near it
     var stateLabels = ['is', 'near', 'will', 'was', 'could', 'far', 'would', 'should'];
     stateLabels.forEach(function(name) {
       var lbl = document.getElementById('mg-mobius-' + name);
       if (!lbl) return;
-      // Pulse opacity gently
       var phase = stateLabels.indexOf(name) / stateLabels.length;
       var pulse = 0.45 + Math.sin(t * 0.5 + phase * TAU) * 0.25;
       lbl.setAttribute('opacity', pulse.toFixed(3));
     });
   }
-
-  // ═══ BUMP + PHASE + BIDIRECTIONAL JITTER ═══
   function animBump(ac) {
     var t = ac.t, perturb = ac.perturb;
     var ref01 = ac.reflexive01 > PI ? TAU - ac.reflexive01 : ac.reflexive01;
@@ -603,7 +483,6 @@
     var ref20 = ac.reflexive20 > PI ? TAU - ac.reflexive20 : ac.reflexive20;
     var minRef = Math.min(ref01, ref12, ref20);
     var bumpProx = Math.max(0, 1 - minRef / (PI / 4));
-
     var recogEl = document.getElementById('mg-recognition');
     if (recogEl) {
       recogEl.setAttribute('r', (R * 0.15 * (1 + bumpProx * 0.8)).toFixed(1));
@@ -643,8 +522,6 @@
       }
     }
   }
-
-  // ═══ EPITOPE ORBITS: 9 markers on 3 rings ═══
   function animEpitopes(ac) {
     var t = ac.t, perturb = ac.perturb;
     var epiOmegas = [ac.omega_is, ac.omega_willbe, ac.omega_was,
@@ -655,7 +532,6 @@
                   R*2/PI, R*2/PI, R*2/PI];
     var oTorsion = [1,1,1, -1,-1,-1, 1,1,1];
     var oStiff = [true,false,true, false,true,false, true,false,true];
-
     for (var oi = 0; oi < 9; oi++) {
       var oAngle = (oi % 3) * TAU / 3 + epiOmegas[oi] * t * oTorsion[oi];
       if (!oStiff[oi]) oAngle += Math.sin(t * PI * 2.3) * (PI / 12);
@@ -682,10 +558,6 @@
       if (eLabel) { eLabel.setAttribute('x', ox.toFixed(1)); eLabel.setAttribute('y', (oy-7).toFixed(1)); }
       var eName = document.getElementById('mg-epi-name-' + oi);
       if (eName) { eName.setAttribute('x', ox.toFixed(1)); eName.setAttribute('y', (oy+8).toFixed(1)); }
-
-      // Fold: 3-bounce dot-line-curve chain from each epitope
-      // Bounce 1: hard (line), Bounce 2: soft (curve), Bounce 3: catch
-      // Each fold gets smaller — energy dissipating
       var foldPos = [{x: ox, y: oy}];
       var foldAngle = oAngle + PI;
       for (var fi = 0; fi < 3; fi++) {
@@ -723,15 +595,9 @@
       }
     }
   }
-
-  // ═══ DEPTH SPIRAL: dot-line-curve at 45° ═══
-  // Pattern: ●━◜●━◜●━◜ — dot(node), line(hard), curve(soft), repeat
-  // Forward starts at PI/4 (45°), each twist alternates opposite
-  // Reverse runs backward, anti-twist traces the midpoint
   function animDepth(ac) {
     var t = ac.t, perturb = ac.perturb;
     var DEG45 = PI / 4;
-    // Forward twist — dot-line-curve chain starting at 45°
     var depthPos = [{x: cx, y: cy}];
     for (var di = 0; di < 7; di++) {
       var dprev = depthPos[di];
@@ -741,7 +607,6 @@
       var ddx = dprev.x + dR * Math.cos(dAngle);
       var ddy = dprev.y + dR * Math.sin(dAngle);
       depthPos.push({x: ddx, y: ddy});
-      // Dot
       var dDot = document.getElementById('mg-depth-' + di);
       if (dDot) {
         dDot.setAttribute('cx', ddx.toFixed(1)); dDot.setAttribute('cy', ddy.toFixed(1));
@@ -752,15 +617,12 @@
         dLabel.setAttribute('x', (ddx + 6).toFixed(1)); dLabel.setAttribute('y', ddy.toFixed(1));
         dLabel.setAttribute('opacity', (0.15 + 0.1 * (1 - perturb)).toFixed(2));
       }
-      // Line (even) or Curve (odd)
       var dLink = document.getElementById('mg-depth-link-' + di);
       if (dLink) {
         if (di % 2 === 0) {
-          // Straight line — hard body segment
         dLink.setAttribute('x1', dprev.x.toFixed(1)); dLink.setAttribute('y1', dprev.y.toFixed(1));
         dLink.setAttribute('x2', ddx.toFixed(1)); dLink.setAttribute('y2', ddy.toFixed(1));
         } else {
-          // Curve — soft body arc, control point offset perpendicular
           var cmx = (dprev.x + ddx) / 2, cmy = (dprev.y + ddy) / 2;
           var cdx = ddx - dprev.x, cdy = ddy - dprev.y;
           var clen = Math.sqrt(cdx * cdx + cdy * cdy) || 1;
@@ -775,7 +637,6 @@
         dLink.setAttribute('stroke-opacity', (0.15 * perturb).toFixed(3));
       }
     }
-    // Reverse twist — backward, curves where forward has lines
     var revPos = [{x: cx, y: cy}];
     for (var ri = 0; ri < 7; ri++) {
       var rprev = revPos[ri];
@@ -788,11 +649,9 @@
       var rLink = document.getElementById('mg-depth-rev-' + ri);
       if (rLink) {
         if (ri % 2 === 1) {
-          // Straight on reverse where forward curves
           rLink.setAttribute('x1', rprev.x.toFixed(1)); rLink.setAttribute('y1', rprev.y.toFixed(1));
           rLink.setAttribute('x2', rdx.toFixed(1)); rLink.setAttribute('y2', rdy.toFixed(1));
           } else {
-          // Curve on reverse where forward is straight
           var rmx = (rprev.x + rdx) / 2, rmy = (rprev.y + rdy) / 2;
           var rvdx = rdx - rprev.x, rvdy = rdy - rprev.y;
           var rlen = Math.sqrt(rvdx * rvdx + rvdy * rvdy) || 1;
@@ -807,7 +666,6 @@
         rLink.setAttribute('stroke-opacity', (0.08 * perturb).toFixed(3));
       }
     }
-    // Anti-twist — traces midpoint of forward/reverse, π² wobble
     var antiEl = document.getElementById('mg-depth-anti');
     if (antiEl && depthPos.length >= 8) {
       var antiPts = [];
@@ -821,20 +679,13 @@
       antiEl.setAttribute('stroke-opacity', (0.06 * perturb).toFixed(3));
     }
   }
-
-
-  // ═══════════════════════════════════════════════════════════
-  // MAIN ANIMATE: orchestrates all animation helpers per frame.
-  // ═══════════════════════════════════════════════════════════
   window._membraneAnimate = function(_mc, now) {
     mc = _mc;
     PI = mc.PI; TAU = 2 * PI;
     var MG = mc.MG;
     cx = MG.cx; cy = MG.cy; R = MG.R;
-
     var dt = mc.lastFrame ? (now - mc.lastFrame) / 1000 : 0.016;
     if (dt > 0.1) dt = 0.1;
-
     animParticles(dt);
     var ac = computeContext(now);
     animLayers(ac, now);
@@ -847,13 +698,9 @@
     animTuebor(ac);
     animGeoIntra(ac);
     animMobius(ac);
-
-    // Deep animations (lattice, stress, helix, convergence, stats, ring, overlay)
     if (window._membraneAnimateDeep) {
       window._membraneAnimateDeep(mc, ac, { cx:cx, cy:cy, R:R, PI:PI, TAU:TAU, lerp:lerp });
     }
-
-    // Stash context for ext sections
     mc._ac = {
       cx:cx, cy:cy, R:R, BR:ac.BR, PI:PI, TAU:TAU, t:ac.t, dt:dt,
       perturb:ac.perturb, omega_is:ac.omega_is, omega_was:ac.omega_was, omega_willbe:ac.omega_willbe,
@@ -864,13 +711,6 @@
       lerp:lerp, sinePerturb:ac.sinePerturb, wasDash:ac.wasDash
     };
     _membraneAnimateExt(mc, now);
-
     mc.lastFrame = now;
   };
-
-  // ═══ EXT: extracted to pt-membrane-animate-ext.js ═══
-  // _animChemistry, _animSolar, _animFocalHelix, _animNullData,
-  // _animChipMonk, _animOrbitTwist, _animSpine, _animEvolution,
-  // _animVDJRings, _membraneAnimateExt — loaded inline before this.
-
 })();

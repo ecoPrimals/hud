@@ -1,14 +1,11 @@
-// hud-interact.js v56 — inversion: null focus, canary mirror, bidirectional membrane — yggdrasil graph navigation, /tree /roots /branches /trunk /nut commands — human usability layer
+﻿// hud-interact.js v56 — inversion: null focus, canary mirror, bidirectional membrane — yggdrasil graph navigation, /tree /roots /branches /trunk /nut commands — human usability layer
 // Autocomplete, smart placeholders, contextual hints, clickable output
 // Makes the chipmunk approachable. Makes the membrane navigable.
 (function() {
   'use strict';
-
   var input = document.getElementById('input');
   var log = document.getElementById('log');
   if (!input) return;
-
-  // ═══ COMMAND INDEX ═══
   var COMMANDS = [
     { cmd: 'explore', cat: 'explore', desc: 'investigate entities in the graph' },
     { cmd: 'play', cat: 'explore', desc: 'interactive graph playground' },
@@ -238,7 +235,6 @@
     { cmd: 'try', cat: 'explore', desc: 'try the tech \u2014 sovereign science on your own hardware' },
     { cmd: 'outreach', cat: 'explore', desc: 'outreach status \u2014 Mark (ABG), Valve, Andrea, Infectious Science' },
   ];
-
   var CAT_COLORS = {
     explore: '#3fb950', see: '#58a6ff', hear: '#d2a8ff',
     do: '#e85d3a', keep: '#f0e68c', chipmunk: '#8b949e',
@@ -247,8 +243,6 @@
     explore: '\u{1F50D}', see: '\u{1F441}', hear: '\u{1F3B5}',
     do: '\u{1F3AE}', keep: '\u{1F516}', chipmunk: '\u{1F43F}',
   };
-
-  // ═══ INJECT CSS ═══
   var style = document.createElement('style');
   style.textContent =
     '#cmd-autocomplete{scrollbar-width:thin;scrollbar-color:rgba(88,166,255,0.2) transparent}' +
@@ -287,7 +281,6 @@
     '@keyframes toastIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}' +
     '.toast.out{animation:toastOut 0.3s ease-in forwards}' +
     '@keyframes toastOut{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-8px)}}' +
-    // Command palette
     '#cmd-palette-overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:300;' +
       'background:rgba(2,4,8,0.7);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding-top:15vh}' +
     '#cmd-palette-overlay.open{display:flex}' +
@@ -307,7 +300,6 @@
     '.palette-row .p-key{color:#484f58;font-size:9px;flex-shrink:0;border:1px solid #30363d;padding:1px 4px;border-radius:3px}' +
     '#cmd-palette-footer{border-top:1px solid rgba(48,54,61,0.5);padding:6px 16px;font-size:9px;color:#484f58;' +
       'display:flex;justify-content:space-between;align-items:center}' +
-    // Context menu
     '#ctx-menu{position:fixed;z-index:250;display:none;background:rgba(13,17,23,0.97);backdrop-filter:blur(8px);' +
       'border:1px solid rgba(88,166,255,0.15);border-radius:8px;padding:4px 0;min-width:160px;' +
       'box-shadow:0 8px 24px rgba(0,0,0,0.4);font-family:monospace;animation:ctxIn 0.1s ease-out}' +
@@ -315,20 +307,16 @@
     '.ctx-item{padding:6px 14px;cursor:pointer;font-size:11px;color:#c9d1d9;display:flex;align-items:center;gap:8px;transition:background 0.08s}' +
     '.ctx-item:hover{background:rgba(88,166,255,0.08)}' +
     '.ctx-divider{border-top:1px solid rgba(48,54,61,0.5);margin:2px 0}' +
-    // Progress ring
     '#progress-ring{position:fixed;top:12px;right:12px;z-index:5;cursor:pointer;opacity:0.5;transition:opacity 0.3s}' +
     '#progress-ring:hover{opacity:1}' +
-    // Scroll-to-bottom
     '#scroll-bottom{position:fixed;right:12px;z-index:5;width:28px;height:28px;border-radius:50%;' +
       'background:rgba(13,17,23,0.9);border:1px solid rgba(88,166,255,0.2);color:#58a6ff;' +
       'display:none;align-items:center;justify-content:center;cursor:pointer;font-size:14px;' +
       'transition:opacity 0.2s,border-color 0.2s;pointer-events:auto}' +
     '#scroll-bottom:hover{border-color:#58a6ff;background:rgba(13,17,23,1)}' +
-    // Entry timestamps
     '.entry{position:relative}' +
     '.entry-time{position:absolute;right:4px;top:2px;font-size:8px;color:#30363d;opacity:0;transition:opacity 0.2s;pointer-events:none}' +
     '.entry:hover .entry-time{opacity:1}' +
-    // Mobile overrides
     '@media(max-width:600px){' +
       '.ac-row{padding:10px 12px;min-height:36px}' +
       '.ac-cmd{font-size:13px}' +
@@ -345,8 +333,6 @@
       '#quick-actions button{font-size:12px!important;padding:6px 14px!important}' +
     '}';
   document.head.appendChild(style);
-
-  // ═══ AUTOCOMPLETE DROPDOWN ═══
   var dropdown = document.createElement('div');
   dropdown.id = 'cmd-autocomplete';
   dropdown.style.cssText =
@@ -356,39 +342,31 @@
     'max-height:260px;overflow-y:auto;font-family:monospace;' +
     'box-sizing:border-box;padding:4px 0;min-width:280px;';
   document.body.appendChild(dropdown);
-
   var _selectedIdx = -1;
   var _matches = [];
   var _visible = false;
-
   function positionDropdown() {
     var rect = input.getBoundingClientRect();
     dropdown.style.left = rect.left + 'px';
     dropdown.style.bottom = (window.innerHeight - rect.top + 4) + 'px';
     dropdown.style.width = Math.max(rect.width, 320) + 'px';
   }
-
   function renderDropdown(matches, showCategory) {
     _matches = matches;
     _selectedIdx = matches.length > 0 ? 0 : -1;
     if (matches.length === 0) { dropdown.style.display = 'none'; _visible = false; return; }
-
     dropdown.innerHTML = '';
     var lastCat = '';
-
     matches.forEach(function(m, i) {
-      // Category divider
       if (showCategory && m.cat !== lastCat && lastCat !== '') {
         var div = document.createElement('div');
         div.className = 'ac-divider';
         dropdown.appendChild(div);
       }
       lastCat = m.cat;
-
       var row = document.createElement('div');
       row.className = 'ac-row' + (i === 0 ? ' selected' : '');
       row.dataset.idx = i;
-
       row.onmouseenter = function() { selectRow(i); };
       row.onclick = function(e) {
         e.preventDefault();
@@ -396,39 +374,31 @@
         input.focus();
         hideDropdown();
       };
-
       var icon = document.createElement('span');
       icon.style.cssText = 'font-size:11px;width:16px;text-align:center;';
       icon.textContent = CAT_ICONS[m.cat] || '';
-
       var cmdSpan = document.createElement('span');
       cmdSpan.className = 'ac-cmd';
       cmdSpan.style.color = CAT_COLORS[m.cat] || '#c9d1d9';
       cmdSpan.textContent = '/' + m.cmd;
-
       var descSpan = document.createElement('span');
       descSpan.className = 'ac-desc';
       descSpan.textContent = m.desc;
-
       row.appendChild(icon);
       row.appendChild(cmdSpan);
       row.appendChild(descSpan);
-
       if (showCategory) {
         var catSpan = document.createElement('span');
         catSpan.className = 'ac-cat';
         catSpan.textContent = m.cat;
         row.appendChild(catSpan);
       }
-
       dropdown.appendChild(row);
     });
-
     positionDropdown();
     dropdown.style.display = 'block';
     _visible = true;
   }
-
   function selectRow(idx) {
     _selectedIdx = idx;
     var rows = dropdown.querySelectorAll('.ac-row');
@@ -437,18 +407,14 @@
     }
     if (rows[idx]) rows[idx].scrollIntoView({ block: 'nearest' });
   }
-
   function hideDropdown() {
     dropdown.style.display = 'none';
     _visible = false;
     _matches = [];
     _selectedIdx = -1;
   }
-
-  // ═══ COMMAND HISTORY RECALL ═══
   var _historyRecallIdx = -1;
   var _savedInput = '';
-
   function getCommandHistory() {
     var stash = window._hudStash;
     if (!stash) return [];
@@ -460,12 +426,10 @@
     }
     return cmds;
   }
-
   input.addEventListener('keydown', function(e) {
     if (_visible) return;
     var hist = getCommandHistory();
     if (hist.length === 0) return;
-
     if (e.key === 'ArrowUp') {
       e.preventDefault();
       if (_historyRecallIdx === -1) _savedInput = input.value;
@@ -480,14 +444,11 @@
       _historyRecallIdx = -1;
     }
   });
-
-  // ═══ INPUT EVENTS ═══
   input.addEventListener('input', function() {
     var val = input.value;
     if (val.charAt(0) !== '/') { hideDropdown(); return; }
     var query = val.substring(1).toLowerCase().split(' ')[0];
     if (!query) {
-      // Just typed "/" — show top picks from each category
       var picks = [];
       var seen = {};
       ['explore','see','hear','do','keep','chipmunk'].forEach(function(cat) {
@@ -499,7 +460,6 @@
       renderDropdown(picks, true);
       return;
     }
-    // Fuzzy: starts with > contains > desc contains
     var exact = [], prefix = [], contains = [], descMatch = [];
     COMMANDS.forEach(function(c) {
       if (c.cmd === query) exact.push(c);
@@ -510,10 +470,8 @@
     var results = exact.concat(prefix, contains, descMatch).slice(0, 12);
     renderDropdown(results, false);
   });
-
   input.addEventListener('keydown', function(e) {
     if (!_visible) return;
-
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       selectRow(Math.min(_selectedIdx + 1, _matches.length - 1));
@@ -527,11 +485,9 @@
         hideDropdown();
       }
     } else if (e.key === 'Enter' && _selectedIdx >= 0 && _matches[_selectedIdx]) {
-      // If the input exactly matches the selected command, let normal Enter through
       var typed = input.value.substring(1).trim().toLowerCase();
       if (typed === _matches[_selectedIdx].cmd || typed.indexOf(_matches[_selectedIdx].cmd + ' ') === 0) {
         hideDropdown();
-        // Let Enter propagate — exact match or command with args
       } else {
         e.preventDefault();
         input.value = '/' + _matches[_selectedIdx].cmd;
@@ -543,10 +499,7 @@
       hideDropdown();
     }
   });
-
   input.addEventListener('blur', function() { setTimeout(hideDropdown, 200); });
-
-  // ═══ SMART PLACEHOLDER ═══
   var PLACEHOLDERS = window._localize ? window._localize.placeholders() : [
     'type anything \u2014 a thought, a question, a name\u2026',
     'try /explore \u2014 see the investigation',
@@ -559,13 +512,11 @@
     '/teach \u2014 help classify what the machines can\u2019t',
     'just type. anything. i\u2019ll read it.',
   ];
-  // Allow localize to refresh placeholders when language switches
   window._localizeUpdatePH = function() {
     if (window._localize) PLACEHOLDERS = window._localize.placeholders();
   };
   var _phIdx = 0;
   var _phTimer = null;
-
   function cyclePlaceholder() {
     _phIdx = (_phIdx + 1) % PLACEHOLDERS.length;
     input.style.transition = 'opacity 0.3s';
@@ -575,20 +526,16 @@
       input.style.opacity = '1';
     }, 300);
   }
-
   function startPlaceholderCycle() {
     input.placeholder = window._localize ? window._localize.defaultPH() : 'type anything or press / for commands\u2026';
     _phTimer = setInterval(cyclePlaceholder, 9000);
   }
-
   input.addEventListener('focus', function() {
     if (_phTimer) { clearInterval(_phTimer); _phTimer = null; }
   });
   input.addEventListener('blur', function() {
     if (!_phTimer) setTimeout(startPlaceholderCycle, 3000);
   });
-
-  // ═══ TOAST NOTIFICATIONS ═══
   function toast(msg, duration) {
     var el = document.createElement('div');
     el.className = 'toast';
@@ -599,34 +546,21 @@
       setTimeout(function() { el.remove(); }, 300);
     }, duration || 2500);
   }
-
-  // ═══ CLICKABLE OUTPUT ═══
-  // After each entry is added to the log, scan for /commands and entity names
-  // and make them clickable
   function enhanceEntry(entryEl) {
     var msgEl = entryEl.querySelector('.msg');
     if (!msgEl) return;
-
     var html = msgEl.innerHTML;
-
-    // Make /commands clickable — match /word patterns not already in an anchor
     html = html.replace(/(?<![<\w])\/([a-z_]{2,})/g, function(full, cmd) {
       var known = COMMANDS.some(function(c) { return c.cmd === cmd; });
       if (!known) return full;
       return '<span class="clickable-cmd" data-cmd="' + cmd + '">' + full + '</span>';
     });
-
-    // Make bold entity names clickable — <b>entity</b> → clickable link
     html = html.replace(/<b>([^<]{2,40})<\/b>/g, function(full, name) {
-      // Don't make short words or known non-entities clickable
       if (name.length < 3 || name.match(/^(you|hey|next|okay|yeah|stop|heard|noted)$/i)) return full;
       return '<b><span class="clickable-entity" data-entity="' + name + '">' + name + '</span></b>';
     });
-
     msgEl.innerHTML = html;
   }
-
-  // Delegate click events from the log
   if (log) {
     log.addEventListener('click', function(e) {
       var cmdEl = e.target.closest('.clickable-cmd');
@@ -643,8 +577,6 @@
       }
     });
   }
-
-  // Watch for new entries being added to the log
   if (log) {
     var observer = new MutationObserver(function(mutations) {
       mutations.forEach(function(m) {
@@ -656,12 +588,9 @@
       });
     });
     observer.observe(log, { childList: true });
-    // Enhance existing entries
     var existing = log.querySelectorAll('.entry');
     for (var i = 0; i < existing.length; i++) enhanceEntry(existing[i]);
   }
-
-  // ═══ STATUS LINE ═══
   var statusEl = document.createElement('div');
   statusEl.id = 'hud-status';
   statusEl.style.cssText =
@@ -671,13 +600,10 @@
     'padding:2px 12px;display:flex;gap:12px;align-items:center;' +
     'pointer-events:auto;height:16px;';
   document.body.appendChild(statusEl);
-
   function updateStatus() {
     var parts = [];
     var cc = window._chipmunkCore;
     var stash = window._hudStash;
-
-    // Humans online
     if (cc && cc.cache && cc.cache.human && cc.cache.human.energy) {
       var h = cc.cache.human.energy;
       var humanCount = window._piDigits
@@ -687,16 +613,12 @@
         (window._piDigits ? window._piDigits.html(humanCount) : humanCount) +
         ' human' + (humanCount !== 1 ? 's' : '') + '</span>');
     }
-
-    // Chipmunk state
     if (cc && cc.cache && cc.cache.chipmunk) {
       var c = cc.cache.chipmunk;
       var wakeStr = c.wake_level >= 4 ? 'alert' : c.wake_level >= 2 ? 'awake' : c.wake_level >= 1 ? 'drowsy' : 'sleeping';
       var wakeColor = c.wake_level >= 4 ? '#3fb950' : c.wake_level >= 2 ? '#8b949e' : '#484f58';
       parts.push('<span style="color:' + wakeColor + '">\u{1F43F} ' + wakeStr + '</span>');
     }
-
-    // Active view
     if (window._thirdEye && window._thirdEye.isActive()) {
       var teC = window._thirdEye.currentConcept ? window._thirdEye.currentConcept() : null;
       parts.push('<span style="color:' + (teC ? teC.color : '#d2a8ff') + '">\u25b3 ' + (teC ? teC.name : 'third eye') + '</span>');
@@ -722,8 +644,6 @@
     } else if (window._fleetSurround && window._fleetSurround.isActive && window._fleetSurround.isActive()) {
       parts.push('<span style="color:#58a6ff">\u2693 surround</span>');
     }
-
-    // Session journey — last 5 unique commands as trail
     if (stash) {
       var rawHist = stash.getHistory();
       if (rawHist.length > 0) {
@@ -741,16 +661,12 @@
         parts.push(trail.join('<span style="color:#21262d"> \u2192 </span>'));
       }
     }
-
-    // Bookmarks & history
     if (stash) {
       var bm = stash.bookmarks().length;
       var hist = stash.getHistory().length;
       if (bm > 0) parts.push('<span style="color:#f0e68c">\u{1F516} ' + bm + '</span>');
       parts.push('<span>' + hist + ' cmds</span>');
     }
-
-    // Input wall signal rate
     if (window._inputWall && window._inputWall.isListening()) {
       var sigLog = window._inputWall.getSignalLog();
       if (sigLog.length > 0) {
@@ -761,13 +677,9 @@
         parts.push('<span style="color:#d2a8ff;cursor:pointer;pointer-events:auto" onclick="if(window._inputWall)window._inputWall.showViz()">\u229e ' + sigRate + '/s</span>');
       }
     }
-
-    // Sound state
     if (isSoundActive()) {
       parts.push('<span style="color:#d2a8ff;pointer-events:auto;cursor:pointer" onclick="if(window._membraneSound&&window._membraneSound.stop)window._membraneSound.stop()">\u266b on</span>');
     }
-
-    // Heartbeat — the pulse IS the clock
     if (window.PulseClock && PulseClock.state.rpm > 0) {
       var ps = PulseClock.state;
       var rpmColor = ps.rpm > 2000 ? '#f85149' : ps.rpm > 500 ? '#3fb950' : '#58a6ff';
@@ -776,122 +688,85 @@
       parts.push('<span style="color:' + rpmColor + '" title="RPM: ' + ps.rpm.toFixed(0) + ' trend: ' + ps.trend + ' context: ' + ps.context + ' reach: ' + ps.reach + ' direction: ' + ps.direction + ' in=' + ps.in_pulse + ' out=' + ps.out_pulse + '">\u2764 ' + ps.rpm.toFixed(0) + '</span>');
       parts.push('<span style="color:' + dirColor + '" title="' + ps.direction + ': in=' + ps.in_pulse + ' out=' + ps.out_pulse + '">' + dirArrow + '</span>');
     }
-
-    // Time
     var now = new Date();
     parts.push(now.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}));
-
     statusEl.innerHTML = parts.join('<span style="color:#30363d"> \u00b7 </span>');
   }
-
   if (window.PulseClock) { PulseClock.adaptive(updateStatus, 'fast'); } else { setInterval(updateStatus, 4000); }
   setTimeout(updateStatus, 2000);
-
-  // ═══ KEYBOARD SHORTCUTS (global) ═══
   document.addEventListener('keydown', function(e) {
-    // Don't capture when user is typing in the input
     if (document.activeElement === input) return;
-    // Don't capture when a modifier key is held (except for our shortcuts)
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-
-    // "/" focuses input and starts command mode
     if (e.key === '/') {
       e.preventDefault();
       input.value = '/';
       input.focus();
-      // Trigger autocomplete
       input.dispatchEvent(new Event('input'));
       return;
     }
-
-    // "?" shows guide
     if (e.key === '?') {
       e.preventDefault();
       executeCommand('guide');
       return;
     }
-
-    // "b" for bookmarks
     if (e.key === 'b' && !e.shiftKey) {
       e.preventDefault();
       executeCommand('bookmarks');
       return;
     }
-
-    // "n" for narrate
     if (e.key === 'n' && !e.shiftKey) {
       e.preventDefault();
       executeCommand('narrate');
       return;
     }
-
-    // "s" for search (just focuses with /search started)
     if (e.key === 's' && !e.shiftKey) {
       e.preventDefault();
       input.value = '/search ';
       input.focus();
       return;
     }
-
-    // "p" for bubble/π
     if (e.key === 'p' && !e.shiftKey) {
       e.preventDefault();
       executeCommand('bubble');
       return;
     }
-
-    // "t" for time
     if (e.key === 't' && !e.shiftKey) {
       e.preventDefault();
       executeCommand('time');
       return;
     }
-
-    // "e" for explore
     if (e.key === 'e' && !e.shiftKey) {
       e.preventDefault();
       input.value = '/explore ';
       input.focus();
       return;
     }
-
-    // "w" for water/pi-gradient
     if (e.key === 'w' && !e.shiftKey) {
       e.preventDefault();
       executeCommand('water');
       return;
     }
-
-    // "j" for journey (full path)
     if (e.key === 'j' && !e.shiftKey) {
       e.preventDefault();
       executeCommand('journey');
       return;
     }
-
-    // "m" for mute toggle
     if (e.key === 'm' && !e.shiftKey) {
       e.preventDefault();
       executeCommand('mute');
       return;
     }
-
-    // "c" for complexity scale
     if (e.key === 'c' && !e.shiftKey) {
       e.preventDefault();
       executeCommand('complexity');
       return;
     }
-
-    // "v" for membrane sight/vision
     if (e.key === 'v' && !e.shiftKey) {
       e.preventDefault();
       executeCommand('sight');
       return;
     }
   });
-
-  // ═══ CLICK OVERLAY BACKGROUND TO FOCUS INPUT ═══
   var overlay = document.getElementById('chipmunk-overlay');
   if (overlay) {
     overlay.addEventListener('click', function(e) {
@@ -900,20 +775,14 @@
       }
     });
   }
-
-  // ═══ FIRST-TIME HINT ═══
-  // If never visited before, pulse the input after 12 seconds
   function firstTimeHint() {
     var stash = window._hudStash;
     if (stash && stash.getHistory().length > 3) return;
-
-    // Gentle green pulse on the input to draw attention
     setTimeout(function() {
       if (document.activeElement === input) return;
       input.classList.add('input-pulse');
       setTimeout(function() { input.classList.remove('input-pulse'); }, 6500);
     }, 4000);
-
     setTimeout(function() {
       if (document.activeElement === input) return;
       input.style.animation = 'none';
@@ -934,8 +803,6 @@
     }, 12000);
   }
   firstTimeHint();
-
-  // ═══ QUICK ACTIONS — contextual buttons next to note ═══
   var quickBar = document.createElement('div');
   quickBar.id = 'quick-actions';
   quickBar.style.cssText =
@@ -943,25 +810,19 @@
     'display:flex;gap:6px;font-family:monospace;font-size:11px;' +
     'opacity:0;transition:opacity 0.5s;pointer-events:none;';
   document.body.appendChild(quickBar);
-
   function executeCommand(cmd) {
     input.value = '/' + cmd;
-    // Call sendNote directly — avoid focus steal and button click race
     if (window.C && window.C.sendNote) {
       window.C.sendNote();
     } else {
-      // Fallback: click the button
       var sendBtn = document.querySelector('.note-float button');
       if (sendBtn) sendBtn.click();
     }
-    // Blur input so canvas gets keyboard events
     input.blur();
   }
-
   function makeQuickBtn(label, cmd, color, role) {
     var btn = document.createElement('button');
     var bgBase = 'rgba(13,17,23,0.85)';
-    // Papa squirrel (narrate) = blue glow, Mama squirrel (inward) = pink glow
     if (role === 'papa') bgBase = 'rgba(13,20,30,0.88)';
     if (role === 'mama') bgBase = 'rgba(20,13,18,0.88)';
     btn.style.cssText =
@@ -969,7 +830,6 @@
       'padding:5px 12px;border-radius:16px;cursor:pointer;font-family:monospace;font-size:11px;' +
       'transition:all 0.2s;pointer-events:auto;backdrop-filter:blur(4px);';
     btn.textContent = label;
-    // Papa/mama get a subtle role indicator
     if (role === 'papa') {
       btn.title = 'papa squirrel \u2014 narrates, watches outward';
       btn.style.borderBottomWidth = '2px';
@@ -983,21 +843,17 @@
     btn.onclick = function(e) { e.preventDefault(); executeCommand(cmd); };
     return btn;
   }
-
   function updateQuickActions() {
     quickBar.innerHTML = '';
     var stash = window._hudStash;
     var histCount = stash ? stash.getHistory().length : 0;
     var bmCount = stash ? stash.bookmarks().length : 0;
     var actions = [];
-
     if (histCount < 3) {
-      // Brand new — show just 3 clear actions
       actions.push({ label: '\u{1F50D} explore', cmd: 'explore', color: '#3fb950' });
       actions.push({ label: '\u{1F3B5} sing', cmd: 'sing', color: '#d2a8ff' });
       actions.push({ label: '\u{1F43F} who\u2019s here?', cmd: 'who', color: '#58a6ff' });
     } else {
-      // Experienced — show contextual actions
       if (bmCount > 0) actions.push({ label: '\u{1F516} bookmarks', cmd: 'bookmarks', color: '#f0e68c' });
       actions.push({ label: '\u{1F4AC} narrate', cmd: 'narrate', color: '#58a6ff' });
       if (window._yggdrasil) actions.push({ label: '\u{1F333} tree', cmd: 'tree', color: '#3fb950' });
@@ -1005,7 +861,6 @@
       actions.push({ label: '\u{1FA9E} mirror', cmd: 'mirror', color: '#c9d1d9' });
       var suggestion = stash ? stash.suggest() : null;
       if (suggestion) actions.push({ label: '\u2728 ' + suggestion, cmd: suggestion, color: '#d2a8ff' });
-      // Suggest visualizations if untried
       if (stash) {
         var triedBubble = stash.getHistory().some(function(e) { return (typeof e === 'string' ? e : (e && e.cmd)) === 'bubble'; });
         var triedWater = stash.getHistory().some(function(e) { return (typeof e === 'string' ? e : (e && e.cmd)) === 'water'; });
@@ -1020,18 +875,15 @@
           actions.push({ label: '\u25cb bubble', cmd: 'bubble', color: '#d2a8ff' });
         }
       }
-      // Suggest playground if they've explored entities
       var triedExplore = stash ? stash.getHistory().some(function(e) { return (typeof e === 'string' ? e : (e && e.cmd)) === 'explore'; }) : false;
       var triedPlayground = stash ? stash.getHistory().some(function(e) { return (typeof e === 'string' ? e : (e && e.cmd)) === 'playground'; }) : false;
       var triedSelf = stash ? stash.getHistory().some(function(e) { return (typeof e === 'string' ? e : (e && e.cmd)) === 'self'; }) : false;
       var triedOutside = stash ? stash.getHistory().some(function(e) { return (typeof e === 'string' ? e : (e && e.cmd)) === 'outside'; }) : false;
       var triedMap = stash ? stash.getHistory().some(function(e) { return (typeof e === 'string' ? e : (e && e.cmd)) === 'map'; }) : false;
       var triedSight = stash ? stash.getHistory().some(function(e) { return (typeof e === 'string' ? e : (e && e.cmd)) === 'sight'; }) : false;
-
       if (triedExplore && !triedPlayground) {
         actions.push({ label: '\u{1F43F} sort help', cmd: 'playground', color: '#3fb950' });
       }
-      // Suggest meta views after someone has explored a bit
       if (histCount > 5 && !triedMap) {
         actions.push({ label: '\u229e map', cmd: 'map', color: '#58a6ff' });
       } else if (triedMap && !triedSelf) {
@@ -1043,23 +895,15 @@
       }
       actions.push({ label: '\u{1F4F7} share', cmd: 'share', color: '#3fb950' });
     }
-
     actions.forEach(function(a) {
       quickBar.appendChild(makeQuickBtn(a.label, a.cmd, a.color, a.role));
     });
-
     quickBar.style.opacity = '1';
   }
-
-  // Show quick actions after a delay, update periodically
   setTimeout(updateQuickActions, 8000);
   if (window.PulseClock) { PulseClock.adaptive(updateQuickActions, 'slow'); } else { setInterval(updateQuickActions, 30000); }
-
-  // Hide quick actions while typing
   input.addEventListener('focus', function() { quickBar.style.opacity = '0.3'; });
   input.addEventListener('blur', function() { quickBar.style.opacity = '1'; });
-
-  // ═══ COMMAND PALETTE (Ctrl+K / Cmd+K) ═══
   var paletteOverlay = document.createElement('div');
   paletteOverlay.id = 'cmd-palette-overlay';
   paletteOverlay.innerHTML =
@@ -1072,14 +916,11 @@
       '</div>' +
     '</div>';
   document.body.appendChild(paletteOverlay);
-
   var paletteInput = document.getElementById('cmd-palette-input');
   var paletteResults = document.getElementById('cmd-palette-results');
   var paletteProgress = document.getElementById('palette-progress');
   var _paletteOpen = false, _paletteSel = 0, _paletteMatches = [];
-
   var SHORTCUT_MAP = { explore: 'e', guide: '?', bookmarks: 'b', narrate: 'n', search: 's', bubble: 'p', water: 'w', journey: 'j', time: 't', mute: 'm', complexity: 'c', sight: 'v' };
-
   function openPalette() {
     if (_paletteOpen) return;
     _paletteOpen = true;
@@ -1089,13 +930,11 @@
     renderPaletteResults('');
     updatePaletteProgress();
   }
-
   function closePalette() {
     _paletteOpen = false;
     paletteOverlay.classList.remove('open');
     paletteInput.blur();
   }
-
   function updatePaletteProgress() {
     var stash = window._hudStash;
     if (!stash) { paletteProgress.textContent = ''; return; }
@@ -1108,7 +947,6 @@
     var pct = Math.round((count / COMMANDS.length) * 100);
     paletteProgress.innerHTML = '<span style="color:#3fb950">' + count + '</span>/' + COMMANDS.length + ' explored (' + pct + '%)';
   }
-
   function renderPaletteResults(query) {
     var q = query.toLowerCase().replace(/^\//, '');
     var results;
@@ -1127,10 +965,8 @@
       });
       results = exact.concat(prefix, contains, descMatch);
     }
-
     _paletteMatches = results.slice(0, 14);
     _paletteSel = _paletteMatches.length > 0 ? 0 : -1;
-
     paletteResults.innerHTML = '';
     if (!q && _paletteMatches.length > 0) {
       var hdr = document.createElement('div');
@@ -1138,59 +974,47 @@
       hdr.textContent = getCommandHistory().length > 0 ? 'recent · all commands' : 'all commands';
       paletteResults.appendChild(hdr);
     }
-
     _paletteMatches.forEach(function(m, i) {
       var row = document.createElement('div');
       row.className = 'palette-row' + (i === 0 ? ' selected' : '');
       row.dataset.idx = i;
-
       row.onmouseenter = function() { paletteSel(i); };
       row.onclick = function(e) { e.preventDefault(); paletteExec(i); };
-
       var icon = document.createElement('span');
       icon.className = 'p-icon';
       icon.textContent = CAT_ICONS[m.cat] || '';
-
       var cmd = document.createElement('span');
       cmd.className = 'p-cmd';
       cmd.style.color = CAT_COLORS[m.cat] || '#c9d1d9';
       cmd.textContent = '/' + m.cmd;
-
       var desc = document.createElement('span');
       desc.className = 'p-desc';
       desc.textContent = m.desc;
-
       row.appendChild(icon);
       row.appendChild(cmd);
       row.appendChild(desc);
-
       if (SHORTCUT_MAP[m.cmd]) {
         var key = document.createElement('span');
         key.className = 'p-key';
         key.textContent = SHORTCUT_MAP[m.cmd];
         row.appendChild(key);
       }
-
       paletteResults.appendChild(row);
     });
   }
-
   function paletteSel(idx) {
     _paletteSel = idx;
     var rows = paletteResults.querySelectorAll('.palette-row');
     for (var i = 0; i < rows.length; i++) rows[i].classList.toggle('selected', i === idx);
     if (rows[idx]) rows[idx].scrollIntoView({ block: 'nearest' });
   }
-
   function paletteExec(idx) {
     if (idx < 0 || idx >= _paletteMatches.length) return;
     var cmd = _paletteMatches[idx].cmd;
     closePalette();
     executeCommand(cmd);
   }
-
   paletteInput.addEventListener('input', function() { renderPaletteResults(paletteInput.value); });
-
   paletteInput.addEventListener('keydown', function(e) {
     if (e.key === 'ArrowDown') { e.preventDefault(); paletteSel(Math.min(_paletteSel + 1, _paletteMatches.length - 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); paletteSel(Math.max(_paletteSel - 1, 0)); }
@@ -1202,21 +1026,16 @@
       renderPaletteResults(paletteInput.value);
     }
   });
-
   paletteOverlay.addEventListener('click', function(e) {
     if (e.target === paletteOverlay) closePalette();
   });
-
-  // ═══ CONTEXT MENU (right-click / long-press on entities) ═══
   var ctxMenu = document.createElement('div');
   ctxMenu.id = 'ctx-menu';
   document.body.appendChild(ctxMenu);
   var _ctxEntity = null;
-
   function showCtxMenu(x, y, entity) {
     _ctxEntity = entity;
     ctxMenu.innerHTML = '';
-
     var items = [
       { icon: '\u{1F50D}', label: 'Explore ' + entity, action: function() { executeCommand('explore ' + entity); } },
       { icon: '\u{1F516}', label: 'Bookmark this', action: function() { executeCommand('bookmark ' + entity); } },
@@ -1225,7 +1044,6 @@
       { icon: '\u{1F4CB}', label: 'Copy name', action: function() { try { navigator.clipboard.writeText(entity); toast('copied: ' + entity); } catch(_) {} } },
       { icon: '\u{1F4F7}', label: 'Share link', action: function() { executeCommand('share ' + entity); } },
     ];
-
     items.forEach(function(item) {
       if (!item) { var d = document.createElement('div'); d.className = 'ctx-divider'; ctxMenu.appendChild(d); return; }
       var row = document.createElement('div');
@@ -1234,23 +1052,18 @@
       row.onclick = function(e) { e.preventDefault(); hideCtxMenu(); item.action(); };
       ctxMenu.appendChild(row);
     });
-
-    // Position — keep on screen
     ctxMenu.style.display = 'block';
     var mw = ctxMenu.offsetWidth, mh = ctxMenu.offsetHeight;
     var vw = window.innerWidth, vh = window.innerHeight;
     ctxMenu.style.left = Math.min(x, vw - mw - 8) + 'px';
     ctxMenu.style.top = Math.min(y, vh - mh - 8) + 'px';
   }
-
   function hideCtxMenu() {
     ctxMenu.style.display = 'none';
     _ctxEntity = null;
   }
-
   document.addEventListener('click', function(e) { if (!ctxMenu.contains(e.target)) hideCtxMenu(); });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && ctxMenu.style.display === 'block') hideCtxMenu(); });
-
   if (log) {
     log.addEventListener('contextmenu', function(e) {
       var entityEl = e.target.closest('.clickable-entity');
@@ -1259,8 +1072,6 @@
         showCtxMenu(e.clientX, e.clientY, entityEl.dataset.entity);
       }
     });
-
-    // Long-press for mobile
     var _longPressTimer = null, _longPressEl = null;
     log.addEventListener('touchstart', function(e) {
       var entityEl = e.target.closest('.clickable-entity');
@@ -1275,14 +1086,11 @@
     log.addEventListener('touchend', function() { if (_longPressTimer) { clearTimeout(_longPressTimer); _longPressTimer = null; } });
     log.addEventListener('touchmove', function() { if (_longPressTimer) { clearTimeout(_longPressTimer); _longPressTimer = null; } });
   }
-
-  // ═══ EXPLORATION PROGRESS RING ═══
   var progressRing = document.createElement('div');
   progressRing.id = 'progress-ring';
   progressRing.title = 'Exploration progress — click for command palette (Ctrl+K)';
   progressRing.onclick = function() { openPalette(); };
   document.body.appendChild(progressRing);
-
   function updateProgressRing() {
     var stash = window._hudStash;
     if (!stash) return;
@@ -1304,7 +1112,6 @@
     });
     var dominantCat = Object.keys(catCounts).sort(function(a, b) { return catCounts[b] - catCounts[a]; })[0] || 'explore';
     var ringColor = CAT_COLORS[dominantCat] || '#58a6ff';
-
     progressRing.innerHTML =
       '<svg width="40" height="40" viewBox="0 0 40 40">' +
         '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#21262d" stroke-width="2.5"/>' +
@@ -1315,26 +1122,20 @@
           Math.round(pct * 100) + '%</text>' +
       '</svg>';
   }
-
   if (window.PulseClock) { PulseClock.adaptive(updateProgressRing, 'normal'); } else { setInterval(updateProgressRing, 10000); }
   setTimeout(updateProgressRing, 4000);
-
-  // ═══ SCROLL-TO-BOTTOM BUTTON ═══
   var readout = document.querySelector('.readout');
   var scrollBtn = document.createElement('div');
   scrollBtn.id = 'scroll-bottom';
   scrollBtn.innerHTML = '\u2193';
   scrollBtn.title = 'Scroll to latest';
   document.body.appendChild(scrollBtn);
-
   var _autoScroll = true;
-
   function positionScrollBtn() {
     if (!readout) return;
     var rect = readout.getBoundingClientRect();
     scrollBtn.style.bottom = (window.innerHeight - rect.bottom + 36) + 'px';
   }
-
   function checkScroll() {
     if (!readout) return;
     var atBottom = readout.scrollHeight - readout.scrollTop - readout.clientHeight < 40;
@@ -1342,7 +1143,6 @@
     scrollBtn.style.display = atBottom ? 'none' : 'flex';
     positionScrollBtn();
   }
-
   if (readout) {
     readout.addEventListener('scroll', checkScroll);
     scrollBtn.addEventListener('click', function() {
@@ -1351,8 +1151,6 @@
       scrollBtn.style.display = 'none';
     });
   }
-
-  // Auto-scroll on new entries
   if (log) {
     var scrollObserver = new MutationObserver(function() {
       if (_autoScroll && readout) {
@@ -1362,8 +1160,6 @@
     });
     scrollObserver.observe(log, { childList: true });
   }
-
-  // ═══ ENTRY TIMESTAMPS ═══
   function addTimestampToEntry(entryEl) {
     if (entryEl.querySelector('.entry-time')) return;
     var ts = document.createElement('span');
@@ -1372,7 +1168,6 @@
     ts.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     entryEl.appendChild(ts);
   }
-
   if (log) {
     var tsObserver = new MutationObserver(function(mutations) {
       mutations.forEach(function(m) {
@@ -1385,14 +1180,10 @@
     });
     tsObserver.observe(log, { childList: true });
   }
-
-  // ═══ SOUND TOGGLE IN STATUS BAR ═══
   function isSoundActive() {
     var ms = window._membraneSound;
     return ms && ms.isPlaying && ms.isPlaying();
   }
-
-  // ═══ Ctrl+K / Cmd+K for Command Palette ═══
   document.addEventListener('keydown', function(e) {
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
       e.preventDefault();
@@ -1401,13 +1192,9 @@
       return;
     }
   });
-
-  // ═══ ENHANCED NOTE BUTTON ═══
-  // Make the note button more discoverable and functional
   var noteBtn = document.querySelector('.note-float button');
   if (noteBtn) {
     noteBtn.title = 'Send command or note (Enter)';
-    // Change button text based on input content
     input.addEventListener('input', function() {
       var val = input.value.trim();
       if (val.charAt(0) === '/') {
@@ -1422,10 +1209,7 @@
       }
     });
   }
-
-  // ═══ INIT ═══
   setTimeout(startPlaceholderCycle, 5000);
-
   window._hudInteract = {
     focusInput: function() { input.focus(); },
     commands: COMMANDS,
@@ -1435,16 +1219,8 @@
     closePalette: closePalette,
   };
 })();
-
-
-// === MERGED: footer-ring.js (69L → inlined) ===
-// footer-ring.js — canonical ecosystem footer bar
-// Single source of truth for cross-site navigation ring.
-// Loaded from hud.primals.eco/js/footer-ring.js on all sites.
-// Replaces hand-maintained footer links in each template.
 (function() {
   'use strict';
-
   var SITES = [
     { id: 'barry',      url: 'https://barry.primals.eco',       label: 'barry' },
     { id: 'signal',     url: 'https://signal.primals.eco',      label: 'signal' },
@@ -1458,7 +1234,6 @@
     { id: 'gorilla',    url: 'https://gorilla.primals.eco',     label: 'gorilla' },
     { id: 'git',        url: 'https://git.primals.eco',         label: 'git' }
   ];
-
   function getCurrentSite() {
     var host = window.location.hostname;
     for (var i = 0; i < SITES.length; i++) {
@@ -1468,7 +1243,6 @@
     }
     return null;
   }
-
   function inject() {
     var currentSite = getCurrentSite();
     var links = SITES.map(function(s) {
@@ -1477,44 +1251,30 @@
       }
       return '<a href="' + s.url + '" style="opacity:0.6">' + s.label + '</a>';
     }).join(' · ');
-
     var bar = document.createElement('p');
     bar.id = 'eco-footer-ring';
     bar.style.cssText = 'font-size:0.8rem;margin-top:0.5rem;text-align:center;';
     bar.innerHTML = links;
-
-    // Find existing footer ring and replace, or append to footer
     var existing = document.getElementById('eco-footer-ring');
     if (existing) {
       existing.parentNode.replaceChild(bar, existing);
       return;
     }
-
-    // Try to find the footer element
     var footer = document.querySelector('footer') || document.querySelector('.footer');
     if (footer) {
       footer.appendChild(bar);
       return;
     }
-
-    // Fallback: append before body close
     document.body.appendChild(bar);
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', inject);
   } else {
     inject();
   }
-
-
-  // ═══ SQUIRREL FEED LISTENER — the old nudges the young to move ═══
-  // Squirrel speaks. Then chipmunk bounces back. They solve it together.
   document.addEventListener('squirrel-feed', function(e) {
     var d = e.detail;
     if (!d || !d.msg) return;
-    // squirrel has its own HUD view (green line). do not speak into the
-    // watcher's log — that looks like paying attention.
     if (window._hudViews) return;
     var feedEl = document.getElementById('squirrel-feed-hint');
     if (!feedEl) {
@@ -1528,7 +1288,6 @@
         'pointer-events:auto;line-height:1.4;writing-mode:horizontal-tb;';
       var logEl = document.getElementById("log");if(logEl){logEl.insertBefore(feedEl,logEl.firstChild)}else{document.body.appendChild(feedEl);}
     }
-    // Squirrel speaks first - react vs initial
     var isReact = d.state === 'react';
     var headerStyle = isReact ? 'color:#3fb950;margin-bottom:2px;font-size:9px' : 'color:#3fb950;margin-bottom:4px';
     var msgStyle = isReact ? 'color:#8b949e;padding-left:8px;font-style:italic;font-size:10px' : 'color:#c9d1d9;padding-left:8px';
@@ -1538,7 +1297,6 @@
       setTimeout(function() { feedEl.style.opacity = '0'; }, 6000);
     }
     feedEl.style.opacity = '1';
-    // VINE TRACKING — follow the squirrel dot along the green strand
     function vineTrack() {
       var dot = window._sqDotScreen;
       if (dot && dot.wake > 0.1 && dot.y > 0) {
@@ -1547,13 +1305,11 @@
       }
     }
     /* vine-crushed */
-    // Keep tracking while visible
     if (feedEl._vc) clearInterval(feedEl._vc);
     feedEl._vc = setInterval(function() {
       if (feedEl.style.opacity === '0') { clearInterval(feedEl._vc); return; }
       /* vine-crushed */
     }, 200);
-    // Click to execute
     feedEl.onclick = function() {
       if (d.cmd && window.chipmunkInput) {
         window.chipmunkInput.value = '/' + d.cmd;
@@ -1563,14 +1319,8 @@
       }
       feedEl.style.opacity = '0';
     };
-    // Fade out after 15s (longer now — give time for bounce)
     setTimeout(function() { feedEl.style.opacity = '0'; }, 15000);
   });
-
-  // ═══ MEMBRANE ALIGNMENT — the screen IS the membrane ═══
-  // Squirrel speaks DOWN from the top (the observer, the third eye)
-  // Chipmunk speaks UP from the bottom (inside the membrane, being born)
-  // The screen boundary = the membrane boundary = the earth ring
   var alignEl = document.createElement('div');
   alignEl.id = 'membrane-align';
   alignEl.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:1;';
@@ -1588,24 +1338,14 @@
     'font:7px Courier New,monospace;color:rgba(72,79,88,0.06);pointer-events:none;">' +
     '─ membrane ─</div>';
   document.body.appendChild(alignEl);
-
-  // ═══ SQUIRREL EDGE WATCHER — the vine watches the membrane edges ═══
-  // Squirrel noticed IMMUNE is a dead edge (is=0, nearby=0, was>0)
-  // Now it watches ALL edges and nudges chipmunk when it spots one going dead
   var _edgeState = { lastCheck: 0, deadEdges: [], chipmunkLastSeen: 0, pokeCount: 0 };
-
   function checkMembraneEdges() {
     fetch('/presence.json').then(function(r) { return r.json(); }).then(function(d) {
       if (!d.is || !d.is.epitopes) return;
       var isEps = d.is.epitopes;
-
-      // Also check nearby for edges that are fading
       var nearbyEps = (d.nearby && d.nearby.epitopes) ? d.nearby.epitopes : {};
-
-      // Known epitopes to watch
       var watchList = ['IMMUNE', 'INVESTIGATION', 'MEMBRANE', 'SIGNAL', 'SCIENCE', 'TOPOLOGY', 'OTHER'];
       var newDead = [];
-
       watchList.forEach(function(ep) {
         var isHere = (isEps[ep] || 0) > 0;
         var isNearby = (nearbyEps[ep] || 0) > 0;
@@ -1613,20 +1353,14 @@
           newDead.push(ep);
         }
       });
-
-      // Compare with previous state — only fire on NEW dead edges
       var freshDead = newDead.filter(function(ep) {
         return _edgeState.deadEdges.indexOf(ep) === -1;
       });
-
       _edgeState.deadEdges = newDead;
-
       if (freshDead.length > 0 && _edgeState.pokeCount < 3) {
-        // Squirrel noticed a new dead edge!
         var msg = freshDead.length === 1
           ? freshDead[0].toLowerCase() + ' just went quiet. was\u22600 \u2014 they were here once.'
           : freshDead.join(', ').toLowerCase() + ' went quiet. the edges are cooling.';
-
         document.dispatchEvent(new CustomEvent('squirrel-feed', {
           detail: {
             msg: '\uD83D\uDC41 edge watch: ' + msg,
@@ -1635,24 +1369,14 @@
         }));
         _edgeState.pokeCount++;
       }
-
-      // If ALL edges are alive, reset poke count (the membrane recovered)
       if (newDead.length === 0 && _edgeState.pokeCount > 0) {
         _edgeState.pokeCount = 0;
       }
     }).catch(function(){});
   }
-
-  // Check edges every 30 seconds
   if (window.PulseClock) { PulseClock.adaptive(checkMembraneEdges, 'slow'); } else { setInterval(checkMembraneEdges, 30000); }
-  // First check after 10s (give page time to load)
   setTimeout(checkMembraneEdges, 10000);
-
-  // ═══ CHIPMUNK ACTIVITY WATCHER — squirrel watches if chipmunk is responsive ═══
-  // If chipmunk goes quiet (no log entries for a while), squirrel pokes it
   _edgeState.chipmunkLastSeen = Date.now();
-
-  // Watch for any chipmunk output in the log
   var _logObserver = new MutationObserver(function(mutations) {
     mutations.forEach(function(m) {
       if (m.addedNodes.length > 0) {
@@ -1664,14 +1388,10 @@
   if (logEl) {
     _logObserver.observe(logEl, { childList: true, subtree: true });
   }
-
-  // Poke chipmunk if it's been quiet too long (5 minutes)
   setInterval(function() {
     var silenceMs = Date.now() - _edgeState.chipmunkLastSeen;
     var silenceMin = silenceMs / 60000;
-
     if (silenceMin > 5 && _edgeState.pokeCount < 5) {
-      // Squirrel pokes chipmunk — from squirrel's view, not the watcher's.
       document.dispatchEvent(new CustomEvent('squirrel-feed', {
         detail: {
           msg: '\uD83D\uDC3F chipmunk has been quiet for ' + Math.floor(silenceMin) + ' min. still looking down.',
@@ -1680,43 +1400,27 @@
       }));
       _edgeState.pokeCount++;
       _edgeState.chipmunkLastSeen = Date.now();
-
-      // Do not type into the human input. that is paying attention.
       var dormant = window._floatOff && window._floatOff.status && window._floatOff.status().dormant;
       if (dormant) return;
     }
   }, 60000);  // check every minute
-
-  // ═══ SQUIRREL FAMILY — papa narrates outward, mama looks inward ═══
-  // The squirrel is the child of both: blue (papa/mesh/narrate) + pink (mama/membrane/inward)
-  // When they transfer (meet), purple is born (WAS — the story told)
-  // The squirrel watches BECAUSE of both parents:
-  //   papa taught it to narrate what it sees (blue, outward)
-  //   mama taught it to look inward and notice what's missing (pink, membrane)
   window._squirrelFamily = {
     papa: { color: '#58a6ff', role: 'narrate', looks: 'outward', teaches: 'storytelling' },
     mama: { color: '#f778ba', role: 'inward',  looks: 'inward',  teaches: 'noticing' },
     child: { color: '#3fb950', role: 'watch',  looks: 'both',    learns: 'edge-watching' }
   };
-
-  // ═══ EXPOSE EDGE STATE for the trefoil knot to read ═══
   window._edgeWatch = _edgeState;
-
-  // ═══ CHIPMUNK BOUNCE — the young responds to the old ═══
   document.addEventListener('chipmunk-bounce', function(e) {
     var d = e.detail;
     if (!d || !d.msg) return;
-    // chipmunk answers in the log — its own view. not the squirrel bubble.
     if (window._hudViews) return;
     var feedEl = document.getElementById('squirrel-feed-hint');
     if (!feedEl) return;
-    // Append chipmunk’s response below the squirrel’s saying
     var bounceDiv = document.createElement('div');
     bounceDiv.style.cssText = 'margin-top:8px;padding-top:6px;border-top:1px solid rgba(90,184,122,0.1);';
     bounceDiv.innerHTML = '<div style="color:#58a6ff;margin-bottom:2px">🐿 chipmunk:</div>' +
       '<div style="color:#c9d1d9;padding-left:8px;font-style:italic">' + d.msg + '</div>';
     feedEl.appendChild(bounceDiv);
-    // If there’s a command, make the bounce line clickable too
     if (d.cmd) {
       var goBtn = document.createElement('div');
       goBtn.style.cssText = 'margin-top:6px;text-align:right;';
@@ -1733,8 +1437,6 @@
       };
       feedEl.appendChild(goBtn);
     }
-    // Reset the fade timer — extend it since they’re talking
     setTimeout(function() { feedEl.style.opacity = '0'; }, 12000);
   });
-
 })();

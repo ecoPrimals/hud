@@ -1,11 +1,8 @@
-// chipmunk-talk.js — membrane interface
+﻿// chipmunk-talk.js — membrane interface
 // The membrane IS the visualization. Controls overlay it.
 // Same origin. Pangaea + transit data + sort deck + buttons.
-// Both sides: human fiddles, chipmunk responds.
-
 (function() {
   'use strict';
-
   var _m = window._membrane || {};
   var el = _m.el || function(tag,a,p){var e=document.createElementNS(NS||'http://www.w3.org/2000/svg',tag);if(a)for(var k in a)e.setAttribute(k,''+a[k]);if(p)p.appendChild(e);return e;};
   var PI = _m.PI || Math.PI, PI2 = _m.PI2 || PI * PI, PI3 = _m.PI3 || PI * PI * PI;
@@ -13,18 +10,13 @@
   var log = document.getElementById('log');
   var input = document.getElementById('input');
   var sessionId = Date.now().toString(36) + Math.random().toString(36).substr(2, 4);
-
   var cache = { chipmunk: null, totality: null, subgraphs: null, seo: null, piRanges: null, human: null, braid: null, dashboard: null, scanSort: null, negentropy: null, touches: null };
-
-  // Curiosity
   var curiosity = {
     attention: 0.14, engagement: 0, topics: {},
     guessedEpitope: null, guessConfirmed: null, guessHistory: [],
     silenceSecs: 0, startTime: Date.now(), sortedCount: 0,
     proactiveStage: 0,
   };
-
-  // ═══ METABOLISM — loaded from chipmunk-metabolism.js ═══
   var _metab = window._chipmunkMetabolism({ PI: PI, addEntry: addEntry, n: n, cache: cache });
   var metabolism = _metab.metabolism;
   var spendEnergy = _metab.spendEnergy;
@@ -37,22 +29,14 @@
   var METAB_COLORS = _metab.METAB_COLORS;
   var _cycleMemory = _metab.cycleMemory;
   function metabolismTick() { _metab.metabolismTick(); }
-
-  // Learning state — shared with chipmunk-mind.js
   var learning = { phase: 'mimic', predictions: [], total: 0, correct: 0, confidence: 0, selfRatio: 0, nonSelfRatio: 0, partialRatio: 0, nullRatio: 0, braidMemory: {}, fleetMemory: {}, fleetPatterns: [], orbitPatterns: [], lastReflection: 0 };
   var thoughts = [];
   var thoughtLog = [];
   var MAX_THOUGHTS = Math.floor(PI * 3);
-
-  // ═══════════════════════════════════════════════════════════
-  // MEMBRANE SVG — standalone pangaea, same geometry as HUD
-  // ═══════════════════════════════════════════════════════════
-
   var MG = _m.MG || { W: 700, H: 480, R: Math.round(PI * 54), cx: 350, cy: 250 };
   var svgEl = null, bubbleGroup = null, unfurlGroup = null;
   var bubbles = [], MAX_BUBBLES = Math.floor(PI3);
   var lastFrame = 0;
-
   var BODIES = _m.BODIES || [
     { name: 'null',      value: 0,   color: '#ffffff', label: '∅', desc: 'raw data',       body: 'blastopore' },
     { name: 'ghost',     value: 1,   color: '#d2a8ff', label: '1', desc: 'the datum',       body: 'enteric' },
@@ -60,7 +44,6 @@
     { name: 'geodesic',  value: PI2, color: '#5ab87a', label: 'π²', desc: 'the connection', body: 'cephalization' },
     { name: 'surface',   value: PI3, color: '#e85d3a', label: 'π³', desc: 'the thought',    body: 'oral surface' },
   ];
-
   var CONTINENTS = _m.CONTINENTS || [
     { name: 'detroit',    angle: 0,           color: '#e85d3a' },
     { name: 'sporePrint', angle: PI * 0.3,    color: '#5ab87a' },
@@ -70,21 +53,18 @@
     { name: 'tuebor',     angle: PI * 1.5,    color: '#d29922' },
     { name: 'hypothesis', angle: PI * 1.75,   color: '#f0883e' },
   ];
-
   var SORT_COLORS = {
     'self':     '#3fb950',
     'non-self': '#e85d3a',
     'partial':  '#f0883e',
     'null':     '#484f58',
   };
-
   var EPITOPE_DEPTH = {
     observer: 1, visitor: 1,
     reader: PI, witness: PI,
     coder: PI2, investigator: PI2,
     explorer: PI3, scholar: PI3,
   };
-
   var PLANETS = [
     { name: '\u263f', r: 1.05, size: 1.5, color: '#8b949e', speed: 4.15 },
     { name: '\u2640', r: 1.10, size: 2.0, color: '#f0e68c', speed: 1.62 },
@@ -94,18 +74,12 @@
     { name: '\u26e2', r: 1.45, size: 2.2, color: '#58a6ff', speed: 0.012 },
     { name: '\u2646', r: 1.52, size: 2.0, color: '#4a8fb8', speed: 0.006 },
   ];
-
-
   function bodyRadius(value) {
     if (value <= 0) return 2;
     return (value / PI3) * MG.R;
   }
-
   var isOverlay = false; // true when running inside HUD as overlay
   var vis = null; // chipmunk-vis.js module ref (set at boot)
-
-  // buildMembrane, spawnBubble, animate, updateTransit, updateUnfurl → chipmunk-vis.js
-
   function addEntry(who, html) {
     var div = document.createElement('div');
     div.className = 'entry';
@@ -114,20 +88,16 @@
     if (!log) return;
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
-    // Keep log short
     while (log.children.length > 20) log.removeChild(log.firstChild);
   }
-
   function n(v, d) {
     if (v === undefined || v === null) return '\u2014';
     if (typeof v === 'number') return d !== undefined ? v.toFixed(d) : v.toLocaleString();
     return v;
   }
-
   function escapeHtml(s) {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-
   function updateAttn() {
     var fill = document.getElementById('attn-fill');
     if (!fill) return;
@@ -137,26 +107,21 @@
     if (val) val.textContent = curiosity.attention.toFixed(2);
     if (eng) eng.textContent = curiosity.engagement + ' exchanges · ' + curiosity.sortedCount + ' sorted';
   }
-
   function bumpAttention(amount) {
     curiosity.attention = Math.min(1.0, curiosity.attention + (amount || 0.06));
     curiosity.engagement++;
     curiosity.silenceSecs = 0;
-    // Human touch adds upward velocity to the spring
     _metab.addSpringV(RECOVERY_RATES.humanTouch);
     updateAttn();
     if (vis) vis.weaveBraids();
     _mind('renderAwareness');
   }
-
   function trackTopic(topic) {
     curiosity.topics[topic] = (curiosity.topics[topic] || 0) + 1;
     bumpAttention(0.06);
   }
-
   var _piBusWired = false;
   function fetchAll() {
-    // Wire shared endpoints through pi-bus (single fetch, multiple consumers)
     if (window._piBus && !_piBusWired) {
       _piBusWired = true;
       window._piBus.sub('/dashboard.json', function(d) {
@@ -168,7 +133,6 @@
       window._piBus.sub('/scan_sweep_sort.json', function(d) {
         cache.scanSort = d; updateUnfurl(d);
       }, 'slow');
-      // Chipmunk-only endpoints — also through _piBus
       [['chipmunk','chipmunk'],['braid','braid'],['billboard-mix','billboard'],
        ['totality','totality'],['subgraphs','subgraphs'],['seo','seo'],['pi-ranges','piRanges']
       ].forEach(function(f) {
@@ -182,7 +146,6 @@
       window._piBus.sub('/topology.json', function(d) { cache.topology = d; }, 'slow');
     }
   }
-
   function updateStatusBar() {
     var c = cache.chipmunk, h = cache.human, b = cache.braid;
     if (c) {
@@ -203,13 +166,7 @@
     }
     if (b) document.getElementById('sb-braids').textContent = (b.graph || {}).active_routes || '\u2014';
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // PANEL SYSTEM — controls open panels over the membrane
-  // ═══════════════════════════════════════════════════════════
-
   var openPanels = {};
-
   function showPanel(side, title, html) {
     var panel = document.getElementById('panel-' + side);
     var tEl = document.getElementById('panel-' + side + '-title');
@@ -219,29 +176,20 @@
     mEl.innerHTML = html;
     panel.classList.add('show');
     openPanels[side] = true;
-    // Track exploration
     if (window._chipmunkExplorer) window._chipmunkExplorer.step('panel', title);
   }
-
   function closePanel(side) {
     var panel = document.getElementById('panel-' + side);
     if (panel) panel.classList.remove('show');
     openPanels[side] = false;
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // ACTIONS — what buttons do
-  // ═══════════════════════════════════════════════════════════
-
   function act(action) {
     trackTopic(action);
-
     if (action === 'speed') { runTimedFetch(); return; }
     if (action === 'scan') { showScan(); return; }
     if (action === 'sort') { _mind('toggleSortDeck'); return; }
     if (action === 'whatami') { toggleEpitopePicker(); return; }
     if (action === 'trace') { toggleTrace(); return; }
-
     var side = 'left';
     var title = action;
     var generators = {
@@ -253,14 +201,12 @@
       observe:  function() { return { s: 'left', t: 'chipmunk sees', h: _mind('genObserve') }; },
       geo:      function() { return { s: 'left', t: 'geography', h: genGeo() }; },
     };
-
     var gen = generators[action];
     if (gen) {
       var r = gen();
       showPanel(r.s, r.t, r.h);
     }
   }
-
   function genHumans() {
     var h = cache.human;
     if (!h || !h.epitopes) return '<span class="warn">loading...</span>';
@@ -285,7 +231,6 @@
     }
     return lines.join('\n');
   }
-
   function genBraids() {
     var b = cache.braid;
     if (!b || !b.braids) return '<span class="warn">loading...</span>';
@@ -304,7 +249,6 @@
     }
     return lines.join('\n');
   }
-
   function genEnergy() {
     var h = cache.human;
     if (!h || !h.energy) return '<span class="warn">loading...</span>';
@@ -318,7 +262,6 @@
            'breadth: ' + n(e.avg_breadth, 1) + ' sites\n' +
            'explore: ' + n(e.exploration_rate) + '%';
   }
-
   function genGeo() {
     var d = cache.dashboard;
     if (!d || !d.geography) return '<span class="warn">loading...</span>';
@@ -341,7 +284,6 @@
     lines.push('twist layer: intra-membrane');
     return lines.join('\n');
   }
-
   function genMembrane() {
     var c = cache.chipmunk;
     if (!c) return '<span class="warn">loading...</span>';
@@ -361,7 +303,6 @@
     });
     return lines.join('\n');
   }
-
   function genAbove() {
     return '<span style="color:#f0e68c">\u2609</span> system (1.32R)\n' +
            '  10 sites orbiting null center\n' +
@@ -370,17 +311,11 @@
            '  97% selectivity filters the fleet.\n\n' +
            '<span class="dim">\u2205 \u2192 quark \u2192 atom \u2192 He \u2192 H\u2082O \u2192 lattice \u2192 helix \u2192 cell \u2192 Earth \u2192 system \u2192 Oort</span>';
   }
-
-  // ═══ MIND BRIDGE — lazy delegate to chipmunk-mind.js ═══
   function _mind(fn) {
     var m = window._chipmunkMind;
     if (!m || !m[fn]) return;
     return m[fn].apply(null, Array.prototype.slice.call(arguments, 1));
   }
-
-
-
-  // ═══ SPEED ═══
   function runTimedFetch() {
     var start = performance.now();
     var pending = 4;
@@ -405,7 +340,6 @@
         }).catch(function() { pending--; });
     });
   }
-
   function showScan() {
     var data = cache.scanSort;
     if (!data) return;
@@ -429,13 +363,8 @@
       'selectivity: <span class="num">' + n((u.selectivity || 0) * 100, 1) + '%</span>',
     ].concat(fleetLines).join('\n'));
   }
-
-  // ═══ SORT DECK ═══
   var sortQueue = [];
-
-  // ═══ TRACE ═══
   var traceVisible = false;
-
   function toggleTrace() {
     var strip = document.getElementById('trace-strip');
     if (!strip) return;
@@ -447,7 +376,6 @@
       strip.classList.remove('show');
     }
   }
-
   function buildTraceButtons() {
     var strip = document.getElementById('trace-strip');
     if (!strip) return;
@@ -464,7 +392,6 @@
       };
       strip.appendChild(btn);
     });
-    // Sites
     ['detroit', 'git', 'sporeprint', 'lansing', 'hud'].forEach(function(site) {
       var btn = document.createElement('button');
       btn.className = 'trace-btn';
@@ -478,7 +405,6 @@
       strip.appendChild(btn);
     });
   }
-
   function traceCategory(cat) {
     var b = cache.braid;
     if (!b || !b.braids) { showPanel('left', 'trace', '<span class="warn">loading...</span>'); return; }
@@ -496,11 +422,8 @@
       }
     });
     showPanel('left', 'trace: ' + cat, lines.join('\n'));
-
-    // Highlight matching braids on the membrane
     highlightBraids(matches);
   }
-
   function traceSite(site) {
     var b = cache.braid;
     if (!b || !b.site_braids) { showPanel('left', 'trace', '<span class="warn">loading...</span>'); return; }
@@ -514,23 +437,16 @@
     });
     showPanel('left', 'trace: ' + site, lines.join('\n'));
   }
-
   function highlightBraids(matches) {
-    // Draw braid lines on the SVG between continent dots
     var hlG = document.getElementById('mg-braid-hl');
     if (hlG) hlG.parentNode.removeChild(hlG);
-
     var parent = document.getElementById('mg-pangaea');
     if (!parent) return;
     hlG = el('g', { id: 'mg-braid-hl' }, parent);
-
     var cx = MG.cx, cy = MG.cy;
     var surfaceR = bodyRadius(PI3) * 0.85;
-
-    // Map site names to continent angles
     var siteAngles = {};
     CONTINENTS.forEach(function(c) { siteAngles[c.name.toLowerCase()] = c.angle; });
-
     matches.forEach(function(br) {
       var fromSites = br.sites_from || [];
       var toSites = br.sites_to || [];
@@ -551,16 +467,11 @@
         });
       });
     });
-
-    // Fade after 8 seconds
     setTimeout(function() {
       if (hlG && hlG.parentNode) hlG.parentNode.removeChild(hlG);
     }, 8000);
   }
-
-  // ═══ EPITOPE PICKER ═══
   var epVisible = false;
-
   function toggleEpitopePicker() {
     var strip = document.getElementById('ep-strip');
     if (!strip) return;
@@ -572,7 +483,6 @@
       strip.classList.remove('show');
     }
   }
-
   var EPITOPES = [
     { name: 'visitor',      emoji: '\ud83d\udc4b' },
     { name: 'reader',       emoji: '\ud83d\udcd6' },
@@ -583,7 +493,6 @@
     { name: 'observer',     emoji: '\ud83d\udc41' },
     { name: 'witness',      emoji: '\u2726' },
   ];
-
   function buildEpButtons() {
     var strip = document.getElementById('ep-strip');
     if (!strip) return;
@@ -600,7 +509,6 @@
       strip.appendChild(btn);
     });
   }
-
   function declareEpitope(name) {
     var wasRight = curiosity.guessedEpitope === name;
     bumpAttention(0.12);
@@ -617,7 +525,6 @@
         })
       }).catch(function() {});
     } catch(e) {}
-
     var msg = '<span class="good">' + name + '</span>';
     if (curiosity.guessedEpitope) {
       msg += wasRight ? ' \u2014 <span class="good">i was right</span>' : ' \u2014 i guessed ' + curiosity.guessedEpitope;
@@ -625,9 +532,6 @@
     addEntry('chipmunk', msg);
     hideGuess();
   }
-
-  // ═══ GUESS — chipmunk engages proactively ═══
-
   function showGuess(text, buttons) {
     var gb = document.getElementById('guess-bubble');
     var gt = document.getElementById('guess-text');
@@ -644,12 +548,10 @@
     });
     gb.classList.add('show');
   }
-
   function hideGuess() {
     var gb = document.getElementById('guess-bubble');
     if (gb) gb.classList.remove('show');
   }
-
   function confirmGuess(correct) {
     curiosity.guessConfirmed = correct;
     bumpAttention(correct ? 0.15 : 0.05);
@@ -672,8 +574,6 @@
       toggleEpitopePicker();
     }
   }
-
-  // ═══ LEAD SUGGESTION — squirrel follows human, offers contextual help ═══
   function leadSuggestion(category) {
     var LEADS = {
       TOPOLOGY: [
@@ -713,7 +613,6 @@
     var idx = Math.floor(Math.random() * pool.length);
     return pool[idx];
   }
-
   function guessEpitope() {
     var t = curiosity.topics;
     if ((t.membrane || 0) > 1 || (t.scan || 0) > 1) return 'investigator';
@@ -725,23 +624,13 @@
     if (curiosity.engagement > 5) return 'reader';
     return 'visitor';
   }
-
-  // ═══ PROACTIVE CURIOSITY ═══
-
   function proactiveCheck() {
     curiosity.silenceSecs += 12;
     metabolismTick();
     if (curiosity.attention < 0.05) return;
-
-    // Metabolism gates the loop: asleep → no pecking, resting → very slow
     if (metabolism.state === 'asleep') return;
     if (metabolism.state === 'resting' && curiosity.silenceSecs < 60) return;
-
-    // Drowsy: longer pauses between actions
     var drowsyPenalty = metabolism.state === 'drowsy' ? 15 : 0;
-
-    // Autonomous peck — chipmunk looks even without human engagement
-    // Once data is flowing and 60s pass, chipmunk starts pecking on its own
     if (curiosity.proactiveStage === 0 && curiosity.engagement === 0 &&
         curiosity.silenceSecs > 60 && cache.chipmunk) {
       curiosity.proactiveStage = 4; // skip to rest first — 4 = 0
@@ -749,11 +638,9 @@
       addEntry('chipmunk', '<span class="dim">\u2026 data is flowing. sitting a beat first.</span>');
       return;
     }
-
     if (curiosity.proactiveStage === 0 && curiosity.engagement >= 1 && curiosity.silenceSecs > 20) {
       curiosity.proactiveStage = 1;
       curiosity.silenceSecs = 0;
-      // Follow human lead: what are they looking at?
       var exp0 = window._chipmunkExplorer;
       var pos0 = exp0 ? exp0.position() : null;
       if (pos0 && pos0.category !== 'none') {
@@ -764,7 +651,6 @@
       }
       return;
     }
-
     if (curiosity.proactiveStage === 1 && curiosity.engagement >= 3 && curiosity.silenceSecs > 25) {
       curiosity.proactiveStage = 2;
       curiosity.silenceSecs = 0;
@@ -778,11 +664,9 @@
       );
       return;
     }
-
     if (curiosity.proactiveStage === 2 && curiosity.silenceSecs > 30 && cache.human) {
       curiosity.proactiveStage = 3;
       curiosity.silenceSecs = 0;
-      // Learn from what they've been doing and reflect it back
       var exp2 = window._chipmunkExplorer;
       if (exp2 && exp2.stepCount() > 3) {
         var cats2 = exp2.categories();
@@ -802,11 +686,9 @@
       }
       return;
     }
-
     if (curiosity.proactiveStage === 3 && curiosity.silenceSecs > 45) {
       curiosity.proactiveStage = 4;
       curiosity.silenceSecs = 0;
-      // Explorer-aware: know the pager, suggest what grows next
       var exp = window._chipmunkExplorer;
       if (exp && exp.stepCount() > 0) {
         var u = exp.unseen();
@@ -814,7 +696,6 @@
         var catCount = Object.keys(cats).length;
         var mins3 = Math.round((Date.now() - curiosity.startTime) / 60000);
         var trailMsg = mins3 + ' min \u00b7 growth=' + n(u.growth, 2) + ' \u00b7 ' + exp.stepCount() + ' steps \u00b7 ' + catCount + ' branches';
-        // Momentum-aware
         var mom3 = exp.momentum ? exp.momentum() : 0;
         if (mom3 > 0.5) trailMsg += ' \u00b7 <span style="color:#f0e68c">momentum ' + (mom3*100).toFixed(0) + '%</span>';
         if (u.categories && u.categories.length > 0 && u.categories.length <= 3) {
@@ -830,15 +711,6 @@
       }
       return;
     }
-
-    // ═══ PECKING LOOP — with rest at 4 ═══
-    // 4 = 0. Rest. Step out of π to think. The spring pulls back.
-    // After 9 gazes (one full turn), return to 4 (rest).
-    // The loop breathes: peck peck peck — rest — peck peck peck — rest.
-    // The spring stabilizes energy around 1/π (just a touch aware).
-
-
-    // ═══ MESH NUDGE: if the mesh needs attention, wake early from rest ═══
     if (curiosity.proactiveStage === 4 && curiosity.silenceSecs > 15) {
       var _mn = window._meshNudge;
       if (_mn) {
@@ -856,17 +728,10 @@
         }
       }
     }
-
     if (curiosity.proactiveStage === 4 && curiosity.silenceSecs > 30 + drowsyPenalty) {
       curiosity.silenceSecs = 0;
       var restCount = curiosity._restCount || 0;
       curiosity._restCount = restCount + 1;
-
-      // No manual recovery — the spring handles it.
-      // But rest IS the state where the spring has no opposing force.
-      // The chipmunk does nothing; energy drifts toward 1/π.
-
-      // Squirrel learns from what the human has been doing and reflects during rest
       var exp_r = window._chipmunkExplorer;
       var thought;
       if (exp_r && exp_r.stepCount() > 5) {
@@ -903,56 +768,35 @@
       var pw = metabolism.piWake || 0;
       addEntry('chipmunk', '<span class="dim">\u25cb rest</span> ' + thought +
         ' <span style="color:#484f58">' + (pw >= 0 ? '+' : '') + (pw/PI).toFixed(2) + '\u03c0</span>');
-
-      // Every 3rd rest, sing (if above resting threshold)
       if (restCount > 0 && restCount % 3 === 0 && metabolism.energy > STATE_THRESHOLDS.drowsy) {
         setTimeout(sing, 2000);
       }
-
-      // If below drowsy threshold, stay at rest — spring will pull us back
       if (metabolism.energy < STATE_THRESHOLDS.drowsy) {
         return;
       }
-
       curiosity.proactiveStage = 5;
       return;
     }
-
     if (curiosity.proactiveStage >= 5 && curiosity.silenceSecs > 30 + drowsyPenalty) {
       curiosity.silenceSecs = 0;
       var peckIndex = curiosity.proactiveStage - 5;
-
-      // Each peck costs energy — pushes away from equilibrium
       spendEnergy('peck');
-
-      // Too tired to continue — the spring needs to work
       if (metabolism.energy < STATE_THRESHOLDS.resting) {
         curiosity.proactiveStage = 4;
         addEntry('chipmunk', '<span style="color:#f0883e">\u25d1</span> <span class="dim">tired. going to ground. the spring will bring me back.</span>');
         return;
       }
-
-      // Every 3rd peck → pollinate
       if (peckIndex % 3 === 0 && peckIndex > 0) { spendEnergy('pollinate'); pollinate(); curiosity.proactiveStage++; return; }
       var gaze = peckIndex % 9;
       curiosity.proactiveStage++;
-
-      // After one full turn (9 gazes), reset to 4 (rest again)
       if (peckIndex >= 9) {
         curiosity.proactiveStage = 4;
       }
-
       _mind('peck', gaze);
     }
   }
-
-  // ═══ PECK — chipmunk looks and asks ═══
   var GAZE_NAMES = ['stars', 'membrane', 'null', 'evolve', 'reverse', 'fleet', 'totality', 'seo', 'piRange', 'mesh'];
   var W_QUESTIONS = ['who', 'what', 'why', 'where', 'when'];
-
-  // ═══ REVERSE VIEW — turn back to see what they see ═══
-  // reverseView → chipmunk-vis.js
-
   function buildAdjList(nodes, edges) {
     var adj = {};
     nodes.forEach(function(n2) { adj[n2.entity] = { node: n2, out: [], in_: [] }; });
@@ -962,7 +806,6 @@
     });
     return adj;
   }
-
   function fetchGraph(cb) {
     var d = cache.topology;
     if (!d) return;
@@ -976,24 +819,17 @@
     graphCache.lastFetch = Date.now();
     if (cb) cb(graphCache.adjList);
   }
-
-  // Chipmunk walks the graph — picks a node, follows connections
   function graphWalk() {
     if (!cache.scanSort || !cache.scanSort.scan) return;
     var scan = cache.scanSort.scan;
     var edgeTypes = scan.edge_types || {};
     var methods = scan.method_breakdown || {};
-
     var lines = ['<span class="dim">&#128506; walking the graph...</span>'];
-
-    // Pick a random edge type to explore
     var etKeys = Object.keys(edgeTypes);
     if (etKeys.length > 0) {
       var pickType = etKeys[Math.floor(Math.random() * etKeys.length)];
       var count = edgeTypes[pickType];
       lines.push('<span class="good">tracing:</span> ' + pickType + ' (' + count + ' edges)');
-
-      // What does this edge type connect?
       if (pickType === 'governance') {
         lines.push('  <span class="dim">who governs whom? power flows through these edges</span>');
       } else if (pickType === 'employment') {
@@ -1008,37 +844,25 @@
         lines.push('  <span class="dim">' + count + ' connections of this type in the graph</span>');
       }
     }
-
-    // Classification methods — how the sorting works
     var mKeys = Object.keys(methods);
     if (mKeys.length > 0) {
       var topMethod = mKeys.sort(function(a, b) { return methods[b] - methods[a]; })[0];
       lines.push('<span class="dim">dominant classifier: ' + topMethod + ' (' + methods[topMethod] + ' uses)</span>');
     }
-
-    // Sort class distribution
     var classes = scan.sort_classes || {};
     lines.push('sorted: self=' + (classes.self || 0) + ' non-self=' + (classes['non-self'] || 0) +
       ' partial=' + (classes.partial || 0) + ' null=' + (classes.null || 0));
-
     addEntry('chipmunk', lines.join('\n'));
     bumpAttention(0.02);
   }
-
-  // ─── ORBIT TRACER — follow where a human went, fetch what they saw ───
   function traceOrbit() {
     if (!cache.human || !cache.human.orbits) return;
     var orbits = cache.human.orbits;
     if (orbits.length === 0) return;
-
-    // Pick an orbit to follow
     var orbit = orbits[Math.floor(Math.random() * Math.min(orbits.length, 3))];
     var sites = orbit.path.split(' \u2192 ').map(function(s) { return s.trim(); });
-
     var lines = ['<span class="dim">&#128065; following orbit: ' + orbit.path + '</span>'];
     lines.push(orbit.visitors + ' humans took this path');
-
-    // What did they see at each stop?
     sites.forEach(function(site) {
       var host = cache.human && cache.human.host_distribution;
       if (host && host[site]) {
@@ -1047,43 +871,26 @@
         lines.push('  ' + site + ': visited');
       }
     });
-
-    // The point-to-point insight
     if (sites.length >= 2) {
       lines.push('<span class="dim">they started at ' + sites[0] + ' and ended at ' + sites[sites.length - 1] + '</span>');
       lines.push('<span class="dim">\u2192 they now know both surfaces. braid potential.</span>');
     }
-
     addEntry('chipmunk', lines.join('\n'));
   }
-
-  // ─── ATTENTION PAINTER — highlight active areas on the SVG ───
-  // paintAttention → chipmunk-vis.js
-
   function checkPhase() {
     var elapsed = (Date.now() - curiosity.startTime) / 1000;
-
     if (learning.phase === 'mimic' && elapsed > 300 && cache.scanSort) {
       learning.phase = 'mirror';
       addEntry('chipmunk', '<span class="good">\u2728 phase: mirror</span>\n' +
         '<span class="dim">i\'ve watched enough. now i\'ll try to predict.</span>');
     }
-
     if (learning.phase === 'mirror' && learning.predictions.length >= 5) {
       learning.phase = 'reflect';
       addEntry('chipmunk', '<span class="good">\u2728 phase: reflect</span>\n' +
         '<span class="dim">now i\'ll check if my predictions were right.</span>');
     }
   }
-
-  // ═══ WAKE i1 — TURN / JIGGLE / TRIAGE ═══
-  // At wake i1, chipmunk is awake with fresh data. Three active operations:
-  //   TURN   — rotate perspective through the sort classes
-  //   JIGGLE — perturbation: shake entities to see what falls between classes
-  //   TRIAGE — prioritize: which entities need human attention most
-
   var wake = { iteration: 0, turnIndex: 0, jiggleCount: 0, triageQueue: [], lastTriage: 0 };
-
   function wakeI1() {
     wake.iteration = 1;
     spendEnergy('wakeI1');
@@ -1097,8 +904,6 @@
       curiosity.silenceSecs = 0;
     }, 5500);
   }
-
-  // TURN — rotate through sort classes, report what chipmunk sees from each angle
   var TURN_ORDER = ['self', 'partial', 'null', 'non-self'];
   var TURN_COLORS = {'self':'#3fb950', 'partial':'#f0883e', 'null':'#484f58', 'non-self':'#e85d3a'};
   function turn() {
@@ -1106,12 +911,9 @@
     spendEnergy('turn');
     var cls = TURN_ORDER[wake.turnIndex % TURN_ORDER.length];
     wake.turnIndex++;
-
-    // Count entities in this class, find lowest confidence
     var classEnts = [];
     var classData = window._chipmunkMind ? window._chipmunkMind.searchEntities('') : [];
     if (classData.length === 0 && cache.scanSort) {
-      // Use scan data instead
       var sc = (cache.scanSort.scan || cache.scanSort).sort_classes || cache.scanSort.sort_classes || {};
       var count = sc[cls] || 0;
       addEntry('chipmunk',
@@ -1122,41 +924,30 @@
     var weakest = classEnts.slice().sort(function(a, b) { return (a.confidence || 0) - (b.confidence || 0); });
     var weakLabel = weakest.length > 0 ? (weakest[0].label || weakest[0].id) : '?';
     var weakConf = weakest.length > 0 ? ((weakest[0].confidence || 0) * 100).toFixed(0) + '%' : '?';
-
     addEntry('chipmunk',
       '<span style="color:' + (TURN_COLORS[cls] || '#6e7681') + '">\u21bb turn:</span> ' +
       cls + ' = ' + classEnts.length +
       ' \u00b7 weakest: <span class="dim">' + escapeHtml(weakLabel) + ' (' + weakConf + ')</span>');
-
-    // Feed weakest into triage
     if (weakest.length > 0 && (weakest[0].confidence || 1) < 0.85) {
       wake.triageQueue.push(weakest[0]);
     }
   }
-
-  // JIGGLE — perturbation: shake entities near class boundaries
   function jiggle() {
     if (!_dataReady && !cache.scanSort) return;
     spendEnergy('jiggle');
     wake.jiggleCount++;
-
     var allEnts = window._chipmunkMind ? window._chipmunkMind.searchEntities('') : [];
     if (allEnts.length === 0) {
       addEntry('chipmunk', '<span class="dim">\u2248 jiggle: waiting for data</span>');
       return;
     }
-
-    // Find entities on the boundary — confidence between 0.7 and 0.9
     var boundary = allEnts.filter(function(r) {
       var c2 = r.confidence || 0;
       return c2 >= 0.7 && c2 <= 0.9;
     });
-
-    // Find entities where class might flip with a small perturbation
     var wobbly = boundary.filter(function(r) {
       return r.sort_class === 'partial' || (r.confidence || 0) < 0.82;
     });
-
     addEntry('chipmunk',
       '<span style="color:#a371f7">\u2248 jiggle ' + wake.jiggleCount + ':</span> ' +
       boundary.length + ' on boundary \u00b7 ' + wobbly.length + ' wobbly' +
@@ -1164,27 +955,17 @@
         return '<span class="dim">' + escapeHtml(w.label || w.id) + ' (' +
           ((w.confidence || 0) * 100).toFixed(0) + '% ' + (w.sort_class || '?') + ')</span>';
       }).join(', ') : ''));
-
-    // Push wobbly into triage
     wobbly.slice(0, 5).forEach(function(w) {
       if (wake.triageQueue.length < 20) wake.triageQueue.push(w);
     });
-
-    // Broadcast jiggle to membrane animation
     if (window._northgate) {
       window._northgate.jiggle = { count: wake.jiggleCount, boundary: boundary.length, wobbly: wobbly.length };
     }
   }
-
-  // TRIAGE — prioritize what needs human attention
   function triage() {
     spendEnergy('triage');
     wake.lastTriage = Date.now();
-
-    // Build triage from: queue + evolve recommendations + low-confidence entities
     var queue = wake.triageQueue.slice();
-
-    // Add evolve recommendations
     var scanData = cache.scanSort || {};
     var evolve = scanData.evolve || [];
     if (Array.isArray(evolve)) {
@@ -1194,27 +975,21 @@
         }
       });
     }
-
-    // Deduplicate by id
     var seen = {};
     var unique = [];
     queue.forEach(function(q) {
       var key = q.id || q.label;
       if (!seen[key]) { seen[key] = true; unique.push(q); }
     });
-
     if (unique.length === 0) {
       addEntry('chipmunk', '<span class="good">\u2714 triage:</span> all clear. nothing urgent.');
       return;
     }
-
-    // Sort by priority: actions first, then lowest confidence
     unique.sort(function(a, b) {
       if (a._action && !b._action) return -1;
       if (!a._action && b._action) return 1;
       return (a.confidence || 0) - (b.confidence || 0);
     });
-
     var lines = ['<span style="color:#e85d3a">\u26a0 triage:</span> ' + unique.length + ' items need attention'];
     unique.slice(0, 8).forEach(function(item, i) {
       if (item._action) {
@@ -1228,17 +1003,11 @@
       }
     });
     if (unique.length > 8) lines.push('  <span class="dim">+' + (unique.length - 8) + ' more</span>');
-
     showPanel('right', 'triage', lines.join('\n'));
     addEntry('chipmunk', '<span style="color:#e85d3a">\u26a0</span> triage: ' + unique.length + ' items \u2192 right panel');
-
     wake.triageQueue = [];
   }
-
-  // ═══ SING — loaded from chipmunk-commands.js ═══
   function sing() { _cmds.sing(); }
-
-  // Wire wake i1: trigger when pipeline data lands
   function checkWake() {
     if (wake.iteration > 0) return;
     var c2 = cache.chipmunk;
@@ -1246,16 +1015,9 @@
       wakeI1();
     }
   }
-
-  // Run learning cycle every 60s (slower than pecking)
   setInterval(function() { _mind('learnCycle'); }, 60000);
-  // Check wake state every 10s
   setInterval(checkWake, 10000);
-  // First mimic immediately when data arrives
   setTimeout(function() { if (cache.scanSort) { _mind('mimicSort'); _mind('mimicBraids'); _mind('mimicOrbits'); _mind('mimicFleet'); } }, 5000);
-
-
-  // ═══ COMMANDS + POLLINATION — loaded from chipmunk-commands.js ═══
   var _cmds = window._chipmunkCommands({
     input: input, addEntry: addEntry, n: n, PI: PI, cache: cache,
     escapeHtml: escapeHtml, bumpAttention: bumpAttention, showPanel: showPanel,
@@ -1272,10 +1034,6 @@
   var pollinate = _cmds.pollinate;
   var pollinateBurst = _cmds.pollinateBurst;
   var distill = _cmds.distill;
-
-  // weaveBraids → chipmunk-vis.js
-
-  // ═══ PUBLIC API ═══
   window.C = {
     cache: cache,
     learning: learning,
@@ -1286,8 +1044,6 @@
     closePanel: closePanel,
     closeSortDeck: function() { return _mind('closeSortDeck'); },
   };
-
-  // ═══ BOOT ═══
   vis = window._chipmunkVis;
   if (vis) {
     vis.init({
@@ -1303,10 +1059,7 @@
     unfurlGroup = _visRefs.unfurlGroup;
     requestAnimationFrame(function(t) { vis.animate(t); });
   }
-
   fetchAll();
-
-  // Wire metabolism autonomous actions now that turn/pollinate/etc are defined
   _metab.setActions({
     pollinate: pollinate,
     turn: turn,
@@ -1317,13 +1070,8 @@
       if (window._chipmunkMind && window._chipmunkMind.showScan) window._chipmunkMind.showScan();
     },
   });
-
-  // Wire command dispatch actions (turn/jiggle/triage/wakeI1 defined here, used by commands.js)
   _cmds.setActions({ turn: turn, jiggle: jiggle, triage: triage, wakeI1: wakeI1 });
-
-  // _piBus handles chipmunk/braid at medium rate (π³ ≈ 31s)
   setInterval(proactiveCheck, 12000);
-
   setTimeout(function() {
     var c = cache.chipmunk;
     var h = cache.human;
@@ -1343,45 +1091,28 @@
     if (vis) vis.weaveBraids();
     _mind('renderAwareness');
   }, 2000);
-
-  // ═══ CORE EXPORT — bridge from talk.js IIFE to gaze.js + mind.js ═══
-  // State: mutable objects shared across all chipmunk modules
-  // Constants: immutable PI geometry + sort schema
-  // Helpers: DOM, formatting, attention
-  // Vis: delegates to chipmunk-vis.js (loaded inline before this)
-  // Walk: graph traversal, orbit tracing
   window._chipmunkCore = {
-    // ── state ──
     cache: cache, learning: learning, curiosity: curiosity,
     thoughts: thoughts, sortQueue: sortQueue, thoughtLog: thoughtLog,
     sessionId: sessionId,
-    // ── constants ──
     PI: PI, MG: MG, SORT_COLORS: SORT_COLORS,
     GAZE_NAMES: GAZE_NAMES, W_QUESTIONS: W_QUESTIONS, MAX_THOUGHTS: MAX_THOUGHTS,
-    // ── helpers ──
     el: el, n: n, bodyRadius: bodyRadius, escapeHtml: escapeHtml,
     addEntry: addEntry, bumpAttention: bumpAttention, trackTopic: trackTopic,
     act: act, showPanel: showPanel, checkPhase: checkPhase,
     wake: wake, wakeI1: wakeI1, turn: turn, jiggle: jiggle, triage: triage, sing: sing,
-    // ── vis (forwarded from chipmunk-vis.js) ──
     svgEl: svgEl, bubbleGroup: bubbleGroup, unfurlGroup: unfurlGroup,
     paintAttention: function() { return vis && vis.paintAttention(); },
     reverseView: function() { return vis && vis.reverseView(); },
     updateUnfurl: function(d) { return vis && vis.updateUnfurl(d); },
-    // ── northgate ──
     pollinator: pollinator, distill: distill, pollinate: pollinate, pollinateBurst: pollinateBurst, POLLEN: POLLEN,
     NULL_PI: NULL_PI,
-    // ── walk ──
     graphWalk: graphWalk, traceOrbit: traceOrbit,
-    // ── metabolism ──
     metabolism: metabolism, spendEnergy: spendEnergy, recoverEnergy: recoverEnergy,
     piWakeOf: piWakeOf, PI_INV: PI_INV, cycleMemory: _cycleMemory,
     _metab: _metab,
-    // ── explorer ──
     explorer: window._chipmunkExplorer || null,
   };
-
-  // Lazy-load mind module when overlay opens
   var _mindLoaded = false;
   var _origToggle = document.getElementById('chipmunk-toggle');
   if (_origToggle) {
@@ -1396,6 +1127,4 @@
       if (_origClick) _origClick.call(this);
     };
   }
-
-
 })();

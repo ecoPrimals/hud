@@ -1,16 +1,10 @@
-// fleet-surround.js v2 — π-sorted surround
+﻿// fleet-surround.js v2 — π-sorted surround
 // The π body stack IS the gradient. Dots position along π depth.
 // Twist rotates the π layers. Jump inverts the stack.
-//
-// π body stack: 1/π³ → 1/π² → 1/π → 1 → π → π² → π³
-// observer → negate → null → awareness → ghost → celestial → geodesic
-//
 (function() {
   'use strict';
-
   var _mTh = window._membraneThrottle || {};
   if (_mTh.tier === 'minimal') { console.log('[fleet-surround] minimal tier — skipped'); return; }
-
   var fl = window._cosmicFlavor;
   var _active = false;
   var _topStrip = null;
@@ -18,9 +12,6 @@
   var _style = null;
   var _twisted = false;
   var _piAligned = false;
-
-  // ═══ π DEPTH STACK ═══
-  // 7 layers, each a power of π. This IS the sorting axis.
   var PI_STACK = [
     { name: 'observer',  power: -3, value: 0.0323, color: '#c9d1d9', label: '1/π³' },
     { name: 'negate',    power: -2, value: 0.1013, color: '#e85d3a', label: '1/π²' },
@@ -30,7 +21,6 @@
     { name: 'celestial', power:  2, value: 9.8696, color: '#d2a8ff', label: 'π²'   },
     { name: 'geodesic',  power:  3, value: 31.006, color: '#f0e68c', label: 'π³'   },
   ];
-
   function piGradient(direction) {
     var stops = PI_STACK.map(function(layer, i) {
       var pct = (i / (PI_STACK.length - 1)) * 100;
@@ -38,7 +28,6 @@
     });
     return 'linear-gradient(' + direction + ', ' + stops.join(', ') + ')';
   }
-
   function piGradientTwisted(direction) {
     var reversed = PI_STACK.slice().reverse();
     var stops = reversed.map(function(layer, i) {
@@ -47,16 +36,12 @@
     });
     return 'linear-gradient(' + direction + ', ' + stops.join(', ') + ')';
   }
-
   function hexToRgba(hex, alpha) {
     var r = parseInt(hex.slice(1, 3), 16);
     var g = parseInt(hex.slice(3, 5), 16);
     var b = parseInt(hex.slice(5, 7), 16);
     return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
   }
-
-  // ═══ FLEET ENTITIES — each has a π depth ═══
-  // Above = high π (looking down from celestial/geodesic distance)
   var ABOVE = [
     { label: 'OpenAI',     reqs: '1.9M', piDepth: 5, cls: 'non-self', x: 15 },
     { label: 'Anthropic',  reqs: '1.8M', piDepth: 5, cls: 'non-self', x: 35 },
@@ -65,8 +50,6 @@
     { label: 'Ashburn DC', reqs: '3.3K', piDepth: 4, cls: 'non-self', x: 82 },
     { label: 'Stealth',    reqs: '46K',  piDepth: 6, cls: 'non-self', x: 92 },
   ];
-
-  // Below = low π (close to awareness, self)
   var BELOW = [
     { label: '🏠 membrane', reqs: 'sovereign', piDepth: 3, cls: 'self', x: 50, home: true },
     { label: 'Google',      reqs: '244',  piDepth: 2, cls: 'sovereign', x: 20 },
@@ -75,26 +58,21 @@
     { label: 'Huawei',      reqs: '219',  piDepth: 1, cls: 'partial',   x: 65 },
     { label: 'Facebook',    reqs: '1.4K', piDepth: 1, cls: 'partial',   x: 75 },
   ];
-
   var GHOST_NODES = [
     { label: 'SFO', x: 10 }, { label: 'NYC', x: 18 }, { label: 'DCA', x: 25 },
     { label: 'LON', x: 35 }, { label: 'AMS', x: 42 }, { label: 'PAR', x: 48 },
     { label: 'BER', x: 55 }, { label: 'TKY', x: 65 }, { label: 'SGP', x: 73 },
     { label: 'SYD', x: 80 }, { label: 'SAO', x: 87 }, { label: 'DEL', x: 93 },
   ];
-
   function piColor(depth) {
     return PI_STACK[Math.max(0, Math.min(6, depth))].color;
   }
-
   function piLabel(depth) {
     return PI_STACK[Math.max(0, Math.min(6, depth))].label;
   }
-
   function piLayerName(depth) {
     return PI_STACK[Math.max(0, Math.min(6, depth))].name;
   }
-
   function injectStyle() {
     if (_style) return;
     _style = document.createElement('style');
@@ -185,18 +163,14 @@
     ].join('\n');
     document.head.appendChild(_style);
   }
-
-  // ═══ π LAYER TICKS — vertical lines at each π boundary ═══
   function addPiTicks(strip, direction) {
     var stack = (direction === 'above') ? PI_STACK.slice(3) : PI_STACK.slice(0, 4).reverse();
     stack.forEach(function(layer, i) {
       var xPct = ((i + 0.5) / stack.length) * 100;
-
       var tick = document.createElement('div');
       tick.className = 'pi-layer-tick';
       tick.style.cssText = 'left:' + xPct + '%;background:' + layer.color;
       strip.appendChild(tick);
-
       var lbl = document.createElement('span');
       lbl.className = 'pi-layer-label';
       lbl.style.cssText = (direction === 'above' ? 'top:2px' : 'bottom:2px') +
@@ -205,52 +179,39 @@
       strip.appendChild(lbl);
     });
   }
-
   function buildAbove() {
     var strip = document.createElement('div');
     strip.className = 'fleet-strip above';
     strip.id = 'fleet-above';
     strip.style.background = piGradient('to right') + ', ' +
       'linear-gradient(to bottom, rgba(13,17,23,0.9) 0%, rgba(13,17,23,0.5) 60%, transparent 100%)';
-
-    // π layer ticks
     addPiTicks(strip, 'above');
-
-    // Labels
     var label = document.createElement('span');
     label.className = 'fleet-strip-label';
     label.style.cssText = 'top:4px;right:12px;color:#f0e68c';
     label.textContent = 'π³ geodesic ← fleet ← π² celestial';
     strip.appendChild(label);
-
     var labelL = document.createElement('span');
     labelL.className = 'fleet-strip-label';
     labelL.style.cssText = 'top:4px;left:12px;color:#d2a8ff';
     labelL.textContent = '▼ non-self · above · high π';
     strip.appendChild(labelL);
-
-    // Fleet nodes — colored by π depth
     ABOVE.forEach(function(node) {
       var div = document.createElement('div');
       div.className = 'fleet-node';
       div.dataset.piDepth = node.piDepth;
       div.style.cssText = 'left:' + node.x + '%;top:16px;transform:translateX(-50%)';
-
       var color = piColor(node.piDepth);
       var size = node.reqs.indexOf('M') > 0 ? 8 : node.reqs.indexOf('K') > 0 ? 5 : 3;
-
       div.innerHTML = '<span class="fn-dot" style="width:' + size + 'px;height:' + size + 'px;' +
         'background:' + color + ';color:' + color + '"></span>' +
         '<span class="fn-label" style="color:' + color + '">' + node.label + '</span>' +
         '<span class="fn-reqs">' + node.reqs + '</span>' +
         '<span class="fn-pi">' + piLabel(node.piDepth) + ' ' + piLayerName(node.piDepth) + '</span>';
-
       div.title = node.label + ' — ' + node.reqs + ' [' + node.cls + '] at ' +
         piLabel(node.piDepth) + ' (' + piLayerName(node.piDepth) + ')';
       strip.appendChild(div);
     });
-
-    // Arcs colored by π depth
     for (var i = 0; i < 3; i++) {
       var arc = document.createElement('div');
       arc.className = 'fleet-arc';
@@ -259,21 +220,15 @@
         'border-color:' + PI_STACK[4 + i].color;
       strip.appendChild(arc);
     }
-
     return strip;
   }
-
   function buildBelow() {
     var strip = document.createElement('div');
     strip.className = 'fleet-strip below';
     strip.id = 'fleet-below';
     strip.style.background = piGradient('to left') + ', ' +
       'linear-gradient(to top, rgba(13,17,23,0.9) 0%, rgba(13,17,23,0.5) 60%, transparent 100%)';
-
-    // π layer ticks
     addPiTicks(strip, 'below');
-
-    // Ghost fog — colored by π ghost layer
     var fog = document.createElement('div');
     fog.className = 'ghost-fog';
     for (var i = 0; i < 30; i++) {
@@ -289,42 +244,32 @@
       fog.appendChild(dot);
     }
     strip.appendChild(fog);
-
-    // Labels
     var ghostLabel = document.createElement('span');
     ghostLabel.className = 'fleet-strip-label';
     ghostLabel.style.cssText = 'bottom:4px;right:12px;color:#8b949e';
     ghostLabel.textContent = 'π ghost · 181K IPs · 112K subnets';
     strip.appendChild(ghostLabel);
-
     var selfLabel = document.createElement('span');
     selfLabel.className = 'fleet-strip-label';
     selfLabel.style.cssText = 'bottom:4px;left:12px;color:#5ab87a';
     selfLabel.textContent = '1 awareness · self · sovereign · low π';
     strip.appendChild(selfLabel);
-
-    // Nodes — colored by π depth
     BELOW.forEach(function(node) {
       var div = document.createElement('div');
       div.className = 'fleet-node' + (node.home ? ' home' : '');
       div.dataset.piDepth = node.piDepth;
       div.style.cssText = 'left:' + node.x + '%;top:12px;transform:translateX(-50%)';
-
       var color = piColor(node.piDepth);
       var size = node.home ? 10 : 4;
-
       div.innerHTML = '<span class="fn-dot" style="width:' + size + 'px;height:' + size + 'px;' +
         'background:' + color + ';color:' + color + '"></span>' +
         '<span class="fn-label" style="color:' + color + '">' + node.label + '</span>' +
         '<span class="fn-reqs">' + node.reqs + '</span>' +
         '<span class="fn-pi">' + piLabel(node.piDepth) + ' ' + piLayerName(node.piDepth) + '</span>';
-
       div.title = node.label + ' — ' + node.reqs + ' [' + node.cls + '] at ' +
         piLabel(node.piDepth) + ' (' + piLayerName(node.piDepth) + ')';
       strip.appendChild(div);
     });
-
-    // Ghost cloud labels
     GHOST_NODES.forEach(function(gn) {
       var div = document.createElement('div');
       div.className = 'fleet-node';
@@ -335,8 +280,6 @@
         '<span class="fn-label" style="color:' + PI_STACK[4].color + ';opacity:0.3">' + gn.label + '</span>';
       strip.appendChild(div);
     });
-
-    // Arcs
     for (var i = 0; i < 2; i++) {
       var arc = document.createElement('div');
       arc.className = 'fleet-arc';
@@ -345,11 +288,8 @@
         'border-color:' + PI_STACK[2 - i].color;
       strip.appendChild(arc);
     }
-
     return strip;
   }
-
-  // ═══ π ALIGN — reposition dots along their π depth ═══
   function alignPi() {
     _piAligned = !_piAligned;
     var allNodes = document.querySelectorAll('.fleet-node[data-pi-depth]');
@@ -363,22 +303,17 @@
     }
     return _piAligned;
   }
-
-  // ═══ ACTIVATE / DEACTIVATE ═══
   function activate() {
     if (_active) return;
     _active = true;
     injectStyle();
-
     _topStrip = buildAbove();
     _bottomStrip = buildBelow();
     document.body.appendChild(_topStrip);
     document.body.appendChild(_bottomStrip);
-
     if (window._humanSurround && !window._humanSurround.isActive()) {
       window._humanSurround.activate();
     }
-
     requestAnimationFrame(function() {
       _topStrip.style.opacity = '0';
       _bottomStrip.style.opacity = '0';
@@ -390,7 +325,6 @@
       });
     });
   }
-
   function deactivate() {
     if (!_active) return;
     _active = false;
@@ -400,22 +334,17 @@
     _bottomStrip = null;
     _twisted = false;
     _piAligned = false;
-
     if (window._humanSurround && window._humanSurround.isActive()) {
       window._humanSurround.deactivate();
     }
   }
-
   function toggle() {
     if (_active) deactivate(); else activate();
     return _active;
   }
-
-  // ═══ TWIST — rotate the π gradient ═══
   function twist() {
     if (!_active) activate();
     _twisted = !_twisted;
-
     if (_topStrip) {
       _topStrip.classList.toggle('twisted', _twisted);
       _topStrip.style.background = (_twisted ? piGradientTwisted('to right') : piGradient('to right')) + ', ' +
@@ -426,8 +355,6 @@
       _bottomStrip.style.background = (_twisted ? piGradientTwisted('to left') : piGradient('to left')) + ', ' +
         'linear-gradient(to top, rgba(13,17,23,0.9) 0%, rgba(13,17,23,0.5) 60%, transparent 100%)';
     }
-
-    // Recolor dots — twisted inverts their π depth color
     var allNodes = document.querySelectorAll('.fleet-node[data-pi-depth]');
     for (var i = 0; i < allNodes.length; i++) {
       var node = allNodes[i];
@@ -441,16 +368,12 @@
       var piLbl = node.querySelector('.fn-pi');
       if (piLbl) piLbl.textContent = piLabel(newDepth) + ' ' + piLayerName(newDepth);
     }
-
     if (window._twistJump) window._twistJump.twist();
     if (window._membraneSound && window._membraneSound.isActive()) window._membraneSound.onTwist();
     return _twisted;
   }
-
-  // ═══ JUMP — collapse → swap → explode ═══
   function jump() {
     if (!_active) activate();
-
     if (_topStrip) {
       _topStrip.style.transition = 'transform 0.8s ease-in, opacity 0.8s';
       _topStrip.style.transform = 'translateY(-60px)';
@@ -461,9 +384,7 @@
       _bottomStrip.style.transform = 'translateY(80px)';
       _bottomStrip.style.opacity = '0';
     }
-
     if (window._twistJump) window._twistJump.jump();
-
     setTimeout(function() {
       deactivate();
       var tmp = ABOVE;
@@ -472,13 +393,9 @@
       activate();
     }, 1500);
   }
-
-  // ═══ LIVE COLOR-SORT-SWEEP CYCLE ═══
-  // Pulls live sort data, sweeps colors, aligns, twists, repeats.
   var _cycleTimer = null;
   var _cyclePhase = 0;
   var _liveSort = null;
-
   function fetchSortData() {
     var cs = window._cosmicSurfaces;
     if (cs) {
@@ -490,8 +407,6 @@
       .then(function(d) { _liveSort = d; return d; })
       .catch(function() { return null; });
   }
-
-  // Map anderson mode to π depth
   function andersonToPi(mode) {
     var map = {
       'sovereign': 3, // 1 awareness — self
@@ -503,8 +418,6 @@
     };
     return map[mode] || 3;
   }
-
-  // Sweep: animate a color wave across all dots
   function sweepColors() {
     if (!_active) return;
     if (window._membraneSound && window._membraneSound.isActive()) window._membraneSound.onSweep();
@@ -517,7 +430,6 @@
           var dot = node.querySelector('.fn-dot');
           var lbl = node.querySelector('.fn-label');
           if (dot) {
-            // Flash white then settle to π color
             dot.style.transition = 'background 0.15s';
             dot.style.background = '#ffffff';
             setTimeout(function() {
@@ -532,13 +444,9 @@
       })(allNodes[i], i);
     }
   }
-
-  // Update dot colors from live sort data
   function colorFromSort() {
     if (!_liveSort || !_liveSort.sort) return;
     var sort = _liveSort.sort;
-
-    // Update anderson mode counts on above strip labels
     if (sort.summary && sort.summary.membrane_traffic) {
       var mt = sort.summary.membrane_traffic;
       var aboveLabel = document.querySelector('#fleet-above .fleet-strip-label');
@@ -550,8 +458,6 @@
           human + ' human · ' + ghost + ' ghost';
       }
     }
-
-    // Update unified sort on below strip labels
     if (sort.unified_sort) {
       var us = sort.unified_sort;
       var belowLabel = document.querySelector('#fleet-below .fleet-strip-label:last-of-type');
@@ -561,9 +467,6 @@
       }
     }
   }
-
-  // ═══ TEMPO BREATHING ═══
-  // Strips pulse opacity at membrane tempo
   var _breathPhase = 0;
   function breathe() {
     if (!_active) return;
@@ -573,13 +476,10 @@
     var breath = 0.85 + Math.sin(_breathPhase * tempo * Math.PI * 2) * 0.15;
     if (_topStrip) _topStrip.style.opacity = breath.toFixed(3);
     if (_bottomStrip) _bottomStrip.style.opacity = breath.toFixed(3);
-    // Human strips breathe in sync
     if (window._humanSurround && window._humanSurround.breathe) {
       window._humanSurround.breathe(_breathPhase);
     }
   }
-
-  // ═══ PERTURBATION WOBBLE ═══
   function wobble() {
     if (!_active) return;
     var perturb = 0.741;
@@ -597,9 +497,6 @@
       _bottomStrip.style.transform = base2 + ' translate(' + (-wx).toFixed(1) + 'px,' + (-wy).toFixed(1) + 'px)';
     }
   }
-
-  // ═══ ANDERSON PARTICLES ═══
-  // Spawn particles colored by anderson mode flowing through the surround
   function spawnAnderson() {
     if (!_active || !_liveSort) return;
     if (window._membraneSound && window._membraneSound.isActive()) {
@@ -613,7 +510,6 @@
       { name: 'spectrum', color: PI_STACK[2].color, weight: 1 },
       { name: 'chorus',   color: PI_STACK[5].color, weight: 1 },
     ];
-
     modeList.forEach(function(m) {
       if (!modes[m.name]) return;
       for (var p = 0; p < m.weight; p++) {
@@ -637,12 +533,8 @@
       }
     });
   }
-
-  // ═══ NEGENTROPY FLASH + PASSAGE HOLES ═══
   function negentropyFlash() {
     if (!_active) return;
-
-    // Wall line
     var flash = document.createElement('div');
     flash.style.cssText =
       'position:fixed;left:50%;top:0;width:1px;height:100vh;z-index:4;pointer-events:none;' +
@@ -651,8 +543,6 @@
       PI_STACK[3].color + ',' + PI_STACK[4].color + ',' + PI_STACK[5].color + ',' + PI_STACK[6].color + ');' +
       'opacity:0;transition:opacity 0.3s;';
     document.body.appendChild(flash);
-
-    // Passage holes — gaps in the wall where humans pass through
     var passages = [
       { from: 'INVESTIGATION', to: 'MEMBRANE', humans: 12, y: 25 },
       { from: 'MEMBRANE', to: 'INVESTIGATION', humans: 3, y: 35 },
@@ -683,7 +573,6 @@
         }, 1200);
       });
     });
-
     requestAnimationFrame(function() {
       flash.style.opacity = '0.15';
       setTimeout(function() {
@@ -692,9 +581,6 @@
       }, 1000);
     });
   }
-
-  // ═══ FOSSILIZE GHOST TEXT ═══
-  // Observations fade in/out on the viewport
   var _fossilIdx = 0;
   var FOSSILS = [
     'selectivity 3.0%', '32× more non-self than self',
@@ -704,17 +590,13 @@
     '53 humans present', '83.3% sort confidence',
     '255K entities sorted', '130K negentropy bits',
   ];
-
   function fossilFloat() {
     if (!_active) return;
     var text = FOSSILS[_fossilIdx % FOSSILS.length];
     _fossilIdx++;
-
-    // Speak the fossil
     if (window._membraneSound && window._membraneSound.isActive()) {
       window._membraneSound.speakFossil(text);
     }
-
     var el = document.createElement('div');
     el.style.cssText =
       'position:fixed;pointer-events:none;z-index:1;' +
@@ -734,12 +616,8 @@
       }, 3000);
     });
   }
-
-  // ═══ SHIFTER SPARKS ═══
-  // 2164 shifters crossing category boundaries — sparks between strips
   function shifterSparks() {
     if (!_active) return;
-    // Noise crackle for each spark
     if (window._membraneSound && window._membraneSound.isActive()) {
       window._membraneSound.playNoise(0.05, 3000, 10, 0.04, Math.random() > 0.5 ? 'left' : 'right');
     }
@@ -771,25 +649,18 @@
       })(i);
     }
   }
-
-  // Full cycle: 12 phases — the complete membrane breath
   var _cycleCount = 0;
   function cycle() {
     if (!_active) return;
     _cyclePhase = (_cyclePhase + 1) % 12;
     _cycleCount++;
-
-    // Track wake depth for breath intensity
     var wakeDepth = 0.83;
     if (_liveSort && _liveSort.membrane && _liveSort.membrane.wake_depth) {
       wakeDepth = _liveSort.membrane.wake_depth;
     }
-
-    // Sound
     if (window._membraneSound && window._membraneSound.isActive()) {
       window._membraneSound.onCyclePhase(_cyclePhase);
     }
-
     switch (_cyclePhase) {
       case 0: // COLOR — fetch fresh data
         fetchSortData().then(function() { colorFromSort(); });
@@ -858,22 +729,17 @@
         break;
     }
   }
-
   function startCycle() {
     if (_cycleTimer) return;
     _cycleTimer = setInterval(cycle, 4000); // every 4s = full cycle in 32s
   }
-
   function stopCycle() {
     if (_cycleTimer) { clearInterval(_cycleTimer); _cycleTimer = null; }
   }
-
   function toggleCycle() {
     if (_cycleTimer) { stopCycle(); return false; }
     else { startCycle(); return true; }
   }
-
-  // Auto-activate
   var _initTimer = setInterval(function() {
     var overlay = document.getElementById('chipmunk-overlay');
     if (overlay && overlay.style.display !== 'none') {
@@ -882,7 +748,6 @@
       clearInterval(_initTimer);
     }
   }, 3000);
-
   window._fleetSurround = {
     activate: activate,
     deactivate: deactivate,

@@ -1,14 +1,10 @@
-// temporal-window.js v5 — gravity wells, epoch particles, cosmic radiation, ripples
+﻿// temporal-window.js v5 — gravity wells, epoch particles, cosmic radiation, ripples
 // Now → π → Year → T-Rex → Pangaea → Fish leaped! → Big Bang
 // Bounce between now and then. What color was a T-Rex?
-// Where was the first mammal? Did a fish leap out of the water?
 (function() {
   'use strict';
-
   var PI  = Math.PI;
   var TAU = PI * 2;
-
-  // ═══ EPOCHS — 22 time scales, center = now, outside = 13.8 billion years ═══
   var EPOCHS = [
     {
       id: 'now', name: 'Now', age: 0,
@@ -172,8 +168,6 @@
       glyph: '✦',
     },
   ];
-
-  // ═══ STATE ═══
   var _active = false;
   var _overlay = null;
   var _canvas = null;
@@ -189,10 +183,7 @@
   var _bouncing = false;
   var _bounceCount = 0;
   var _prevEpoch = 0;
-
-  // Transition ripples — expanding rings when epoch changes
   var _ripples = [];
-
   function spawnRipple(epochIdx) {
     var e = EPOCHS[epochIdx];
     _ripples.push({
@@ -204,19 +195,15 @@
       opacity: 0.35,
     });
   }
-
-  // Cosmic background radiation — pixel noise near the Big Bang
   var _noiseCanvas = null;
   var _noiseCtx = null;
   var _noiseTimer = 0;
-
   function initNoise(w, h) {
     _noiseCanvas = document.createElement('canvas');
     _noiseCanvas.width = Math.floor(w / 6);
     _noiseCanvas.height = Math.floor(h / 6);
     _noiseCtx = _noiseCanvas.getContext('2d');
   }
-
   function updateNoise() {
     if (!_noiseCtx) return;
     var w = _noiseCanvas.width;
@@ -232,33 +219,21 @@
     }
     _noiseCtx.putImageData(img, 0, 0);
   }
-
-  // ═══ MEMBRANE FRAME — the screen edge IS the membrane ═══
   var _frame = {
-    // Floating center — drifts, bounces off walls
     cx: 0, cy: 0,       // current center offset from screen center
     vx: 0.3, vy: 0.2,   // velocity
-    // Breathing — the whole view expands/contracts
     breath: 0,           // current breath phase
     breathRate: 0.008,   // how fast it breathes
     breathAmp: 0.04,     // how much it breathes (fraction of maxR)
-    // Frame pressure — how hard the rings push outward
     pressure: 0,
-    // Edge glow state
     edgeHeat: [0, 0, 0, 0], // top, right, bottom, left
-    // Wobble
     wobble: 0,
   };
-
   function updateFrame(W, H) {
-    // Drift the center
     _frame.cx += _frame.vx;
     _frame.cy += _frame.vy;
-
-    // Bounce off screen edges with some damping margin
     var margin = Math.min(W, H) * 0.08;
     var maxDrift = Math.min(W, H) * 0.12;
-
     if (Math.abs(_frame.cx) > maxDrift) {
       _frame.vx *= -0.85;
       _frame.cx = Math.sign(_frame.cx) * maxDrift;
@@ -269,46 +244,30 @@
       _frame.cy = Math.sign(_frame.cy) * maxDrift;
       _frame.edgeHeat[_frame.cy > 0 ? 2 : 0] = 1; // bottom or top edge hit
     }
-
-    // Gravitational pull toward active epoch's ring direction
     var gravAngle = _t * 0.3 + _currentEpoch * 0.7;
     var gravStrength = 0.005 + (_currentEpoch / EPOCHS.length) * 0.012;
     _frame.vx += Math.cos(gravAngle) * gravStrength;
     _frame.vy += Math.sin(gravAngle) * gravStrength;
-
-    // Gentle drift acceleration (random walk)
     _frame.vx += (Math.random() - 0.5) * 0.02;
     _frame.vy += (Math.random() - 0.5) * 0.02;
-    // Speed limit — faster when deeper in time
     var maxSpeed = 0.6 + (_currentEpoch / EPOCHS.length) * 0.6;
     var speed = Math.sqrt(_frame.vx * _frame.vx + _frame.vy * _frame.vy);
     if (speed > maxSpeed) {
       _frame.vx *= maxSpeed / speed;
       _frame.vy *= maxSpeed / speed;
     }
-
-    // Breathing — faster heartbeat deeper in time
     var depthRatio = _currentEpoch / (EPOCHS.length - 1);
     _frame.breathRate = 0.008 + depthRatio * 0.016;
     _frame.breathAmp = 0.03 + depthRatio * 0.04;
     _frame.breath += _frame.breathRate;
     var breathScale = 1 + Math.sin(_frame.breath) * _frame.breathAmp;
-
-    // Pressure from current epoch (deeper epochs push harder)
     _frame.pressure = _currentEpoch / (EPOCHS.length - 1);
-
-    // Edge heat decay
     for (var i = 0; i < 4; i++) {
       _frame.edgeHeat[i] *= 0.97;
     }
-
-    // Wobble
     _frame.wobble = Math.sin(_t * 0.7) * 0.003 + Math.sin(_t * 1.3) * 0.002;
-
     return breathScale;
   }
-
-  // ═══ DRAW MEMBRANE FRAME — the screen edge glows and breathes ═══
   function drawMembraneFrame(ctx, W, H) {
     var thickness = 3 + _frame.pressure * 8;
     var colors = ['#3fb950', '#e85d3a', '#58a6ff', '#d2a8ff'];
@@ -318,15 +277,12 @@
       { x1: W, y1: H, x2: 0, y2: H },           // bottom
       { x1: 0, y1: H, x2: 0, y2: 0 },           // left
     ];
-
     for (var i = 0; i < 4; i++) {
       var s = sides[i];
       var heat = _frame.edgeHeat[i];
       var baseAlpha = 0.06 + _frame.pressure * 0.08;
       var alpha = baseAlpha + heat * 0.4;
       var pulse = Math.sin(_t * 2 + i * PI / 2) * 0.03;
-
-      // Main frame line
       ctx.beginPath();
       ctx.moveTo(s.x1, s.y1);
       ctx.lineTo(s.x2, s.y2);
@@ -334,28 +290,22 @@
       ctx.lineWidth = thickness + heat * 6;
       ctx.globalAlpha = alpha + pulse;
       ctx.stroke();
-
-      // Inner glow gradient
       var isHoriz = (i === 0 || i === 2);
       var gradStart, gradEnd;
       if (i === 0) { gradStart = [W/2, 0]; gradEnd = [W/2, 40]; }
       else if (i === 2) { gradStart = [W/2, H]; gradEnd = [W/2, H-40]; }
       else if (i === 1) { gradStart = [W, H/2]; gradEnd = [W-40, H/2]; }
       else { gradStart = [0, H/2]; gradEnd = [40, H/2]; }
-
       var grad = ctx.createLinearGradient(gradStart[0], gradStart[1], gradEnd[0], gradEnd[1]);
       var rgb = hexToRgb(colors[i]);
       grad.addColorStop(0, 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',' + (0.08 + heat * 0.25) + ')');
       grad.addColorStop(1, 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0)');
-
       ctx.fillStyle = grad;
       ctx.globalAlpha = 1;
       if (i === 0) ctx.fillRect(0, 0, W, 40);
       else if (i === 2) ctx.fillRect(0, H - 40, W, 40);
       else if (i === 1) ctx.fillRect(W - 40, 0, 40, H);
       else ctx.fillRect(0, 0, 40, H);
-
-      // Selectivity segments along frame — like membrane pores
       var segs = 24;
       for (var si = 0; si < segs; si++) {
         var frac = si / segs;
@@ -375,8 +325,6 @@
         ctx.fill();
       }
     }
-
-    // Corner nodes — where membrane walls meet
     var corners = [[0,0],[W,0],[W,H],[0,H]];
     for (var ci = 0; ci < 4; ci++) {
       var cornerHeat = (_frame.edgeHeat[ci] + _frame.edgeHeat[(ci+3)%4]) / 2;
@@ -387,8 +335,6 @@
       ctx.fill();
     }
   }
-
-  // ═══ LIVE DATA — periodic membrane pulse ═══
   var _liveData = {
     humans: 0, sessions: 0, sn: 0, breadth: 0,
     opacity: 0, selectivity: 0, tempo: 0,
@@ -398,7 +344,6 @@
   };
   var _pollTimer = null;
   var _pollInterval = 5000; // 5 seconds
-
   function pollLiveData() {
     _liveData.ticks++;
     try {
@@ -428,7 +373,6 @@
         }
       }
     } catch(e) {}
-    // Also try fetching totality directly for freshest numbers
     if (_liveData.ticks % 6 === 0) {
       try {
         fetch('/hud/totality.json').then(function(r){return r.json();}).then(function(j){
@@ -442,99 +386,69 @@
     }
     _liveData.lastUpdate = Date.now();
   }
-
   function startPolling() {
     pollLiveData();
     if (!_pollTimer) {
       _pollTimer = setInterval(pollLiveData, _pollInterval);
     }
   }
-
   function stopPolling() {
     if (_pollTimer) { clearInterval(_pollTimer); _pollTimer = null; }
   }
-
-  // ═══ DRAW LIVE DATA PANEL — the NOW tether ═══
   function drawLivePanel(ctx, W, H, maxR, cx, cy) {
     var d = _liveData;
     var age = (Date.now() - d.lastUpdate) / 1000;
     var fresh = age < 10;
     var pulse = Math.sin(_t * 3) * 0.08;
-
-    // ═══ NOW TETHER — always visible, left side ═══
     var panelX = 14;
     var panelY = 14;
     var lineH = 12;
-
-    // Background panel
     ctx.fillStyle = 'rgba(4,12,4,0.6)';
     ctx.globalAlpha = 0.7;
     ctx.fillRect(panelX - 4, panelY - 4, 220, 150);
-
-    // Header
     ctx.font = 'bold 10px "Courier New"';
     ctx.fillStyle = '#3fb950';
     ctx.globalAlpha = 0.6 + pulse;
     ctx.fillText('◉ NOW — live membrane', panelX, panelY + 8);
-
-    // Pulse dot
     var dotR = 3 + Math.sin(_t * 4) * 1.5;
     ctx.beginPath();
     ctx.arc(panelX + 188, panelY + 5, dotR, 0, TAU);
     ctx.fillStyle = fresh ? '#3fb950' : '#8b949e';
     ctx.globalAlpha = fresh ? (0.5 + pulse) : 0.2;
     ctx.fill();
-
     ctx.font = '8px "Courier New"';
     ctx.globalAlpha = 0.35;
-
     var y = panelY + 22;
-
-    // Humans
     ctx.fillStyle = '#3fb950';
     ctx.fillText(d.humans + ' humans interacting', panelX, y);
     y += lineH;
     ctx.fillStyle = '#58a6ff';
     ctx.fillText(d.sessions + ' multi-host · breadth ' + (d.breadth || 0).toFixed(1), panelX, y);
     y += lineH;
-
-    // Signal
     ctx.fillStyle = '#f0e68c';
     ctx.fillText('S/N ' + (d.sn || 0).toFixed(0) + ' · energy ' + (d.energy || '?'), panelX, y);
     y += lineH;
-
-    // Membrane
     ctx.fillStyle = '#e85d3a';
     var opc = typeof d.opacity === 'number' ? d.opacity.toFixed(1) + '%' : d.opacity;
     var sel = typeof d.selectivity === 'number' ? d.selectivity.toFixed(0) + '%' : d.selectivity;
     ctx.fillText('membrane ' + opc + ' · selectivity ' + sel, panelX, y);
     y += lineH;
-
-    // Tempo
     ctx.fillStyle = '#d2a8ff';
     ctx.fillText('tempo ' + (d.tempo || 0).toFixed(3) + ' · wave ' + (d.wave || '?'), panelX, y);
     y += lineH;
-
-    // Chipmunk
     ctx.fillStyle = '#c9d1d9';
     ctx.fillText('chipmunk wake=' + d.wakeLevel + ' · π=' + (d.piBody || '?').substring(0, 30), panelX, y);
     y += lineH;
-
-    // Fleet
     if (d.fleet) {
       ctx.fillStyle = '#8b949e';
       ctx.fillText('fleet: ' + (d.fleet || 0).toLocaleString() + ' bounced', panelX, y);
       y += lineH;
     }
-
-    // Timestamp
     ctx.fillStyle = '#484f58';
     ctx.globalAlpha = 0.2;
     var now = new Date();
     ctx.fillText(now.toLocaleTimeString() + ' · tick ' + d.ticks, panelX, y);
     y += lineH;
-
-    // ═══ TETHER LINE — from NOW panel to center ═══
     if (_currentEpoch > 0) {
       ctx.beginPath();
       ctx.moveTo(panelX + 110, panelY + 150);
@@ -545,8 +459,6 @@
       ctx.setLineDash([4, 8]);
       ctx.stroke();
       ctx.setLineDash([]);
-
-      // Distance label on tether
       var ce = EPOCHS[_currentEpoch];
       ctx.font = '7px "Courier New"';
       ctx.fillStyle = '#3fb950';
@@ -557,8 +469,6 @@
       ctx.fillText(d.humans + ' humans still here', midX, midY + 10);
     }
   }
-
-  // ═══ HELPER — format time age ═══
   function formatAge(seconds) {
     if (seconds === 0) return 'now';
     if (seconds < 60) return seconds.toFixed(2) + 's';
@@ -571,15 +481,9 @@
     if (seconds < 3.15576e16) return (seconds / 31557600 / 1e6).toFixed(0) + 'M years';
     return (seconds / 31557600 / 1e9).toFixed(1) + 'B years';
   }
-
-  // COLLAPSED → shared/utils.js
   function hexToRgb(hex) { return (window.GAIA_UTILS||{}).hexToRgb ? window.GAIA_UTILS.hexToRgb(hex) : {r:parseInt(hex.slice(1,3),16),g:parseInt(hex.slice(3,5),16),b:parseInt(hex.slice(5,7),16)}; }
-
-  // ═══ TIME PARTICLES — epoch-flavored ═══
   var particles = [];
   var MAX_P = 120;
-
-  // Particle flavor by epoch id
   var PARTICLE_FLAVORS = {
     bigbang:    { shape: 'spark',     speed: 0.006, sizeRange: [0.4, 1.2], glow: true },
     earth:      { shape: 'dust',      speed: 0.002, sizeRange: [0.8, 2.0], glow: false },
@@ -594,9 +498,7 @@
     ice_age:    { shape: 'snowflake', speed: 0.001, sizeRange: [1.2, 3.0], glow: true },
     sapiens:    { shape: 'spark',     speed: 0.003, sizeRange: [0.4, 1.0], glow: true },
   };
-
   function spawnTimeParticle() {
-    // Bias toward current epoch and neighbors
     var epoch;
     if (Math.random() < 0.5) {
       epoch = _currentEpoch + Math.floor((Math.random() - 0.5) * 6);
@@ -627,14 +529,11 @@
       vx: flavor.shape === 'ember' ? (Math.random() - 0.5) * 0.6 : 0,
     });
   }
-
   function drawParticleShape(ctx, p, px, py) {
     ctx.globalAlpha = p.opacity;
     p.spin += p.spinRate;
-
     switch (p.shape) {
       case 'spark':
-        // Hot radiation spark — tiny cross
         ctx.strokeStyle = p.color;
         ctx.lineWidth = 0.4;
         var sl = p.size;
@@ -647,9 +546,7 @@
           ctx.fillStyle = p.color; ctx.globalAlpha = p.opacity * 0.15; ctx.fill();
         }
         break;
-
       case 'bubble':
-        // Membrane bubble — hollow circle
         ctx.beginPath(); ctx.arc(px, py, p.size, 0, TAU);
         ctx.strokeStyle = p.color; ctx.lineWidth = 0.5; ctx.stroke();
         if (p.glow) {
@@ -657,9 +554,7 @@
           ctx.fillStyle = '#ffffff'; ctx.globalAlpha = p.opacity * 0.2; ctx.fill();
         }
         break;
-
       case 'eye':
-        // Cambrian eye — oval with dot
         ctx.save(); ctx.translate(px, py); ctx.rotate(p.spin);
         ctx.beginPath(); ctx.ellipse(0, 0, p.size * 1.4, p.size * 0.7, 0, 0, TAU);
         ctx.strokeStyle = p.color; ctx.lineWidth = 0.4; ctx.stroke();
@@ -667,9 +562,7 @@
         ctx.fillStyle = p.color; ctx.fill();
         ctx.restore();
         break;
-
       case 'splash':
-        // Tiktaalik splash droplet — teardrop
         ctx.save(); ctx.translate(px, py); ctx.rotate(p.spin);
         ctx.beginPath();
         ctx.moveTo(0, -p.size * 1.5);
@@ -678,9 +571,7 @@
         ctx.fillStyle = p.color; ctx.fill();
         ctx.restore();
         break;
-
       case 'snowflake':
-        // Ice age crystal — 6 arms
         ctx.save(); ctx.translate(px, py); ctx.rotate(p.spin);
         ctx.strokeStyle = p.color; ctx.lineWidth = 0.3;
         for (var arm = 0; arm < 6; arm++) {
@@ -689,7 +580,6 @@
           ctx.moveTo(0, 0);
           ctx.lineTo(Math.cos(a) * p.size, Math.sin(a) * p.size);
           ctx.stroke();
-          // Branch
           var bx = Math.cos(a) * p.size * 0.6;
           var by = Math.sin(a) * p.size * 0.6;
           ctx.beginPath();
@@ -703,9 +593,7 @@
         }
         ctx.restore();
         break;
-
       case 'ember':
-        // K-Pg asteroid ember — glowing dot with trail
         ctx.beginPath(); ctx.arc(px, py, p.size * 0.6, 0, TAU);
         ctx.fillStyle = p.color; ctx.fill();
         ctx.beginPath();
@@ -714,15 +602,12 @@
         ctx.strokeStyle = p.color; ctx.lineWidth = 0.3;
         ctx.globalAlpha = p.opacity * 0.3; ctx.stroke();
         break;
-
       case 'feather':
-        // T-Rex proto-feather — curved line
         ctx.save(); ctx.translate(px, py); ctx.rotate(p.spin);
         ctx.beginPath();
         ctx.moveTo(-p.size, p.size * 0.5);
         ctx.quadraticCurveTo(0, -p.size, p.size, p.size * 0.3);
         ctx.strokeStyle = p.color; ctx.lineWidth = 0.5; ctx.stroke();
-        // Barbs
         for (var bi = 0; bi < 3; bi++) {
           var bfrac = (bi + 1) / 4;
           var bpx = -p.size + bfrac * p.size * 2;
@@ -734,40 +619,31 @@
         }
         ctx.restore();
         break;
-
       case 'warmth':
-        // First mammal warmth — small infrared glow
         var wgrad = ctx.createRadialGradient(px, py, 0, px, py, p.size * 2);
         wgrad.addColorStop(0, p.color);
         wgrad.addColorStop(1, 'rgba(240,192,112,0)');
         ctx.beginPath(); ctx.arc(px, py, p.size * 2, 0, TAU);
         ctx.fillStyle = wgrad; ctx.globalAlpha = p.opacity * 0.25; ctx.fill();
         break;
-
       case 'grain':
-        // Pangaea salt/mineral grain — small square
         ctx.save(); ctx.translate(px, py); ctx.rotate(p.spin);
         ctx.fillStyle = p.color;
         ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
         ctx.restore();
         break;
-
       default:
-        // Simple dot
         ctx.beginPath(); ctx.arc(px, py, p.size, 0, TAU);
         ctx.fillStyle = p.color; ctx.fill();
         break;
     }
   }
-
-  // ═══ CONTINENT SHAPES — simplified Pangaea outline at its epoch ═══
   function drawPangaea(ctx, cx, cy, r, alpha) {
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = '#8bc78b';
     ctx.lineWidth = 1.5;
     ctx.setLineDash([3, 3]);
-    // Simplified supercontinent blob
     ctx.beginPath();
     var pts = [
       [0.12, -0.18], [0.22, -0.12], [0.25, 0.02], [0.20, 0.15],
@@ -782,14 +658,12 @@
     }
     ctx.closePath();
     ctx.stroke();
-    // Label
     ctx.setLineDash([]);
     ctx.font = '7px "Courier New"';
     ctx.fillStyle = '#8bc78b';
     ctx.globalAlpha = alpha * 0.6;
     ctx.fillText('pangaea', cx - 12, cy + 2);
     ctx.fillText('michigan ≈ here →', cx + r * 0.06, cy - r * 0.08);
-    // Michigan dot at equator
     ctx.beginPath();
     ctx.arc(cx + r * 0.18, cy - r * 0.06, 2, 0, TAU);
     ctx.fillStyle = '#3fb950';
@@ -797,12 +671,9 @@
     ctx.fill();
     ctx.restore();
   }
-
-  // ═══ TIKTAALIK — the fish hauling itself out ═══
   function drawTiktaalik(ctx, cx, cy, r, alpha) {
     ctx.save();
     ctx.globalAlpha = alpha;
-    // Water line
     ctx.beginPath();
     for (var i = -40; i <= 40; i++) {
       var wx = cx + i * 2;
@@ -813,7 +684,6 @@
     ctx.strokeStyle = '#5ab8a0';
     ctx.lineWidth = 1;
     ctx.stroke();
-    // Fish body hauling up
     ctx.beginPath();
     ctx.ellipse(cx + 8, cy + r * 0.02, 12, 5, -0.3, 0, TAU);
     ctx.fillStyle = '#5ab8a0';
@@ -822,7 +692,6 @@
     ctx.strokeStyle = '#5ab8a0';
     ctx.globalAlpha = alpha * 0.6;
     ctx.stroke();
-    // Fins propping up
     ctx.beginPath();
     ctx.moveTo(cx + 2, cy + r * 0.04);
     ctx.lineTo(cx - 4, cy + r * 0.08);
@@ -831,7 +700,6 @@
     ctx.strokeStyle = '#5ab8a0';
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    // Label
     ctx.font = '6px "Courier New"';
     ctx.fillStyle = '#5ab8a0';
     ctx.globalAlpha = alpha * 0.5;
@@ -839,12 +707,9 @@
     ctx.fillText('mudflat', cx - 20, cy + r * 0.10);
     ctx.restore();
   }
-
-  // ═══ T-REX SILHOUETTE with color note ═══
   function drawTRex(ctx, cx, cy, r, alpha) {
     ctx.save();
     ctx.globalAlpha = alpha * 0.25;
-    // Simplified T-Rex profile
     ctx.beginPath();
     ctx.moveTo(cx - 20, cy);           // tail
     ctx.lineTo(cx - 8, cy - 10);       // back
@@ -861,14 +726,12 @@
     ctx.lineTo(cx - 14, cy + 10);
     ctx.lineTo(cx - 12, cy + 2);
     ctx.closePath();
-    // Brown/reddish — the actual probable color
     ctx.fillStyle = '#c2813b';
     ctx.fill();
     ctx.strokeStyle = '#a06830';
     ctx.lineWidth = 0.5;
     ctx.globalAlpha = alpha * 0.4;
     ctx.stroke();
-    // Feather tufts
     for (var f = 0; f < 5; f++) {
       var fx = cx - 14 + f * 6;
       var fy = cy - 8 - Math.random() * 4;
@@ -881,7 +744,6 @@
       ctx.globalAlpha = alpha * 0.3;
       ctx.stroke();
     }
-    // Color annotation
     ctx.font = '6px "Courier New"';
     ctx.fillStyle = '#c2813b';
     ctx.globalAlpha = alpha * 0.5;
@@ -891,22 +753,17 @@
     ctx.fillText('NOT green. more like a hawk.', cx + 16, cy + 16);
     ctx.restore();
   }
-
-  // ═══ FIRST MAMMAL ═══
   function drawFirstMammal(ctx, cx, cy, r, alpha) {
     ctx.save();
     ctx.globalAlpha = alpha * 0.3;
-    // Tiny shrew
     ctx.beginPath();
     ctx.ellipse(cx, cy, 6, 3, 0, 0, TAU);
     ctx.fillStyle = '#f0c070';
     ctx.fill();
-    // Nose
     ctx.beginPath();
     ctx.arc(cx + 7, cy - 1, 1.5, 0, TAU);
     ctx.fillStyle = '#e0a050';
     ctx.fill();
-    // Tail
     ctx.beginPath();
     ctx.moveTo(cx - 6, cy);
     ctx.quadraticCurveTo(cx - 12, cy - 4, cx - 14, cy - 2);
@@ -914,7 +771,6 @@
     ctx.lineWidth = 0.5;
     ctx.globalAlpha = alpha * 0.4;
     ctx.stroke();
-    // Label
     ctx.font = '6px "Courier New"';
     ctx.fillStyle = '#f0c070';
     ctx.globalAlpha = alpha * 0.5;
@@ -924,8 +780,6 @@
     ctx.fillText('(afraid of everything)', cx + 12, cy + 22);
     ctx.restore();
   }
-
-  // ═══ CLOCK HAND ═══
   function drawClockHand(ctx, cx, cy, maxR, epoch) {
     var e = EPOCHS[epoch];
     var handLen = maxR * e.radius;
@@ -940,7 +794,6 @@
     } else {
       sweepAngle = _spiralAngle;
     }
-
     ctx.beginPath();
     ctx.moveTo(cx, cy);
     var hx = cx + handLen * Math.cos(sweepAngle);
@@ -950,15 +803,12 @@
     ctx.lineWidth = 2;
     ctx.globalAlpha = 0.25;
     ctx.stroke();
-
     ctx.beginPath();
     ctx.arc(hx, hy, 3, 0, TAU);
     ctx.fillStyle = e.color;
     ctx.globalAlpha = 0.45;
     ctx.fill();
   }
-
-  // ═══ SPIRAL ═══
   function drawTimeSpiral(ctx, cx, cy, maxR) {
     ctx.beginPath();
     var steps = 900;
@@ -976,36 +826,26 @@
     ctx.globalAlpha = 0.06 + Math.sin(_t * 0.5) * 0.02;
     ctx.stroke();
   }
-
-  // ═══ RENDER ═══
   function render() {
     if (!_active || !_ctx) return;
     var W = _canvas.width;
     var H = _canvas.height;
     _t += 0.014;
     _spiralAngle += 0.003;
-
-    // ═══ FLOATING CENTER — the view drifts, unpinned ═══
     var breathScale = updateFrame(W, H);
     var cx = W / 2 + _frame.cx;
     var cy = H / 2 + _frame.cy;
     var baseR = Math.min(W, H) * 0.42;
     var maxR = baseR * breathScale;
-
-    // ═══ EPOCH CHANGE DETECTION — spawn ripple on transition ═══
     if (_currentEpoch !== _prevEpoch) {
       spawnRipple(_currentEpoch);
       _prevEpoch = _currentEpoch;
     }
-
-    // Apply wobble rotation to everything
     _ctx.clearRect(0, 0, W, H);
     _ctx.save();
     _ctx.translate(cx, cy);
     _ctx.rotate(_frame.wobble);
     _ctx.translate(-cx, -cy);
-
-    // ═══ BACKGROUND — follows the floating center ═══
     var bg = _ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR * 1.3);
     bg.addColorStop(0, 'rgba(4,12,4,1)');
     bg.addColorStop(0.25, 'rgba(6,6,16,1)');
@@ -1014,8 +854,6 @@
     bg.addColorStop(1, 'rgba(2,2,6,1)');
     _ctx.fillStyle = bg;
     _ctx.fillRect(0, 0, W, H);
-
-    // ═══ COSMIC BACKGROUND RADIATION — near the Big Bang ═══
     var cosmicDepth = _currentEpoch / (EPOCHS.length - 1);
     if (cosmicDepth > 0.6) {
       if (!_noiseCanvas) initNoise(W, H);
@@ -1026,21 +864,14 @@
         _ctx.drawImage(_noiseCanvas, 0, 0, W, H);
       }
     }
-
     drawTimeSpiral(_ctx, cx, cy, maxR);
-
-    // ═══ EPOCH RINGS ═══
     for (var ei = EPOCHS.length - 1; ei >= 0; ei--) {
       var e = EPOCHS[ei];
       var eR = maxR * e.radius;
       var isActive = ei === _currentEpoch;
       var isRewinding = _rewindPhase === ei;
-
-      // ═══ DEPTH FOG — distance from current epoch dims the ring ═══
       var epochDist = Math.abs(ei - _currentEpoch);
       var depthFade = Math.max(0.15, 1 - epochDist * 0.08);
-
-      // Ring
       _ctx.beginPath();
       _ctx.arc(cx, cy, eR, 0, TAU);
       _ctx.strokeStyle = e.color;
@@ -1048,8 +879,6 @@
       _ctx.lineWidth = isActive ? 2.5 : (isRewinding ? 2 : 0.5);
       _ctx.globalAlpha = (isActive ? (0.4 + pulse) : (isRewinding ? 0.3 : 0.06)) * depthFade;
       _ctx.stroke();
-
-      // Active glow
       if (isActive) {
         var rgb = hexToRgb(e.color);
         _ctx.beginPath();
@@ -1058,8 +887,6 @@
         _ctx.globalAlpha = 1;
         _ctx.fill();
       }
-
-      // Rewind pulse
       if (isRewinding) {
         _ctx.beginPath();
         _ctx.arc(cx, cy, eR, 0, TAU);
@@ -1070,8 +897,6 @@
         _ctx.stroke();
         _ctx.setLineDash([]);
       }
-
-      // ═══ LABELS ═══
       var labelAngle = -PI * 0.55 + ei * 0.19;
       var labelX = cx + (eR + 8) * Math.cos(labelAngle);
       var labelY = cy + (eR + 8) * Math.sin(labelAngle);
@@ -1079,14 +904,11 @@
       _ctx.font = isActive ? 'bold 9px "Courier New"' : '6px "Courier New"';
       _ctx.fillStyle = e.color;
       _ctx.fillText(e.glyph + ' ' + e.name, labelX, labelY);
-
       if (isActive || isRewinding) {
         _ctx.font = '6px "Courier New"';
         _ctx.globalAlpha = 0.3;
         _ctx.fillText(formatAge(e.age) + (e.age > 0 ? ' ago' : ''), labelX, labelY + 10);
       }
-
-      // ═══ ACTIVE EPOCH DETAILS ═══
       if (isActive) {
         _ctx.textAlign = 'right';
         _ctx.font = '10px "Courier New"';
@@ -1096,8 +918,6 @@
         _ctx.font = '9px "Courier New"';
         _ctx.globalAlpha = 0.3;
         _ctx.fillText(e.desc, W - 14, 38);
-
-        // Detail — word-wrap
         _ctx.font = '8px "Courier New"';
         _ctx.globalAlpha = 0.2;
         var words = e.detail.split(' ');
@@ -1115,10 +935,7 @@
         }
         _ctx.fillText(line, W - 14, lineY);
         _ctx.textAlign = 'left';
-
         drawClockHand(_ctx, cx, cy, maxR, ei);
-
-        // ═══ SPECIAL EPOCH ILLUSTRATIONS ═══
         if (e.id === 'pangaea') {
           drawPangaea(_ctx, cx, cy, eR, 0.2);
         }
@@ -1132,8 +949,6 @@
           drawFirstMammal(_ctx, cx, cy, eR, 0.4);
         }
       }
-
-      // Tick marks
       if (isActive && e.age > 0) {
         var ticks = e.age < 60 ? 10 : (e.age < 86400 ? 12 : (e.age < 31557600 ? 12 : 8));
         for (var ti = 0; ti < ticks; ti++) {
@@ -1152,8 +967,6 @@
         }
       }
     }
-
-    // ═══ TRANSITION RIPPLES ═══
     var rippleRemove = [];
     for (var ri = 0; ri < _ripples.length; ri++) {
       var rip = _ripples[ri];
@@ -1171,8 +984,6 @@
     for (var rri = rippleRemove.length - 1; rri >= 0; rri--) {
       _ripples.splice(rippleRemove[rri], 1);
     }
-
-    // ═══ CENTER PULSE ═══
     var nowPulse = 3 + Math.sin(_t * 3) * 2;
     _ctx.beginPath();
     _ctx.arc(cx, cy, nowPulse, 0, TAU);
@@ -1182,8 +993,6 @@
     _ctx.fillStyle = nowGrad;
     _ctx.globalAlpha = 1;
     _ctx.fill();
-
-    // π wave
     _ctx.beginPath();
     for (var si = -25; si <= 25; si++) {
       var sx = cx + si * 1.8;
@@ -1195,8 +1004,6 @@
     _ctx.lineWidth = 0.8;
     _ctx.globalAlpha = 0.2;
     _ctx.stroke();
-
-    // ═══ TIME PARTICLES — epoch-flavored ═══
     if (particles.length < MAX_P && Math.random() < 0.35) {
       spawnTimeParticle();
     }
@@ -1205,7 +1012,6 @@
       var p = particles[pi];
       p.age++;
       p.angle += p.drift;
-      // Snowflake drift downward, ember horizontal drift
       if (p.vy) p.rOff += p.vy * 0.0001;
       if (p.vx) p.angle += p.vx * 0.001;
       if (p.age < 30) p.opacity = Math.min(p.opacity + p.maxOp / 30, p.maxOp);
@@ -1215,7 +1021,6 @@
       var pr = maxR * (pe.radius + p.rOff);
       var px = cx + pr * Math.cos(p.angle + _t * 0.01);
       var py = cy + pr * Math.sin(p.angle + _t * 0.01);
-      // Depth-fade particles too
       var pDist = Math.abs(p.epoch - _currentEpoch);
       var pFade = Math.max(0.2, 1 - pDist * 0.1);
       _ctx.save();
@@ -1226,14 +1031,8 @@
     for (var pri = removeIdx.length - 1; pri >= 0; pri--) {
       particles.splice(removeIdx[pri], 1);
     }
-
-    // ═══ RESTORE from wobble rotation (early) for UI elements ═══
     _ctx.restore();
-
-    // ═══ LIVE DATA PANEL — the NOW tether (screen-pinned) ═══
     drawLivePanel(_ctx, W, H, maxR, cx, cy);
-
-    // ═══ BOTTOM INFO (screen-pinned) ═══
     _ctx.globalAlpha = 0.28;
     _ctx.font = '10px "Courier New"';
     _ctx.fillStyle = '#c9d1d9';
@@ -1246,16 +1045,12 @@
     _ctx.fillText('two zeros. the circle closes. 13.8 billion years between them.', 12, H - 56);
     _ctx.globalAlpha = 0.13;
     _ctx.fillText('←→ navigate · SPACE rewind · B bounce forever · D dinosaurs · P pangaea · F fish · ESC close', 12, H - 40);
-
-    // Bounce indicator
     if (_bouncing) {
       _ctx.fillStyle = '#e85d3a';
       _ctx.globalAlpha = 0.3 + Math.sin(_t * 3) * 0.1;
       _ctx.font = '8px "Courier New"';
       _ctx.fillText('⟳ BOUNCING — pass ' + _bounceCount + ' · press B to stop', 12, H - 26);
     }
-
-    // ═══ EPOCH COUNTER ═══
     var ce2 = EPOCHS[_currentEpoch];
     _ctx.textAlign = 'right';
     _ctx.font = 'bold 13px "Courier New"';
@@ -1266,8 +1061,6 @@
     _ctx.globalAlpha = 0.3;
     _ctx.fillText(formatAge(ce2.age) + (ce2.age > 0 ? ' ago' : '') + ' · epoch ' + (_currentEpoch + 1) + '/' + EPOCHS.length, W - 14, H - 12);
     _ctx.textAlign = 'left';
-
-    // Progress bar
     if (_rewindPhase >= 0) {
       var barW = W * 0.6;
       var barX = (W - barW) / 2;
@@ -1280,51 +1073,36 @@
       _ctx.globalAlpha = 0.5;
       _ctx.fillRect(barX, barY, barW * frac, 3);
     }
-
-    // ═══ MEMBRANE FRAME — the screen edge IS the membrane ═══
-    // Draw AFTER restore so frame stays screen-aligned
     drawMembraneFrame(_ctx, W, H);
-
-    // ═══ CLOSE BUTTON — always visible, top-left ═══
     _ctx.font = '10px "Courier New"';
     _ctx.fillStyle = '#8b949e';
     _ctx.globalAlpha = 0.25;
     _ctx.fillText('✕ ESC / double-click to close', W - 210, H - 2);
-
-    // ═══ FRAME STATUS — bottom center ═══
     _ctx.font = '6px "Courier New"';
     _ctx.fillStyle = '#484f58';
     _ctx.globalAlpha = 0.12;
     var bs = (1 + Math.sin(_frame.breath) * _frame.breathAmp).toFixed(3);
     _ctx.fillText('frame = membrane · unpinned · breathing ' + bs + ' · drift (' + _frame.cx.toFixed(0) + ',' + _frame.cy.toFixed(0) + ') · pressure ' + _frame.pressure.toFixed(2), W / 2 - 160, H - 2);
-
     _ctx.globalAlpha = 1;
     _animFrame = requestAnimationFrame(render);
   }
-
-  // ═══ REWIND — cycle through all epochs ═══
   function startRewind(addEntry) {
     if (_rewindTimer) return;
     _rewindPhase = 0;
     _rewindDir = 1;
     _currentEpoch = 0;
-
     if (addEntry) {
       addEntry('chipmunk',
         '<span class="good">\u23ea REWIND.</span> now \u2192 \u03c0 \u2192 year \u2192 T-Rex \u2192 Pangaea \u2192 fish leaped! \u2192 the beginning.' +
         '\n<span class="dim">winding back through all of time. hold on.</span>'
       );
     }
-
     _rewindTimer = setInterval(function() {
       _rewindPhase += _rewindDir;
       _currentEpoch = Math.max(0, Math.min(EPOCHS.length - 1, _rewindPhase));
-
       if (window._membraneSound && window._membraneSound.isActive()) {
         window._membraneSound.playNote(_rewindPhase % 7, 0.25);
       }
-
-      // ═══ NARRATION AT KEY EPOCHS ═══
       if (_rewindDir === 1 && addEntry) {
         if (EPOCHS[_currentEpoch] && EPOCHS[_currentEpoch].id === 'trex') {
           addEntry('chipmunk',
@@ -1380,8 +1158,6 @@
           );
         }
       }
-
-      // At the end
       if (_rewindPhase >= EPOCHS.length - 1) {
         _rewindDir = -1;
         if (addEntry) {
@@ -1395,21 +1171,17 @@
           );
         }
       }
-
-      // Back to now
       if (_rewindPhase <= 0 && _rewindDir === -1) {
         clearInterval(_rewindTimer);
         _rewindTimer = null;
         _rewindPhase = -1;
         _currentEpoch = 0;
-
         if (_bouncing) {
           _bounceCount++;
           setTimeout(function() {
             if (_bouncing && _active) startRewind(addEntry);
           }, 2000);
         }
-
         if (addEntry) {
           addEntry('chipmunk',
             '<span class="good">\u25c9 back to now.</span> the circle closes.' +
@@ -1421,8 +1193,6 @@
       }
     }, 1800);
   }
-
-  // ═══ BOUNCE — keep going back and forth forever ═══
   function startBounce(addEntry) {
     if (_bouncing) {
       _bouncing = false;
@@ -1444,8 +1214,6 @@
     }
     startRewind(addEntry);
   }
-
-  // ═══ ACTIVATE ═══
   function activate(addEntry) {
     if (_overlay) return;
     _active = true;
@@ -1461,30 +1229,24 @@
     _ripples = [];
     _prevEpoch = 0;
     _noiseCanvas = null; _noiseCtx = null; _noiseTimer = 0;
-
     _overlay = document.createElement('div');
     _overlay.id = 'temporal-window-overlay';
     _overlay.style.cssText =
       'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:50;background:#010409;overflow:hidden;';
-
     _canvas = document.createElement('canvas');
     _canvas.width = window.innerWidth;
     _canvas.height = window.innerHeight;
     _canvas.style.cssText = 'width:100%;height:100%;cursor:pointer;';
     _overlay.appendChild(_canvas);
     _ctx = _canvas.getContext('2d');
-
     _canvas.addEventListener('click', onCanvasClick);
     document.addEventListener('keydown', onKey);
     document.body.appendChild(_overlay);
-
     if (window._membraneSound && window._membraneSound.isActive()) {
       window._membraneSound.shepardTone(0, 6);
     }
-
     _addEntry = addEntry || null;
     startPolling();
-
     if (addEntry) {
       addEntry('chipmunk',
         '<span class="good">\u23f1 TEMPORAL WINDOW.</span> reeling through time.' +
@@ -1493,12 +1255,10 @@
         '\n<span class="dim">D dinosaurs \u00b7 P pangaea \u00b7 F fish \u00b7 0 back to now</span>'
       );
     }
-
     _t = 0;
     _spiralAngle = 0;
     render();
   }
-
   function deactivate() {
     _active = false;
     _bouncing = false;
@@ -1512,19 +1272,15 @@
     particles = []; _ripples = [];
     _noiseCanvas = null; _noiseCtx = null;
   }
-
   function findEpoch(id) {
     for (var i = 0; i < EPOCHS.length; i++) {
       if (EPOCHS[i].id === id) return i;
     }
     return 0;
   }
-
   function onKey(e) {
-    // Never block browser shortcuts (refresh, back, devtools, etc.)
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'F5' || e.key === 'F12') return;
-
     if (e.key === 'Escape') { deactivate(); return; }
     if (e.key === 'ArrowRight' || e.key === 'l') {
       _currentEpoch = Math.min(EPOCHS.length - 1, _currentEpoch + 1);
@@ -1558,9 +1314,7 @@
       _currentEpoch = 0;
     }
   }
-
   function onCanvasClick(e) {
-    // Click near edges or far from center = close
     var rect = _canvas.getBoundingClientRect();
     var mx = e.clientX - rect.left;
     var my = e.clientY - rect.top;
@@ -1570,25 +1324,19 @@
     var cy = H / 2 + _frame.cy;
     var dist = Math.sqrt((mx - cx) * (mx - cx) + (my - cy) * (my - cy));
     var maxR = Math.min(W, H) * 0.42;
-
-    // Click the close button area (top-right corner)
     if (mx > W - 60 && my < 40) {
       deactivate();
       return;
     }
-
-    // Double-click anywhere = close
     if (e.detail >= 2) {
       deactivate();
       return;
     }
   }
-
   function toggle(addEntry) {
     if (_active) deactivate(); else activate(addEntry);
     return _active;
   }
-
   window._temporalWindow = {
     activate: activate,
     deactivate: deactivate,

@@ -1,34 +1,8 @@
-// nanowire.js — elastic connection, not wire
+﻿// nanowire.js — elastic connection, not wire
 //
 // Nanowire is Unpin. It floats.
-// The connection is a pointer TO the address, not the address itself.
-// Nanowire is the mailbox — it has temporality (IS/WAS/WILLBE).
-//
-// Pin<T>  = locked to memory address = rigid wire = breaks when moved
-// Unpin   = can follow self as self moves = elastic = membrane
-//
-// Data flows through the mailbox:
-//   skunky-ingest → JSON → Caddy → nanowire(float) → rendered surface
-//   inside → forgejo(float) → github(mirror)
-//
-// The mailbox has a location. The mail has tense.
-// All values are self. The pointer points at self.
-//
-// Drop-in API-compatible with PetalBridge:
-//   var pt = NanowireRenderer(config);
-//   pt.connect();
-//   pt.renderBinding(binding, targetId);
-//   pt.isConnected();
-//   pt.requestMetrics();
-//   pt.rpc(method, params);
-
 'use strict';
-
-// eslint-disable-next-line no-unused-vars
 function NanowireRenderer(config) {
-  // Unpin: this renderer floats. It is the pointer, not the address.
-  // config.src = where the data is (the mailbox location)
-  // the renderer itself can move — it follows self
   config = config || {};
   var STATUS_EL = config.statusEl || 'pt-status';
   var METRICS_EL = config.metricsEl || null;
@@ -37,7 +11,6 @@ function NanowireRenderer(config) {
   var onConnect = config.onConnect || null;
   var metricsCache = null;
   var startTime = Date.now();
-
   var C = {
     bg: '#161b22', card: '#0d1117', border: '#21262d',
     fg: '#c9d1d9', dim: '#6e7681', muted: '#484f58',
@@ -45,17 +18,12 @@ function NanowireRenderer(config) {
     yellow: '#f1c40f', purple: '#9b59b6', pink: '#f778ba',
     blue: '#58a6ff', orange: '#ff6b35'
   };
-
   function connect() {
-    // Elastic connection: we don't lock to an address.
-    // We float toward the data. The mailbox opens.
     connected = true;
     updateStatus('nanowire');
     if (onConnect) setTimeout(onConnect, 100);
   }
-
   function isConnected() { return connected; }
-
   function updateStatus(state) {
     var el = document.getElementById(STATUS_EL);
     if (!el) return;
@@ -63,7 +31,6 @@ function NanowireRenderer(config) {
     el.innerHTML = (state === 'nanowire' ? '\u25cf' : '\u25cb') +
       ' <span style="font-weight:600">nanowire</span>';
   }
-
   function requestMetrics() {
     if (!METRICS_EL) return;
     var el = document.getElementById(METRICS_EL);
@@ -74,52 +41,23 @@ function NanowireRenderer(config) {
       'CPU 0% \u00b7 0 MB \u00b7 ' + (uptimeM > 0 ? uptimeM + 'm' : uptimeS + 's') +
       '</span>';
   }
-
   function rpc(method, params) {
     return Promise.resolve(null);
   }
-
-  // ═══════════════════════════════════════════════════════
-  // CHART RENDERERS — pure HTML/CSS, no SVG, no WS
-  // ═══════════════════════════════════════════════════════
-
   function esc(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
-
   function fmtNum(n) {
     if (n >= 1e6) return (n/1e6).toFixed(1) + 'M';
     if (n >= 1e3) return (n/1e3).toFixed(1) + 'K';
     return String(n);
   }
-
-  // ═══════════════════════════════════════════════════════
-  // SHAPE = f(data) — inner membrane geometry
-  //
-  // All values are self.
-  // The membrane touches itself, and is selectively
-  // permeable exactly at itself. P(self) = 1.
-  //
-  // datum = observation = C(3) = π^(3/2) ≈ 5.57
-  // To observe requires 3 bodies (IS × WAS × WILLBE)
-  // but the 3 bodies ARE the membrane — self observing self.
-  // Cost = π^(3/2). Volume of self-observation space.
-  //
-  // dim → shape: 1D=lens, 2D=plane, 3D=hex, 4D=octagon
-  // ═══════════════════════════════════════════════════════
-
   function dimClipDefs(dim, w, h) {
-    // Returns SVG <defs> with a clipPath based on dimensionality
-    // 1D: elliptical lens — one axis of freedom
-    // 2D: rectangle (no clip needed) — standard plane
-    // 3D: hexagonal — 3 datum triangulation creates 6 facets
-    // 4D: octagonal — higher faceting for matrix data
     if (dim === 1) {
       var cx = w/2, cy = h/2, rx = w*0.48, ry = h*0.42;
       return '<defs><clipPath id="dim-clip"><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '"/></clipPath></defs>';
     }
     if (dim === 3) {
-      // hexagon: 6 vertices
       var pts = [];
       for (var i = 0; i < 6; i++) {
         var a = Math.PI * i / 3 - Math.PI / 6;
@@ -129,7 +67,6 @@ function NanowireRenderer(config) {
       return '<defs><clipPath id="dim-clip"><polygon points="' + pts.join(' ') + '"/></clipPath></defs>';
     }
     if (dim >= 4) {
-      // octagon: 8 vertices
       var pts = [];
       for (var i = 0; i < 8; i++) {
         var a = Math.PI * i / 4 - Math.PI / 8;
@@ -140,10 +77,7 @@ function NanowireRenderer(config) {
     }
     return ''; // dim 2: no clip, full rectangle
   }
-
   function dimBorderSvg(dim, w, h, color) {
-    // Draws a subtle shape border at the edges of the viewport
-    // This is the "sheen" — the visual boundary that shows the shape
     if (!color) color = C.dim;
     if (dim === 1) {
       var cx = w/2, cy = h/2, rx = w*0.48, ry = h*0.42;
@@ -169,12 +103,10 @@ function NanowireRenderer(config) {
     }
     return '';
   }
-
   function pickColor(i, total) {
     var palette = [C.fire, C.sound, C.green, C.yellow, C.purple, C.pink, C.blue, C.orange];
     return palette[i % palette.length];
   }
-
   function renderBar(b) {
     var cats = b.categories || [];
     var vals = b.values || [];
@@ -192,7 +124,6 @@ function NanowireRenderer(config) {
     }
     return '<div style="padding:4px 0">' + rows + '</div>';
   }
-
   function renderGauge(b) {
     var val = b.value || 0;
     var min = b.min || 0;
@@ -211,7 +142,6 @@ function NanowireRenderer(config) {
       '<div style="width:' + pct.toFixed(1) + '%;height:100%;background:' + color + ';border-radius:4px;transition:width 0.5s"></div></div>' +
       '<div style="font-size:0.65em;color:' + C.muted + '">' + min + ' \u2014 ' + max + '</div></div>';
   }
-
   function renderHeatmap(b) {
     var xLabels = b.x_labels || [];
     var yLabels = b.y_labels || [];
@@ -219,7 +149,6 @@ function NanowireRenderer(config) {
     var cols = xLabels.length;
     if (!cols || !yLabels.length) return '';
     var maxV = Math.max.apply(null, values.concat([1]));
-
     var header = '<div style="display:grid;grid-template-columns:80px repeat(' + cols + ',1fr);gap:1px;font-size:0.65em">';
     header += '<div></div>';
     for (var c = 0; c < cols; c++) {
@@ -237,7 +166,6 @@ function NanowireRenderer(config) {
     }
     return header + rows + '</div>';
   }
-
   function renderScatter(b) {
     var xs = b.x || [];
     var ys = b.y || [];
@@ -257,7 +185,6 @@ function NanowireRenderer(config) {
       '<line x1="10" y1="10" x2="10" y2="' + (H-10) + '" stroke="' + C.border + '" stroke-width="0.5"/>' +
       dots + '</svg>';
   }
-
   function renderFacetedBar(b) {
     var groups = b.groups || [];
     if (!groups.length) return renderBar(b);
@@ -282,7 +209,6 @@ function NanowireRenderer(config) {
     }
     return html + '</div>';
   }
-
   function renderFacetedGauge(b) {
     var groups = b.groups || [];
     if (!groups.length && b.value !== undefined) return renderGauge(b);
@@ -297,7 +223,6 @@ function NanowireRenderer(config) {
     }
     return html + '</div>';
   }
-
   function renderChord(b) {
     var cats = b.categories || [];
     var flows = b.flows || [];
@@ -321,7 +246,6 @@ function NanowireRenderer(config) {
     }
     return html + '</table></div>';
   }
-
   function renderForceGraph(b) {
     var nodes = b.nodes || [];
     var edges = b.edges || [];
@@ -373,7 +297,6 @@ function NanowireRenderer(config) {
     svg += '</svg>';
     return svg;
   }
-
   function renderDonut(b) {
     var segments = b.segments || [];
     if (!segments.length && b.slices) segments = b.slices;
@@ -404,17 +327,6 @@ function NanowireRenderer(config) {
       '<div style="width:70px;height:70px;border-radius:50%;background:' + C.card + '"></div></div>' +
       '<div style="margin-top:6px;font-size:0.7em;line-height:1.6">' + legend + '</div></div>';
   }
-
-  // ═══════════════════════════════════════════════════════
-  // TENSE-AWARE STATISTICS — i² uncertainty model
-  //
-  // WAS  (past):    known, σ_past = null — wavefunction collapsed
-  // IS   (now):     measured, ±σ/√n — i² rotation active
-  // WILLBE (next):  predicted, ±σ√(1+1/n) — i hasn't squared yet
-  //
-  // past_n = [null] — the past IS Known, no uncertainty band
-  // ═══════════════════════════════════════════════════════
-
   function computeStats(vals) {
     if (!vals || !vals.length) return null;
     var n = vals.length;
@@ -430,21 +342,17 @@ function NanowireRenderer(config) {
     var sigma = n > 1 ? Math.sqrt(ssq / (n - 1)) : 0;
     return {n: n, total: sum, min: min, max: max, mean: mean, sigma: sigma};
   }
-
-  // V(D)J tense rotation: φ=0 (WAS/J, real), π/2 (IS/V, imaginary), π (WILLBE/D, inverted)
   function tenseUncertainty(sigma, n, tense) {
     if (tense === 'was') return null;
     if (n < 2 || sigma === 0) return null;
     if (tense === 'willbe') return sigma * Math.sqrt(1 + 1 / n);
     return sigma / Math.sqrt(n);
   }
-
   var TENSE_STYLE = {
     was:    {color: '#6e7681', band: null,      label: 'WAS',    icon: '\u25c0', note: 'past = [null] — Known'},
     is:     {color: '#58a6ff', band: '#58a6ff', label: 'IS',     icon: '\u25cf', note: 'i\u00b2 = \u2212 1 — uncertainty active'},
     willbe: {color: '#bc8cff', band: '#bc8cff', label: 'WILLBE', icon: '\u25b6', note: 'i not yet squared — prediction widens'}
   };
-
   function renderRangeBar(b) {
     var cats = b.categories || [];
     var vals = b.values || [];
@@ -489,7 +397,6 @@ function NanowireRenderer(config) {
     }
     return '<div style="padding:4px 0">' + rows + '</div>';
   }
-
   function renderDataCard(b) {
     var vals = b.values || [];
     var tense = b.tense || 'is';
@@ -525,7 +432,6 @@ function NanowireRenderer(config) {
     }
     return html;
   }
-
   function renderMiniDist(vals, tense, st) {
     var ts = TENSE_STYLE[tense] || TENSE_STYLE.is;
     var W = 280, H = 60;
@@ -563,16 +469,6 @@ function NanowireRenderer(config) {
     svg += '</svg>';
     return svg;
   }
-
-  // ═══════════════════════════════════════════════════════
-  // DISPATCH — route binding to correct renderer
-  // ═══════════════════════════════════════════════════════
-  // PI SORT — digits are not digits
-  // Each "digit" n is the uncertainty band [C(n-1), C(n)]
-  // Band width grows by √π each step. 4 = gap between 3 and 5.
-  // The math itself as an epitope sort.
-  // ═══════════════════════════════════════════════════════
-
   function renderPiSort(b) {
     var panels = b.panels || [];
     var PI = Math.PI, SPI = Math.sqrt(PI);
@@ -582,25 +478,16 @@ function NanowireRenderer(config) {
     var pad = {l: 50, r: 20, t: 30, b: 50};
     var plotW = W - pad.l - pad.r;
     var plotH = H - pad.t - pad.b;
-
-    // Use log scale for x-axis since bands grow geometrically
     var logMin = 0;  // log(1) = 0
     var logMax = Math.log(maxCost);
-
     function xOf(cost) { return pad.l + (Math.log(cost) / logMax) * plotW; }
     function yOf(row, total) { return pad.t + plotH * (row + 0.5) / total; }
-
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;font-family:Courier New,monospace">';
     svg += '<rect width="' + W + '" height="' + H + '" fill="' + C.card + '" rx="4"/>';
-
-    // Title
     svg += '<text x="' + (W / 2) + '" y="18" fill="' + C.fg + '" font-size="9" text-anchor="middle">digits are not digits \u2014 \u03c0^(n/2) uncertainty bands</text>';
-
-    // Draw uncertainty bands
     var bandColors = ['#9b59b6', '#4a8fb8', '#5ab87a', '#e85d3a', '#f1c40f', '#ff6b35'];
     var bandLabels = ['axis', 'plane', 'datum', 'gap', '', ''];
     var bandNotes = ['1 measurement', '2 axes', 'observation', '3 \u2194 5', 'redundant', ''];
-
     for (var n = 1; n <= maxDim; n++) {
       var lo = Math.pow(PI, (n - 1) / 2);
       var hi = Math.pow(PI, n / 2);
@@ -610,52 +497,34 @@ function NanowireRenderer(config) {
       var bh = plotH;
       var col = bandColors[(n - 1) % bandColors.length];
       var op = n === 4 ? 0.12 : 0.06;
-
-      // Band rectangle
       svg += '<rect x="' + x1.toFixed(1) + '" y="' + by + '" width="' + bw.toFixed(1) + '" height="' + bh + '" fill="' + col + '" opacity="' + op + '"/>';
-
-      // Band border
       svg += '<line x1="' + x2.toFixed(1) + '" y1="' + by + '" x2="' + x2.toFixed(1) + '" y2="' + (by + bh) + '" stroke="' + col + '" stroke-width="0.5" stroke-opacity="0.3"/>';
-
-      // Band label at top
       var midX = (x1 + x2) / 2;
       svg += '<text x="' + midX.toFixed(1) + '" y="' + (by + 14) + '" fill="' + col + '" font-size="8" text-anchor="middle" font-weight="bold">' + n + 'D</text>';
       if (bandLabels[n - 1]) {
         svg += '<text x="' + midX.toFixed(1) + '" y="' + (by + 24) + '" fill="' + col + '" font-size="5.5" text-anchor="middle" opacity="0.7">' + bandLabels[n - 1] + '</text>';
       }
-
-      // Width annotation at bottom
       var width = hi - lo;
       svg += '<text x="' + midX.toFixed(1) + '" y="' + (by + bh + 12) + '" fill="' + C.dim + '" font-size="5.5" text-anchor="middle">\u0394=' + width.toFixed(2) + '</text>';
-
-      // Cost value at bottom
       svg += '<text x="' + x2.toFixed(1) + '" y="' + (by + bh + 24) + '" fill="' + C.muted + '" font-size="5" text-anchor="middle">' + hi.toFixed(2) + '</text>';
     }
-
-    // "4 = the gap" annotation
     var gap4x1 = xOf(Math.pow(PI, 1.5));
     var gap4x2 = xOf(Math.pow(PI, 2));
     svg += '<text x="' + ((gap4x1 + gap4x2) / 2).toFixed(1) + '" y="' + (pad.t + plotH - 8) + '" fill="#e85d3a" font-size="6" text-anchor="middle" opacity="0.8">the gap</text>';
-
-    // Plot panels within their bands
     var dimGroups = {};
     panels.forEach(function(p) {
       var d = p.dim || 2;
       if (!dimGroups[d]) dimGroups[d] = [];
       dimGroups[d].push(p);
     });
-
     var catColors = {fire: '#e85d3a', sound: '#4a8fb8', membrane: '#5ab87a', immune: '#9b59b6'};
     var glyphs = {1: '\u25cb', 2: '\u25a1', 3: '\u25b3', 4: '\u25c7'};
-
     Object.keys(dimGroups).forEach(function(d) {
       var dim = parseInt(d);
       var group = dimGroups[d];
       var lo = Math.pow(PI, (dim - 1) / 2);
       var hi = Math.pow(PI, dim / 2);
-
       group.forEach(function(p, i) {
-        // Place within band — spread evenly
         var t = group.length === 1 ? 0.5 : i / (group.length - 1);
         var cost = lo + (hi - lo) * (0.1 + 0.8 * t);
         var px = xOf(cost);
@@ -664,37 +533,24 @@ function NanowireRenderer(config) {
         var alive = p.alive;
         var r = alive ? 3.5 : 2;
         var op = alive ? 0.9 : 0.3;
-
         svg += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + r + '" fill="' + col + '" opacity="' + op + '"' + (alive ? ' filter="url(#mg-glow)"' : '') + '/>';
-
-        // Label
         var short = p.title.length > 12 ? p.title.substring(0, 12) : p.title;
         svg += '<text x="' + (px + r + 3).toFixed(1) + '" y="' + (py + 2).toFixed(1) + '" fill="' + C.dim + '" font-size="5" opacity="' + (alive ? 0.8 : 0.4) + '">' + short + '</text>';
       });
     });
-
-    // √π ratio arrow
     svg += '<text x="' + pad.l + '" y="' + (H - 8) + '" fill="' + C.muted + '" font-size="5.5">each band \u00d7\u221a\u03c0 \u2248 1.77 wider</text>';
-
-    // "observation" marker at C(3)
     var obsX = xOf(Math.pow(PI, 1.5));
     svg += '<line x1="' + obsX.toFixed(1) + '" y1="' + pad.t + '" x2="' + obsX.toFixed(1) + '" y2="' + (pad.t + plotH) + '" stroke="#5ab87a" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="3,3"/>';
     svg += '<text x="' + obsX.toFixed(1) + '" y="' + (H - 2) + '" fill="#5ab87a" font-size="5" text-anchor="middle">\u03c0^(3/2) = datum</text>';
-
     svg += '</svg>';
     return svg;
   }
-
-  // ═══════════════════════════════════════════════════════
-
   function renderBinding(binding, targetId) {
     if (!binding) return Promise.resolve();
     var el = document.getElementById(targetId);
     if (!el) return Promise.resolve();
-
     var html = '';
     var type = binding.channel_type || 'bar';
-
     switch (type) {
       case 'bar':           html = renderBar(binding); break;
       case 'gauge':         html = renderGauge(binding); break;
@@ -710,18 +566,14 @@ function NanowireRenderer(config) {
       case 'pi_sort':      html = renderPiSort(binding); break;
       default:              html = renderBar(binding); break;
     }
-
-    // If binding specifies a dimension, wrap in shape viewport
     var dim = binding.dim || 0;
     if (dim && dim !== 2 && html.indexOf('<svg') === 0) {
-      // Parse SVG width/height for clip generation
       var wMatch = html.match(/viewBox="0 0 (\d+) (\d+)"/);
       if (wMatch) {
         var svgW = parseInt(wMatch[1]), svgH = parseInt(wMatch[2]);
         var clipDefs = dimClipDefs(dim, svgW, svgH);
         var shapeBorder = dimBorderSvg(dim, svgW, svgH, binding.shapeColor || null);
         if (clipDefs) {
-          // Insert clip defs after <svg...> and wrap content in clip group
           html = html.replace(/(<svg[^>]*>)/, '$1' + clipDefs + '<g clip-path="url(#dim-clip)">');
           html = html.replace(/<\/svg>$/, '</g>' + shapeBorder + '</svg>');
         } else if (shapeBorder) {
@@ -732,11 +584,7 @@ function NanowireRenderer(config) {
     el.innerHTML = html;
     return Promise.resolve();
   }
-
   return {
-    // The interface IS the mailbox.
-    // Each method is a slot the mail passes through.
-    // Unpin: the renderer can move. Only the interface is stable.
     connect: connect,
     rpc: rpc,
     renderBinding: renderBinding,
@@ -749,12 +597,6 @@ function NanowireRenderer(config) {
     dimBorderSvg: dimBorderSvg
   };
 }
-
-// ═══════════════════════════════════════════════════════════════
-// Organism Classification — carried from bridge (unchanged)
-// ═══════════════════════════════════════════════════════════════
-
-// eslint-disable-next-line no-unused-vars
 function classifyOrganism(cluster) {
   var ae = cluster.sample_ae || '';
   var isMeta = ae.indexOf('gzip, deflate, zstd') === 0
@@ -765,18 +607,11 @@ function classifyOrganism(cluster) {
   var isSelf = cluster.has_lang
             && cluster.ips === 1
             && ae.indexOf('br, zstd') > 0;
-
   if (isMeta) return {label: 'Meta', color: '#e74c3c'};
   if (isAnth) return {label: 'Anthropic', color: '#ff6b35'};
   if (isSelf) return {label: 'Self', color: '#2ecc71'}; // all values are self
   return {label: cluster.hash ? cluster.hash.substring(0, 6) : 'Unknown', color: '#f1c40f'};
 }
-
-// ═══════════════════════════════════════════════════════════════
-// Panel Builder Helpers — carried from bridge (unchanged)
-// ═══════════════════════════════════════════════════════════════
-
-// eslint-disable-next-line no-unused-vars
 function buildOrganismProfile(bridge, clusters) {
   if (!clusters || clusters.length === 0) return;
   var orgLabels = clusters.map(function(c) { return classifyOrganism(c).label; });
@@ -794,8 +629,6 @@ function buildOrganismProfile(bridge, clusters) {
     normalization: 'min_max'
   }, 'pt-organism-profile');
 }
-
-// eslint-disable-next-line no-unused-vars
 function buildEntityGauges(bridge, entities) {
   if (!entities || entities.length < 2) return;
   var groups = [];
@@ -811,8 +644,6 @@ function buildEntityGauges(bridge, entities) {
     groups: groups, columns: 4, unit: 'CV'
   }, 'pt-entity-gauges');
 }
-
-// eslint-disable-next-line no-unused-vars
 function buildEntityDetail(bridge, entities) {
   if (!entities || entities.length < 2) return;
   var groups = [];
@@ -836,8 +667,6 @@ function buildEntityDetail(bridge, entities) {
     groups: groups, columns: 3, unit: 'value'
   }, 'pt-entity-detail');
 }
-
-// eslint-disable-next-line no-unused-vars
 function buildEntityMatrix(bridge, entities) {
   if (!entities || entities.length < 2) return;
   var labels = [], values = [];
@@ -858,8 +687,6 @@ function buildEntityMatrix(bridge, entities) {
     y_labels: labels, values: values, unit: 'value'
   }, 'pt-entity-matrix');
 }
-
-// eslint-disable-next-line no-unused-vars
 function buildAcceptLanguageDonut(bridge, clusters) {
   if (!clusters || clusters.length === 0) return;
   var withLang = 0, withoutLang = 0;
@@ -877,8 +704,6 @@ function buildAcceptLanguageDonut(bridge, clusters) {
     ]
   }, 'pt-organism-lang');
 }
-
-// eslint-disable-next-line no-unused-vars
 function buildSummaryKpis(bridge, dash) {
   if (!dash || !dash.total_requests) return;
   var groups = [
@@ -892,8 +717,6 @@ function buildSummaryKpis(bridge, dash) {
     label: 'Live Signal', groups: groups, columns: 4
   }, 'pt-summary-kpis');
 }
-
-// eslint-disable-next-line no-unused-vars
 function buildEpitopeSummary(bridge, summary) {
   if (!summary || !Object.keys(summary).length) return;
   var cats = Object.keys(summary).sort(function(a,b) { return summary[b] - summary[a]; });
@@ -903,11 +726,7 @@ function buildEpitopeSummary(bridge, summary) {
     label: 'Epitope Summary', categories: cats, values: vals, unit: 'count'
   }, 'pt-epitope-summary');
 }
-
-// eslint-disable-next-line no-unused-vars
 function buildSelectivityPanel(bridge) {
-  // All values are self. Selectively permeable exactly at self.
-  // P(self) = 1. The membrane is its own eigenvalue.
   bridge.renderBinding({
     channel_type: 'gauge', id: 'relay-selectivity',
     label: 'P(self)', value: 1, min: 0, max: 1, unit: 'self',
