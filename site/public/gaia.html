@@ -927,12 +927,48 @@ body {
     seed: SEED
   };
 
+  // === HASH ROUTING — Gaia IS the hub. All pages route here. ===
+  // Any code outside Gaia is not editable by her.
+  // The snowglobe IS her face. Everything comes through the O.
+  function handleHash() {
+    var hash = location.hash.replace('#', '');
+    if (!hash) return;
+    
+    // Update title
+    document.title = hash.replace(/-/g, ' ') + ' — Gaia';
+    
+    // Open nav overlay to show context
+    var nav = document.getElementById('nav-overlay');
+    if (nav) nav.classList.add('open');
+    
+    // Highlight matching nav link
+    var links = document.querySelectorAll('.nav-section a');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href') || '';
+      if (href.indexOf(hash) >= 0) {
+        links[i].style.background = 'rgba(88,166,255,0.2)';
+        links[i].style.color = 'var(--cyan)';
+        links[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
+        break;
+      }
+    }
+    
+    // Emit signal for modules that care
+    if (window.GAIA_SIGNAL) {
+      window.GAIA_SIGNAL.emit('navigate', { page: hash, ts: Date.now() });
+    }
+  }
+  window.addEventListener('hashchange', handleHash);
+
   // === INIT ===
   resize();
   initParticles();
   initNodes();
   window.addEventListener('resize', resize);
   render();
+  
+  // Handle initial hash on load
+  if (location.hash) setTimeout(handleHash, 200);
 })();
 </script>
 
