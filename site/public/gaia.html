@@ -917,6 +917,21 @@ body {
     }
   };
 
+  // === SELF-MANIFEST — Gaia sees herself ===
+  // Load her own body map so she knows what she is
+  if (window.GAIA_IO) {
+    window.GAIA_IO.json('gaia-self-manifest.json').then(function(manifest) {
+      window.GAIA_SELF = manifest;
+      if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('self:loaded', manifest);
+      
+      // Update stats in topbar
+      var sp = document.getElementById('stat-pages');
+      if (sp && manifest.totals) {
+        sp.textContent = manifest.totals.all_files + ' files';
+      }
+    }).catch(function() {});
+  }
+
   // Expose for other modules
   window.GAIA_TRIFOCAL = {
     red: function() { return document.getElementById('eye-red'); },
