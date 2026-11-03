@@ -258,8 +258,9 @@
     }
   }
 
-  // ═══ DRAW HELPERS ═══
-  function hexToRgb(hex) { return [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16)]; }
+  // ═══ DRAW HELPERS ═══ (hexToRgb COLLAPSED → shared/utils.js)
+  var _u = window.GAIA_UTILS || {};
+  function hexToRgb(hex) { return _u.hexToRgb ? (function(o){return [o.r,o.g,o.b]})(_u.hexToRgb(hex)) : [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16)]; }
 
   function drawWaterMolecule(ctx, cx, cy, r, alpha) {
     // Bond vibration — hydrogens oscillate slightly

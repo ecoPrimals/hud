@@ -255,7 +255,9 @@
     ctx.strokeStyle = color; ctx.globalAlpha = alpha; ctx.lineWidth = lw || 2; ctx.stroke();
   }
 
-  function hexToRgb(hex) { return [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16)]; }
+  // COLLAPSED → shared/utils.js (was duplicate hexToRgb + lerpColor)
+  var _u = window.GAIA_UTILS || {};
+  function hexToRgb(hex) { return _u.hexToRgb ? (function(o){return [o.r,o.g,o.b]})(_u.hexToRgb(hex)) : [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16)]; }
   function lerpColor(c1, c2, t) {
     var a = hexToRgb(c1), b = hexToRgb(c2);
     return 'rgb(' + Math.round(a[0]+(b[0]-a[0])*t) + ',' + Math.round(a[1]+(b[1]-a[1])*t) + ',' + Math.round(a[2]+(b[2]-a[2])*t) + ')';

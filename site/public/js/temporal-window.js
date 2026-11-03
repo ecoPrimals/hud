@@ -572,12 +572,8 @@
     return (seconds / 31557600 / 1e9).toFixed(1) + 'B years';
   }
 
-  function hexToRgb(hex) {
-    var r = parseInt(hex.slice(1, 3), 16);
-    var g = parseInt(hex.slice(3, 5), 16);
-    var b = parseInt(hex.slice(5, 7), 16);
-    return { r: r, g: g, b: b };
-  }
+  // COLLAPSED → shared/utils.js
+  function hexToRgb(hex) { return (window.GAIA_UTILS||{}).hexToRgb ? window.GAIA_UTILS.hexToRgb(hex) : {r:parseInt(hex.slice(1,3),16),g:parseInt(hex.slice(3,5),16),b:parseInt(hex.slice(5,7),16)}; }
 
   // ═══ TIME PARTICLES — epoch-flavored ═══
   var particles = [];
