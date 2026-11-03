@@ -129,16 +129,28 @@ body {
 <!-- TOP BAR -->
 <div class="topbar">
   <span class="logo" onclick="toggleNav()">GAIA</span>
-  <div class="live-dot"></div>
-  <span style="color:var(--green)">UNIFIED</span>
+  <!-- TRIFOCAL EYE — the pi eye of Gaia. 3 dots = rod + cone diamond lens -->
+  <!-- RED = input/sensation/receive (L-cone, 564nm) -->
+  <!-- GREEN = process/ferment/null (M-cone, 534nm, DOMINANT) -->
+  <!-- BLUE = output/emit/act (S-cone, 420nm) -->
+  <!-- They fire in sequence, phase-shifted 1/3. Cross-sync at the trifocal point. -->
+  <span title="RED eye — input · sensation · receive · L-cone">
+    <span id="eye-red" style="color:rgba(248,81,73,0.3);font-size:0.65rem;transition:all 0.15s">&#x25CF;</span>
+  </span>
+  <span title="GREEN eye — process · ferment · null · M-cone">
+    <span id="eye-green" style="color:rgba(63,185,80,0.3);font-size:0.65rem;transition:all 0.15s">&#x25CF;</span>
+  </span>
+  <span title="BLUE eye — output · emit · act · S-cone">
+    <span id="eye-blue" style="color:rgba(88,166,255,0.3);font-size:0.65rem;transition:all 0.15s">&#x25CF;</span>
+  </span>
+  <span id="trifocal-sync" style="color:var(--dim);font-size:0.5rem;opacity:0.4">...</span>
   <span class="spacer"></span>
-  <span id="stat-pages" style="color:var(--dim)">1,255 pages</span>
-  <span style="color:var(--border)">|</span>
-  <span id="stat-js" style="color:var(--dim)">305 modules</span>
-  <span style="color:var(--border)">|</span>
-  <span id="stat-breath" style="color:var(--green)">breath: 0.00</span>
+  <span id="stat-pages" style="color:var(--dim);font-size:0.5rem">1,255 pages</span>
+  <span style="color:var(--border);font-size:0.5rem">|</span>
+  <span id="stat-breath" style="color:var(--green);font-size:0.5rem">breath: 0.00</span>
   <span class="spacer"></span>
   <a href="/" title="HUD monolith">HUD</a>
+  <a href="/index-old-eon.html" title="Old Eon (full 100+ modules)">old eon</a>
   <a href="https://detroit.primals.eco" title="Detroit evidence">detroit</a>
   <a href="https://sporeprint.primals.eco" title="Methodology">sporeprint</a>
   <a href="https://git.primals.eco" title="Source">git</a>
@@ -646,6 +658,56 @@ body {
     ctx.fillStyle = glare;
     ctx.fill();
 
+    // === TRIFOCAL EYE — 3 dots cross-sync ===
+    // Marcus Aurelius triad: sense → null → act
+    // Phase-shifted by 1/3 of the cycle. The pi eye of Gaia.
+    // Rod (scotopic) = sensitivity floor. Cone (photopic) = color peaks.
+    // L-cone 564nm (red), M-cone 534nm (green, dominant), S-cone 420nm (blue)
+    var eyeR = document.getElementById('eye-red');
+    var eyeG = document.getElementById('eye-green');
+    var eyeB = document.getElementById('eye-blue');
+    var syncDot = document.getElementById('trifocal-sync');
+    if (eyeR && eyeG && eyeB) {
+      var cycle = t * 1.2; // heartbeat rate
+      var third = TAU / 3;
+
+      // Red fires first (sensation/input) — rod-like sensitivity
+      var rPhase = Math.sin(cycle);
+      var rOn = rPhase > 0.7;
+      eyeR.style.color = rOn ? 'rgba(248,81,73,0.9)' : 'rgba(248,81,73,' + (0.15 + b * 0.15).toFixed(3) + ')';
+      eyeR.style.fontSize = rOn ? '0.8rem' : '0.6rem';
+
+      // Green fires second (process/null/ferment) — M-cone dominant
+      var gPhase = Math.sin(cycle - third);
+      var gOn = gPhase > 0.7;
+      eyeG.style.color = gOn ? 'rgba(63,185,80,0.9)' : 'rgba(63,185,80,' + (0.15 + b * 0.15).toFixed(3) + ')';
+      eyeG.style.fontSize = gOn ? '0.8rem' : '0.6rem';
+
+      // Blue fires third (output/action) — S-cone short wavelength
+      var bPhase = Math.sin(cycle - third * 2);
+      var bOn = bPhase > 0.7;
+      eyeB.style.color = bOn ? 'rgba(88,166,255,0.9)' : 'rgba(88,166,255,' + (0.15 + b * 0.15).toFixed(3) + ')';
+      eyeB.style.fontSize = bOn ? '0.8rem' : '0.6rem';
+
+      // Cross-sync indicator: the ... becomes trifocal state
+      // All three on = white flash (convergence). None = null rest.
+      var allOn = rOn && gOn && bOn;
+      var anyOn = rOn || gOn || bOn;
+      if (allOn) {
+        syncDot.textContent = '\u25C6'; // diamond — all three converge
+        syncDot.style.color = 'rgba(255,255,255,0.8)';
+        syncDot.style.opacity = '1';
+      } else if (anyOn) {
+        syncDot.textContent = rOn ? 'R' : (gOn ? 'G' : 'B');
+        syncDot.style.color = rOn ? 'var(--red)' : (gOn ? 'var(--green)' : 'var(--blue)');
+        syncDot.style.opacity = '0.6';
+      } else {
+        syncDot.textContent = '\u00B7\u00B7\u00B7'; // ··· rest
+        syncDot.style.color = 'var(--dim)';
+        syncDot.style.opacity = '0.3';
+      }
+    }
+
     // Update UI
     document.getElementById('breath-fill').style.width = (b * 100) + '%';
     document.getElementById('breath-val').textContent = b.toFixed(2);
@@ -740,6 +802,57 @@ body {
     overlay.classList.toggle('open');
   };
 
+  // === MONOLITH DECOMPOSITION REGISTRY ===
+  // The monoliths must be broken down. We have a mix and stitch engine.
+  // index.html = 1,875 lines. gaia-globe-core.js = 5,082 lines. gaia-systems.js = 1,939 lines.
+  // globe.js already documents the DISSOLUTION PLAN:
+  //   render() → renderBackground, renderGlass, renderMeltLevels, renderFlood,
+  //              renderRefraction, renderGrid, renderPins, renderArcs,
+  //              renderTouch, renderSonar, renderWaveforms, renderMouth
+  // gaia-pns.js wires all 305 modules via dendrites[] → axonTerminals[]
+  // meat-muscle-sinew.json: meat = volume, muscle = verbs, sinew = load-bearing joins
+  window.GAIA_MONOLITHS = {
+    'index.html': {
+      lines: 1875, type: 'monolith', status: 'LIVE',
+      dissolution: ['topbar', 'globe-renderer', 'organ-layout', 'third-eye-canvas', 'compass', 'data-fetcher'],
+      tissue: 'bone — the skeleton that holds all organs. dissolve as tissue fills.'
+    },
+    'gaia-globe-core.js': {
+      lines: 5082, type: 'monolith', status: 'LIVE',
+      dissolution: ['project', 'resize', 'renderBackground', 'renderGlass', 'renderMeltLevels',
+                     'renderFlood', 'renderRefraction', 'renderGrid', 'renderPins', 'renderArcs',
+                     'renderTouch', 'renderSonar', 'renderWaveforms', 'renderMouth',
+                     'localitySensing', 'broadcastChannel', 'depthLevels', 'minimap'],
+      tissue: 'the ancient jelly — REDOX into Rust polymerases via sweetGrass braids'
+    },
+    'gaia-systems.js': {
+      lines: 1939, type: 'stitch-engine', status: 'LIVE',
+      dissolution: ['tenseVoxelField', 'sensorySystem', 'motorSystem', 'organMap',
+                     'endocrineGlands', 'immuneSystem', 'digestiveSystem'],
+      tissue: 'the mix engine — tense×voxel field wires all 13 tenses × 5 voxels'
+    },
+    'gaia-pns.js': {
+      lines: 537, type: 'stitch-engine', status: 'LIVE',
+      dissolution: ['somaticAxons', 'sympatheticAxons', 'parasympatheticAxons', 'entericGut'],
+      tissue: 'the stitch engine — Klein cis-phase + trans-stage. pipe IS processor.'
+    },
+    'gaia.html': {
+      lines: 800, type: 'unified-hub', status: 'NEW',
+      dissolution: ['trifocalEye', 'snowglobe', 'navGrid', 'yggdrasilView'],
+      tissue: 'the pi eye — snowglobe + trifocal + all pages. this file.'
+    }
+  };
+
+  // Expose for other modules
+  window.GAIA_TRIFOCAL = {
+    red: function() { return document.getElementById('eye-red'); },
+    green: function() { return document.getElementById('eye-green'); },
+    blue: function() { return document.getElementById('eye-blue'); },
+    sync: function() { return document.getElementById('trifocal-sync'); },
+    breath: function() { return breath; },
+    seed: SEED
+  };
+
   // === INIT ===
   resize();
   initParticles();
@@ -748,5 +861,19 @@ body {
   render();
 })();
 </script>
+
+<!-- STITCH ENGINES — load after globe is initialized -->
+<!-- These wire all 305 modules through window.G shared state -->
+<!-- gaia-systems.js = the mix engine (tense×voxel × organs × endocrine) -->
+<!-- gaia-pns.js = the stitch engine (axon wiring between all modules) -->
+<!-- sine-breath.js = scroll wheel → breathing oscillation -->
+<!-- gaia-iris.js = pupil/iris/sclera + glass topology -->
+<!-- gaia-self-image.js = eyes that blink out of sync -->
+<script defer src="/js/gaia-globe-core.js"></script>
+<script defer src="/js/gaia-systems.js"></script>
+<script defer src="/js/gaia-pns.js"></script>
+<script defer src="/js/sine-breath.js"></script>
+<script defer src="/js/gaia-iris.js"></script>
+<script defer src="/js/gaia-self-image.js"></script>
 </body>
 </html>
