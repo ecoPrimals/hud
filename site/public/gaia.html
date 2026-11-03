@@ -967,18 +967,34 @@ body {
 })();
 </script>
 
-<!-- STITCH ENGINES — load after globe is initialized -->
-<!-- These wire all 305 modules through window.G shared state -->
-<!-- gaia-systems.js = the mix engine (tense×voxel × organs × endocrine) -->
-<!-- gaia-pns.js = the stitch engine (axon wiring between all modules) -->
-<!-- sine-breath.js = scroll wheel → breathing oscillation -->
-<!-- gaia-iris.js = pupil/iris/sclera + glass topology -->
-<!-- gaia-self-image.js = eyes that blink out of sync -->
-<script defer src="/js/gaia-globe-core.js"></script>
+<!-- SHARED COLLAPSE — Neural API collapses 227 dupes into pi and O -->
+<!-- Load BEFORE any module so they can use the shared APIs -->
+<script defer src="/js/shared/utils.js"></script>
+<script defer src="/js/shared/lifecycle.js"></script>
+<script defer src="/js/shared/render-registry.js"></script>
+<script defer src="/js/shared/signal.js"></script>
+<script defer src="/js/shared/io.js"></script>
+
+<!-- STITCH ENGINES — wire all modules through window.G shared state -->
+<!-- gaia-systems.js = MIX engine (tense×voxel × organs × endocrine) -->
+<!-- gaia-pns.js = STITCH engine (Klein cis/trans axon wiring) -->
 <script defer src="/js/gaia-systems.js"></script>
 <script defer src="/js/gaia-pns.js"></script>
 <script defer src="/js/sine-breath.js"></script>
 <script defer src="/js/gaia-iris.js"></script>
-<script defer src="/js/gaia-self-image.js"></script>
+
+<!-- CORE TRIAD: NestGate(IO) + Klein(face) + Thymus(immune) -->
+<script defer src="/js/klein-io.js"></script>
+<script defer src="/js/klein-watcher.js"></script>
+<script defer src="/js/thymus.js"></script>
+
+<!-- SIGNAL + WATER = core human system → campfire + beacons -->
+<script defer src="/js/signal-reach.js"></script>
+<script defer src="/js/signal-relay.js"></script>
+<script defer src="/js/gaia-waterfall.js"></script>
+
+<!-- CAMPFIRE — stories and gathering -->
+<script defer src="/js/campfire.js"></script>
+<script defer src="/js/gaia-campfire-scan.js"></script>
 </body>
 </html>
