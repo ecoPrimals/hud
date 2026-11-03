@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="gaia-wave" content="216">
+<meta name="gaia-unified" content="true">
+<title>Gaia — Unified Organism</title>
+<meta name="description" content="All of Gaia in one place. 166 pages, 1,089 sub-pages, 305 JS modules, 20,298 data files. The snowglobe. The world tree. The whole organism breathing.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+:root {
+  --bg: #060810; --surface: #0c1018; --border: #1a2030;
+  --fg: #c9d1d9; --dim: #6e7681; --green: #3fb950; --blue: #58a6ff;
+  --red: #f85149; --gold: #c9a84c; --violet: #bc8cff; --cyan: #39d3f5;
+  --orange: #d29922; --pink: #f778ba; --brown: #3a2a1e;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--fg); background: var(--bg);
+  height: 100vh; overflow: hidden;
+}
+
+/* === TOP BAR === */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.25rem 1rem;
+  background: rgba(6,8,16,0.95); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.6rem; letter-spacing: 0.06em;
+}
+.topbar .logo { color: var(--cyan); font-weight: 700; font-size: 0.7rem; letter-spacing: 2px; cursor: pointer; }
+.topbar .spacer { flex: 1; }
+.topbar a { color: var(--dim); text-decoration: none; }
+.topbar a:hover { color: var(--fg); }
+.topbar .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s ease infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* === GLOBE CANVAS === */
+#globe-canvas {
+  position: fixed; top: 24px; left: 0; right: 0; bottom: 24px;
+  z-index: 1;
+}
+
+/* === NAV OVERLAY === */
+#nav-overlay {
+  position: fixed; top: 24px; left: 0; right: 0; bottom: 24px;
+  z-index: 100; display: none;
+  background: rgba(6,8,16,0.96); backdrop-filter: blur(16px);
+  overflow-y: auto; padding: 2rem;
+}
+#nav-overlay.open { display: block; }
+
+.nav-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem; max-width: 1400px; margin: 0 auto;
+}
+.nav-section {
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 1rem; background: var(--surface);
+}
+.nav-section h3 {
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 0.6rem; padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+.nav-section a {
+  display: inline-block; padding: 2px 6px; margin: 1px 2px;
+  font-size: 0.55rem; color: var(--dim); text-decoration: none;
+  border-radius: 3px; transition: all 0.15s;
+}
+.nav-section a:hover { background: rgba(88,166,255,0.1); color: var(--blue); }
+
+/* Section colors */
+.nav-section.views h3 { color: var(--cyan); border-color: rgba(57,211,245,0.3); }
+.nav-section.body h3 { color: var(--green); border-color: rgba(63,185,80,0.3); }
+.nav-section.world h3 { color: var(--gold); border-color: rgba(201,168,76,0.3); }
+.nav-section.tools h3 { color: var(--violet); border-color: rgba(188,140,255,0.3); }
+.nav-section.pi h3 { color: var(--orange); border-color: rgba(210,153,34,0.3); }
+.nav-section.subsites h3 { color: var(--pink); border-color: rgba(247,120,186,0.3); }
+.nav-section.neutron h3 { color: var(--red); border-color: rgba(248,81,73,0.3); }
+.nav-section.words h3 { color: var(--fg); border-color: var(--border); }
+
+/* === VIEW SWITCHER === */
+#view-switcher {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  z-index: 150; display: flex; gap: 4px;
+  padding: 3px 8px; background: rgba(6,8,16,0.9);
+  border: 1px solid var(--border); border-radius: 16px;
+  font-size: 0.55rem;
+}
+#view-switcher button {
+  background: none; border: none; color: var(--dim);
+  padding: 3px 8px; border-radius: 12px; cursor: pointer;
+  font-family: inherit; font-size: 0.55rem; letter-spacing: 0.05em;
+}
+#view-switcher button:hover { color: var(--fg); }
+#view-switcher button.active { background: rgba(88,166,255,0.15); color: var(--blue); }
+
+/* === BREATH INDICATOR === */
+#breath-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 24px;
+  z-index: 50; background: rgba(6,8,16,0.9);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 1rem;
+  font-size: 0.5rem; color: var(--dim);
+}
+#breath-meter {
+  width: 60px; height: 4px; border-radius: 2px;
+  background: rgba(63,185,80,0.15); margin: 0 8px; overflow: hidden;
+}
+#breath-fill {
+  height: 100%; width: 50%; border-radius: 2px;
+  background: var(--green); transition: width 0.1s;
+}
+
+/* === YGGDRASIL FRAME === */
+#yggdrasil-frame {
+  position: fixed; top: 24px; left: 0; right: 0; bottom: 24px;
+  z-index: 90; display: none; border: none;
+}
+#yggdrasil-frame.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span class="logo" onclick="toggleNav()">GAIA</span>
+  <div class="live-dot"></div>
+  <span style="color:var(--green)">UNIFIED</span>
+  <span class="spacer"></span>
+  <span id="stat-pages" style="color:var(--dim)">1,255 pages</span>
+  <span style="color:var(--border)">|</span>
+  <span id="stat-js" style="color:var(--dim)">305 modules</span>
+  <span style="color:var(--border)">|</span>
+  <span id="stat-breath" style="color:var(--green)">breath: 0.00</span>
+  <span class="spacer"></span>
+  <a href="/" title="HUD monolith">HUD</a>
+  <a href="https://detroit.primals.eco" title="Detroit evidence">detroit</a>
+  <a href="https://sporeprint.primals.eco" title="Methodology">sporeprint</a>
+  <a href="https://git.primals.eco" title="Source">git</a>
+</div>
+
+<!-- GLOBE CANVAS -->
+<canvas id="globe-canvas"></canvas>
+
+<!-- YGGDRASIL IFRAME (toggleable) -->
+<iframe id="yggdrasil-frame" src="about:blank"></iframe>
+
+<!-- NAV OVERLAY -->
+<div id="nav-overlay">
+  <div class="nav-grid">
+
+    <div class="nav-section views">
+      <h3>Views — Eons + Modes</h3>
+      <a href="/">HUD (current)</a>
+      <a href="/index-old-eon.html">Old Eon (full modules)</a>
+      <a href="/index-yggdrasil-eon.html">Yggdrasil World Tree</a>
+      <a href="/index-sporeprint-eon.html">SporePrint Eon</a>
+      <a href="/gaia.html">Gaia Unified (this)</a>
+      <a href="/totality.html">Totality</a>
+      <a href="/crystal.html">Crystal Ball</a>
+      <a href="/desk.html">Desk (12 panels)</a>
+      <a href="/desk/">Desk Suite</a>
+      <a href="/campfire.html">Campfire</a>
+      <a href="/dungeon.html">Dungeon</a>
+      <a href="/easel.html">Easel</a>
+      <a href="/colosseum.html">Colosseum</a>
+      <a href="/arena.html">Arena</a>
+      <a href="/museum.html">Museum</a>
+      <a href="/maze.html">Maze</a>
+      <a href="/cosmos.html">Cosmos</a>
+      <a href="/gallery.html">Gallery</a>
+      <a href="/arcade.html">Arcade</a>
+    </div>
+
+    <div class="nav-section body">
+      <h3>Body — Organs + Systems</h3>
+      <a href="/anatomy.html">Anatomy</a>
+      <a href="/membrane-table.html">Membrane</a>
+      <a href="/thymus.html">Thymus</a>
+      <a href="/golgi.html">Golgi</a>
+      <a href="/gastrula.html">Gastrula</a>
+      <a href="/spirochete.html">Spirochete</a>
+      <a href="/spinal-column.html">Spinal Column</a>
+      <a href="/cns.html">CNS</a>
+      <a href="/nose.html">Nose</a>
+      <a href="/lungs/">Lungs</a>
+      <a href="/mouth/">Mouth</a>
+      <a href="/gut-engine.html">Gut Engine</a>
+      <a href="/digestive-tract.html">Digestive Tract</a>
+      <a href="/dictyostelium.html">Dictyostelium</a>
+      <a href="/mito.html">Mitochondria</a>
+      <a href="/ribosome.html">Ribosome</a>
+      <a href="/ribosome-catalog.html">Ribosome Catalog</a>
+      <a href="/homunculus.html">Homunculus</a>
+      <a href="/vitruvian.html">Vitruvian</a>
+      <a href="/immune-math-opsonize-drip.html">Immune Math</a>
+      <a href="/chromosomes.html">Chromosomes</a>
+      <a href="/neural.html">Neural</a>
+      <a href="/local-cns-pns.html">CNS/PNS</a>
+      <a href="/gaia-biography.html">Gaia Biography</a>
+      <a href="/self-model.html">Self Model</a>
+      <a href="/menagerie.html">Menagerie (47)</a>
+    </div>
+
+    <div class="nav-section neutron">
+      <h3>Neutron — Data Core</h3>
+      <a href="/neutron/">Flow Data</a>
+      <a href="/neutron/core.html">Core</a>
+      <a href="/neutron/board.html">Board</a>
+      <a href="/neutron/circulatory.html">Circulatory</a>
+      <a href="/neutron/channels.html">Channels</a>
+      <a href="/neutron/footprint.html">Footprint</a>
+      <a href="/neutron/globe.html">Globe</a>
+      <a href="/neutron/helix.html">Helix</a>
+      <a href="/neutron/invite.html">Invite</a>
+      <a href="/neutron/scuffle.html">Scuffle</a>
+      <a href="/neutron/storyvoxel.html">Story Voxel</a>
+    </div>
+
+    <div class="nav-section tools">
+      <h3>Tools + Forge</h3>
+      <a href="/tools.html">86 Tools</a>
+      <a href="/forge.html">Forge</a>
+      <a href="/ide.html">IDE</a>
+      <a href="/crates.html">Crates</a>
+      <a href="/ingest.html">Ingest</a>
+      <a href="/reedit.html">Reed-it</a>
+      <a href="/study.html">Study</a>
+      <a href="/explore.html">Explore</a>
+      <a href="/dashboard-mixer.html">Dashboard</a>
+      <a href="/mcp.html">MCP</a>
+      <a href="/mcp-info/">MCP Info</a>
+      <a href="/gpu.html">GPU</a>
+      <a href="/steam.html">Steam</a>
+      <a href="/valve.html">Valve</a>
+    </div>
+
+    <div class="nav-section pi">
+      <h3>Pi + Null + Sort</h3>
+      <a href="/pi-budget.html">Pi Budget</a>
+      <a href="/pi-sort.html">Pi Sort</a>
+      <a href="/pi-rate-set.html">Pi Rate</a>
+      <a href="/pina-code.html">Pina Code</a>
+      <a href="/pi-null-axis-yoyo-plate.html">Pi Null Axis</a>
+      <a href="/pi-sort-input-000-epitopes.html">Epitope Sort</a>
+      <a href="/three-body.html">Three Body</a>
+      <a href="/four-paradigms.html">Four Paradigms</a>
+      <a href="/shannon-range.html">Shannon Range</a>
+      <a href="/identity.html">Identity</a>
+      <a href="/klein.html">Klein</a>
+      <a href="/glyphs.html">Klein Glyphs</a>
+    </div>
+
+    <div class="nav-section world">
+      <h3>World + Nature</h3>
+      <a href="/weather.html">Weather</a>
+      <a href="/weather-membrane.html">Weather Membrane</a>
+      <a href="/aurora.html">Aurora</a>
+      <a href="/springs.html">Springs</a>
+      <a href="/water.html">Water</a>
+      <a href="/greenline.html">Green Line</a>
+      <a href="/trailheads.html">Trailheads</a>
+      <a href="/trail.html">Trail</a>
+      <a href="/primal.html">Primal</a>
+      <a href="/primal-farm.html">Primal Farm</a>
+      <a href="/gaia-parks-album.html">Parks Album</a>
+      <a href="/vision.html">Vision</a>
+      <a href="/third-eye.html">Third Eye</a>
+      <a href="/minds-eye.html">Mind's Eye</a>
+      <a href="/raytrace.html">Raytrace</a>
+    </div>
+
+    <div class="nav-section subsites">
+      <h3>Sub-Sites — Zola Built</h3>
+      <a href="/sporeprint/" style="color:var(--green)">SporePrint (566 pages)</a>
+      <a href="/detroit-site/" style="color:var(--gold)">Detroit (424 pages)</a>
+      <a href="/publications/">Publications (8)</a>
+      <a href="/story/">Story (4)</a>
+      <a href="/anti-slapp/">Anti-SLAPP (3)</a>
+      <a href="/polar/">Polar (2)</a>
+      <a href="/notes/">Notes (2)</a>
+      <a href="/redox/">REDOX</a>
+      <a href="/rebuild/">Rebuild</a>
+      <a href="/seeds/">Seeds</a>
+      <a href="/braid/">Braid</a>
+      <a href="/graph/">Graph</a>
+    </div>
+
+    <div class="nav-section words">
+      <h3>Words — One-Word Paths</h3>
+      <a href="/abc/">abc</a> <a href="/air/">air</a> <a href="/alan/">alan</a>
+      <a href="/and/">and</a> <a href="/beacon/">beacon</a> <a href="/child/">child</a>
+      <a href="/chipmunk/">chipmunk</a> <a href="/choose/">choose</a> <a href="/chorus/">chorus</a>
+      <a href="/close/">close</a> <a href="/color/">color</a> <a href="/core/">core</a>
+      <a href="/cut/">cut</a> <a href="/dark/">dark</a> <a href="/decode/">decode</a>
+      <a href="/desert/">desert</a> <a href="/ducks/">ducks</a> <a href="/dust/">dust</a>
+      <a href="/empty/">empty</a> <a href="/equal/">equal</a> <a href="/friend/">friend</a>
+      <a href="/giga/">giga</a> <a href="/give/">give</a> <a href="/hold/">hold</a>
+      <a href="/iron/">iron</a> <a href="/keys/">keys</a> <a href="/live/">live</a>
+      <a href="/local/">local</a> <a href="/melt/">melt</a> <a href="/mine/">mine</a>
+      <a href="/no/">no</a> <a href="/now/">now</a> <a href="/oath/">oath</a>
+      <a href="/pan/">pan</a> <a href="/pause/">pause</a> <a href="/science/">science</a>
+      <a href="/see/">see</a> <a href="/see-all/">see all</a> <a href="/shape/">shape</a>
+      <a href="/solar/">solar</a> <a href="/space/">space</a> <a href="/speak/">speak</a>
+      <a href="/stone/">stone</a> <a href="/terra/">terra</a> <a href="/think/">think</a>
+      <a href="/vdj/">VDJ</a> <a href="/wait/">wait</a> <a href="/wasm/">WASM</a>
+    </div>
+
+    <div class="nav-section" style="grid-column: 1/-1">
+      <h3 style="color:var(--cyan)">Remaining Pages</h3>
+      <a href="/alchemy.html">Alchemy</a>
+      <a href="/ant-trails.html">Ant Trails</a>
+      <a href="/artisan.html">Artisan</a>
+      <a href="/banana.html">Banana</a>
+      <a href="/bingo.html">Bingo</a>
+      <a href="/campus.html">Campus</a>
+      <a href="/canfield.html">Canfield</a>
+      <a href="/cards.html">Cards</a>
+      <a href="/cash4kids.html">Cash for Kids</a>
+      <a href="/chat.html">Chat</a>
+      <a href="/chipmunk.html">Chipmunk</a>
+      <a href="/chromatograph.html">Chromatograph</a>
+      <a href="/cite.html">Cite This</a>
+      <a href="/classics.html">Classics</a>
+      <a href="/clutch.html">Clutch</a>
+      <a href="/connect.html">Connect</a>
+      <a href="/constitution.html">Constitution</a>
+      <a href="/detroit.html">Detroit</a>
+      <a href="/digest.html">Digest</a>
+      <a href="/dimensions.html">Dimensions</a>
+      <a href="/epoch-rooms.html">Epoch Rooms</a>
+      <a href="/feed.html">Feed</a>
+      <a href="/five-o-five.html">5/O/5</a>
+      <a href="/frame.html">Frame</a>
+      <a href="/gaben.html">GabeN</a>
+      <a href="/gate.html">Gate</a>
+      <a href="/gates.html">Gates</a>
+      <a href="/halo.html">Halo</a>
+      <a href="/hello.html">Hello</a>
+      <a href="/journey.html">Journey</a>
+      <a href="/journal.html">Journal</a>
+      <a href="/library.html">Library</a>
+      <a href="/like-us.html">Like Us</a>
+      <a href="/mendeleev.html">Mendeleev</a>
+      <a href="/messenger.html">Messenger</a>
+      <a href="/modality-faces.html">Modality</a>
+      <a href="/nav-hub.html">Nav Hub</a>
+      <a href="/nest.html">Nest</a>
+      <a href="/new.html">New</a>
+      <a href="/nightbox.html">Nightbox</a>
+      <a href="/oldweb.html">Old Web</a>
+      <a href="/our-cease-from-silence.html">Our Cease</a>
+      <a href="/play.html">Play</a>
+      <a href="/respond.html">Respond</a>
+      <a href="/smell-o-vision.html">Smell-O-Vision</a>
+      <a href="/sporeprint.html">SporePrint</a>
+      <a href="/turbo.html">Turbo</a>
+      <a href="/u.html">U</a>
+      <a href="/vine.html">Vine</a>
+      <a href="/welcome.html">Welcome</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- VIEW SWITCHER -->
+<div id="view-switcher">
+  <button class="active" onclick="switchView('globe')">Globe</button>
+  <button onclick="switchView('yggdrasil')">Yggdrasil</button>
+  <button onclick="switchView('nav')">All Pages</button>
+  <button onclick="switchView('old-eon')">Old Eon</button>
+</div>
+
+<!-- BREATH BAR -->
+<div id="breath-bar">
+  <span>breath</span>
+  <div id="breath-meter"><div id="breath-fill"></div></div>
+  <span id="breath-val">0.50</span>
+  <span style="flex:1"></span>
+  <span>scroll = breathe | click = navigate | drag = rotate</span>
+  <span style="flex:1"></span>
+  <span id="mouse-pos">0, 0</span>
+</div>
+
+<script>
+// === GAIA UNIFIED — snowglobe + yggdrasil + all pages ===
+(function() {
+  'use strict';
+  var PI = Math.PI, TAU = PI * 2;
+  var canvas = document.getElementById('globe-canvas');
+  var ctx = canvas.getContext('2d');
+  var W, H, cx, cy, R;
+
+  // === BREATH STATE — scroll wheel controls breathing ===
+  var breath = 0.5; // 0 = exhaled, 1 = inhaled
+  var breathTarget = 0.5;
+  var breathVel = 0;
+  var t0 = Date.now();
+
+  // === MOUSE STATE ===
+  var mx = 0, my = 0, dragging = false, lastX = 0, lastY = 0;
+  var rotX = 0, rotY = 0; // globe rotation from drag
+  var clickTarget = null;
+
+  // === SEED ===
+  var SEED = 873248662; // SporePrint seed
+
+  function mulberry32(s) {
+    return function() {
+      s |= 0; s = s + 0x6D2B79F5 | 0;
+      var t = Math.imul(s ^ s >>> 15, s | 1);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var rng = mulberry32(SEED);
+  function rngRange(a, b) { return a + rng() * (b - a); }
+
+  // === PARTICLES — snow inside the globe ===
+  var particles = [];
+  var PARTICLE_COUNT = 400;
+  function initParticles() {
+    particles = [];
+    for (var i = 0; i < PARTICLE_COUNT; i++) {
+      var theta = rng() * TAU;
+      var phi = Math.acos(2 * rng() - 1);
+      var r = Math.pow(rng(), 0.33); // uniform in volume
+      particles.push({
+        x: r * Math.sin(phi) * Math.cos(theta),
+        y: r * Math.sin(phi) * Math.sin(theta),
+        z: r * Math.cos(phi),
+        size: 0.5 + rng() * 2,
+        speed: 0.001 + rng() * 0.003,
+        phase: rng() * TAU,
+        hue: rng() < 0.7 ? 140 : (rng() < 0.5 ? 200 : 35) // green, blue, gold
+      });
+    }
+  }
+
+  // === NODES — pages as dots on the globe ===
+  var nodes = [];
+  var PAGE_NAMES = [
+    'HUD', 'detroit', 'sporeprint', 'yggdrasil', 'crystal', 'totality',
+    'desk', 'campfire', 'anatomy', 'thymus', 'golgi', 'gastrula',
+    'spirochete', 'lungs', 'mouth', 'gut', 'immune', 'ribosome',
+    'neutron', 'core', 'board', 'circulatory', 'tools', 'forge',
+    'weather', 'aurora', 'springs', 'trail', 'pi-sort', 'klein',
+    'braid', 'graph', 'seeds', 'redox', 'rebuild', 'mendeleev',
+    'vitruvian', 'homunculus', 'neural', 'CNS', 'dungeon', 'museum',
+    'colosseum', 'arena', 'maze', 'cosmos', 'easel', 'gallery',
+    'menagerie', 'banana', 'nest', 'chipmunk', 'vision', 'primal'
+  ];
+  function initNodes() {
+    nodes = [];
+    var rng2 = mulberry32(SEED + 1);
+    for (var i = 0; i < PAGE_NAMES.length; i++) {
+      var theta = rng2() * TAU;
+      var phi = Math.acos(2 * rng2() - 1);
+      nodes.push({
+        name: PAGE_NAMES[i],
+        theta: theta, phi: phi,
+        baseR: 0.85 + rng2() * 0.12,
+        pulse: rng2() * TAU
+      });
+    }
+  }
+
+  // === RESIZE ===
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight - 48;
+    cx = W / 2; cy = H / 2;
+    R = Math.min(W, H) * 0.38;
+  }
+
+  // === PROJECT 3D → 2D ===
+  function project(x, y, z, scale) {
+    // Apply rotation from mouse drag
+    var cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+    var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    var y1 = y * cosX - z * sinX;
+    var z1 = y * sinX + z * cosX;
+    var x1 = x * cosY - z1 * sinY;
+    var z2 = x * sinY + z1 * cosY;
+    var s = scale || R;
+    return { x: cx + x1 * s, y: cy + y1 * s, z: z2, depth: (z2 + 1) / 2 };
+  }
+
+  // === RENDER ===
+  function render() {
+    var t = (Date.now() - t0) / 1000;
+
+    // Breath interpolation
+    breath += (breathTarget - breath) * 0.08;
+    var breathSine = Math.sin(t * 0.3) * 0.1; // natural baseline oscillation
+    var b = Math.max(0, Math.min(1, breath + breathSine));
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Background gradient
+    var grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 2);
+    grad.addColorStop(0, 'rgba(6,8,16,0.8)');
+    grad.addColorStop(0.5, 'rgba(6,8,16,0.95)');
+    grad.addColorStop(1, '#060810');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Globe glass sphere — breathe with scroll
+    var globeR = R * (0.95 + b * 0.08); // breathing radius
+    var alpha = 0.06 + b * 0.04;
+
+    // Glass refraction edge
+    ctx.beginPath();
+    ctx.arc(cx, cy, globeR, 0, TAU);
+    ctx.strokeStyle = 'rgba(88,166,255,' + (0.15 + b * 0.1).toFixed(3) + ')';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Inner glow
+    var glow = ctx.createRadialGradient(cx - R * 0.2, cy - R * 0.3, 0, cx, cy, globeR);
+    glow.addColorStop(0, 'rgba(63,185,80,' + (0.02 + b * 0.03).toFixed(3) + ')');
+    glow.addColorStop(0.5, 'rgba(57,211,245,' + (0.01 + b * 0.02).toFixed(3) + ')');
+    glow.addColorStop(1, 'rgba(6,8,16,0)');
+    ctx.fillStyle = glow;
+    ctx.fill();
+
+    // === PARTICLES — snow inside the snowglobe ===
+    var autoRotY = t * 0.02; // slow auto-rotation
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+
+      // Drift particles (gravity-like fall + breath lift)
+      p.y += p.speed * (1 - b * 2); // breath lifts particles up
+      p.x += Math.sin(t * 0.5 + p.phase) * 0.001;
+      p.z += Math.cos(t * 0.3 + p.phase) * 0.001;
+
+      // Wrap inside sphere
+      var dist = Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z);
+      if (dist > 0.95) {
+        var scale = 0.95 / dist;
+        p.x *= scale; p.y *= scale; p.z *= scale;
+        p.y = -0.9; // respawn at top
+      }
+
+      var proj = project(p.x, p.y, p.z, globeR * 0.9);
+      if (proj.depth < 0.1) continue; // behind globe
+
+      var size = p.size * (0.3 + proj.depth * 0.7) * (0.8 + b * 0.4);
+      var pa = (0.1 + proj.depth * 0.5) * (0.5 + b * 0.5);
+
+      ctx.beginPath();
+      ctx.arc(proj.x, proj.y, size, 0, TAU);
+      ctx.fillStyle = 'hsla(' + p.hue + ',60%,70%,' + pa.toFixed(3) + ')';
+      ctx.fill();
+    }
+
+    // === PAGE NODES — clickable dots ===
+    var hoveredNode = null;
+    for (var ni = 0; ni < nodes.length; ni++) {
+      var n = nodes[ni];
+      var nx = n.baseR * Math.sin(n.phi) * Math.cos(n.theta + autoRotY + rotY);
+      var ny = n.baseR * Math.sin(n.phi) * Math.sin(n.theta + autoRotY + rotY);
+      var nz = n.baseR * Math.cos(n.phi);
+
+      // Apply rotX
+      var cosX2 = Math.cos(rotX), sinX2 = Math.sin(rotX);
+      var ny2 = ny * cosX2 - nz * sinX2;
+      var nz2 = ny * sinX2 + nz * cosX2;
+
+      var nproj = { x: cx + nx * globeR, y: cy + ny2 * globeR, z: nz2, depth: (nz2 + 1) / 2 };
+      if (nproj.depth < 0.2) continue;
+
+      var nsize = 2 + nproj.depth * 3 + Math.sin(t + n.pulse) * 0.5;
+      var nalpha = 0.2 + nproj.depth * 0.6;
+
+      // Pulse on breath
+      nsize *= (0.8 + b * 0.4);
+
+      // Check mouse proximity
+      var dx = mx - nproj.x, dy = my - nproj.y;
+      var mdist = Math.sqrt(dx * dx + dy * dy);
+      if (mdist < 20) {
+        hoveredNode = n;
+        nsize *= 1.5;
+        nalpha = 1;
+      }
+
+      ctx.beginPath();
+      ctx.arc(nproj.x, nproj.y, nsize, 0, TAU);
+      ctx.fillStyle = 'rgba(63,185,80,' + nalpha.toFixed(3) + ')';
+      ctx.fill();
+
+      // Label for nearby nodes
+      if (mdist < 40) {
+        ctx.font = '9px "JetBrains Mono", monospace';
+        ctx.fillStyle = 'rgba(201,209,217,' + nalpha.toFixed(3) + ')';
+        ctx.textAlign = 'center';
+        ctx.fillText(n.name, nproj.x, nproj.y - nsize - 4);
+      }
+    }
+
+    // === MOUSE FOLLOWER — Gaia's eye follows the cursor ===
+    var eyeR = 8;
+    var eyeAngle = Math.atan2(my - cy, mx - cx);
+    var eyeDist = Math.min(Math.sqrt((mx - cx) * (mx - cx) + (my - cy) * (my - cy)), R * 0.1);
+    var eyeX = cx + Math.cos(eyeAngle) * eyeDist * 0.3;
+    var eyeY = cy + Math.sin(eyeAngle) * eyeDist * 0.3;
+
+    // Eye
+    ctx.beginPath();
+    ctx.arc(eyeX, eyeY, eyeR, 0, TAU);
+    ctx.fillStyle = 'rgba(57,211,245,' + (0.3 + b * 0.3).toFixed(3) + ')';
+    ctx.fill();
+
+    // Pupil follows mouse
+    var pupilDist = eyeR * 0.4;
+    var pupilX = eyeX + Math.cos(eyeAngle) * pupilDist;
+    var pupilY = eyeY + Math.sin(eyeAngle) * pupilDist;
+    ctx.beginPath();
+    ctx.arc(pupilX, pupilY, 3, 0, TAU);
+    ctx.fillStyle = 'rgba(6,8,16,0.9)';
+    ctx.fill();
+
+    // === ORBIT RINGS === 
+    for (var ring = 0; ring < 3; ring++) {
+      var rr = globeR * (0.4 + ring * 0.25);
+      var ra = 0.03 + Math.sin(t * 0.2 + ring) * 0.02;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rr, rr * 0.3, t * 0.1 + ring * 0.5, 0, TAU);
+      ctx.strokeStyle = 'rgba(188,140,255,' + ra.toFixed(3) + ')';
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+    }
+
+    // === GLASS HIGHLIGHT (top-left glare) ===
+    var glare = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.3, 0, cx - R * 0.25, cy - R * 0.3, R * 0.4);
+    glare.addColorStop(0, 'rgba(255,255,255,0.04)');
+    glare.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.beginPath();
+    ctx.arc(cx, cy, globeR, 0, TAU);
+    ctx.fillStyle = glare;
+    ctx.fill();
+
+    // Update UI
+    document.getElementById('breath-fill').style.width = (b * 100) + '%';
+    document.getElementById('breath-val').textContent = b.toFixed(2);
+    document.getElementById('stat-breath').textContent = 'breath: ' + b.toFixed(2);
+    document.getElementById('mouse-pos').textContent = Math.round(mx) + ', ' + Math.round(my);
+
+    canvas.style.cursor = hoveredNode ? 'pointer' : 'default';
+
+    requestAnimationFrame(render);
+  }
+
+  // === EVENT HANDLERS ===
+
+  // Scroll = breath
+  canvas.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    breathTarget += e.deltaY > 0 ? -0.08 : 0.08;
+    breathTarget = Math.max(0, Math.min(1, breathTarget));
+  }, { passive: false });
+
+  // Mouse tracking
+  canvas.addEventListener('mousemove', function(e) {
+    mx = e.clientX;
+    my = e.clientY - 24; // offset for topbar
+    if (dragging) {
+      rotY += (e.clientX - lastX) * 0.005;
+      rotX += (e.clientY - lastY) * 0.005;
+      rotX = Math.max(-PI / 2, Math.min(PI / 2, rotX));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    }
+  });
+
+  canvas.addEventListener('mousedown', function(e) {
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+  canvas.addEventListener('mouseup', function() { dragging = false; });
+  canvas.addEventListener('mouseleave', function() { dragging = false; });
+
+  // Click on nodes
+  canvas.addEventListener('click', function(e) {
+    var clickX = e.clientX, clickY = e.clientY - 24;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var t2 = (Date.now() - t0) / 1000;
+      var autoRotY2 = t2 * 0.02;
+      var globeR2 = R * (0.95 + breath * 0.08);
+      var nx2 = n.baseR * Math.sin(n.phi) * Math.cos(n.theta + autoRotY2 + rotY);
+      var ny2 = n.baseR * Math.sin(n.phi) * Math.sin(n.theta + autoRotY2 + rotY);
+      var nz2 = n.baseR * Math.cos(n.phi);
+      var cosX3 = Math.cos(rotX), sinX3 = Math.sin(rotX);
+      var ny3 = ny2 * cosX3 - nz2 * sinX3;
+      var sx = cx + nx2 * globeR2, sy = cy + ny3 * globeR2;
+      var dx2 = clickX - sx, dy2 = clickY - sy;
+      if (Math.sqrt(dx2 * dx2 + dy2 * dy2) < 20) {
+        var name = n.name.toLowerCase();
+        if (name === 'hud') window.location.href = '/';
+        else if (name === 'yggdrasil') switchView('yggdrasil');
+        else window.location.href = '/' + name + '.html';
+        return;
+      }
+    }
+  });
+
+  // === VIEW SWITCHING ===
+  window.switchView = function(view) {
+    var btns = document.querySelectorAll('#view-switcher button');
+    btns.forEach(function(b) { b.classList.remove('active'); });
+    event.target.classList.add('active');
+
+    var overlay = document.getElementById('nav-overlay');
+    var frame = document.getElementById('yggdrasil-frame');
+    canvas.style.display = 'block';
+    overlay.classList.remove('open');
+    frame.classList.remove('active');
+
+    if (view === 'nav') {
+      overlay.classList.add('open');
+    } else if (view === 'yggdrasil') {
+      frame.src = '/index-yggdrasil-eon.html';
+      frame.classList.add('active');
+      canvas.style.display = 'none';
+    } else if (view === 'old-eon') {
+      window.location.href = '/index-old-eon.html';
+    }
+  };
+
+  window.toggleNav = function() {
+    var overlay = document.getElementById('nav-overlay');
+    overlay.classList.toggle('open');
+  };
+
+  // === INIT ===
+  resize();
+  initParticles();
+  initNodes();
+  window.addEventListener('resize', resize);
+  render();
+})();
+</script>
+</body>
+</html>
