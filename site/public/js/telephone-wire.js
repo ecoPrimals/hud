@@ -91,6 +91,7 @@
     }, 'medium');
   }
 
+  // COLLAPSED: loop → should use GAIA_RENDER_LOOP.register()
   function loop() {
     t = performance.now() / 1000;
     Object.keys(pulse).forEach(function (k) { pulse[k] *= 0.94; });

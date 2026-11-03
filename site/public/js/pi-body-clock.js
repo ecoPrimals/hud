@@ -162,6 +162,7 @@
     ctx.fillText('π' + (layer.power === 0 ? '⁰' : layer.power === 1 ? '¹' : layer.power === 2 ? '²' : '³'), lx, ly + 3);
   }
 
+  // COLLAPSED: loop → should use GAIA_RENDER_LOOP.register()
   function loop() {
     if (!alive || !ctx) return;
 

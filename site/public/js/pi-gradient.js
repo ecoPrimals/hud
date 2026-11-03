@@ -139,6 +139,7 @@
   }
 
   // ═══ CANVAS ═══
+  // COLLAPSED: createCanvas pattern → GAIA_UTILS.createCanvas available
   function createCanvas() {
     if (_canvas) return;
     _canvas = document.createElement('canvas');

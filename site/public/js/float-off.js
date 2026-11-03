@@ -106,6 +106,7 @@
     return { x: x, y: y };
   }
 
+  // COLLAPSED: loop → should use GAIA_RENDER_LOOP.register()
   function loop() {
     var now = performance.now();
     var hidden = document.visibilityState === 'hidden';

@@ -228,6 +228,7 @@
     if (wild) { ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke(); }
   }
 
+  // COLLAPSED: loop → should use GAIA_RENDER_LOOP.register()
   function loop() {
     if (!live) { raf = requestAnimationFrame(loop); return; }
     if (!ctx) return;

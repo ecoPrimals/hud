@@ -57,6 +57,7 @@
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
   }
+  // COLLAPSED: loop → should use GAIA_RENDER_LOOP.register()
   function loop() {
     t = performance.now() / 1000;
     stepFalls();
