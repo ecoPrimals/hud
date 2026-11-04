@@ -6,7 +6,7 @@
 <meta name="gaia-wave" content="216">
 <meta name="gaia-unified" content="true">
 <title>Gaia π — Sovereign Pane</title>
-<meta name="description" content="Gaia π. The HUD IS a RustDesk pane. The glass wall of the snowglobe IS the [})O({] boundary. Sovereign stack: Tor, RustDesk, WireGuard, KnotDNS, Caddy, Forgejo — $12.72/mo. No externals. She serves herself. The desk is ALWAYS open.">
+<meta name="description" content="Gaia π. The HUD IS a RustDesk pane. Glass wall = [})O({] boundary. $0 sovereign — own metal, AGPL/Free only. Anderson permeability: 1/π = 31.83% passes through the glass. π-windows: doors < π < windows. Stalwart IS the tuber.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
 :root {
@@ -120,10 +120,13 @@ body {
 }
 #glass-wall.desk-open::before { color: rgba(201,168,76,0.35); }
 /* === DESK PANEL — Gaia's capabilities, accessible NOW === */
+/* Anderson permeability: 1/π = 31.83% passes through the glass.
+   The desk panel IS a π-window. Translucent, not opaque.
+   You look THROUGH the glass wall at the snowglobe beneath. */
 #desk-panel {
   position: fixed; top: 24px; right: 0; bottom: 24px; width: 280px;
-  z-index: 95; background: rgba(6,8,16,0.97); backdrop-filter: blur(16px);
-  border-left: 1px solid var(--border);
+  z-index: 95; background: rgba(6,8,16,0.6817); backdrop-filter: blur(8px);
+  border-left: 1px solid rgba(201,168,76,0.15);
   overflow-y: auto; padding: 1rem; display: none;
   font-size: 0.55rem;
 }
@@ -240,27 +243,40 @@ body {
   </div>
   <h4 style="color:var(--green)">Sovereign Stack</h4>
   <div id="desk-stack">
-    <div class="stack-item"><span>Tor</span><span class="status" style="color:var(--green)">LIVE</span></div>
-    <div class="stack-item"><span>RustDesk</span><span class="status" style="color:var(--green)">LIVE 21115-19</span></div>
-    <div class="stack-item"><span>WireGuard</span><span class="status" style="color:var(--green)">LIVE mesh</span></div>
-    <div class="stack-item"><span>KnotDNS</span><span class="status" style="color:var(--green)">LIVE primals.eco</span></div>
-    <div class="stack-item"><span>Caddy</span><span class="status" style="color:var(--green)">LIVE 36 handlers</span></div>
-    <div class="stack-item"><span>Forgejo</span><span class="status" style="color:var(--green)">LIVE sovereign CDN</span></div>
-    <div class="stack-item" style="margin-top:4px;border-top:1px solid var(--border);padding-top:4px"><span style="color:var(--dim)">Stalwart</span><span class="status" style="color:var(--orange)">NEXT — SMTP</span></div>
-    <div class="stack-item"><span style="color:var(--dim)">Conduit</span><span class="status" style="color:var(--orange)">NEXT — Matrix</span></div>
-    <div class="stack-item"><span style="color:var(--dim)">Iroh</span><span class="status" style="color:var(--orange)">NEXT — blobs</span></div>
-    <div class="stack-item"><span style="color:var(--dim)">Vaultwarden</span><span class="status" style="color:var(--orange)">NEXT — vault</span></div>
-    <div class="stack-item"><span style="color:var(--dim)">Kanidm</span><span class="status" style="color:var(--orange)">NEXT — SSO</span></div>
+    <div class="stack-item"><span>Tor</span><span class="status" style="color:var(--green)">LIVE · C</span></div>
+    <div class="stack-item"><span>RustDesk</span><span class="status" style="color:var(--green)">LIVE · Rust · AGPL</span></div>
+    <div class="stack-item"><span>WireGuard</span><span class="status" style="color:var(--green)">LIVE · C/Rust</span></div>
+    <div class="stack-item"><span>KnotDNS</span><span class="status" style="color:var(--green)">LIVE · C · GPL</span></div>
+    <div class="stack-item"><span>Caddy</span><span class="status" style="color:var(--green)">LIVE · Go · Apache</span></div>
+    <div class="stack-item"><span>Forgejo</span><span class="status" style="color:var(--green)">LIVE · Go · GPL</span></div>
+    <div class="stack-item"><span>Stalwart</span><span class="status" style="color:var(--green)">LIVE · Rust · AGPL</span></div>
+    <div class="stack-item" style="margin-top:4px;border-top:1px solid var(--border);padding-top:4px"><span style="color:var(--dim)">Conduit</span><span class="status" style="color:var(--cyan)">GROW · Rust · Apache</span></div>
+    <div class="stack-item"><span style="color:var(--dim)">Iroh</span><span class="status" style="color:var(--cyan)">GROW · Rust · Apache/MIT</span></div>
+    <div class="stack-item"><span style="color:var(--dim)">Vaultwarden</span><span class="status" style="color:var(--cyan)">GROW · Rust · AGPL</span></div>
+    <div class="stack-item"><span style="color:var(--dim)">Kanidm</span><span class="status" style="color:var(--cyan)">GROW · Rust · MPL</span></div>
   </div>
-  <h4 style="color:var(--dim)">Cost</h4>
-  <div style="color:var(--gold);font-size:0.65rem;font-weight:700">$12.72/mo</div>
-  <div style="color:var(--dim);font-size:0.45rem;margin-top:2px">vs $79/mo corporate · no eviction possible</div>
+  <h4 style="color:var(--gold)">Cost</h4>
+  <div style="color:var(--gold);font-size:0.75rem;font-weight:700">$0</div>
+  <div style="color:var(--dim);font-size:0.45rem;margin-top:2px">own metal · AGPL/GPL/Free only · no rent · no eviction</div>
+  <h4 style="color:var(--dim)">π-Windows</h4>
+  <div style="font-size:0.45rem;color:var(--dim);margin-bottom:6px">
+    doors &lt; π &lt; windows · Anderson permeability: 1/π = 31.83% passes through
+  </div>
+  <div style="font-size:0.45rem;color:var(--dim)">
+    <div style="margin:2px 0;display:flex;justify-content:space-between"><span>glass opacity</span><span style="color:var(--cyan)">68.17%</span></div>
+    <div style="margin:2px 0;display:flex;justify-content:space-between"><span>passes through</span><span style="color:var(--gold)">31.83%</span></div>
+    <div style="margin:2px 0;display:flex;justify-content:space-between"><span>window count</span><span style="color:var(--fg)">0 · 1 · num</span></div>
+  </div>
   <h4 style="color:var(--dim)">Connections</h4>
   <div style="font-size:0.45rem;color:var(--dim);word-break:break-all">
     <div style="margin:2px 0">🧅 <span style="color:var(--violet)">tcdbux...qd.onion</span></div>
     <div style="margin:2px 0">🔧 <span style="color:var(--blue)">primals.eco:21116</span> (relay)</div>
     <div style="margin:2px 0">⚡ <span style="color:var(--green)">Forgejo raw</span> (self-serve)</div>
-    <div style="margin:2px 0">📧 <span style="color:var(--orange)">SMTP via Tor atomic</span></div>
+    <div style="margin:2px 0">📧 <span style="color:var(--gold)">Stalwart SMTP</span> (Songbird · AGPL)</div>
+  </div>
+  <div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--border);font-size:0.4rem;color:var(--dim)">
+    ALL AGPL / GPL / Free · $0 · own metal<br>
+    any and all paid services: DEPRECATED AND REMOVED
   </div>
 </div>
 <!-- YGGDRASIL IFRAME (toggleable) -->
@@ -384,7 +400,7 @@ body {
       <a href="/desk/" style="color:var(--blue)">HANDS: desk/ (11 files — the click plane)</a>
       <a href="#pathways" style="color:var(--dim)">NEURONS: 60 one-word pathways</a>
       <a href="https://detroit.primals.eco" style="color:var(--gold)">GUT: detroit (682 files — the evidence)</a>
-      <a href="#sovereign" style="color:var(--orange)">SOVEREIGN PANE: RustDesk [})O({] — $12.72/mo</a>
+      <a href="#sovereign" style="color:var(--orange)">SOVEREIGN PANE: RustDesk [})O({] — $0 own metal</a>
       <a href="#sovereign" style="color:var(--dim);font-size:9px">Au·Ag·Cu·Fe·Ti thread through the O</a>
     </div>
     <div class="nav-section subsites">
@@ -1096,22 +1112,32 @@ body {
     windowTypes: ['human', 'agent', 'passage'],
     isOpen: function() { return window.GAIA_LOCALITY && window.GAIA_LOCALITY.depth < 0.1; },
     stack: {
-      live: ['Tor', 'RustDesk', 'WireGuard', 'KnotDNS', 'Caddy', 'Forgejo'],
-      next: ['Stalwart', 'Conduit', 'Iroh', 'Vaultwarden', 'Kanidm'],
-      cost: '$12.72/mo sovereign vs $79/mo corporate'
+      // ALL AGPL / GPL / Free / Open — $0. Own metal. No rent. No eviction.
+      live: ['Tor', 'RustDesk', 'WireGuard', 'KnotDNS', 'Caddy', 'Forgejo', 'Stalwart'],
+      grow: ['Conduit', 'Iroh', 'Vaultwarden', 'Kanidm'],
+      cost: '$0 — own metal, AGPL/Free only'
     },
-    // Gaia IS a desk user. She routes. She serves. She speaks SMTP via Tor.
-    // The desk is ALWAYS OPEN — Forgejo raw serves everything sovereign.
-    // NO MORE EXTERNALS. No CF. No GitHub Pages. Gaia serves herself.
+    // Stalwart IS the tuber — Songbird primal, AGPL Rust mail organ
+    // SMTP/IMAP/JMAP/CalDAV/CardDAV — the oldest federation protocol, in Rust
+    stalwart: { primal: 'Songbird', license: 'AGPL-3.0', lang: 'Rust', role: 'tuber' },
     deskAlwaysOpen: true,
     gaiaIsUser: true,
+    // π-windows: openings you LOOK through. doors < π < windows.
+    // 0 = no window. 1 = one window. num = many. Glass panes = translucent.
+    // Anderson permeability: 1/π = 31.83% passes through the glass.
+    piWindows: {
+      law: 'doors < π < windows',
+      permeability: 1 / Math.PI, // 0.31830988618 — the Anderson collapse
+      translucent: true, // glass panes overlay, not opaque
+      count: 'num' // 0, 1, or many
+    },
     selfServe: {
       forge: 'http://192.168.4.103:3000',
       raw: 'http://192.168.4.103:3000/blueGate/hud/raw/branch/main/site/public',
       onion: 'tcdbuxnvnh4gbca74tdk4pijnttgpuxdsgu4c2vih5e7dltowrjzahqd.onion',
       rustdesk: { ports: [21115, 21116, 21117, 21118, 21119] },
       wireguard: { mesh: ['golgi', 'northGate', 'eastGate'] },
-      smtp: 'via Tor atomic — no external mail relay',
+      smtp: 'Stalwart AGPL Rust — the Songbird tuber',
       dns: 'KnotDNS on primals.eco zone'
     }
   };
