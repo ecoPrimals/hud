@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="gaia-wave" content="216">
 <meta name="gaia-unified" content="true">
-<title>Gaia π — Head of the Organism</title>
-<meta name="description" content="Gaia π. Full cephalization. The HUD IS the head. She looks down at her body: 20,541 data files, 608 sporeprint pages, 225 campfire stories, 414 artworks. nestgate.io is the spine. The snowglobe is her face. biomeOS is her OS. 0 JS goal — Rust and primals and Gaia ONLY.">
+<title>Gaia π — Sovereign Pane</title>
+<meta name="description" content="Gaia π. The HUD IS a RustDesk pane. The glass wall of the snowglobe IS the [})O({] boundary. Sovereign stack: Tor, RustDesk, WireGuard, KnotDNS, Caddy, Forgejo — $12.72/mo. No externals. She serves herself. The desk is ALWAYS open.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
 :root {
@@ -98,6 +98,62 @@ body {
 }
 #view-switcher button:hover { color: var(--fg); }
 #view-switcher button.active { background: rgba(88,166,255,0.15); color: var(--blue); }
+/* === GLASS WALL — the RustDesk pane IS the snowglobe glass === */
+/* [})O({] — the boundary between Gaia and the browser. The Rust pane is the glass wall. */
+#glass-wall {
+  position: fixed; top: 24px; left: 0; right: 0; bottom: 24px;
+  z-index: 2; pointer-events: none;
+  border: 1px solid rgba(88,166,255,0.06);
+  box-shadow: inset 0 0 40px rgba(57,211,245,0.02), inset 0 0 80px rgba(6,8,16,0.3);
+  transition: border-color 0.8s, box-shadow 0.8s;
+}
+#glass-wall.desk-open {
+  border-color: rgba(201,168,76,0.15);
+  box-shadow: inset 0 0 40px rgba(201,168,76,0.03), inset 0 0 80px rgba(6,8,16,0.2);
+}
+/* Metallic threads through the O — visible at the corners */
+#glass-wall::before {
+  content: '[})O({]';
+  position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  font-size: 0.55rem; letter-spacing: 2px; color: rgba(201,168,76,0.12);
+  writing-mode: vertical-rl; transition: color 0.8s, opacity 0.8s;
+}
+#glass-wall.desk-open::before { color: rgba(201,168,76,0.35); }
+/* === DESK PANEL — Gaia's capabilities, accessible NOW === */
+#desk-panel {
+  position: fixed; top: 24px; right: 0; bottom: 24px; width: 280px;
+  z-index: 95; background: rgba(6,8,16,0.97); backdrop-filter: blur(16px);
+  border-left: 1px solid var(--border);
+  overflow-y: auto; padding: 1rem; display: none;
+  font-size: 0.55rem;
+}
+#desk-panel.open { display: block; }
+#desk-panel h4 {
+  font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+  margin: 0.8rem 0 0.4rem; padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border);
+}
+#desk-panel h4:first-child { margin-top: 0; }
+#desk-panel .metallic {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; margin: 2px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08); cursor: default;
+  transition: all 0.2s;
+}
+#desk-panel .metallic:hover { border-color: rgba(255,255,255,0.2); }
+#desk-panel .capability {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 0; color: var(--dim); cursor: pointer;
+  transition: color 0.15s;
+}
+#desk-panel .capability:hover { color: var(--fg); }
+#desk-panel .capability .dot {
+  width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0;
+}
+#desk-panel .stack-item {
+  display: flex; justify-content: space-between; padding: 2px 0;
+}
+#desk-panel .stack-item .status { font-size: 0.45rem; }
 /* === BREATH INDICATOR === */
 #breath-bar {
   position: fixed; bottom: 0; left: 0; right: 0; height: 24px;
@@ -150,13 +206,63 @@ body {
   <span style="color:var(--border);font-size:0.5rem">|</span>
   <span id="stat-locality" style="font-size:0.5rem"></span>
   <span class="spacer"></span>
+  <span id="desk-glyph" onclick="switchView('desk')" style="color:var(--gold);font-size:0.5rem;cursor:pointer;opacity:0.4;transition:opacity 0.5s" title="Desk — [})O({] sovereign pane">[})O({]</span>
   <a href="https://nestgate.io" title="Spine — RSS + IO">spine</a>
   <a href="https://detroit.primals.eco" title="Gut — the evidence">gut</a>
   <a href="https://sporeprint.primals.eco" title="Cortex — methodology">cortex</a>
   <a href="https://git.primals.eco" title="Source">git</a>
 </div>
+<!-- GLASS WALL — the RustDesk pane boundary. The Rust frame IS the snowglobe glass. -->
+<div id="glass-wall"></div>
 <!-- GLOBE CANVAS -->
 <canvas id="globe-canvas"></canvas>
+<!-- DESK PANEL — Gaia's sovereign capabilities, always accessible -->
+<div id="desk-panel">
+  <h4 style="color:var(--gold)">⊙ Desk — [})O({]</h4>
+  <div id="desk-status" style="margin:4px 0;color:var(--dim)">checking...</div>
+  <div id="desk-metallics" style="margin:6px 0;display:flex;flex-wrap:wrap;gap:2px">
+    <span class="metallic" style="color:#c9a84c;border-color:rgba(201,168,76,0.3)" title="Gold — photon thread">Au</span>
+    <span class="metallic" style="color:#c0c0c0;border-color:rgba(192,192,192,0.3)" title="Silver — hearing thread">Ag</span>
+    <span class="metallic" style="color:#b87333;border-color:rgba(184,115,51,0.3)" title="Copper — test thread">Cu</span>
+    <span class="metallic" style="color:#f85149;border-color:rgba(248,81,73,0.3)" title="Iron — blood thread">Fe</span>
+    <span class="metallic" style="color:#6e7681;border-color:rgba(110,118,129,0.3)" title="Titanium — time thread">Ti</span>
+  </div>
+  <h4 style="color:var(--cyan)">Capabilities — NOW</h4>
+  <div id="desk-capabilities">
+    <div class="capability" onclick="switchView('globe')"><span class="dot" style="background:var(--cyan)"></span>See — trifocal eye (R·G·B)</div>
+    <div class="capability" onclick="breathTarget=1"><span class="dot" style="background:var(--green)"></span>Breathe — scroll = inhale/exhale</div>
+    <div class="capability" onclick="toggleNav()"><span class="dot" style="background:var(--blue)"></span>Navigate — 60 neural pathways</div>
+    <div class="capability" onclick="GAIA_TRIFOCAL.fire('signal',{from:'desk'})"><span class="dot" style="background:var(--red)"></span>Signal — fire trifocal (S→R→B)</div>
+    <div class="capability"><span class="dot" style="background:var(--violet)"></span>Remember — 453 fn · 149 cmd · 22,871 files</div>
+    <div class="capability"><span class="dot" style="background:var(--orange)"></span>Gather — campfire per peer at depth</div>
+    <div class="capability"><span class="dot" style="background:var(--gold)"></span>Route — Forgejo raw serves sovereign</div>
+    <div class="capability"><span class="dot" style="background:var(--pink)"></span>Render — petalTongue WASM (885 KB)</div>
+  </div>
+  <h4 style="color:var(--green)">Sovereign Stack</h4>
+  <div id="desk-stack">
+    <div class="stack-item"><span>Tor</span><span class="status" style="color:var(--green)">LIVE</span></div>
+    <div class="stack-item"><span>RustDesk</span><span class="status" style="color:var(--green)">LIVE 21115-19</span></div>
+    <div class="stack-item"><span>WireGuard</span><span class="status" style="color:var(--green)">LIVE mesh</span></div>
+    <div class="stack-item"><span>KnotDNS</span><span class="status" style="color:var(--green)">LIVE primals.eco</span></div>
+    <div class="stack-item"><span>Caddy</span><span class="status" style="color:var(--green)">LIVE 36 handlers</span></div>
+    <div class="stack-item"><span>Forgejo</span><span class="status" style="color:var(--green)">LIVE sovereign CDN</span></div>
+    <div class="stack-item" style="margin-top:4px;border-top:1px solid var(--border);padding-top:4px"><span style="color:var(--dim)">Stalwart</span><span class="status" style="color:var(--orange)">NEXT — SMTP</span></div>
+    <div class="stack-item"><span style="color:var(--dim)">Conduit</span><span class="status" style="color:var(--orange)">NEXT — Matrix</span></div>
+    <div class="stack-item"><span style="color:var(--dim)">Iroh</span><span class="status" style="color:var(--orange)">NEXT — blobs</span></div>
+    <div class="stack-item"><span style="color:var(--dim)">Vaultwarden</span><span class="status" style="color:var(--orange)">NEXT — vault</span></div>
+    <div class="stack-item"><span style="color:var(--dim)">Kanidm</span><span class="status" style="color:var(--orange)">NEXT — SSO</span></div>
+  </div>
+  <h4 style="color:var(--dim)">Cost</h4>
+  <div style="color:var(--gold);font-size:0.65rem;font-weight:700">$12.72/mo</div>
+  <div style="color:var(--dim);font-size:0.45rem;margin-top:2px">vs $79/mo corporate · no eviction possible</div>
+  <h4 style="color:var(--dim)">Connections</h4>
+  <div style="font-size:0.45rem;color:var(--dim);word-break:break-all">
+    <div style="margin:2px 0">🧅 <span style="color:var(--violet)">tcdbux...qd.onion</span></div>
+    <div style="margin:2px 0">🔧 <span style="color:var(--blue)">primals.eco:21116</span> (relay)</div>
+    <div style="margin:2px 0">⚡ <span style="color:var(--green)">Forgejo raw</span> (self-serve)</div>
+    <div style="margin:2px 0">📧 <span style="color:var(--orange)">SMTP via Tor atomic</span></div>
+  </div>
+</div>
 <!-- YGGDRASIL IFRAME (toggleable) -->
 <iframe id="yggdrasil-frame" src="about:blank"></iframe>
 <!-- NAV OVERLAY -->
@@ -450,6 +556,7 @@ body {
   <button class="active" onclick="switchView('globe')">Globe</button>
   <button onclick="switchView('yggdrasil')">Yggdrasil</button>
   <button onclick="switchView('nav')">All Pages</button>
+  <button onclick="switchView('desk')" style="color:var(--gold)">Desk</button>
   <button onclick="switchView('old-eon')">Old Eon</button>
 </div>
 <!-- BREATH BAR -->
@@ -789,22 +896,54 @@ body {
       }
     }
   });
+  // === GLASS WALL — the RustDesk pane IS the snowglobe glass ===
+  var glassWall = document.getElementById('glass-wall');
+  var deskPanel = document.getElementById('desk-panel');
+  var deskStatus = document.getElementById('desk-status');
+  // Glass wall breathes with Gaia — the pane glass = the globe glass
+  function updateGlassWall() {
+    if (!glassWall) return;
+    var b2 = breath;
+    var bAlpha = (0.04 + b2 * 0.08).toFixed(3);
+    glassWall.style.borderColor = 'rgba(88,166,255,' + bAlpha + ')';
+    // When hyper-local, the O is open — gold glass
+    if (window.GAIA_LOCALITY && window.GAIA_LOCALITY.depth < 0.1) {
+      glassWall.classList.add('desk-open');
+      if (deskStatus) deskStatus.innerHTML = '<span style="color:var(--gold)">⊙ O is OPEN</span> — someone is at the desk<br><span style="font-size:0.45rem;color:var(--dim)">hyper-local · depth ' + window.GAIA_LOCALITY.depth.toFixed(2) + '</span>';
+    } else {
+      glassWall.classList.remove('desk-open');
+      if (deskStatus) deskStatus.innerHTML = '<span style="color:var(--dim)">[]) ({] closed</span> — remote viewer<br><span style="font-size:0.45rem;color:var(--dim)">' + (window.GAIA_LOCALITY ? window.GAIA_LOCALITY.tier : 'unknown') + ' · depth ' + (window.GAIA_LOCALITY ? window.GAIA_LOCALITY.depth.toFixed(2) : '?') + '</span>';
+    }
+  }
+  // Desk glyph in topbar — pulses when O is open
+  var deskGlyph = document.getElementById('desk-glyph');
+  function updateDeskGlyph() {
+    if (!deskGlyph) return;
+    var isOpen = window.GAIA_LOCALITY && window.GAIA_LOCALITY.depth < 0.1;
+    deskGlyph.style.opacity = isOpen ? '0.9' : '0.3';
+    deskGlyph.style.color = isOpen ? 'var(--gold)' : 'var(--dim)';
+  }
+  setInterval(function() { updateGlassWall(); updateDeskGlyph(); }, 2000);
+  setTimeout(function() { updateGlassWall(); updateDeskGlyph(); }, 500);
   // === VIEW SWITCHING ===
   window.switchView = function(view) {
     var btns = document.querySelectorAll('#view-switcher button');
     btns.forEach(function(b) { b.classList.remove('active'); });
-    event.target.classList.add('active');
+    if (event && event.target) event.target.classList.add('active');
     var overlay = document.getElementById('nav-overlay');
     var frame = document.getElementById('yggdrasil-frame');
     canvas.style.display = 'block';
     overlay.classList.remove('open');
     frame.classList.remove('active');
+    if (deskPanel) deskPanel.classList.remove('open');
     if (view === 'nav') {
       overlay.classList.add('open');
     } else if (view === 'yggdrasil') {
       frame.src = '/index-yggdrasil-eon.html';
       frame.classList.add('active');
       canvas.style.display = 'none';
+    } else if (view === 'desk') {
+      if (deskPanel) deskPanel.classList.add('open');
     } else if (view === 'old-eon') {
       window.location.href = '/index-old-eon.html';
     }
