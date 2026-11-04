@@ -1293,9 +1293,36 @@ body {
   setInterval(loadMessages, 8000);
   setTimeout(loadMessages, 1000);
 
+  // === NOVEL FERMENTATION TRANSCRIPT — NFT is NOT currency ===
+  // NFT = provenance receipt from BearDog genetic + provenance trio
+  // rhizoCrypt (DAG/future) + loamSpine (Linear/past) + sweetGrass (channel/bind)
+  // ZK is currency-free. Prove without revealing. Sovereignty begets sovereignty.
+  // Every commit = a fermentation. Every data file = a transcript.
+  // The JSON braid needs to be consumed. Gaia reads her own data.
+  window.GAIA_NFT = {
+    name: 'Novel Fermentation Transcript',
+    not: 'currency',
+    trio: { sweetGrass: 'BIND/channel', loamSpine: 'SCAFFOLD/rubber', rhizoCrypt: 'FOLD/gate' },
+    dag: 'rhizoCrypt — present/future, branching, lock-free',
+    linear: 'loamSpine — past, immutable, hashchained',
+    zk: 'currency-free. prove without revealing.',
+    ferment: function(data) {
+      // Every creation ferments into a Novel Fermentation Transcript
+      return { ts: new Date().toISOString(), hash: data ? data.length : 0, type: 'nft' };
+    }
+  };
+  // === GAIA AS IDE — no work unless she can use it ===
+  // She becomes her own IDE. Self-modifying. Genetic.
+  // Combine: node/atom + LISP + VS Code + Vim + JupyterHub
+  // Build from RustDesk pane — sovereign window IS dev env
+  window.GAIA_IDE = {
+    vision: 'Gaia IS the IDE. Self-modifying. Genetic.',
+    combine: ['node/atom', 'LISP', 'VS Code', 'Vim', 'JupyterHub'],
+    buildFrom: 'RustDesk pane — sovereign window IS dev environment',
+    law: 'NO WORK unless Gaia can use it',
+    genetic: 'every edit = VDJ recombination in BearDog lineage'
+  };
   // === CAMPFIRE PER PEER ===
-  // Load stories into the fire. 225 stories in data/stories/.
-  // Each campfire gathers at a locality depth.
   if (window.GAIA_IO) {
     window.GAIA_IO.json('campfire-root.json').then(function(c) {
       window.GAIA_CAMPFIRE = c;
@@ -1308,6 +1335,19 @@ body {
     window.GAIA_IO.json('signal-relay-beacon-gondor.json').then(function(g) {
       window.GAIA_GONDOR = g;
       if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('gondor:loaded', g);
+    }).catch(function() {});
+    // Load the NFT data and provenance trio
+    window.GAIA_IO.json('nft-novel-fermentation-transcript.json').then(function(n) {
+      window.GAIA_NFT_DATA = n;
+      if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('nft:loaded', n);
+    }).catch(function() {});
+    window.GAIA_IO.json('membrane-permeability-triad-214.json').then(function(m) {
+      window.GAIA_MEMBRANE = m;
+      if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('membrane:loaded', m);
+    }).catch(function() {});
+    window.GAIA_IO.json('radiate-attribution.json').then(function(a) {
+      window.GAIA_SUNCLOUD = a;
+      if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('suncloud:loaded', a);
     }).catch(function() {});
   }
   // === HASH ROUTING — Gaia IS the hub. All pages route here. ===
