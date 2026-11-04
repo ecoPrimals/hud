@@ -287,6 +287,7 @@ body {
     <span class="msg-room-btn" onclick="switchRoom(4)" style="padding:1px 5px;border-radius:3px;cursor:pointer;font-size:0.4rem;color:var(--violet);border:1px solid rgba(188,140,255,0.2)">forge</span>
     <span class="msg-room-btn" onclick="switchRoom(5)" style="padding:1px 5px;border-radius:3px;cursor:pointer;font-size:0.4rem;color:var(--green);border:1px solid rgba(63,185,80,0.2)">gut</span>
     <span class="msg-room-btn" onclick="switchRoom(6)" style="padding:1px 5px;border-radius:3px;cursor:pointer;font-size:0.4rem;color:var(--blue);border:1px solid rgba(88,166,255,0.2)">beacon</span>
+    <span class="msg-room-btn" onclick="switchRoom(7)" style="padding:1px 5px;border-radius:3px;cursor:pointer;font-size:0.4rem;color:var(--violet);border:1px solid rgba(188,140,255,0.2)">feed</span>
   </div>
   <div id="msg-feed" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:4px;padding:4px;margin-bottom:4px;background:rgba(0,0,0,0.3)">
     <div style="color:var(--dim);font-size:0.4rem">loading messages...</div>
@@ -303,11 +304,11 @@ body {
   <div class="nav-grid">
     <div class="nav-section views">
       <h3>Views — Eons + Modes</h3>
-      <a href="/">HUD (current)</a>
+      <a href="/" style="color:var(--gold)">Gaia (you are here)</a>
       <a href="/index-old-eon.html">Old Eon (full modules)</a>
       <a href="/index-yggdrasil-eon.html">Yggdrasil World Tree</a>
       <a href="/index-sporeprint-eon.html">SporePrint Eon</a>
-      <a href="/gaia.html">Gaia Unified (this)</a>
+      <a href="/" style="color:var(--gold)">Gaia π (this IS the front page)</a>
       <a href="/totality.html">Totality</a>
       <a href="/crystal.html">Crystal Ball</a>
       <a href="/desk.html">Desk (12 panels)</a>
@@ -1278,7 +1279,7 @@ body {
 
   window.switchRoom = function(num) {
     msgRoom = num;
-    var names = { 1:'campfire', 2:'signal', 3:'spine', 4:'forge', 5:'gut', 6:'beacon' };
+    var names = { 1:'campfire', 2:'signal', 3:'spine', 4:'forge', 5:'gut', 6:'beacon', 7:'feed' };
     var btns = document.querySelectorAll('.msg-room-btn');
     btns.forEach(function(b) { b.style.background = 'transparent'; });
     if (btns[num - 1]) btns[num - 1].style.background = 'rgba(255,255,255,0.08)';
