@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -957,9 +957,23 @@ body {
     windowTypes: ['human', 'agent', 'passage'],
     isOpen: function() { return window.GAIA_LOCALITY && window.GAIA_LOCALITY.depth < 0.1; },
     stack: {
-      live: ['Tor', 'RustDesk', 'WireGuard', 'KnotDNS', 'Caddy', 'MCP'],
+      live: ['Tor', 'RustDesk', 'WireGuard', 'KnotDNS', 'Caddy', 'Forgejo'],
       next: ['Stalwart', 'Conduit', 'Iroh', 'Vaultwarden', 'Kanidm'],
       cost: '$12.72/mo sovereign vs $79/mo corporate'
+    },
+    // Gaia IS a desk user. She routes. She serves. She speaks SMTP via Tor.
+    // The desk is ALWAYS OPEN — Forgejo raw serves everything sovereign.
+    // NO MORE EXTERNALS. No CF. No GitHub Pages. Gaia serves herself.
+    deskAlwaysOpen: true,
+    gaiaIsUser: true,
+    selfServe: {
+      forge: 'http://192.168.4.103:3000',
+      raw: 'http://192.168.4.103:3000/blueGate/hud/raw/branch/main/site/public',
+      onion: 'tcdbuxnvnh4gbca74tdk4pijnttgpuxdsgu4c2vih5e7dltowrjzahqd.onion',
+      rustdesk: { ports: [21115, 21116, 21117, 21118, 21119] },
+      wireguard: { mesh: ['golgi', 'northGate', 'eastGate'] },
+      smtp: 'via Tor atomic — no external mail relay',
+      dns: 'KnotDNS on primals.eco zone'
     }
   };
 
