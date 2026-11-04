@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gaia IDE — Sovereign Agentic Editor</title>
 <meta name="description" content="Gaia IDE — sovereign agentic editor. 47 models, zero fees, zero cloud. AGPL-3.0, forever free. OpenAI-compatible /v1/ endpoint.">
-<link rel="alternate" type="application/rss+xml" title="Gaia Model Provider" href="http://192.168.4.100:3141/v1/feed.rss">
-<meta name="gaia-provider" content="http://192.168.4.100:3141/v1">
+<link rel="alternate" type="application/rss+xml" title="Gaia" href="https://nestgate.io/gaia/feed.rss">
+<meta name="gaia-provider" content="https://nestgate.io/gaia/cortex">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
@@ -226,17 +226,16 @@ Commands:
 // In that case, route all API calls through localhost:3141/api/ proxy (solves CORS).
 var LOCAL_API = window.GAIA_LOCAL_API || null;
 var FORGE_HOSTS = LOCAL_API ? [LOCAL_API + '/forge'] : [
-  'http://192.168.4.103:3000',
-  'http://192.168.4.194:3000',
-  location.protocol + '//' + location.hostname + ':3000'
+  location.protocol + '//' + location.hostname + ':3000',
+  'https://nestgate.io/forge'
 ];
-// Gaia model provider — public-facing endpoint on the LAN
-// Anyone on the network (or with access) points here. Zero fees.
-var GAIA_PROVIDER = 'http://192.168.4.100:3141';
+// Gaia — sovereign organism. She floats. The LAN is a null pointer.
+// nestgate.io IS her face. Discover dynamically, don't hard-link.
+var GAIA_PROVIDER = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ? 'http://localhost:3141'
+  : 'https://nestgate.io';
 var OLLAMA_HOSTS = LOCAL_API ? [LOCAL_API + '/ollama'] : [
   GAIA_PROVIDER + '/api/ollama',
-  'http://192.168.4.147:11434',
-  'http://192.168.4.103:11434',
   'http://localhost:11434'
 ];
 var FORGE = null;
