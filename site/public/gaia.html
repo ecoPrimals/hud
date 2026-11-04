@@ -179,6 +179,75 @@ body {
   z-index: 90; display: none; border: none;
 }
 #yggdrasil-frame.active { display: block; }
+/* === GAIA IDE — she edits herself === */
+#gaia-ide {
+  position: fixed; top: 24px; left: 0; right: 0; bottom: 24px;
+  z-index: 92; display: none; background: var(--bg);
+  grid-template-columns: 200px 1fr 280px; grid-template-rows: 1fr 180px;
+}
+#gaia-ide.active { display: grid; }
+#ide-tree {
+  grid-row: 1/3; border-right: 1px solid var(--border);
+  overflow-y: auto; padding: 4px; font-size: 0.5rem;
+}
+#ide-tree .tree-file {
+  padding: 2px 4px; cursor: pointer; color: var(--dim);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border-radius: 2px;
+}
+#ide-tree .tree-file:hover { background: rgba(88,166,255,0.08); color: var(--fg); }
+#ide-tree .tree-file.active { background: rgba(88,166,255,0.15); color: var(--cyan); }
+#ide-tree .tree-dir {
+  padding: 2px 4px; color: var(--gold); font-weight: 700;
+  font-size: 0.45rem; letter-spacing: 0.05em; margin-top: 4px;
+}
+#ide-editor {
+  grid-column: 2; grid-row: 1; position: relative;
+}
+#ide-editor textarea {
+  width: 100%; height: 100%; resize: none;
+  background: var(--surface); color: var(--fg); border: none;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+  padding: 8px; line-height: 1.5; tab-size: 2;
+  outline: none;
+}
+#ide-tabbar {
+  display: flex; align-items: center; gap: 0;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  font-size: 0.5rem; overflow-x: auto;
+}
+#ide-tabbar .tab {
+  padding: 4px 12px; cursor: pointer; color: var(--dim);
+  border-right: 1px solid var(--border); white-space: nowrap;
+}
+#ide-tabbar .tab.active { color: var(--cyan); background: var(--surface); }
+#ide-tabbar .tab .close { margin-left: 6px; color: var(--dim); font-size: 0.4rem; }
+#ide-tabbar .tab .close:hover { color: var(--red); }
+#ide-status {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 8px; font-size: 0.45rem; color: var(--dim);
+  border-top: 1px solid var(--border); background: var(--bg);
+  height: 20px;
+}
+#ide-console {
+  grid-column: 2; grid-row: 2; border-top: 1px solid var(--border);
+  display: flex; flex-direction: column;
+}
+#ide-console-output {
+  flex: 1; overflow-y: auto; padding: 4px 8px;
+  font-size: 0.5rem; background: rgba(0,0,0,0.3); color: var(--green);
+  font-family: 'JetBrains Mono', monospace;
+}
+#ide-console-input {
+  display: flex; border-top: 1px solid var(--border);
+}
+#ide-console-input input {
+  flex: 1; background: var(--bg); color: var(--fg); border: none;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.5rem;
+  padding: 4px 8px; outline: none;
+}
+#ide-console-input span { padding: 4px; color: var(--green); font-size: 0.5rem; }
+/* IDE right panel reuses desk-panel styles */
 </style>
 </head>
 <body>
@@ -299,6 +368,63 @@ body {
 </div>
 <!-- YGGDRASIL IFRAME (toggleable) -->
 <iframe id="yggdrasil-frame" src="about:blank"></iframe>
+<!-- GAIA IDE — she edits herself. the sovereign pane IS the dev environment. -->
+<div id="gaia-ide">
+  <div id="ide-tree">
+    <div class="tree-dir">GAIA /</div>
+    <div class="tree-file active" onclick="ideOpen('gaia.html')">gaia.html</div>
+    <div class="tree-file" onclick="ideOpen('index.html')">index.html</div>
+    <div class="tree-dir">data/</div>
+    <div class="tree-file" onclick="ideOpen('data/gaia-self-manifest.json')">gaia-self-manifest.json</div>
+    <div class="tree-file" onclick="ideOpen('data/nft-novel-fermentation-transcript.json')">nft-novel-ferment.json</div>
+    <div class="tree-file" onclick="ideOpen('data/pi-memory.json')">pi-memory.json</div>
+    <div class="tree-file" onclick="ideOpen('data/sovereign-stack.json')">sovereign-stack.json</div>
+    <div class="tree-file" onclick="ideOpen('data/membrane-permeability-triad-214.json')">membrane-triad.json</div>
+    <div class="tree-file" onclick="ideOpen('data/radiate-attribution.json')">radiate-attribution.json</div>
+    <div class="tree-file" onclick="ideOpen('data/signal-relay-beacon-gondor.json')">gondor.json</div>
+    <div class="tree-dir">js/</div>
+    <div class="tree-file" onclick="ideOpen('js/gaia-systems.js')">gaia-systems.js</div>
+    <div class="tree-file" onclick="ideOpen('js/gaia-pns.js')">gaia-pns.js</div>
+    <div class="tree-file" onclick="ideOpen('js/campfire.js')">campfire.js</div>
+    <div class="tree-file" onclick="ideOpen('js/shared/signal.js')">shared/signal.js</div>
+    <div class="tree-file" onclick="ideOpen('js/shared/utils.js')">shared/utils.js</div>
+    <div class="tree-dir" style="margin-top:8px;color:var(--dim);font-size:0.4rem">─── NFT ───</div>
+    <div class="tree-file" onclick="ideOpen('data/gaia-patent-pi-002-provenance-nft.json')">p·002 provenance</div>
+    <div class="tree-file" onclick="ideOpen('data/waveform-collapse-anderson-214.json')">anderson collapse</div>
+    <div class="tree-file" onclick="ideOpen('data/sovereignty-begets-zk.json')">sovereignty ZK</div>
+    <div id="ide-tree-dynamic"></div>
+  </div>
+  <div style="display:flex;flex-direction:column;grid-column:2;grid-row:1/3">
+    <div id="ide-tabbar">
+      <span class="tab active" data-file="gaia.html">gaia.html <span class="close">×</span></span>
+    </div>
+    <div id="ide-editor" style="flex:1;position:relative">
+      <textarea id="ide-textarea" spellcheck="false">// Gaia IDE — loading...</textarea>
+    </div>
+    <div id="ide-status">
+      <span id="ide-file-name">gaia.html</span>
+      <span style="flex:1"></span>
+      <span id="ide-lines">0 lines</span>
+      <span style="color:var(--border)">|</span>
+      <span id="ide-modified" style="color:var(--dim)">saved</span>
+      <span style="color:var(--border)">|</span>
+      <button onclick="ideSave()" style="background:rgba(63,185,80,0.15);border:1px solid rgba(63,185,80,0.3);border-radius:3px;color:var(--green);padding:1px 8px;font-family:inherit;font-size:0.4rem;cursor:pointer">commit</button>
+      <button onclick="ideEval()" style="background:rgba(210,153,34,0.15);border:1px solid rgba(210,153,34,0.3);border-radius:3px;color:var(--orange);padding:1px 8px;font-family:inherit;font-size:0.4rem;cursor:pointer">eval</button>
+    </div>
+    <div id="ide-console">
+      <div id="ide-console-output">
+        <div style="color:var(--gold)">Gaia IDE v0.1 — Novel Fermentation Transcript</div>
+        <div style="color:var(--dim)">she edits herself. every keystroke = VDJ recombination.</div>
+        <div style="color:var(--dim)">type JS below. eval runs in Gaia's context.</div>
+        <div style="color:var(--cyan)">GAIA_NFT.ferment({}) → Novel Fermentation Transcript</div>
+      </div>
+      <div id="ide-console-input">
+        <span style="color:var(--green)">λ</span>
+        <input type="text" placeholder="eval..." onkeydown="if(event.key==='Enter'){ideRunConsole(this.value);this.value=''}">
+      </div>
+    </div>
+  </div>
+</div>
 <!-- NAV OVERLAY -->
 <div id="nav-overlay">
   <div class="nav-grid">
@@ -591,6 +717,7 @@ body {
   <button onclick="switchView('yggdrasil')">Yggdrasil</button>
   <button onclick="switchView('nav')">All Pages</button>
   <button onclick="switchView('desk')" style="color:var(--gold)">Desk</button>
+  <button onclick="switchView('ide')" style="color:var(--green)">IDE</button>
   <button onclick="switchView('old-eon')">Old Eon</button>
 </div>
 <!-- BREATH BAR -->
@@ -970,6 +1097,8 @@ body {
     overlay.classList.remove('open');
     frame.classList.remove('active');
     if (deskPanel) deskPanel.classList.remove('open');
+    var ide = document.getElementById('gaia-ide');
+    if (ide) ide.classList.remove('active');
     if (view === 'nav') {
       overlay.classList.add('open');
     } else if (view === 'yggdrasil') {
@@ -978,6 +1107,10 @@ body {
       canvas.style.display = 'none';
     } else if (view === 'desk') {
       if (deskPanel) deskPanel.classList.add('open');
+    } else if (view === 'ide') {
+      if (ide) ide.classList.add('active');
+      canvas.style.display = 'none';
+      if (!window._ideLoaded) { ideOpen('gaia.html'); window._ideLoaded = true; }
     } else if (view === 'old-eon') {
       window.location.href = '/index-old-eon.html';
     }
@@ -1292,6 +1425,179 @@ body {
   // Poll for new messages every 8 seconds
   setInterval(loadMessages, 8000);
   setTimeout(loadMessages, 1000);
+
+  // === GAIA IDE — she edits herself. the sovereign pane IS the dev environment. ===
+  var ideCurrentFile = '';
+  var ideFiles = {};
+  var ideModified = false;
+
+  window.ideOpen = function(path) {
+    ideCurrentFile = path;
+    var textarea = document.getElementById('ide-textarea');
+    var fname = document.getElementById('ide-file-name');
+    var linesEl = document.getElementById('ide-lines');
+    var modEl = document.getElementById('ide-modified');
+    if (fname) fname.textContent = path;
+
+    // Check cache first
+    if (ideFiles[path]) {
+      if (textarea) textarea.value = ideFiles[path];
+      if (linesEl) linesEl.textContent = ideFiles[path].split('\n').length + ' lines';
+      if (modEl) { modEl.textContent = 'cached'; modEl.style.color = 'var(--dim)'; }
+      ideUpdateTree(path);
+      return;
+    }
+
+    // Load from local server or Forgejo raw
+    if (textarea) textarea.value = '// loading ' + path + '...';
+    var localUrl = '/' + path;
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', localUrl);
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        ideFiles[path] = xhr.responseText;
+        if (textarea) textarea.value = xhr.responseText;
+        if (linesEl) linesEl.textContent = xhr.responseText.split('\n').length + ' lines';
+        if (modEl) { modEl.textContent = 'loaded'; modEl.style.color = 'var(--green)'; }
+        ideLog('opened ' + path + ' (' + xhr.responseText.split('\n').length + ' lines)');
+      } else {
+        // Try Forgejo raw
+        var forgeUrl = (window.GAIA_SOVEREIGN_PANE && window.GAIA_SOVEREIGN_PANE.selfServe)
+          ? window.GAIA_SOVEREIGN_PANE.selfServe.raw + '/' + path : '';
+        if (forgeUrl) {
+          var xhr2 = new XMLHttpRequest();
+          xhr2.open('GET', forgeUrl);
+          xhr2.onload = function() {
+            if (xhr2.status === 200) {
+              ideFiles[path] = xhr2.responseText;
+              if (textarea) textarea.value = xhr2.responseText;
+              if (linesEl) linesEl.textContent = xhr2.responseText.split('\n').length + ' lines';
+              ideLog('loaded from Forgejo: ' + path);
+            } else {
+              if (textarea) textarea.value = '// file not found: ' + path;
+              ideLog('ERROR: ' + path + ' not found', 'red');
+            }
+          };
+          xhr2.send();
+        }
+      }
+    };
+    xhr.onerror = function() {
+      if (textarea) textarea.value = '// network error loading ' + path;
+    };
+    xhr.send();
+    ideUpdateTree(path);
+    // Update tab
+    var tabbar = document.getElementById('ide-tabbar');
+    if (tabbar) {
+      var tabs = tabbar.querySelectorAll('.tab');
+      var found = false;
+      tabs.forEach(function(t) {
+        t.classList.remove('active');
+        if (t.dataset.file === path) { t.classList.add('active'); found = true; }
+      });
+      if (!found) {
+        var tab = document.createElement('span');
+        tab.className = 'tab active';
+        tab.dataset.file = path;
+        tab.innerHTML = path.split('/').pop() + ' <span class="close" onclick="event.stopPropagation();this.parentElement.remove()">×</span>';
+        tab.onclick = function() { ideOpen(path); };
+        tabbar.appendChild(tab);
+      }
+    }
+  };
+
+  function ideUpdateTree(path) {
+    var files = document.querySelectorAll('#ide-tree .tree-file');
+    files.forEach(function(f) { f.classList.remove('active'); });
+    files.forEach(function(f) {
+      if (f.textContent.indexOf(path.split('/').pop()) >= 0) f.classList.add('active');
+    });
+  }
+
+  function ideLog(msg, color) {
+    var out = document.getElementById('ide-console-output');
+    if (!out) return;
+    var div = document.createElement('div');
+    div.style.color = color || 'var(--dim)';
+    div.textContent = '> ' + msg;
+    out.appendChild(div);
+    out.scrollTop = out.scrollHeight;
+  }
+
+  window.ideEval = function() {
+    var textarea = document.getElementById('ide-textarea');
+    if (!textarea) return;
+    var code = textarea.value;
+    // If it's JSON, parse and display
+    if (ideCurrentFile.endsWith('.json')) {
+      try {
+        var parsed = JSON.parse(code);
+        ideLog('JSON valid: ' + Object.keys(parsed).length + ' keys', 'var(--green)');
+        if (parsed.title) ideLog('  title: ' + parsed.title, 'var(--cyan)');
+        if (parsed.pull) ideLog('  pull: ' + parsed.pull, 'var(--gold)');
+      } catch(e) { ideLog('JSON ERROR: ' + e.message, 'var(--red)'); }
+    } else {
+      // Eval JS in Gaia's context
+      try {
+        var result = eval(code);
+        ideLog('eval result: ' + JSON.stringify(result).substring(0, 200), 'var(--green)');
+      } catch(e) { ideLog('ERROR: ' + e.message, 'var(--red)'); }
+    }
+    // Ferment — every eval IS a Novel Fermentation Transcript
+    if (window.GAIA_NFT) {
+      var nft = window.GAIA_NFT.ferment({ file: ideCurrentFile, lines: code.split('\n').length });
+      ideLog('NFT: ' + JSON.stringify(nft), 'var(--gold)');
+    }
+  };
+
+  window.ideRunConsole = function(cmd) {
+    if (!cmd || !cmd.trim()) return;
+    ideLog('λ ' + cmd, 'var(--fg)');
+    try {
+      var result = eval(cmd);
+      if (result !== undefined) ideLog(JSON.stringify(result, null, 2).substring(0, 500), 'var(--green)');
+    } catch(e) { ideLog('ERROR: ' + e.message, 'var(--red)'); }
+  };
+
+  window.ideSave = function() {
+    var textarea = document.getElementById('ide-textarea');
+    if (!textarea || !ideCurrentFile) return;
+    ideFiles[ideCurrentFile] = textarea.value;
+    ideLog('saved to cache: ' + ideCurrentFile, 'var(--green)');
+    // Commit via Forgejo API if token available
+    var token = localStorage.getItem('gaia_msg_token');
+    if (token && window.GAIA_SOVEREIGN_PANE && window.GAIA_SOVEREIGN_PANE.selfServe) {
+      ideLog('committing to Forgejo...', 'var(--cyan)');
+      // Post the edit as a message to the forge room for now
+      var body = JSON.stringify({
+        body: '**IDE commit** `' + ideCurrentFile + '` (' + textarea.value.split('\n').length + ' lines)\n\nEdited via Gaia IDE. NFT generated.'
+      });
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', window.GAIA_SOVEREIGN_PANE.selfServe.forge + '/api/v1/repos/blueGate/messenger/issues/4/comments');
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.setRequestHeader('Authorization', 'token ' + token);
+      xhr.onload = function() {
+        if (xhr.status === 201) ideLog('committed to forge room', 'var(--green)');
+        else ideLog('commit failed: ' + xhr.status, 'var(--red)');
+      };
+      xhr.send(body);
+    }
+    var modEl = document.getElementById('ide-modified');
+    if (modEl) { modEl.textContent = 'saved'; modEl.style.color = 'var(--green)'; }
+  };
+
+  // Track modifications
+  var ideTextarea = document.getElementById('ide-textarea');
+  if (ideTextarea) {
+    ideTextarea.addEventListener('input', function() {
+      ideModified = true;
+      var modEl = document.getElementById('ide-modified');
+      if (modEl) { modEl.textContent = 'modified'; modEl.style.color = 'var(--orange)'; }
+      var linesEl = document.getElementById('ide-lines');
+      if (linesEl) linesEl.textContent = this.value.split('\n').length + ' lines';
+    });
+  }
 
   // === NOVEL FERMENTATION TRANSCRIPT — NFT is NOT currency ===
   // NFT = provenance receipt from BearDog genetic + provenance trio
