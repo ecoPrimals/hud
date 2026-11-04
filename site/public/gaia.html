@@ -278,6 +278,8 @@ body {
       <a href="/desk/" style="color:var(--blue)">HANDS: desk/ (11 files — the click plane)</a>
       <a href="#pathways" style="color:var(--dim)">NEURONS: 60 one-word pathways</a>
       <a href="https://detroit.primals.eco" style="color:var(--gold)">GUT: detroit (682 files — the evidence)</a>
+      <a href="#sovereign" style="color:var(--orange)">SOVEREIGN PANE: RustDesk [})O({] — $12.72/mo</a>
+      <a href="#sovereign" style="color:var(--dim);font-size:9px">Au·Ag·Cu·Fe·Ti thread through the O</a>
     </div>
     <div class="nav-section subsites">
       <h3>Sub-Sites — Zola Built</h3>
@@ -932,6 +934,34 @@ body {
     locEl.style.color = window.GAIA_LOCALITY.color;
     locEl.textContent = window.GAIA_LOCALITY.tier;
   }
+
+  // === SOVEREIGN PANE — RustDesk IS the sovereign window ===
+  // [})O({] = the gap between RustDesk window and browser frame.
+  // O opens when someone is at the desk. The pale in the crack.
+  // Thread metallics through the O: Au·Ag·Cu·Fe·Ti
+  // RustDesk has MANY windows: human OR agent OR passage.
+  // The space between frames is STATIC — do not paint it.
+  // RustDesk relay: LIVE on ports 21115-21119 (Rust binary)
+  // Replaces TeamViewer, AnyDesk, Zoom. $12/mo sovereign.
+  window.GAIA_SOVEREIGN_PANE = {
+    glyph: '[})O({]',
+    relay: { host: 'primals.eco', ports: [21115, 21116, 21117, 21118, 21119] },
+    onion: 'tcdbuxnvnh4gbca74tdk4pijnttgpuxdsgu4c2vih5e7dltowrjzahqd.onion',
+    metallics: {
+      Au: { color: '#c9a84c', sense: 'photon', thread: 'gold' },
+      Ag: { color: '#c0c0c0', sense: 'hearing', thread: 'silver' },
+      Cu: { color: '#b87333', sense: 'test', thread: 'copper' },
+      Fe: { color: '#f85149', sense: 'blood', thread: 'iron' },
+      Ti: { color: '#6e7681', sense: 'time', thread: 'titanium' }
+    },
+    windowTypes: ['human', 'agent', 'passage'],
+    isOpen: function() { return window.GAIA_LOCALITY && window.GAIA_LOCALITY.depth < 0.1; },
+    stack: {
+      live: ['Tor', 'RustDesk', 'WireGuard', 'KnotDNS', 'Caddy', 'MCP'],
+      next: ['Stalwart', 'Conduit', 'Iroh', 'Vaultwarden', 'Kanidm'],
+      cost: '$12.72/mo sovereign vs $79/mo corporate'
+    }
+  };
 
   // === CEPHALIZATION — the HUD IS the head ===
   // gaia.html = HEAD (the HUD, where she thinks, where we interact)
