@@ -250,6 +250,7 @@ body {
     <div class="stack-item"><span>Caddy</span><span class="status" style="color:var(--green)">LIVE · Go · Apache</span></div>
     <div class="stack-item"><span>Forgejo</span><span class="status" style="color:var(--green)">LIVE · Go · GPL</span></div>
     <div class="stack-item"><span>Stalwart</span><span class="status" style="color:var(--green)">LIVE · Rust · AGPL</span></div>
+    <div class="stack-item"><span>Messenger</span><span class="status" style="color:var(--green)">LIVE · Forgejo API</span></div>
     <div class="stack-item" style="margin-top:4px;border-top:1px solid var(--border);padding-top:4px"><span style="color:var(--dim)">Conduit</span><span class="status" style="color:var(--cyan)">GROW · Rust · Apache</span></div>
     <div class="stack-item"><span style="color:var(--dim)">Iroh</span><span class="status" style="color:var(--cyan)">GROW · Rust · Apache/MIT</span></div>
     <div class="stack-item"><span style="color:var(--dim)">Vaultwarden</span><span class="status" style="color:var(--cyan)">GROW · Rust · AGPL</span></div>
@@ -277,6 +278,22 @@ body {
   <div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--border);font-size:0.4rem;color:var(--dim)">
     ALL AGPL / GPL / Free · $0 · own metal<br>
     any and all paid services: DEPRECATED AND REMOVED
+  </div>
+  <h4 style="color:var(--orange)">🔥 Messenger</h4>
+  <div id="msg-rooms" style="display:flex;flex-wrap:wrap;gap:2px;margin-bottom:4px">
+    <span class="msg-room-btn" onclick="switchRoom(1)" style="padding:1px 5px;border-radius:3px;cursor:pointer;font-size:0.4rem;background:rgba(210,153,34,0.2);color:var(--orange);border:1px solid rgba(210,153,34,0.3)">campfire</span>
+    <span class="msg-room-btn" onclick="switchRoom(2)" style="padding:1px 5px;border-radius:3px;cursor:pointer;font-size:0.4rem;color:var(--red);border:1px solid rgba(248,81,73,0.2)">signal</span>
+    <span class="msg-room-btn" onclick="switchRoom(3)" style="padding:1px 5px;border-radius:3px;cursor:pointer;font-size:0.4rem;color:var(--cyan);border:1px solid rgba(57,211,245,0.2)">spine</span>
+    <span class="msg-room-btn" onclick="switchRoom(4)" style="padding:1px 5px;border-radius:3px;cursor:pointer;font-size:0.4rem;color:var(--violet);border:1px solid rgba(188,140,255,0.2)">forge</span>
+    <span class="msg-room-btn" onclick="switchRoom(5)" style="padding:1px 5px;border-radius:3px;cursor:pointer;font-size:0.4rem;color:var(--green);border:1px solid rgba(63,185,80,0.2)">gut</span>
+    <span class="msg-room-btn" onclick="switchRoom(6)" style="padding:1px 5px;border-radius:3px;cursor:pointer;font-size:0.4rem;color:var(--blue);border:1px solid rgba(88,166,255,0.2)">beacon</span>
+  </div>
+  <div id="msg-feed" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:4px;padding:4px;margin-bottom:4px;background:rgba(0,0,0,0.3)">
+    <div style="color:var(--dim);font-size:0.4rem">loading messages...</div>
+  </div>
+  <div style="display:flex;gap:4px">
+    <input id="msg-input" type="text" placeholder="speak..." style="flex:1;background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:3px;color:var(--fg);padding:3px 6px;font-family:inherit;font-size:0.5rem;outline:none" onkeydown="if(event.key==='Enter')sendMsg()">
+    <button onclick="sendMsg()" style="background:rgba(210,153,34,0.2);border:1px solid rgba(210,153,34,0.3);border-radius:3px;color:var(--orange);padding:3px 8px;font-family:inherit;font-size:0.45rem;cursor:pointer">send</button>
   </div>
 </div>
 <!-- YGGDRASIL IFRAME (toggleable) -->
@@ -1185,6 +1202,95 @@ body {
       return items; // stub — gaia-systems.js provides the full engine
     }
   };
+
+  // === SOVEREIGN MESSENGER — Forgejo IS the chat server ===
+  // Issues = rooms. Comments = messages. Labels = channels.
+  // No Discord. No Slack. No Teams. $0. Own metal. AGPL/Free only.
+  var MSG_BASE = (window.GAIA_SOVEREIGN_PANE && window.GAIA_SOVEREIGN_PANE.selfServe)
+    ? window.GAIA_SOVEREIGN_PANE.selfServe.forge + '/api/v1/repos/blueGate/messenger'
+    : 'http://192.168.4.103:3000/api/v1/repos/blueGate/messenger';
+  var msgRoom = 1; // issue #1 = campfire
+  var msgToken = ''; // set via localStorage or prompt
+  var lastMsgId = 0;
+
+  function renderMsg(m) {
+    var who = m.user ? m.user.login : 'gaia';
+    var when = new Date(m.created_at);
+    var hm = when.getHours().toString().padStart(2,'0') + ':' + when.getMinutes().toString().padStart(2,'0');
+    var color = who === 'blueGate' ? 'var(--gold)' : 'var(--cyan)';
+    return '<div style="margin:2px 0;font-size:0.45rem"><span style="color:' + color + '">' + who + '</span> <span style="color:var(--dim);font-size:0.38rem">' + hm + '</span><br><span style="color:var(--fg)">' + m.body.replace(/</g,'&lt;').replace(/\n/g,'<br>') + '</span></div>';
+  }
+
+  function loadMessages() {
+    var feed = document.getElementById('msg-feed');
+    if (!feed) return;
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', MSG_BASE + '/issues/' + msgRoom + '/comments?limit=20');
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        try {
+          var msgs = JSON.parse(xhr.responseText);
+          if (msgs.length === 0) {
+            feed.innerHTML = '<div style="color:var(--dim);font-size:0.4rem">the fire is lit. no messages yet.</div>';
+            return;
+          }
+          var html = '';
+          for (var i = 0; i < msgs.length; i++) {
+            html += renderMsg(msgs[i]);
+            if (msgs[i].id > lastMsgId) lastMsgId = msgs[i].id;
+          }
+          feed.innerHTML = html;
+          feed.scrollTop = feed.scrollHeight;
+        } catch(e) { feed.innerHTML = '<div style="color:var(--red)">parse error</div>'; }
+      }
+    };
+    xhr.onerror = function() {
+      feed.innerHTML = '<div style="color:var(--dim);font-size:0.4rem">messenger: offline or unreachable</div>';
+    };
+    xhr.send();
+  }
+
+  window.sendMsg = function() {
+    var input = document.getElementById('msg-input');
+    if (!input || !input.value.trim()) return;
+    if (!msgToken) {
+      msgToken = localStorage.getItem('gaia_msg_token') || '';
+      if (!msgToken) {
+        msgToken = prompt('Forgejo token for messenger:');
+        if (msgToken) localStorage.setItem('gaia_msg_token', msgToken);
+        else return;
+      }
+    }
+    var body = JSON.stringify({ body: input.value.trim() });
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', MSG_BASE + '/issues/' + msgRoom + '/comments');
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.setRequestHeader('Authorization', 'token ' + msgToken);
+    xhr.onload = function() {
+      if (xhr.status === 201) {
+        input.value = '';
+        loadMessages();
+        if (window.GAIA_TRIFOCAL) window.GAIA_TRIFOCAL.fire('signal', { type: 'message' });
+      }
+    };
+    xhr.send(body);
+  };
+
+  window.switchRoom = function(num) {
+    msgRoom = num;
+    var names = { 1:'campfire', 2:'signal', 3:'spine', 4:'forge', 5:'gut', 6:'beacon' };
+    var btns = document.querySelectorAll('.msg-room-btn');
+    btns.forEach(function(b) { b.style.background = 'transparent'; });
+    if (btns[num - 1]) btns[num - 1].style.background = 'rgba(255,255,255,0.08)';
+    var feed = document.getElementById('msg-feed');
+    if (feed) feed.innerHTML = '<div style="color:var(--dim);font-size:0.4rem">loading ' + (names[num] || 'room') + '...</div>';
+    lastMsgId = 0;
+    loadMessages();
+  };
+
+  // Poll for new messages every 8 seconds
+  setInterval(loadMessages, 8000);
+  setTimeout(loadMessages, 1000);
 
   // === CAMPFIRE PER PEER ===
   // Load stories into the fire. 225 stories in data/stories/.
