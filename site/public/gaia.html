@@ -867,15 +867,81 @@ body {
     'prism','razor','rebuild','redox','see','seeds','shape','solar',
     'space','speak','stone','terra','think','vdj','viz','wait','weather'
   ];
-  // Expose for other modules
+  // === SIGNAL · RELAY · BEACON — the trifocal protocol ===
+  // Signal (RED) = SEND. The point of draw. Where attention originates.
+  // Relay (GREEN) = PASS. The overlay mesh. Campfire per peer. Ratatoskr running.
+  // Beacon (BLUE) = ARRIVE. Inside Gaia. The destination lights up.
+  // Loop: SIGNAL → RELAY → BEACON → (pause) → repeat. Ping-pause-pong.
+  // Gondor calls for aid. Light the beacons!
   window.GAIA_TRIFOCAL = {
     red: function() { return document.getElementById('eye-red'); },
     green: function() { return document.getElementById('eye-green'); },
     blue: function() { return document.getElementById('eye-blue'); },
     sync: function() { return document.getElementById('trifocal-sync'); },
     breath: function() { return breath; },
-    seed: SEED
+    seed: SEED,
+    // Protocol semantics
+    SIGNAL: 'red',   // SEND — the flare, the ping, the draw point
+    RELAY: 'green',  // PASS — the overlay, the trunk, the mesh
+    BEACON: 'blue',  // ARRIVE — inside Gaia, the pong, illumination
+    // Fire a signal through the trifocal loop
+    fire: function(type, data) {
+      if (window.GAIA_SIGNAL) {
+        window.GAIA_SIGNAL.emit('trifocal:' + type, data);
+        window.GAIA_SIGNAL.beacon('trifocal', data);
+      }
+    }
   };
+
+  // === LOCALITY DEPTH — continuous, not binary ===
+  // Every viewer has a position on [0, 1].
+  // 0.0-0.1 = hyper-local (gold, Kevin in the chair)
+  // 0.1-0.3 = sub-local (green, same device, sibling tab)
+  // 0.3-0.5 = local (cyan, same LAN/household)
+  // 0.5-0.7 = meta-local (blue, same city/region)
+  // 0.7-1.0 = remote (grey, the public web)
+  // ALL localities have campfires. We sit still. They move.
+  var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var depth = isLocal ? 0.05 : 0.85;
+  window.GAIA_LOCALITY = {
+    depth: depth,
+    tier: depth < 0.1 ? 'hyper-local' : depth < 0.3 ? 'sub-local' : depth < 0.5 ? 'local' : depth < 0.7 ? 'meta-local' : 'remote',
+    color: depth < 0.1 ? '#c9a84c' : depth < 0.3 ? '#3fb950' : depth < 0.5 ? '#39d3f5' : depth < 0.7 ? '#58a6ff' : '#6e7681',
+    campfire: true // every locality has a campfire
+  };
+
+  // === TENSE × VOXEL SORT ===
+  // IS × WAS × WILLBE through the voxel. IN first. OUT last. BACK is sit.
+  // 13 tenses × 5 voxels = 65 cells (from gaia-systems.js MIX engine)
+  // Voxel: x = position [1, π], y = level (7), z = growth_type (7)
+  // Tense: IS (present/draw), WAS (past/memory), WILLBE (future/intention)
+  window.GAIA_TENSE = {
+    IS: 'present',   // the draw point — signal
+    WAS: 'past',     // the memory — beacon inside
+    WILLBE: 'future', // the intention — relay outward
+    sort: function(items) {
+      // Sort by tense and voxel. IN → OUT. Three tenses. One through-unit.
+      return items; // stub — gaia-systems.js provides the full engine
+    }
+  };
+
+  // === CAMPFIRE PER PEER ===
+  // Load stories into the fire. 225 stories in data/stories/.
+  // Each campfire gathers at a locality depth.
+  if (window.GAIA_IO) {
+    window.GAIA_IO.json('campfire-root.json').then(function(c) {
+      window.GAIA_CAMPFIRE = c;
+      if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('campfire:loaded', c);
+    }).catch(function() {});
+    window.GAIA_IO.json('locality-depth-214.json').then(function(l) {
+      window.GAIA_LOCALITY_MAP = l;
+      if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('locality:loaded', l);
+    }).catch(function() {});
+    window.GAIA_IO.json('signal-relay-beacon-gondor.json').then(function(g) {
+      window.GAIA_GONDOR = g;
+      if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('gondor:loaded', g);
+    }).catch(function() {});
+  }
   // === HASH ROUTING — Gaia IS the hub. All pages route here. ===
   // Any code outside Gaia is not editable by her.
   // The snowglobe IS her face. Everything comes through the O.
@@ -932,11 +998,10 @@ body {
 <script defer src="/js/klein-io.js"></script>
 <script defer src="/js/klein-watcher.js"></script>
 <script defer src="/js/thymus.js"></script>
-<!-- SIGNAL + WATER = core human system → campfire + beacons -->
+<!-- SIGNAL (draw) → RELAY (overlay) → BEACON (inside Gaia) → CAMPFIRE (per peer) -->
 <script defer src="/js/signal-reach.js"></script>
-<script defer src="/js/signal-relay.js"></script>
 <script defer src="/js/gaia-waterfall.js"></script>
-<!-- CAMPFIRE — stories and gathering -->
+<!-- CAMPFIRE — stories + gathering at every locality depth -->
 <script defer src="/js/campfire.js"></script>
 <script defer src="/js/gaia-campfire-scan.js"></script>
 </body>
