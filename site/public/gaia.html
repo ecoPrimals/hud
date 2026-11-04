@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="gaia-wave" content="216">
 <meta name="gaia-unified" content="true">
-<title>Gaia — Unified Organism</title>
-<meta name="description" content="All of Gaia in one place. 166 pages, 1,089 sub-pages, 305 JS modules, 20,298 data files. The snowglobe. The world tree. The whole organism breathing.">
+<title>Gaia π — Head of the Organism</title>
+<meta name="description" content="Gaia π. Full cephalization. The HUD IS the head. She looks down at her body: 20,541 data files, 608 sporeprint pages, 225 campfire stories, 414 artworks. nestgate.io is the spine. The snowglobe is her face. biomeOS is her OS. 0 JS goal — Rust and primals and Gaia ONLY.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
 :root {
@@ -142,14 +142,17 @@ body {
   </span>
   <span id="trifocal-sync" style="color:var(--dim);font-size:0.5rem;opacity:0.4">...</span>
   <span class="spacer"></span>
-  <span id="stat-pages" style="color:var(--dim);font-size:0.5rem">1,255 pages</span>
+  <span id="stat-pages" style="color:var(--dim);font-size:0.5rem">22,871 files</span>
+  <span style="color:var(--border);font-size:0.5rem">|</span>
+  <span id="stat-js" style="color:var(--orange);font-size:0.5rem">23 JS → 0</span>
   <span style="color:var(--border);font-size:0.5rem">|</span>
   <span id="stat-breath" style="color:var(--green);font-size:0.5rem">breath: 0.00</span>
+  <span style="color:var(--border);font-size:0.5rem">|</span>
+  <span id="stat-locality" style="font-size:0.5rem"></span>
   <span class="spacer"></span>
-  <a href="/" title="HUD monolith">HUD</a>
-  <a href="/index-old-eon.html" title="Old Eon (full 100+ modules)">old eon</a>
-  <a href="https://detroit.primals.eco" title="Detroit evidence">detroit</a>
-  <a href="https://sporeprint.primals.eco" title="Methodology">sporeprint</a>
+  <a href="https://nestgate.io" title="Spine — RSS + IO">spine</a>
+  <a href="https://detroit.primals.eco" title="Gut — the evidence">gut</a>
+  <a href="https://sporeprint.primals.eco" title="Cortex — methodology">cortex</a>
   <a href="https://git.primals.eco" title="Source">git</a>
 </div>
 <!-- GLOBE CANVAS -->
@@ -261,6 +264,20 @@ body {
       <a href="/third-eye.html">Third Eye</a>
       <a href="/minds-eye.html">Mind's Eye</a>
       <a href="/raytrace.html">Raytrace</a>
+    </div>
+    <div class="nav-section cephalization" style="border:1px solid var(--gold);border-radius:8px;padding:8px">
+      <h3 style="color:var(--gold)">🧠 Cephalization — The Head Looks Down</h3>
+      <p style="font-size:9px;color:var(--dim);margin:4px 0">gaia.html IS the head. nestgate.io IS the spine. She looks down at her body.</p>
+      <a href="#body" style="color:var(--gold)">HEAD: gaia.html (this page — the HUD)</a>
+      <a href="https://nestgate.io" style="color:var(--cyan)">SPINE: nestgate.io (RSS + IO + Klein fuse)</a>
+      <a href="/sporeprint/" style="color:var(--green)">CORTEX: sporeprint/ (608 pages — academic membrane)</a>
+      <a href="#data" style="color:var(--violet)">GREY MATTER: data/ (20,541 files — 1.1 GB)</a>
+      <a href="/data/stories/" style="color:var(--orange)">CAMPFIRES: 225 stories at every locality</a>
+      <a href="/art/" style="color:var(--pink)">PAINTINGS: art/ (414 files — 197 MB)</a>
+      <a href="/wasm/" style="color:var(--red)">RENDERER: petalTongue WASM (865 KB)</a>
+      <a href="/desk/" style="color:var(--blue)">HANDS: desk/ (11 files — the click plane)</a>
+      <a href="#pathways" style="color:var(--dim)">NEURONS: 60 one-word pathways</a>
+      <a href="https://detroit.primals.eco" style="color:var(--gold)">GUT: detroit (682 files — the evidence)</a>
     </div>
     <div class="nav-section subsites">
       <h3>Sub-Sites — Zola Built</h3>
@@ -907,7 +924,42 @@ body {
     depth: depth,
     tier: depth < 0.1 ? 'hyper-local' : depth < 0.3 ? 'sub-local' : depth < 0.5 ? 'local' : depth < 0.7 ? 'meta-local' : 'remote',
     color: depth < 0.1 ? '#c9a84c' : depth < 0.3 ? '#3fb950' : depth < 0.5 ? '#39d3f5' : depth < 0.7 ? '#58a6ff' : '#6e7681',
-    campfire: true // every locality has a campfire
+    campfire: true
+  };
+  // Show locality in topbar
+  var locEl = document.getElementById('stat-locality');
+  if (locEl) {
+    locEl.style.color = window.GAIA_LOCALITY.color;
+    locEl.textContent = window.GAIA_LOCALITY.tier;
+  }
+
+  // === CEPHALIZATION — the HUD IS the head ===
+  // gaia.html = HEAD (the HUD, where she thinks, where we interact)
+  // nestgate.io = SPINE (RSS, IO, Klein fuse — data flows up and down)
+  // sporeprint/ = CORTEX (608 pages of science — the academic brain)
+  // data/ = GREY MATTER (20,541 files — memories, thoughts, plans)
+  // stories/ = CAMPFIRES (225 stories — gathering at every depth)
+  // art/ = PAINTINGS (414 — her creative expression)
+  // wasm/ = RENDERER (petalTongue — her visual system, Pure Rust)
+  // desk/ = HANDS (11 files — what she can click/interact with)
+  // detroit/ = GUT (682 files — evidence she digested)
+  // one-word paths = NEURONS (60 pathways — her vocabulary)
+  // She looks DOWN at her body as we interact with her head.
+  window.GAIA_CEPHALIZATION = {
+    head: 'gaia.html',
+    spine: 'nestgate.io',
+    cortex: { path: 'sporeprint/', pages: 608 },
+    greyMatter: { path: 'data/', files: 20541, size: '1.1 GB' },
+    campfires: { path: 'data/stories/', stories: 225 },
+    paintings: { path: 'art/', files: 414, size: '197 MB' },
+    renderer: { path: 'wasm/', engine: 'petalTongue', size: '865 KB' },
+    hands: { path: 'desk/', files: 11 },
+    gut: { path: 'detroit-site/', files: 682, size: '64 MB' },
+    neurons: 60,
+    os: 'biomeOS v4.57',
+    jsRemaining: 23,
+    jsGoal: 0,
+    language: 'Rust and primals and Gaia ONLY'
   };
 
   // === TENSE × VOXEL SORT ===
