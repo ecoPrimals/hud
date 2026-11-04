@@ -218,12 +218,15 @@ Commands:
 
 <script>
 // ======= CONFIG =======
-var FORGE_HOSTS = [
+// When running from the local Rust server (gaia-ide crate), window.GAIA_LOCAL is set.
+// In that case, route all API calls through localhost:3141/api/ proxy (solves CORS).
+var LOCAL_API = window.GAIA_LOCAL_API || null;
+var FORGE_HOSTS = LOCAL_API ? [LOCAL_API + '/forge'] : [
   'http://192.168.4.103:3000',
   'http://192.168.4.194:3000',
   location.protocol + '//' + location.hostname + ':3000'
 ];
-var OLLAMA_HOSTS = [
+var OLLAMA_HOSTS = LOCAL_API ? [LOCAL_API + '/ollama'] : [
   'http://192.168.4.147:11434',
   'http://192.168.4.103:11434',
   'http://localhost:11434'
@@ -262,24 +265,45 @@ function probe(urls, path, cb) {
 }
 
 function initServices() {
-  probe(FORGE_HOSTS, '/api/v1/version', function(url) {
+  // Local mode detection
+  if (window.GAIA_LOCAL) {
+    document.getElementById('conn-status').textContent = 'local: localhost:3141';
+    document.getElementById('conn-status').style.color = 'var(--green)';
+    termLog('Running locally via biomeOS gaia-ide server', 'var(--green)');
+    termLog('Forge proxy: /api/forge/*  |  Ollama proxy: /api/ollama/*', 'var(--dim)');
+    termLog('Filesystem: /api/fs/*  |  Status: /api/status', 'var(--dim)');
+
+    // Add local filesystem option to repo selector
+    var sel = document.getElementById('repo-select');
+    var opt = document.createElement('option');
+    opt.value = '__local__';
+    opt.textContent = '📂 Local Filesystem';
+    sel.insertBefore(opt, sel.firstChild.nextSibling);
+  }
+
+  // Detect Forge — when LOCAL_API is set, probe the proxy path
+  var forgeProbe = LOCAL_API ? '/forge/version' : '/api/v1/version';
+  probe(FORGE_HOSTS, forgeProbe, function(url) {
     FORGE = url;
     if (FORGE) {
-      document.getElementById('conn-status').textContent = 'forge: ' + new URL(FORGE).hostname;
+      var host = LOCAL_API ? 'via proxy' : new URL(FORGE).hostname;
+      document.getElementById('conn-status').textContent = 'forge: ' + host;
       document.getElementById('conn-status').style.color = 'var(--green)';
       loadRepoList();
-    } else {
+    } else if (!window.GAIA_LOCAL) {
       document.getElementById('conn-status').textContent = 'forge: offline';
       document.getElementById('conn-status').style.color = 'var(--dim)';
     }
   });
-  probe(OLLAMA_HOSTS, '/api/tags', function(url) {
+  var ollamaProbe = LOCAL_API ? '/ollama/tags' : '/api/tags';
+  probe(OLLAMA_HOSTS, ollamaProbe, function(url) {
     OLLAMA = url;
     var dot = document.getElementById('ai-dot');
     if (OLLAMA) {
       dot.classList.add('connected');
       loadModels();
-      aiSystem('Ollama connected: ' + new URL(OLLAMA).hostname);
+      var host = LOCAL_API ? 'via proxy' : new URL(OLLAMA).hostname;
+      aiSystem('Ollama connected: ' + host);
     } else {
       aiSystem('Ollama not found. AI features offline. Install: https://ollama.com');
     }
