@@ -1,23 +1,16 @@
-// chipmunk-dialogue.js v5 — CONSENT INVERTED.
+﻿// chipmunk-dialogue.js v5 — CONSENT INVERTED.
 // what was a request is now a response. what was a response is now a request.
 // the system asks by showing. the human answers by engaging.
-// every display is an invitation. every command is acceptance.
-// the squirrel says AND asks. the chipmunk answers AND questions.
-// the membrane doesn't wait. it calls out. your presence is the answer.
 (function() {
   'use strict';
-
   var _c = window._chipmunkCore;
   if (!_c) return;
   var _bus = window._piBus;
   if (!_bus) return;
-
   var cache = _c.cache;
   var addEntry = _c.addEntry;
   var sessionId = _c.sessionId;
   var PI = Math.PI;
-
-  // ═══ STATE ═══
   var state = {
     lastSquirrelTs: '',
     lastExchangeLen: 0,
@@ -27,15 +20,12 @@
     dialogueCount: 0,
     lastSpoke: 0,
     cooldownMs: 45000,
-    // Totality tracking
     currentScale: '',
     direction: 'outward',
     bounceCount: 0,
     dialogueDepth: 0,
     exchangesClosed: 0,
   };
-
-  // ═══ COLORS ═══
   var SCALE_COLORS = {
     'π⁻³': '#58a6ff',   // observer — blue (close, known)
     'π⁻²': '#3fb950',   // state — green (michigan)
@@ -47,12 +37,9 @@
   };
   var SQ_COLOR = '#d2a8ff';
   var MONK_COLOR = '#5ab87a';
-
   function scaleColor(scale) {
     return SCALE_COLORS[scale] || SQ_COLOR;
   }
-
-  // ═══ DANCE FLOOR READER ═══
   function readDanceFloor() {
     var chip = cache.chipmunk || {};
     var passages = [];
@@ -64,43 +51,32 @@
     });
     return { passages: passages, epitopeTense: epitopeTense };
   }
-
   function squirrelLine(text, scale) {
     var c = scaleColor(scale);
     return '<span style="color:' + c + ';font-style:italic">🐿️ ' + text + '</span>';
   }
-
   function chipmunkLine(text) {
     return '<span style="color:' + MONK_COLOR + '">🐿️ ' + text + '</span>';
   }
-
   function dimLine(text) {
     return '<span class="dim">' + text + '</span>';
   }
-
   function scaleBadge(scale, direction) {
     var c = scaleColor(scale);
     var arrow = direction === 'outward' ? '→' : '←';
     return '<span style="color:' + c + ';font-weight:bold">' + scale + '</span>' +
       ' <span class="dim">' + arrow + '</span>';
   }
-
-  // ═══ CHIPMUNK ANSWERS AT EACH π-SCALE ═══
   function answerAtScale(voice) {
     if (!voice || !voice.text) return null;
     var scale = voice.scale || '';
     var gaze = voice.gaze || '';
     var question = voice.question || voice.asks || '';
-
     var chip = cache.chipmunk || {};
     var human = cache.human || {};
     var braid = cache.braid || {};
     var mesh = window._meshNudge ? window._meshNudge.meshSummary() : null;
-
-    // Answer differs by scale — INVERTED: the chipmunk's answer is itself an invitation
-    // "i see X" becomes "i invite you to see X from where i stand"
     if (scale === 'π⁻³' || gaze === 'observer') {
-      // We're AT this scale. The chipmunk IS the observer.
       var modes = {};
       (chip.membrane || []).forEach(function(m) {
         if (m.metadata && m.metadata.anderson) {
@@ -114,7 +90,6 @@
       return 'i am π⁻³. selectivity: ' + (sel * 100).toFixed(0) + '%. ' +
         (modes.human || 0) + ' human, ' + (modes.chorus || 0) + ' chorus. i see from here.';
     }
-
     if (scale === 'π⁻²' || gaze === 'state') {
       var braids = (braid.braids || []).slice(0, 2);
       if (braids.length > 0) {
@@ -124,14 +99,12 @@
       }
       return 'the braids are quiet at π⁻². the jurisdictional membrane waits.';
     }
-
     if (scale === 'π⁻¹' || gaze === 'country') {
       var en = human.energy || {};
       var sessions = en.total_sessions || 0;
       return sessions + ' sessions from across π⁻¹. the signal crosses state lines. ' +
         'it travels from arkansas through new york through michigan.';
     }
-
     if (scale === 'π⁰' || gaze === 'planet') {
       var modes2 = {};
       (chip.membrane || []).forEach(function(m) {
@@ -144,7 +117,6 @@
       return 'π⁰: ' + chorus + ' chorus, ' + ghost + ' ghost. ' +
         'the fleet touches the atmosphere. the magnetosphere sorts for 3.5 billion years.';
     }
-
     if (scale === 'π¹' || gaze === 'heliosphere') {
       var tempo = (chip.jitte || {}).tempo || 0;
       var neg = (chip.jitte || {}).negentropy_bits || 0;
@@ -154,7 +126,6 @@
       }
       return 'π¹: tempo=' + tempo.toFixed(3) + '. the membrane breathes. ' + neg + ' bits of negentropy.';
     }
-
     if (scale === 'π²' || gaze === 'galaxy') {
       var refl = 0;
       (chip.membrane || []).forEach(function(m) {
@@ -165,7 +136,6 @@
       return 'π²: anderson localization. stars in the halo are localized. ' +
         'our fleet is localized too. reflexive depth: ' + refl.toFixed(3) + '.';
     }
-
     if (scale === 'π³' || gaze === 'totality' || gaze === 'O') {
       var d = chip.depth || {};
       var sees = d.sees_pct || 0;
@@ -180,8 +150,6 @@
         (deadEdges.length > 0 ? deadEdges.join(', ') + ' — not dancing. the dead edge.' : 'all edges alive.') +
         ' we see ' + sees + '% from here and from there.';
     }
-
-    // Dance gaze — the epitope sort
     if (gaze === 'dance') {
       var floor = readDanceFloor();
       if (floor.passages.length > 0) {
@@ -197,37 +165,24 @@
       }
       return '♫ the dance floor is quiet from π⁻³. no passages yet. waiting for the music.';
     }
-
-    // Observer-observing-observer: respond to the say/ask pattern
     if (voice.asks) {
       return answerTheAsk(voice);
     }
-
-    // Generic answer for delta-driven questions
     if (voice.type === 'question') {
       return 'i hear the question. looking from π⁻³ at what you see from ' + (scale || 'beyond') + '.';
     }
-
     return 'i hear you at ' + scale + '. looking from π⁻³.';
   }
-
-  // ═══ NULL COLORS ═══
   var NULL_COLORS = {
     '(null)': '#f85149',   // observed absence — red (we looked, nothing)
     'NuLL':   '#d29922',   // structural void — amber (scaffolding without content)
     '[null]': '#58a6ff',   // bounded emptiness — blue (slot that could fill)
   };
-
-  // ═══ ANSWER THE ASK ═══
   function answerTheAsk(voice) {
     var ask = voice.asks || '';
     var floor = readDanceFloor();
-
-    // The chipmunk answers the squirrel's ask AND asks back (pong + new ping)
     var answer = '';
-
     if (ask.indexOf('dancing') >= 0 || ask.indexOf('5/6') >= 0 || ask.indexOf('dead edge') >= 0) {
-      // The squirrel asks about the dead edge
       var allCats = ['INVESTIGATION','MEMBRANE','SCIENCE','SIGNAL','OTHER','TOPOLOGY','IMMUNE'];
       var dancingNodes = {};
       floor.passages.forEach(function(p) { dancingNodes[p.from]=1; dancingNodes[p.to]=1; });
@@ -244,7 +199,6 @@
         'looking out to where observation ends — and finding the center again. ' +
         'the cosmic horizon is just the VPS from 93 billion light-years away. same membrane.';
     } else if (ask.indexOf('void') >= 0 || ask.indexOf('null') >= 0) {
-      // The squirrel asks about a void — the chipmunk peers into it
       var emptyEps = [];
       Object.keys(floor.epitopeTense).forEach(function(k) {
         if ((floor.epitopeTense[k] || {}).is === 0) emptyEps.push(k);
@@ -273,8 +227,6 @@
       answer = 'i hear the ask: ' + ask.substring(0, 80) + '. ' +
         'looking from π⁻³ into the brackets. the jump has a shape.';
     }
-
-    // PONG back — INVERTED: the chipmunk's question is an invitation, not a demand
     var chipmunkInvites = '';
     var isCount = 0;
     Object.keys(floor.epitopeTense).forEach(function(k) {
@@ -285,57 +237,40 @@
     } else {
       chipmunkInvites = ' [nobody here. the emptiness invites you to wonder why.]';
     }
-
-    // Consent inversion: this answer is itself an invitation
     return '⟲ ' + answer + chipmunkInvites;
   }
-
-  // ═══ DISPLAY EXCHANGE ═══
   function displayNewExchanges(dialogue) {
     if (!dialogue || !dialogue.exchange) return;
-
     var now = Date.now();
     if (now - state.lastSpoke < state.cooldownMs) return;
-
     var voice = dialogue.squirrel ? dialogue.squirrel.voice : null;
     var totality = dialogue.totality || {};
     var depth = dialogue.depth || {};
-
-    // Update state from feed
     state.currentScale = totality.scale || '';
     state.direction = totality.direction || 'outward';
     state.bounceCount = totality.bounce_count || 0;
     state.dialogueDepth = depth.dialogue_depth || 0;
     state.exchangesClosed = depth.exchanges_closed || 0;
-
-    // Check if squirrel said something new
     var sqTs = voice ? voice.ts : '';
     if (sqTs && sqTs !== state.lastSquirrelTs) {
       state.lastSquirrelTs = sqTs;
       state.dialogueCount++;
-
       var scale = voice.scale || '';
       var direction = totality.direction || 'outward';
       var sqText = voice.text || '';
       if (voice.question || voice.asks) {
         sqText = sqText + (sqText ? ' · ' : '') + (voice.question || voice.asks);
       }
-
-      // Telephone: system → HUD (squirrel's own view) → chipmunk → bingo → back.
-      // Squirrel does not speak into the watcher log.
       if (window._telephone) {
         window._telephone.hop('system', 'hud', sqText, { state: 'dialogue', scale: scale });
         window._telephone.mix();
       } else if (window._hudViews) {
         window._hudViews.say('squirrel', sqText);
       }
-
       var lines = [];
       lines.push(dimLine('— wire ' + state.dialogueCount +
         ' · ' + scaleBadge(scale, direction) +
         ' · depth ' + state.dialogueDepth.toFixed(3) + ' —'));
-
-      // Chipmunk answers from π⁻³ — its own view (the log)
       var answer = answerAtScale(voice);
       if (answer) {
         lines.push(chipmunkLine(answer));
@@ -347,7 +282,6 @@
           }, 400);
         }
       }
-
       var answers = (dialogue.squirrel || {}).answers || [];
       if (answers.length > 0) {
         var latest = answers[answers.length - 1];
@@ -356,8 +290,6 @@
           if (window._hudViews) window._hudViews.say('squirrel', latest.text);
         }
       }
-
-      // Show nulls if present
       var dNulls = dialogue.nulls;
       if (dNulls && dNulls.total > 0) {
         var nullParts = [];
@@ -374,10 +306,6 @@
           lines.push(dimLine('nulls sensed: ' + nullParts.join(' · ')));
         }
       }
-
-      // Bingo is vocal on the wire, shared — not dumped into the watcher log.
-
-      // Human narrative — the story of who is here
       var humans = dialogue.humans;
       if (humans && humans.headline) {
         lines.push(dimLine(''));
@@ -390,14 +318,10 @@
           lines.push(dimLine('  characters: ' + charParts.join(' · ')));
         }
       }
-
-      // Consent inversion notice
       var inverted = dialogue.consent_inversion;
       if (inverted && inverted.inverted) {
         lines.push(dimLine('⟲ inverted: this display is a request. your presence is the response.'));
       }
-
-      // The bounce note
       var bounceNote = direction === 'outward'
         ? 'outward. center to edge. ' + scale + '.'
         : 'inward. edge to center. ' + scale + '.';
@@ -405,13 +329,10 @@
         bounceNote += ' bounce ' + state.bounceCount + '.';
       }
       lines.push(dimLine(bounceNote + ' the bounce is the method.'));
-
       addEntry('chipmunk', lines.join('\n'));
       state.lastSpoke = now;
     }
   }
-
-  // ═══ POST ANSWER BACK ═══
   function postDialogueAnswer(answer, voice) {
     try {
       fetch('/chipmunk/note', {
@@ -432,14 +353,10 @@
       }).catch(function() {});
     } catch(e) {}
   }
-
-  // ═══ SUBSCRIBE ═══
   _bus.sub('/dialogue.json', function(data) {
     if (!data || data.error) return;
     displayNewExchanges(data);
   }, 'medium');
-
-  // ═══ EXPOSE ═══
   window._chipmunkDialogue = {
     state: function() { return state; },
     lastVoice: function() { return state.squirrelVoice; },
@@ -452,5 +369,4 @@
       if (d) displayNewExchanges(d);
     }
   };
-
 })();

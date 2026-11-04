@@ -1,20 +1,8 @@
-// tubefeet.js — outward proprioception
+﻿// tubefeet.js — outward proprioception
 // the starfish feels water currents before anything touches it.
 // tube feet sense chemical gradients, vibrations, haze, slight forms.
-// this is the sensory membrane facing OUT.
-//
-// what we sense:
-//   crates.io  — downloads, recent_downloads (chemical gradient)
-//   docs.rs    — build status (are we legible?)
-//   github     — stars, forks, watchers (gravitational pull)
-//   referrers  — who's linking to us (backscatter echo)
-//
-// the starfish doesn't gulp the first touch.
-// it FEELS the noise. then it moves.
-
 (function(){
   'use strict';
-
   var CRATES = [
     'primal-barracuda','primal-barracuda-core',
     'barracuda-spirv','barracuda-naga-exec',
@@ -22,7 +10,6 @@
     'primal-sourdough-genomebin',
     'primal-bingocube-core'
   ];
-
   var REPOS = [
     'ecoPrimals/barraCuda','ecoPrimals/sourDough','ecoPrimals/bingoCube',
     'ecoPrimals/songBird','ecoPrimals/toadStool','ecoPrimals/bearDog',
@@ -30,7 +17,6 @@
     'ecoPrimals/sweetGrass','ecoPrimals/rhizoCrypt','ecoPrimals/skunkBat',
     'ecoPrimals/petalTongue','ecoPrimals/loamSpine','ecoPrimals/coralReef'
   ];
-
   var state = {
     lastSense: null,
     crates: {},       // name → { downloads, recent, version }
@@ -42,8 +28,6 @@
     forms: [],        // detected approaching entities
     sensing: false
   };
-
-  // chemical gradient — poll crates.io
   function senseCrates() {
     var promises = CRATES.map(function(name) {
       return fetch('https://crates.io/api/v1/crates/' + name, {
@@ -58,7 +42,6 @@
           recent: c.recent_downloads || 0,
           version: c.max_version || '?'
         };
-        // detect change — something moved in the water
         if (prev.downloads > 0 && now.downloads > prev.downloads) {
           var delta = now.downloads - prev.downloads;
           state.noise.push({
@@ -75,8 +58,6 @@
     });
     return Promise.all(promises);
   }
-
-  // gravitational pull — poll GitHub
   function senseRepos() {
     var promises = REPOS.map(function(repo) {
       return fetch('https://api.github.com/repos/' + repo, {
@@ -91,7 +72,6 @@
           watchers: d.subscribers_count || 0,
           size: d.size || 0
         };
-        // detect star / fork — gravitational disturbance
         if (prev.stars > 0 && now.stars > prev.stars) {
           state.noise.push({
             t: Date.now(), type: 'star', source: repo,
@@ -112,8 +92,6 @@
     });
     return Promise.all(promises);
   }
-
-  // legibility — check docs.rs
   function senseDocs() {
     var promises = CRATES.map(function(name) {
       return fetch('https://docs.rs/crate/' + name + '/latest', {
@@ -128,8 +106,6 @@
     });
     return Promise.all(promises);
   }
-
-  // compute the haze — aggregate signal strength
   function computeHaze() {
     var totalDl = 0, totalStars = 0, totalForks = 0, totalWatch = 0;
     Object.keys(state.crates).forEach(function(k) {
@@ -142,17 +118,10 @@
       totalWatch += r.watchers || 0;
     });
     state.totals = { downloads: totalDl, stars: totalStars, forks: totalForks, watchers: totalWatch };
-
-    // haze: 0 = total silence, 1 = lots of activity
-    // logarithmic scale: haze approaches 1 as signals grow
     var signal = totalDl + (totalStars * 10) + (totalForks * 20) + (totalWatch * 5);
     state.haze = signal > 0 ? Math.min(1, Math.log10(signal + 1) / 4) : 0;
-
-    // trim noise to last 50 events
     if (state.noise.length > 50) state.noise = state.noise.slice(-50);
   }
-
-  // detect forms in the noise — cluster recent events by source
   function detectForms() {
     var recent = state.noise.filter(function(n) { return Date.now() - n.t < 3600000; }); // last hour
     var sources = {};
@@ -165,8 +134,6 @@
       return { source: s, intensity: sources[s].count, types: sources[s].types };
     }).sort(function(a, b) { return b.intensity - a.intensity; });
   }
-
-  // render the sensory widget
   function render() {
     var el = document.getElementById('tubefeet-sense');
     if (!el) {
@@ -175,18 +142,14 @@
       el.style.cssText = 'position:fixed;bottom:8px;left:8px;background:rgba(13,17,23,0.92);border:1px solid #30363d;border-radius:8px;padding:8px 12px;font:0.72em monospace;color:#8b949e;z-index:9990;max-width:340px;transition:all 0.3s';
       document.body.appendChild(el);
     }
-
     var hazeColor = state.haze > 0.5 ? '#3fb950' : state.haze > 0.1 ? '#f0e68c' : state.haze > 0 ? '#f0883e' : '#484f58';
     var hazeBar = '';
     var filled = Math.round(state.haze * 20);
     for (var i = 0; i < 20; i++) hazeBar += i < filled ? '█' : '░';
-
     var lines = [
       '<span style="color:' + hazeColor + '">⊙ tubefeet</span> <span style="color:#58a6ff">' + state.totals.downloads + '</span>↓ <span style="color:#f0e68c">' + state.totals.stars + '</span>★ <span style="color:#a371f7">' + state.totals.forks + '</span>⑂',
       '<span style="color:' + hazeColor + '">' + hazeBar + '</span> <span style="color:' + hazeColor + '">' + (state.haze * 100).toFixed(1) + '%</span> haze'
     ];
-
-    // show recent noise
     var recentNoise = state.noise.slice(-3);
     if (recentNoise.length > 0) {
       recentNoise.forEach(function(n) {
@@ -194,29 +157,21 @@
         lines.push('<span style="color:#3fb950">↝</span> ' + n.msg + ' <span style="color:#484f58">' + age + 'm ago</span>');
       });
     }
-
-    // show forms if detected
     if (state.forms.length > 0) {
       lines.push('<span style="color:#a371f7">◌ forms:</span> ' + state.forms.map(function(f) {
         return f.source.split('/').pop() + '(' + f.intensity + ')';
       }).join(' '));
     }
-
-    // show membrane data if available
     if (state.membrane && state.membrane.humans > 0) {
       lines.push('<span style="color:#3fb950">◉</span> membrane: <span style="color:#3fb950">' + state.membrane.humans.toLocaleString() + '</span> humans · <span style="color:#484f58">' + (state.membrane.countries || []).length + '</span> countries');
       if (state.membrane.probers && state.membrane.probers.length > 0) {
         lines.push('<span style="color:#a371f7">⊕</span> probers: ' + state.membrane.probers.slice(0,4).join(', '));
       }
     }
-
     if (state.haze === 0 && state.noise.length === 0 && (!state.membrane || state.membrane.humans === 0)) {
       lines.push('<span style="color:#484f58">… sensing. water is still. no gradient yet.</span>');
     }
-
     el.innerHTML = lines.join('<br>');
-
-    // pulse the border with haze
     el.style.borderColor = hazeColor;
     if (state.haze > 0) {
       el.style.boxShadow = '0 0 ' + Math.round(state.haze * 20) + 'px ' + hazeColor + '40';
@@ -224,12 +179,9 @@
       el.style.boxShadow = 'none';
     }
   }
-
-  // full sense cycle
   function sense() {
     state.sensing = true;
     state.lastSense = new Date().toISOString();
-
     Promise.all([
       senseCrates(),
       senseRepos()
@@ -238,8 +190,6 @@
       detectForms();
       render();
       state.sensing = false;
-
-      // if haze changed significantly, notify through neutrino
       if (state.haze > 0 && state.noise.length > 0) {
         var latest = state.noise[state.noise.length - 1];
         if (typeof window._metagrams !== 'undefined' && window._metagrams.reach) {
@@ -248,8 +198,6 @@
       }
     });
   }
-
-  // sense the membrane itself — the real visitor data
   function senseMembrane() {
     return fetch('/api/membrane-pulse.json')
       .then(function(r) { return r.json(); })
@@ -262,7 +210,6 @@
             probers: d.probers || [],
             pageViews: d.pageViews || 0
           };
-          // if humans > 0, they ARE the haze
           if (d.humans > 0) {
             state.noise.push({
               t: Date.now(), type: 'membrane',
@@ -273,7 +220,6 @@
         }
       })
       .catch(function() {
-        // membrane pulse not deployed yet — use static knowledge
         state.membrane = {
           humans: 15369, fleet: 234204,
           countries: ['US','DE','GB','FR','CA','NL','JP','IN','AU','BR','KR','PL','SE','UA','SG'],
@@ -282,15 +228,11 @@
         };
       });
   }
-
-  // sense every π minutes (like campfire)
   var PI_MS = Math.PI * 60 * 1000;
   sense();
   senseMembrane();
   setInterval(sense, PI_MS);
   setInterval(senseMembrane, PI_MS * 3); // membrane slower — less aggressive
-
-  // expose
   window._tubefeet = {
     sense: sense,
     state: function() { return state; },
@@ -301,5 +243,4 @@
     crates: function() { return state.crates; },
     repos: function() { return state.repos; }
   };
-
 })();

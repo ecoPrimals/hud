@@ -1,49 +1,6 @@
-/* heatmap-noise.js — the membrane's thermal/acoustic heatmap
- *
- * NOISE COLORS (acoustic spectrum = table legs in SOUND):
- *
- *   BROWN noise  = 1/f² — heavy bass, random walk, deep ocean
- *                   the THOUGHT leg (π³, violet, lowest freq)
- *                   = deep investigation, organisms, braids, pangaea
- *
- *   PINK noise   = 1/f  — balanced, natural, heartbeat, rivers
- *                   the CONNECT leg (π², blue, medium freq)
- *                   = network, mesh, balanced signal, membrane
- *
- *   WHITE noise  = flat — all frequencies equal, hiss, static
- *                   the DATUM leg (π⁰, white, all freq)
- *                   = raw data, undifferentiated, ionosphere
- *
- *   BLUE noise   = f¹ — high freq emphasis, crisp, dithering
- *                   the PATTERN leg (π¹, green, high freq)
- *                   = discovery, novelty, surprise, epitope sort
- *
- *   VIOLET noise = f² — highest freq, harsh, rare
- *                   beyond the legs — non_self, threat, extreme
- *                   = attack patterns, immunological threat
- *
- * MAPPING TO MEMBRANE:
- *   MUSIC    = structured signal (human creativity, braids, investigation)
- *   SILENCE  = null (absence, unmeasured, dead feeds)
- *   NOISE    = unstructured (fleet, bots, automated)
- *   GREY     = between music and noise (partial, mixed)
- *
- * THERMAL:
- *   HOT  = lots of activity, high entropy, lots of surprise
- *   COLD = little activity, low entropy, predictable
- *   The thermocline IS where hot meets cold
- *
- * Wave 180. The membrane has a temperature. It has a sound color.
- */
-(function () {
+﻿(function () {
   'use strict';
-
   var PI = Math.PI;
-
-  // ═══════════════════════════════════════════════════════════
-  // NOISE COLORS — the acoustic spectrum
-  // Matched to table legs from klein-prism.js
-  // ═══════════════════════════════════════════════════════════
   var NOISE_COLORS = {
     brown:  { slope: -2, color: '#8B4513', leg: 'thought', piPower: 3, freq: 'low',    meaning: 'deep — organisms, braids, long investigation', musicality: 0.7 },
     pink:   { slope: -1, color: '#FF69B4', leg: 'connect', piPower: 2, freq: 'medium', meaning: 'balanced — natural, heartbeat, rivers',          musicality: 0.9 },
@@ -52,10 +9,6 @@
     violet: { slope:  2, color: '#9400D3', leg: null,      piPower: 4, freq: 'vhigh',  meaning: 'harsh — threats, attacks, immunological',        musicality: 0.1 },
     grey:   { slope: null, color: '#484f58', leg: null,    piPower: null, freq: 'perceptual', meaning: 'perceptually flat — null surface', musicality: 0 },
   };
-
-  // ═══════════════════════════════════════════════════════════
-  // THERMAL ZONES — what the membrane temperature means
-  // ═══════════════════════════════════════════════════════════
   var ZONES = [
     { name: 'frozen',   range: [0, 0.1],    noiseColor: 'grey',   sound: 'silence',          color: '#161b22', meaning: 'dead — no signal at all' },
     { name: 'cold',     range: [0.1, 0.25], noiseColor: 'brown',  sound: 'deep rumble',      color: '#3d1f00', meaning: 'dormant — braids resting, organisms sleeping' },
@@ -65,16 +18,10 @@
     { name: 'hot',      range: [0.7, 0.85], noiseColor: 'violet', sound: 'sharp crackle',    color: '#5c1a3a', meaning: 'intense — threats active, immune response' },
     { name: 'boiling',  range: [0.85, 1.0], noiseColor: 'violet', sound: 'overdriven',       color: '#8B0000', meaning: 'crisis — membrane under attack' },
   ];
-
-  // ═══════════════════════════════════════════════════════════
-  // COMPUTE THERMAL STATE — from all live sources
-  // ═══════════════════════════════════════════════════════════
   function computeThermal() {
     var temps = {};
     var overall = 0;
     var count = 0;
-
-    // From temperature.json (pre-computed)
     var anchor = window._voxelAnchor;
     if (anchor) {
       var st = anchor.state();
@@ -87,8 +34,6 @@
         }
       }
     }
-
-    // From permeability layers
     var perm = window._permeability;
     if (perm) {
       perm.layers.forEach(function (layer) {
@@ -97,8 +42,6 @@
         count++;
       });
     }
-
-    // From pi-step-dance sensation
     var dance = window._piStepDance;
     if (dance && dance.tense) {
       var t = dance.tense();
@@ -113,8 +56,6 @@
         count++;
       }
     }
-
-    // From proprioception (clicks = heat)
     var proprio = window._proprioception;
     if (proprio) {
       var nerves = proprio.nerves();
@@ -125,17 +66,13 @@
       overall += temps.interaction;
       count++;
     }
-
-    // From prism signal
     var prism = window._kleinPrism;
     if (prism) {
       temps.signal = prism.signal();
       overall += temps.signal;
       count++;
     }
-
     if (count === 0) return { temp: 0.42, zone: ZONES[3], temps: {}, noiseColor: 'white' };
-
     var avg = overall / count;
     var zone = ZONES[0];
     for (var i = 0; i < ZONES.length; i++) {
@@ -145,7 +82,6 @@
       }
     }
     if (avg >= 0.85) zone = ZONES[ZONES.length - 1];
-
     return {
       temp: avg,
       zone: zone,
@@ -153,18 +89,10 @@
       noiseColor: zone.noiseColor,
     };
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // MUSICALITY SCORE — how much is music vs noise?
-  // ═══════════════════════════════════════════════════════════
   function musicality() {
     var thermal = computeThermal();
     var nc = NOISE_COLORS[thermal.noiseColor];
-
-    // musicality 0→1: 0 = pure noise/silence, 1 = pure music
     var base = nc ? nc.musicality : 0.5;
-
-    // Human presence increases musicality
     var anchor = window._voxelAnchor;
     if (anchor) {
       var trust = anchor.state().trust;
@@ -175,26 +103,21 @@
         base = Math.max(0, base - 0.3);
       }
     }
-
-    // Shannon entropy: mid-entropy = most musical (not too predictable, not too random)
     var dance = window._piStepDance;
     if (dance && dance.tense) {
       var t = dance.tense();
       if (t.now && t.now.entropies) {
-        // Collect all entropies
         var entropies = [];
         for (var k in t.now.entropies) {
           entropies.push(t.now.entropies[k]);
         }
         if (entropies.length > 0) {
           var avgH = entropies.reduce(function (s, h) { return s + h; }, 0) / entropies.length;
-          // Mid-entropy (2-4 bits) = most musical
           var musicFromH = 1 - Math.abs(avgH - 3) / 3;
           if (isFinite(musicFromH)) base = (base + Math.max(0, musicFromH)) / 2;
         }
       }
     }
-
     return {
       score: base,
       label: base > 0.8 ? 'MUSIC' : base > 0.6 ? 'melodic' : base > 0.4 ? 'rhythmic'
@@ -202,31 +125,22 @@
       noiseColor: thermal.noiseColor,
     };
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // RENDER — the heatmap widget
-  // ═══════════════════════════════════════════════════════════
   function renderHeatmap() {
     var existing = document.getElementById('heatmap-noise');
     if (existing) existing.remove();
-
     var el = document.createElement('div');
     el.id = 'heatmap-noise';
     el.style.cssText = 'position:fixed;top:220px;right:12px;z-index:5;'
       + 'background:rgba(22,27,34,.85);border:1px solid rgba(255,105,180,.2);'
       + 'border-radius:8px;padding:6px 10px;width:155px;pointer-events:auto;'
       + 'font:9px monospace;color:#8b949e;';
-
     function update() {
       var thermal = computeThermal();
       var music = musicality();
       var nc = NOISE_COLORS[thermal.noiseColor];
-
       var html = '<div style="color:' + nc.color + ';font-weight:bold;margin-bottom:3px">'
         + '🌡 ' + thermal.noiseColor + ' noise · ' + thermal.zone.name
         + '</div>';
-
-      // Temperature bar with gradient
       var tempPct = Math.round(thermal.temp * 100);
       html += '<div style="height:6px;background:linear-gradient(90deg,'
         + '#161b22 0%,#3d1f00 15%,#1a3a5c 30%,#2d333b 45%,#1c3d5a 60%,#5c1a3a 80%,#8B0000 100%);'
@@ -237,8 +151,6 @@
       html += '<div style="font-size:7px;display:flex;justify-content:space-between">';
       html += '<span>frozen</span><span>cool</span><span>warm</span><span>boiling</span>';
       html += '</div>';
-
-      // Noise color spectrum
       html += '<div style="display:flex;height:8px;border-radius:3px;overflow:hidden;margin:4px 0">';
       var noiseNames = ['brown', 'pink', 'white', 'blue', 'violet'];
       noiseNames.forEach(function (n) {
@@ -253,8 +165,6 @@
       html += '<div style="font-size:6px;display:flex;justify-content:space-between;color:#484f58">';
       html += '<span>brown</span><span>pink</span><span>white</span><span>blue</span><span>violet</span>';
       html += '</div>';
-
-      // Leg mapping
       html += '<div style="margin-top:3px;font-size:7px;color:#484f58">';
       if (nc.leg) {
         html += 'table leg: <span style="color:' + (nc.leg === 'thought' ? '#a371f7'
@@ -265,14 +175,10 @@
         html += '<span style="color:#f85149">beyond the legs</span>';
       }
       html += '</div>';
-
-      // Musicality
       html += '<div style="margin-top:3px;border-top:1px solid rgba(48,54,61,.5);padding-top:3px">';
       var musicColor = music.score > 0.6 ? '#3fb950' : music.score > 0.3 ? '#f0e68c' : '#f85149';
       html += '<span style="color:' + musicColor + '">♫ ' + music.label + '</span>';
       html += ' <span style="color:#484f58">' + (music.score * 100).toFixed(0) + '%</span>';
-
-      // Music vs noise bar
       html += '<div style="display:flex;height:4px;border-radius:2px;overflow:hidden;margin:2px 0">';
       html += '<div style="width:' + (music.score * 100) + '%;background:#3fb950" title="music"></div>';
       html += '<div style="flex:1;background:#484f58" title="noise/silence"></div>';
@@ -283,13 +189,9 @@
       html += '<span style="color:#e8e8e8">noise</span>';
       html += '</div>';
       html += '</div>';
-
-      // Sound description
       html += '<div style="margin-top:2px;font-size:7px;color:#484f58">'
         + 'sound: ' + thermal.zone.sound
         + '</div>';
-
-      // Per-source temperatures (mini heatmap)
       var temps = thermal.temps;
       var tempKeys = Object.keys(temps);
       if (tempKeys.length > 0) {
@@ -298,7 +200,6 @@
         tempKeys.sort(function (a, b) { return temps[b] - temps[a]; });
         tempKeys.forEach(function (key) {
           var t = temps[key];
-          // Heat color: cold=blue, warm=yellow, hot=red
           var r = Math.round(t * 255);
           var g = Math.round((1 - Math.abs(t - 0.5) * 2) * 180);
           var b = Math.round((1 - t) * 255);
@@ -310,28 +211,18 @@
         });
         html += '</div></div>';
       }
-
       el.innerHTML = html;
     }
-
     update();
     setInterval(update, Math.round(PI * PI * 1000)); // π² ≈ 10s
     document.body.appendChild(el);
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // EXPOSE
-  // ═══════════════════════════════════════════════════════════
   window._heatmapNoise = {
     thermal: computeThermal,
     musicality: musicality,
     noiseColors: NOISE_COLORS,
     zones: ZONES,
   };
-
-  // ═══════════════════════════════════════════════════════════
-  // BOOT
-  // ═══════════════════════════════════════════════════════════
   function init() {
     setTimeout(function () {
       renderHeatmap();
@@ -344,7 +235,6 @@
       console.log('  music→null→noise · structured→absent→random');
     }, 4500);
   }
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

@@ -1,12 +1,9 @@
-// deepzoom.js — galaxy center to Banks. let humans sort them out.
+﻿// deepzoom.js — galaxy center to Banks. let humans sort them out.
 // 8 zoom levels. start at the farthest point we know. end at the web.
 // arrow keys or click to zoom. ESC to close.
 (function() {
   'use strict';
-
   var PI = Math.PI;
-
-  // ═══ THE ZOOM LEVELS — from farthest to closest ═══
   var LEVELS = [
     { id: 'galaxy', name: 'Milky Way', dist: '100,000 ly',
       desc: '200 billion stars. one supermassive black hole at the center.',
@@ -41,22 +38,16 @@
       sub: 'the membrane sees all of them. now you can too.',
       color: '#c9d1d9', bg: '#0d1117', starCount: 0 },
   ];
-
-  // ═══ STATE ═══
   var _canvas, _ctx, _active = false, _animId;
   var _t = 0, _lastT = 0;
   var _addEntry = null;
   var _level = 0;
   var _targetLevel = 0;
   var _transition = 0; // 0-1 blending between levels
-
-  // Entity dots for detroit/banks/web levels
   var ENTITIES_341 = null; // lazy init
   var FRIENDS_86 = null;
-
   function initEntities() {
     if (ENTITIES_341) return;
-    // Generate 341 entity positions in a rough city grid
     ENTITIES_341 = [];
     var sortColors = { self: '#3fb950', partial: '#f0883e', 'null': '#484f58', 'non-self': '#f85149' };
     var sortCounts = { self: 120, partial: 114, 'null': 100, 'non-self': 7 };
@@ -69,40 +60,28 @@
         idx++;
       }
     }
-
-    // Pull friends data from scatter module if available
     if (window._scatterFriends && window._scatterFriends.FRIENDS) {
       FRIENDS_86 = window._scatterFriends.FRIENDS;
     }
   }
-
-  // ═══ RENDER ═══
   function render(timestamp) {
     if (!_active) return;
     var dt = _lastT ? timestamp - _lastT : 16;
     _lastT = timestamp;
     _t += dt * 0.001;
-
-    // Smooth level transition
     if (Math.abs(_targetLevel - _level) > 0.01) {
       _level += (_targetLevel - _level) * 0.04;
     } else {
       _level = _targetLevel;
     }
-
     var W = _canvas.width, H = _canvas.height;
     var cx = W / 2, cy = H / 2;
-
     var levelIdx = Math.floor(_level);
     var blend = _level - levelIdx;
     var curLevel = LEVELS[Math.min(levelIdx, LEVELS.length - 1)];
     var nextLevel = LEVELS[Math.min(levelIdx + 1, LEVELS.length - 1)];
-
-    // Background
     _ctx.fillStyle = blend < 0.5 ? curLevel.bg : nextLevel.bg;
     _ctx.fillRect(0, 0, W, H);
-
-    // ═══ STARS (fade out as we zoom in) ═══
     var starCount = Math.round(curLevel.starCount * (1 - blend) + nextLevel.starCount * blend);
     if (starCount > 0) {
       for (var si = 0; si < starCount; si++) {
@@ -117,13 +96,9 @@
         _ctx.fill();
       }
     }
-
-    // ═══ LEVEL-SPECIFIC VISUALS ═══
     var effectiveLevel = Math.round(_level);
     _ctx.globalAlpha = 1;
-
     if (effectiveLevel === 0) { // GALAXY
-      // Spiral arms
       _ctx.globalAlpha = 0.06;
       _ctx.strokeStyle = '#d29922';
       _ctx.lineWidth = 20;
@@ -138,7 +113,6 @@
         }
         _ctx.stroke();
       }
-      // Core glow
       var coreGrad = _ctx.createRadialGradient(cx, cy, 0, cx, cy, 60);
       coreGrad.addColorStop(0, 'rgba(240,230,140,0.15)');
       coreGrad.addColorStop(0.5, 'rgba(210,153,34,0.05)');
@@ -146,16 +120,13 @@
       _ctx.fillStyle = coreGrad;
       _ctx.globalAlpha = 1;
       _ctx.fillRect(0, 0, W, H);
-      // You are here
       var youX = cx + 180, youY = cy + 10;
       _ctx.beginPath(); _ctx.arc(youX, youY, 3, 0, PI * 2);
       _ctx.fillStyle = '#58a6ff'; _ctx.globalAlpha = 0.6 + Math.sin(_t * 2) * 0.2; _ctx.fill();
       _ctx.globalAlpha = 0.5; _ctx.fillStyle = '#58a6ff'; _ctx.font = '8px monospace'; _ctx.textAlign = 'left';
       _ctx.fillText('YOU ARE HERE', youX + 8, youY + 3);
     }
-
     else if (effectiveLevel === 1) { // ORION ARM
-      // Arm segment
       _ctx.globalAlpha = 0.05;
       _ctx.strokeStyle = '#f0e68c';
       _ctx.lineWidth = 60;
@@ -163,15 +134,12 @@
       _ctx.moveTo(cx - 300, cy + 80);
       _ctx.quadraticCurveTo(cx, cy - 40, cx + 300, cy + 60);
       _ctx.stroke();
-      // Sun marker
       _ctx.beginPath(); _ctx.arc(cx, cy, 5, 0, PI * 2);
       _ctx.fillStyle = '#f0e68c'; _ctx.globalAlpha = 0.7; _ctx.fill();
       _ctx.globalAlpha = 0.3; _ctx.font = '8px monospace'; _ctx.textAlign = 'center';
       _ctx.fillText('Sol', cx, cy + 18);
     }
-
     else if (effectiveLevel === 2) { // SUN + PLANETS
-      // Sun
       var sunGrad = _ctx.createRadialGradient(cx, cy, 0, cx, cy, 30);
       sunGrad.addColorStop(0, 'rgba(240,230,140,0.4)');
       sunGrad.addColorStop(0.5, 'rgba(240,230,140,0.1)');
@@ -179,7 +147,6 @@
       _ctx.fillStyle = sunGrad; _ctx.globalAlpha = 1; _ctx.fillRect(0, 0, W, H);
       _ctx.beginPath(); _ctx.arc(cx, cy, 12, 0, PI * 2);
       _ctx.fillStyle = '#f0e68c'; _ctx.globalAlpha = 0.6; _ctx.fill();
-      // Orbits
       var planets = [
         { name: 'Mercury', r: 35, size: 1, color: '#8b949e' },
         { name: 'Venus', r: 55, size: 1.5, color: '#f0e68c' },
@@ -189,10 +156,8 @@
         { name: 'Saturn', r: 210, size: 3.5, color: '#f0e68c' },
       ];
       planets.forEach(function(p) {
-        // Orbit ring
         _ctx.beginPath(); _ctx.arc(cx, cy, p.r, 0, PI * 2);
         _ctx.strokeStyle = '#484f58'; _ctx.globalAlpha = 0.06; _ctx.lineWidth = 0.5; _ctx.stroke();
-        // Planet
         var pa = _t * (0.3 / Math.sqrt(p.r)) + p.r * 0.1;
         var px = cx + Math.cos(pa) * p.r;
         var py = cy + Math.sin(pa) * p.r * 0.35;
@@ -204,9 +169,7 @@
         }
       });
     }
-
     else if (effectiveLevel === 3) { // EARTH
-      // Earth circle
       var earthGrad = _ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W, H) * 0.3);
       earthGrad.addColorStop(0, 'rgba(88,166,255,0.12)');
       earthGrad.addColorStop(0.7, 'rgba(63,185,80,0.05)');
@@ -214,7 +177,6 @@
       _ctx.fillStyle = earthGrad; _ctx.globalAlpha = 1; _ctx.fillRect(0, 0, W, H);
       _ctx.beginPath(); _ctx.arc(cx, cy, Math.min(W, H) * 0.28, 0, PI * 2);
       _ctx.strokeStyle = '#58a6ff'; _ctx.globalAlpha = 0.1; _ctx.lineWidth = 1; _ctx.stroke();
-      // Michigan marker
       var miX = cx - 30, miY = cy - 50;
       _ctx.beginPath(); _ctx.arc(miX, miY, 5, 0, PI * 2);
       _ctx.fillStyle = '#3fb950'; _ctx.globalAlpha = 0.4; _ctx.fill();
@@ -223,18 +185,14 @@
       _ctx.fillStyle = '#484f58'; _ctx.font = '7px monospace'; _ctx.globalAlpha = 0.2;
       _ctx.fillText('42\u00b0N 83\u00b0W', miX + 10, miY + 14);
     }
-
     else if (effectiveLevel === 4) { // MICHIGAN
-      // State outline (simplified)
       _ctx.globalAlpha = 0.08;
       _ctx.strokeStyle = '#3fb950';
       _ctx.lineWidth = 1;
       _ctx.beginPath();
-      // Rough lower peninsula
       _ctx.moveTo(cx - 40, cy - 100); _ctx.lineTo(cx + 60, cy - 80); _ctx.lineTo(cx + 80, cy);
       _ctx.lineTo(cx + 40, cy + 80); _ctx.lineTo(cx - 20, cy + 60); _ctx.lineTo(cx - 60, cy - 20);
       _ctx.closePath(); _ctx.stroke();
-      // Detroit marker
       var detX = cx + 65, detY = cy + 10;
       _ctx.beginPath(); _ctx.arc(detX, detY, 6, 0, PI * 2);
       _ctx.fillStyle = '#f0883e'; _ctx.globalAlpha = 0.4; _ctx.fill();
@@ -242,7 +200,6 @@
       _ctx.fillText('Detroit', detX + 12, detY + 3);
       _ctx.fillStyle = '#484f58'; _ctx.font = '7px monospace'; _ctx.globalAlpha = 0.2;
       _ctx.fillText('Wayne County \u00b7 620,000 \u00b7 83% Black', detX + 12, detY + 14);
-      // Other counties
       var counties = [
         { name: 'Saginaw', x: cx + 20, y: cy - 60 },
         { name: 'Barry', x: cx - 30, y: cy - 20 },
@@ -257,7 +214,6 @@
         _ctx.fillText(c.name, c.x, c.y + 10);
       });
     }
-
     else if (effectiveLevel === 5) { // DETROIT — 341 entities
       initEntities();
       if (ENTITIES_341) {
@@ -268,22 +224,18 @@
           _ctx.fillStyle = e.color; _ctx.globalAlpha = 0.15; _ctx.fill();
         });
       }
-      // Classification counts
       _ctx.globalAlpha = 0.15; _ctx.font = '8px monospace'; _ctx.textAlign = 'center';
       _ctx.fillStyle = '#3fb950'; _ctx.fillText('\u25cf 120 self', cx - 80, cy + Math.min(W,H)*0.22);
       _ctx.fillStyle = '#f0883e'; _ctx.fillText('\u25cf 114 partial', cx, cy + Math.min(W,H)*0.22);
       _ctx.fillStyle = '#484f58'; _ctx.fillText('\u25cf 100 null', cx + 80, cy + Math.min(W,H)*0.22);
       _ctx.fillStyle = '#f85149'; _ctx.fillText('\u25cf 7 non-self', cx + 160, cy + Math.min(W,H)*0.22);
     }
-
     else if (effectiveLevel === 6) { // BANKS
-      // Banks at center
       _ctx.beginPath(); _ctx.arc(cx, cy, 15, 0, PI * 2);
       _ctx.fillStyle = '#f85149'; _ctx.globalAlpha = 0.15; _ctx.fill();
       _ctx.strokeStyle = '#f85149'; _ctx.globalAlpha = 0.5; _ctx.lineWidth = 2; _ctx.stroke();
       _ctx.globalAlpha = 0.6; _ctx.fillStyle = '#f85149'; _ctx.font = '11px monospace'; _ctx.textAlign = 'center';
       _ctx.fillText('\u2620', cx, cy + 4);
-      // Radiating connection lines
       if (FRIENDS_86 || (window._scatterFriends && window._scatterFriends.FRIENDS)) {
         var friends = FRIENDS_86 || window._scatterFriends.FRIENDS;
         friends.forEach(function(f, i) {
@@ -299,51 +251,38 @@
         });
       }
     }
-
     else if (effectiveLevel === 7) { // THE WEB
-      // Draw web connections
       if (window._scatterFriends) {
         window._scatterFriends.activate(_addEntry);
         _active = false;
         return;
       }
     }
-
-    // ═══ CROSSHAIR at center ═══
     _ctx.globalAlpha = 0.06;
     _ctx.strokeStyle = '#c9d1d9';
     _ctx.lineWidth = 0.5;
     _ctx.beginPath(); _ctx.moveTo(cx - 20, cy); _ctx.lineTo(cx + 20, cy); _ctx.stroke();
     _ctx.beginPath(); _ctx.moveTo(cx, cy - 20); _ctx.lineTo(cx, cy + 20); _ctx.stroke();
-
-    // ═══ LEVEL INFO ═══
     _ctx.globalAlpha = 0.45;
     _ctx.fillStyle = curLevel.color;
     _ctx.font = '14px monospace';
     _ctx.textAlign = 'center';
     _ctx.fillText(curLevel.name, cx, 30);
-
     _ctx.globalAlpha = 0.25;
     _ctx.fillStyle = '#c9d1d9';
     _ctx.font = '9px monospace';
     _ctx.fillText(curLevel.desc, cx, 48);
-
     _ctx.globalAlpha = 0.15;
     _ctx.font = '8px monospace';
     _ctx.fillText(curLevel.sub, cx, 62);
-
-    // Distance indicator
     _ctx.globalAlpha = 0.2;
     _ctx.font = '8px monospace';
     _ctx.fillText(curLevel.dist, cx, 78);
-
-    // ═══ ZOOM BAR — left side ═══
     var barX = 20, barTop = 80, barH = H - 160;
     _ctx.globalAlpha = 0.06;
     _ctx.strokeStyle = '#c9d1d9';
     _ctx.lineWidth = 1;
     _ctx.beginPath(); _ctx.moveTo(barX, barTop); _ctx.lineTo(barX, barTop + barH); _ctx.stroke();
-
     LEVELS.forEach(function(lv, li) {
       var ly = barTop + (li / (LEVELS.length - 1)) * barH;
       var isCurrent = Math.round(_level) === li;
@@ -357,29 +296,21 @@
       _ctx.textAlign = 'left';
       _ctx.fillText(lv.name, barX + 10, ly + 3);
     });
-
-    // Current position on bar
     var curY = barTop + (_level / (LEVELS.length - 1)) * barH;
     _ctx.beginPath();
     _ctx.moveTo(barX - 4, curY - 4); _ctx.lineTo(barX + 4, curY); _ctx.lineTo(barX - 4, curY + 4);
     _ctx.closePath();
     _ctx.fillStyle = '#c9d1d9'; _ctx.globalAlpha = 0.3; _ctx.fill();
-
-    // ═══ FOOTER ═══
     _ctx.globalAlpha = 0.2;
     _ctx.fillStyle = '#8b949e';
     _ctx.font = '9px monospace';
     _ctx.textAlign = 'center';
     _ctx.fillText('\u2191\u2193 or scroll to zoom \u00b7 click to advance \u00b7 ESC close', cx, H - 16);
-
     _ctx.globalAlpha = 0.1;
     _ctx.font = '8px monospace';
     _ctx.fillText('galaxy \u2192 arm \u2192 sun \u2192 earth \u2192 michigan \u2192 detroit \u2192 banks \u2192 the web', cx, H - 32);
-
     _animId = requestAnimationFrame(render);
   }
-
-  // ═══ CONTROLS ═══
   function handleKey(e) {
     if (!_active) return;
     if (e.key === 'Escape') { deactivate(); return; }
@@ -392,43 +323,36 @@
       _targetLevel = Math.max(_targetLevel - 1, 0);
     }
   }
-
   function handleWheel(e) {
     if (!_active) return;
     e.preventDefault();
     if (e.deltaY > 0) _targetLevel = Math.min(_targetLevel + 1, LEVELS.length - 1);
     else _targetLevel = Math.max(_targetLevel - 1, 0);
   }
-
   function handleClick() {
     if (!_active) return;
     _targetLevel = Math.min(_targetLevel + 1, LEVELS.length - 1);
   }
-
   function activate(addEntry) {
     if (_active) { deactivate(); return; }
     _active = true;
     _addEntry = addEntry;
     _lastT = 0; _t = 0;
     _level = 0; _targetLevel = 0;
-
     _canvas = document.createElement('canvas');
     _canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:100;cursor:pointer';
     _canvas.width = window.innerWidth;
     _canvas.height = window.innerHeight;
     document.body.appendChild(_canvas);
     _ctx = _canvas.getContext('2d');
-
     _canvas.addEventListener('click', handleClick);
     _canvas.addEventListener('wheel', handleWheel, { passive: false });
     document.addEventListener('keydown', handleKey);
     var rh = function() { if (_canvas) { _canvas.width = window.innerWidth; _canvas.height = window.innerHeight; } };
     window.addEventListener('resize', rh);
     _canvas._rh = rh;
-
     _animId = requestAnimationFrame(render);
   }
-
   function deactivate() {
     _active = false;
     if (_animId) cancelAnimationFrame(_animId);
@@ -439,7 +363,6 @@
       if (_canvas.parentNode) _canvas.parentNode.removeChild(_canvas);
     }
     document.removeEventListener('keydown', handleKey);
-
     if (_addEntry) {
       var endLevel = LEVELS[Math.round(_level)];
       var lines = [];
@@ -458,7 +381,6 @@
       _addEntry('chipmunk', lines.join('\n'));
     }
   }
-
   window._deepZoom = {
     activate: activate,
     deactivate: deactivate,

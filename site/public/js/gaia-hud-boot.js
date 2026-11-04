@@ -1,13 +1,8 @@
-// ═══════════════════════════════════════════════════════════
+﻿// ═══════════════════════════════════════════════════════════
 // GAIA HUD BOOT — the 3rd eye's pre-globe systems
 // MELTED from index.html monolith. Never touch monolith again.
-//
-// Organs ring data, live fetch, entropy, keyboard, pheromone.
-// These run BEFORE the globe engine loads.
-// ═══════════════════════════════════════════════════════════
 (function() {
   'use strict';
-
   var ORGANS = [
     { id: 'core',      name: 'core',         icon: '\u{1F330}', ring: 1, angle: 270, color: '#3a2a1e',  href: '/anatomy.html', dataKey: 'files' },
     { id: 'gut',       name: 'bioreactor',   icon: '\u{1F9EB}', ring: 1, angle: 90,  color: '#c9a84c',  href: '/digestive-tract.html', dataKey: 'gut' },
@@ -31,15 +26,12 @@
     { id: 'crystal',   name: 'crystal ball', icon: '\u{1F52E}', ring: 4, angle: 60,  color: '#bc8cff',  href: '/crystal.html', dataKey: 'crystal' },
   ];
   window.HUD_ORGANS = ORGANS;
-
   var RING_RADII = { 1: 70, 2: 140, 3: 215, 4: 290 };
-
   var state = {
     paused: false, wave: 0, files: 0, refs: 0, mor: 0,
     alive: '?', zk: '?', phase: '', heard: 0, visitors: 0, energy: {}
   };
   window.HUD_STATE = state;
-
   function renderOrgans() {
     var container = document.getElementById('organs');
     var connContainer = document.getElementById('connections');
@@ -85,7 +77,6 @@
       }
     }
   }
-
   function getLiveValue(key) {
     switch(key) {
       case 'files': return state.files ? state.files.toLocaleString() + ' files' : '...';
@@ -111,7 +102,6 @@
       default: return '...';
     }
   }
-
   function fetchState() {
     Promise.all([
       fetch('/now.json', {cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
@@ -142,7 +132,6 @@
       updateDisplay();
     }).catch(function(e) { console.error('fetch:', e); });
   }
-
   function updateDisplay() {
     var el;
     el = document.getElementById('s-wave'); if (el) el.textContent = state.wave || '...';
@@ -155,8 +144,6 @@
     el = document.getElementById('s-time'); if (el) el.textContent = new Date().toISOString().slice(11,19) + ' UTC';
     renderOrgans();
   }
-
-  // Entropy collector
   var entropyPool = [], entropyN = 0;
   function addEntropy(val) {
     entropyPool.push(val);
@@ -173,8 +160,6 @@
   document.addEventListener('click', function(e) { addEntropy((e.clientX * e.clientY) ^ (e.timeStamp|0)); }, {passive:true});
   document.addEventListener('keydown', function(e) { addEntropy(e.keyCode ^ (e.timeStamp|0)); }, {passive:true});
   document.addEventListener('scroll', function() { addEntropy(window.scrollY ^ Date.now()); }, {passive:true});
-
-  // Keyboard shortcuts
   document.addEventListener('keydown', function(e) {
     if (e.key === ' ') {
       e.preventDefault();
@@ -190,8 +175,6 @@
       window.location.href = '/engine.html';
     }
   });
-
-  // Boot
   renderOrgans();
   fetchState();
   setInterval(fetchState, 15000);
@@ -201,8 +184,6 @@
   }, 1000);
   addEntropy(performance.now() ^ Date.now());
   addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
-
-  // Pheromone emitter
   var TRAIL = [];
   var NTFY = 'https://ntfy.sh/primals-pheromone';
   var lastEmit = 0;
@@ -225,5 +206,4 @@
   emit('arrive', navigator.userAgent.slice(0, 50));
   window.PHEROMONE_TRAIL = TRAIL;
   window.emitPheromone = emit;
-
 })();

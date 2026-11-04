@@ -1,4 +1,4 @@
-// pt-ionosphere.js — ionosphere globe SVG + signal transit
+﻿// pt-ionosphere.js — ionosphere globe SVG + signal transit
 // π-budget: ⌊π²⌋=9 max particles · π-spaced grid
 // Epitope layers: WAS (coasts/grid) → IS (arcs/dots/particles)
 window.PtIonosphere = function() {
@@ -9,7 +9,6 @@ window.PtIonosphere = function() {
   var svgRoot, built = false, geoData = null;
   var MAX_P = Math.floor(PI*PI);
   var particles = [], lastFrame = 0;
-
   function txt(par, x, y, str, fill, size, ex) {
     var a = {x:x, y:y, fill:fill, 'font-size':size, 'text-anchor':'middle'};
     if (ex) for (var k in ex) a[k] = ex[k];
@@ -17,7 +16,6 @@ window.PtIonosphere = function() {
     e.textContent = str;
     return e;
   }
-
   var POS = {
     US:[-98,38],CN:[-104,35],IE:[-8,53],BY:[28,53],GB:[-2,54],
     DE:[10,51],FR:[2,46],JP:[138,36],IN:[78,22],BR:[-51,-10],
@@ -46,11 +44,9 @@ window.PtIonosphere = function() {
     'M 350,80 L 365,75 385,78 405,80 420,85 440,90 460,95 475,100 480,110 470,118 455,115 440,112 425,105 410,100 395,95 380,90 365,85 Z',
     'M 460,210 L 470,205 485,208 495,215 498,225 492,235 480,238 468,232 460,222 Z'
   ];
-
   function proj(lon, lat) {
     return [30+(lon+180)/360*(G.W-60), 20+(90-lat)/180*(G.H-40)];
   }
-
   function build() {
     var host = document.getElementById('ionosphere-svg');
     if (!host) return;
@@ -60,8 +56,6 @@ window.PtIonosphere = function() {
     var defs = el('defs', null, svg);
     defs.innerHTML = '<radialGradient id="iono-bg" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#0a0e17" stop-opacity="0.9"/><stop offset="100%" stop-color="#050810" stop-opacity="1"/></radialGradient><filter id="iono-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="iono-soft"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
     el('rect', {width:W, height:H, fill:'url(#iono-bg)', rx:8}, svg);
-
-    // \u2550\u2550 WAS layer: grid + coasts \u2550\u2550
     var wasG = el('g', {id:'iono-was'}, svg);
     var lonStep = Math.round(360/Math.floor(4*PI));
     for (var lon=-180; lon<=180; lon+=lonStep) {
@@ -74,25 +68,17 @@ window.PtIonosphere = function() {
       el('line', {x1:pL[0], y1:pL[1], x2:pR[0], y2:pR[1], stroke:'#1a1f2e', 'stroke-width':0.5}, wasG);
     }
     COASTS.forEach(function(d) { el('path', {d:d, fill:'none', stroke:'#1e2639', 'stroke-width':1, opacity:0.6}, wasG); });
-
     txt(svg, W/2, 14, 'ionosphere \u2014 signal transit across the surface', '#4a8fb8', 10, {opacity:0.8});
-
-    // membrane beacon
     var mp = proj(-83, 43);
     var pulse = el('circle', {cx:mp[0], cy:mp[1], r:12, fill:'none', stroke:'#5ab87a', 'stroke-width':0.8, opacity:0.3}, svg);
     el('animate', {attributeName:'r', values:'5;15;5', dur:'3s', repeatCount:'indefinite'}, pulse);
     el('animate', {attributeName:'opacity', values:'0.4;0.1;0.4', dur:'3s', repeatCount:'indefinite'}, pulse);
     el('circle', {cx:mp[0], cy:mp[1], r:3, fill:'#5ab87a', filter:'url(#iono-glow)'}, svg);
     txt(svg, mp[0], mp[1]-8, 'membrane', '#5ab87a', 7, {opacity:0.7});
-
-    // \u2550\u2550 IS layer: live data \u2550\u2550
     el('g', {id:'iono-arcs'}, svg);
     el('g', {id:'iono-dots'}, svg);
     el('g', {id:'iono-particles'}, svg);
-
     if (geoData && geoData.length > 0) renderData(svg, geoData);
-
-    // legend
     [['signal','#e85d3a'],['topology','#9b59b6'],['philosophy','#3fb950'],['method','#58a6ff'],['investigation','#f1c40f'],['immune','#ff6b35']].forEach(function(l, i) {
       var row=Math.floor(i/3), col=i%3, lx=10+col*80, ly=H-50+row*11;
       el('circle', {cx:lx+4, cy:ly-2, r:2, fill:l[1], opacity:0.8}, svg);
@@ -100,11 +86,9 @@ window.PtIonosphere = function() {
     });
     txt(svg, W-10, H-8, '', '#484f58', 6, {'text-anchor':'end', id:'iono-stats'});
     txt(svg, W-10, H-20, '\u03c0-budget: \u230a\u03c0\u00b2\u230b='+MAX_P+' particles', '#484f58', 5.5, {'text-anchor':'end'});
-
     host.innerHTML = ''; host.appendChild(svg);
     svgRoot = svg; built = true;
   }
-
   function renderData(svg, geo) {
     var arcG = svg.querySelector('#iono-arcs')||svg;
     var dotG = svg.querySelector('#iono-dots')||svg;
@@ -145,7 +129,6 @@ window.PtIonosphere = function() {
       stat.textContent = c + ' countries \u00b7 ' + tot.toLocaleString() + ' signals' + (nullC > 0 ? ' \u00b7 \u2193' + nullC + ' null' : '') + projStr;
     }
   }
-
   function spawnP() {
     if (particles.length>=MAX_P || !geoData || !geoData.length) return;
     var tot=0; geoData.forEach(function(g){tot+=g.requests;});
@@ -161,7 +144,6 @@ window.PtIonosphere = function() {
       color:inb?'#4a8fb8':'#5ab87a', el:null
     });
   }
-
   function animate(now) {
     if (!built) { requestAnimationFrame(animate); return; }
     var dt = lastFrame ? (now-lastFrame)/1000 : 0.016;
@@ -186,7 +168,6 @@ window.PtIonosphere = function() {
     for (var i=rm.length-1; i>=0; i--) particles.splice(rm[i], 1);
     requestAnimationFrame(animate);
   }
-
   function updateGeo(geo) {
     if (geo.length>0 && (!geoData || JSON.stringify(geo)!==JSON.stringify(geoData))) {
       geoData = geo;
@@ -197,6 +178,5 @@ window.PtIonosphere = function() {
       }
     }
   }
-
   return {build:build, animate:animate, renderData:renderData, updateGeo:updateGeo, svgEl:function(){return svgRoot;}};
 };

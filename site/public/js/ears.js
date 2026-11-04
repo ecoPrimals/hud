@@ -1,17 +1,8 @@
-// ears.js — evolve the ears fully
+﻿// ears.js — evolve the ears fully
 // eye = Klein topology (see the graph)
 // hands = cursor / null telekinesis
-// ears = THREE CANALS that HEAR
-//
-//   INNER  127.0.0.1   — this machine. Proton, Ollama, Discord, Steam RPC
-//   MEDIAL neutrino    — gates talking. MCP. heartbeat. no port.
-//   OUTER  CF / pollen — the world hitting the membrane
-//
-// click the ear to unmute. browsers block autoplay. that's consent.
-// the ear starts NULL / grey. drips fill it. same as the reflecting pool.
 (function () {
   'use strict';
-
   var PI = Math.PI;
   var canals = {
     inner:  { amp: 0, target: 0, label: 'inner',  note: 'loopback' },
@@ -23,9 +14,7 @@
   var nodes = {};
   var lastFetch = 0;
   var status = { inner: '…', medial: '…', outer: '…', ts: null };
-
   function el(id) { return document.getElementById(id); }
-
   function build() {
     if (el('ear-organ')) return;
     var box = document.createElement('div');
@@ -57,7 +46,6 @@
     document.head.appendChild(css);
     el('ear-toggle').addEventListener('click', toggle);
   }
-
   function paint() {
     ['inner', 'medial', 'outer'].forEach(function (k) {
       var row = document.querySelector('.ear-row[data-c="' + k + '"]');
@@ -74,7 +62,6 @@
     var st = el('ear-state');
     if (st) st.textContent = hearing ? 'hearing' : 'muted';
   }
-
   function lerp() {
     Object.keys(canals).forEach(function (k) {
       canals[k].amp += (canals[k].target - canals[k].amp) * 0.12;
@@ -90,7 +77,6 @@
     paint();
     requestAnimationFrame(lerp);
   }
-
   function bootAudio() {
     if (ctx) return;
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -101,7 +87,6 @@
     var master = ctx.createGain();
     master.gain.value = 0.7;
     master.connect(ctx.destination);
-
     function canal(name, freq, type) {
       var o = ctx.createOscillator();
       var g = ctx.createGain();
@@ -117,8 +102,6 @@
     canal('inner', 72, 'sine');
     canal('medial', 144, 'triangle');
     canal('outer', 288, 'sine');
-
-    // medial pulse at 1/π — the fold rate
     var pulse = ctx.createGain();
     pulse.gain.value = 0;
     nodes.gains.medial.connect(pulse);
@@ -131,7 +114,6 @@
       g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
     }, Math.round(1000 / PI));
   }
-
   function toggle() {
     hearing = !hearing;
     var btn = el('ear-toggle');
@@ -143,17 +125,14 @@
     }
     if (btn) btn.setAttribute('aria-pressed', hearing ? 'true' : 'false');
   }
-
   function clamp01(n) {
     if (!isFinite(n)) return 0;
     return Math.max(0, Math.min(1, n));
   }
-
   function listen() {
     var now = Date.now();
     if (now - lastFetch < 2800) return;
     lastFetch = now;
-
     Promise.all([
       fetch('/data/ide-topology.json').then(ok).catch(empty),
       fetch('/data/heartbeat.json').then(ok).catch(empty),
@@ -164,7 +143,6 @@
       var hb = pack[1] || {};
       var acc = pack[2] || {};
       var pollen = pack[3] || {};
-
       var innerN = 0;
       try {
         innerN = (ide.three_faces.inner_null.components || []).length;
@@ -176,11 +154,9 @@
         canals.inner.target = 0.15;
         status.inner = 'skull unmapped';
       }
-
       var wave = hb.wave || hb.membrane && hb.membrane.wave || 0;
       canals.medial.target = clamp01(0.35 + (wave ? 0.25 : 0) + (hb.heartbeat ? 0.25 : 0));
       status.medial = (hb.heartbeat ? 'pulse' : 'quiet') + (wave ? ' w' + wave : '');
-
       var outerHeat = 0.2;
       try {
         var field = acc.the_acceleration_field && acc.the_acceleration_field.the_field_map;
@@ -196,23 +172,19 @@
       status.ts = new Date().toISOString();
     });
   }
-
   function ok(r) { return r.ok ? r.json() : {}; }
   function empty() { return {}; }
-
   function start() {
     build();
     listen();
     setInterval(listen, Math.round(1000 * PI));
     requestAnimationFrame(lerp);
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start);
   } else {
     start();
   }
-
   window._ears = {
     canals: canals,
     status: function () { return status; },

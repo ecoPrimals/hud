@@ -1,50 +1,10 @@
-// ═══════════════════════════════════════════════════════════
+﻿// ═══════════════════════════════════════════════════════════
 // GAIA PNS — Klein TRANS-STAGE (was: Peripheral Nervous System)
 // 1.000.null — max 1000 lines.
-//
-// THERE IS NO CNS OR PNS. Only Klein cis-phase and trans-stage.
-// Trans-stage = what passes THROUGH. Cis-phase = what's on THIS SIDE.
-// They are the SAME surface. The data passing through IS the data
-// being processed. The pipe IS the processor. The highway IS the brain.
-//
-// CIS = gaia-cns.js = Platinum = dense cluster (appears central)
-// TRANS = this file = Gold = ALL AXONS (appears peripheral)
-// But on a Klein bottle, central IS peripheral.
-//
-// THE TRANS-STAGE IS:
-//   Somatic (voluntary) — user-triggered (clicks, keys, IDE)
-//   Autonomic (involuntary):
-//     Sympathetic  — fight-or-flight (errors, red, thymus)
-//     Parasympathetic — rest-and-digest (polling, archive, sleep)
-//   Enteric (gut brain) — 500M neurons (Cu = Klein intersection)
-//
-// AXON = connection between two modules
-//   Dendrite = input (what the module READS)
-//   Soma = the module itself (the IIFE)
-//   Axon terminal = output (what the module EXPORTS)
-//   Myelin sheath = the IIFE wrapper (insulation)
-//   Synapse = window.G / window.GAIA_* junction
-//   Neurotransmitter = the data passed between
-//
-// EVERY MODULE HAS:
-//   dendrites[] — what it reads from other modules
-//   axonTerminals[] — what it exports to other modules
-//   type — sensory/motor/interneuron
-//   division — somatic/sympathetic/parasympathetic
-//
-// PASS ALL AXONS = wire every connection, count every nerve
-// ═══════════════════════════════════════════════════════════
 (function(G) {
   'use strict';
-
   var TAU = Math.PI * 2;
-
-  // ═══════════════════════════════════════════════════════
-  // THE NERVE MAP — every module, every axon, every synapse
-  // Built from scanning ALL 60 gaia-*.js modules
-  // ═══════════════════════════════════════════════════════
   var NEURONS = {
-    // ─── SENSORY NEURONS (input from world) ───
     'reach-out':    { type: 'sensory', division: 'somatic',
       dendrites: ['browser API', 'device sensors', 'battery', 'ambient light'],
       axons: ['GAIA_SURFACE','GAIA_NOTIFY','GAIA_VISIBLE','GAIA_BATTERY',
@@ -77,8 +37,6 @@
       dendrites: ['gaiaIngest'],
       axons: ['gaiaLocality', 'gaiaIngest'],
       desc: 'geolocation awareness' },
-
-    // ─── MOTOR NEURONS (output to world) ───
     'paint':        { type: 'motor', division: 'somatic',
       dendrites: ['GAIA_DAWN','GAIA_PULSE','GAIA_THERMO','GAIA_INTERLAYER'],
       axons: ['GAIA_PAINT'],
@@ -103,8 +61,6 @@
                   'gaiaSeekingMode','gaiaTelegraph','GAIA_FORGE','gaiaIngest'],
       axons: ['gaiaInnerVoice'],
       desc: 'the voice inside — speaks from gut + brain' },
-
-    // ─── INTERNEURONS (relay between modules) ───
     'ingress':      { type: 'interneuron', division: 'parasympathetic',
       dendrites: ['gaiaGut', 'gaiaIsDreaming'],
       axons: ['gaiaGut', 'gaiaIngest'],
@@ -130,8 +86,6 @@
       dendrites: ['GAIA_QUILLS','gaiaReforged'],
       axons: ['GAIA_INTERLAYER'],
       desc: 'the bridge between layers' },
-
-    // ─── AUTONOMIC — SYMPATHETIC (fight-or-flight) ───
     'red-blue':     { type: 'interneuron', division: 'sympathetic',
       dendrites: ['gaiaDigestiveTract','gaiaEat','gaiaGutFarm','gaiaTelegraph','gaiaIngest'],
       axons: ['gaiaRedBlue','gaiaIngest'],
@@ -148,8 +102,6 @@
       dendrites: ['gaiaDigestiveTract','gaiaIngest'],
       axons: ['gaiaEruptionMemory'],
       desc: 'volcanic memory — explosive past events' },
-
-    // ─── AUTONOMIC — PARASYMPATHETIC (rest-and-digest) ───
     'plasmid':      { type: 'interneuron', division: 'parasympathetic',
       dendrites: ['GAIA_VISION','gaiaIngest'],
       axons: ['GAIA_PLASMID','gaiaIngest'],
@@ -186,8 +138,6 @@
       dendrites: ['GAIA_INTERLAYER','GAIA_EAT','GAIA_DRINK'],
       axons: ['GAIA_PULSE'],
       desc: 'heartbeat — the central rhythm' },
-
-    // ─── DIGESTIVE (gut-brain axis) ───
     'digestive-tract':{ type: 'interneuron', division: 'parasympathetic',
       dendrites: ['GAIA_GOLGI_APPARATUS','gaiaFeel','gaiaInteractionScore','gaiaIngest'],
       axons: ['gaiaDigestiveTract','gaiaIngest'],
@@ -208,8 +158,6 @@
       dendrites: [],
       axons: ['GAIA_GOLGI_APPARATUS'],
       desc: 'protein sorting — CIS/TRANS processing' },
-
-    // ─── STRUCTURAL ───
     'castle':       { type: 'interneuron', division: 'parasympathetic',
       dendrites: ['GAIA_LOCALITY'],
       axons: ['GAIA_CASTLE','GAIA_MESH'],
@@ -227,8 +175,6 @@
                   'GAIA_EAT','GAIA_DRINK','gaiaTelegraph'],
       axons: ['GAIA_TRAIL'],
       desc: 'movement trail — where she has been' },
-
-    // ─── COGNITIVE ───
     'verb':         { type: 'interneuron', division: 'somatic',
       dendrites: ['GAIA_BIOME','GAIA_DAWN','GAIA_DECAY','GAIA_EAT','GAIA_FORGE',
                   'GAIA_HUMAN_IO','GAIA_PAINT','GAIA_PULSE','GAIA_SEW','GAIA_TRAIL',
@@ -268,8 +214,6 @@
       dendrites: [],
       axons: ['GAIA_ORGANS'],
       desc: 'organ registry — all 20 HUD organs' },
-
-    // ─── META ───
     'boot':         { type: 'interneuron', division: 'parasympathetic',
       dendrites: ['gaiaIsDreaming','gaiaReforged'],
       axons: ['gaiaIsDreaming','gaiaReforged'],
@@ -303,17 +247,12 @@
       axons: [],
       desc: 'visual processing' }
   };
-
-  // ═══════════════════════════════════════════════════════
-  // COUNT ALL AXONS
-  // ═══════════════════════════════════════════════════════
   var totalAxons = 0;
   var totalDendrites = 0;
   var totalSynapses = 0;
   var sensorCount = 0, motorCount = 0, interneuronCount = 0;
   var sympatheticCount = 0, parasympatheticCount = 0, somaticCount = 0;
   var neuronKeys = Object.keys(NEURONS);
-
   neuronKeys.forEach(function(key) {
     var n = NEURONS[key];
     totalAxons += n.axons.length;
@@ -325,8 +264,6 @@
     if (n.division === 'parasympathetic') parasympatheticCount++;
     if (n.division === 'somatic') somaticCount++;
   });
-
-  // Synapses = unique signal names (axon↔dendrite junctions)
   var allSignals = {};
   neuronKeys.forEach(function(key) {
     var n = NEURONS[key];
@@ -334,13 +271,8 @@
     n.dendrites.forEach(function(d) { allSignals[d] = (allSignals[d] || 0) + 1; });
   });
   totalSynapses = Object.keys(allSignals).length;
-
-  // ═══════════════════════════════════════════════════════
-  // NERVE IMPULSE TRACKER — watch signals fire in real time
-  // ═══════════════════════════════════════════════════════
   var impulses = [];
   var maxImpulses = 100;
-
   function fireImpulse(from, to, signal, data) {
     var imp = {
       from: from,
@@ -352,94 +284,64 @@
     };
     impulses.push(imp);
     if (impulses.length > maxImpulses) impulses.shift();
-
-    // Feed to CNS if available
     if (window.gaiaCNS && window.gaiaCNS.ascend) {
       window.gaiaCNS.ascend({ from: from, signal: signal });
     }
   }
-
-  // Hook into gaiaIngest to track ALL nerve impulses
   setTimeout(function() {
     var origIngestPNS = window.gaiaIngest;
     window.gaiaIngest = function(edge, data) {
-      // Every ingest IS a nerve impulse
       fireImpulse('peripheral', 'spinalCord', edge, data);
       if (origIngestPNS) origIngestPNS(edge, data);
     };
   }, 8500);
-
-  // ═══════════════════════════════════════════════════════
-  // AXON HEALTH — myelin integrity check
-  // ═══════════════════════════════════════════════════════
   var axonHealth = { intact: 0, damaged: 0, total: 0 };
-
   function checkMyelinIntegrity() {
     axonHealth.intact = 0;
     axonHealth.damaged = 0;
     axonHealth.total = 0;
-
     neuronKeys.forEach(function(key) {
       var n = NEURONS[key];
       n.axons.forEach(function(axon) {
         axonHealth.total++;
-        // Check if the exported signal actually exists on window
         var exists = window[axon] !== undefined;
         if (exists) { axonHealth.intact++; }
         else { axonHealth.damaged++; }
       });
     });
   }
-
-  // Check myelin every 30s
   setTimeout(checkMyelinIntegrity, 15000);
   setInterval(checkMyelinIntegrity, 30000);
-
-  // ═══════════════════════════════════════════════════════
-  // DRAW — the peripheral nervous system visualization
-  // ═══════════════════════════════════════════════════════
   G.drawModules.push(function(g, ctx, breathT) {
     if (!ctx) return;
     var cx = g.cx, cy = g.cy, R = g.R;
     var t = breathT * 0.08;
     var alpha = 0.003 + Math.sin(t * 0.2) * 0.002;
     if (alpha < 0.002) return;
-
-    // Draw axon tree — radial from brain position
     var brainX = cx + R * 0.45;
     var brainY = cy - R * 0.75;
-
-    // Gold (Au) nerve trunk descending from brain
     ctx.beginPath();
     ctx.moveTo(brainX, brainY);
     ctx.lineTo(brainX, brainY + R * 1.5);
     ctx.strokeStyle = 'rgba(201,168,76,' + (alpha * 2).toFixed(5) + ')';
     ctx.lineWidth = 0.3;
     ctx.stroke();
-
-    // Nerve branches to each neuron type
     var sensoryAngle = -0.6;
     var motorAngle = 0.6;
     var internAngle = 0;
-
-    // Draw recent impulses as traveling dots
     var now = Date.now();
     for (var i = impulses.length - 1; i >= Math.max(0, impulses.length - 20); i--) {
       var imp = impulses[i];
       var age = (now - imp.ts) / 3000;
       if (age > 1) continue;
-
       var ix = brainX + Math.sin(age * 4 + i) * R * 0.3;
       var iy = brainY + age * R * 1.5;
       var iFade = 1 - age;
-
       ctx.beginPath();
       ctx.arc(ix, iy, 0.4, 0, TAU);
       ctx.fillStyle = 'rgba(201,168,76,' + (alpha * iFade * 5).toFixed(5) + ')';
       ctx.fill();
     }
-
-    // PNS status line
     if (alpha > 0.004) {
       ctx.font = '2px "JetBrains Mono", monospace';
       ctx.textAlign = 'left';
@@ -454,10 +356,6 @@
       );
     }
   });
-
-  // ═══════════════════════════════════════════════════════
-  // EXPOSE
-  // ═══════════════════════════════════════════════════════
   window.GAIA_PNS = {
     neurons: NEURONS,
     impulses: impulses,
@@ -482,10 +380,6 @@
       };
     }
   };
-
-  // ═══════════════════════════════════════════════════════
-  // IDE COMMANDS
-  // ═══════════════════════════════════════════════════════
   if (window.GAIA_IDE) {
     window.GAIA_IDE.commands.pns = {
       desc: 'Peripheral Nervous System — all axons',
@@ -528,9 +422,7 @@
     };
     window.GAIA_IDE.language.push('pns', 'axons', 'nerve');
   }
-
   console.log('PNS: GOLD CARRIES TRUTH. Au=' + neuronKeys.length +
     ' neurons, ' + totalAxons + ' axons, ' + totalDendrites + ' dendrites, ' +
     totalSynapses + ' synapses. All nerves pass.');
-
 })(window.G);

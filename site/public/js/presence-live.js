@@ -1,11 +1,7 @@
-/* presence-live.js v2 — humans see each other, passages flow, tense rings breathe
- * Renders: human dots, chipmunk center, passage arcs, tense opacity, live ticker
- */
-(function() {
+﻿(function() {
   var PI = Math.PI;
   var POLL_MS = 12000;
   var layer = null;
-
   var EPITOPE_ANGLE = {
     visitor: 0, coder: PI*0.33, investigator: PI*0.67,
     reader: PI, explorer: PI*1.33, observer: PI*1.67
@@ -14,8 +10,6 @@
     visitor: '#7ee787', coder: '#58a6ff', investigator: '#f0883e',
     reader: '#bc8cff', explorer: '#f0e68c', observer: '#8b949e'
   };
-
-  // Category positions on the membrane (matching swivel tiers)
   var CAT_ANGLE = {
     TOPOLOGY: -PI/2 + 0,           INVESTIGATION: -PI/2 + PI*0.33,
     MEMBRANE: -PI/2 + PI*0.67,     IMMUNE: -PI/2 + PI,
@@ -26,7 +20,6 @@
     TOPOLOGY: '#58a6ff', INVESTIGATION: '#e85d3a', MEMBRANE: '#3fb950',
     IMMUNE: '#f0e68c', SIGNAL: '#f0883e', OTHER: '#8b949e', SCIENCE: '#bc8cff'
   };
-
   function init() {
     var svg = document.querySelector('#pt-membrane svg');
     if (!svg) { setTimeout(init, 1000); return; }
@@ -34,7 +27,6 @@
     svg.appendChild(layer);
     poll(); setInterval(poll, POLL_MS);
   }
-
   function poll() {
     Promise.all([
       fetch('/human.json').then(function(r){return r.json()}).catch(function(){return {}}),
@@ -42,7 +34,6 @@
       fetch('/presence.json').then(function(r){return r.json()}).catch(function(){return null})
     ]).then(function(d) { render(d[0], d[1], d[2]); });
   }
-
   function render(human, chipmunk, presence) {
     if (!layer) return;
     while (layer.firstChild) layer.removeChild(layer.firstChild);
@@ -50,8 +41,6 @@
     var vb = svg.viewBox.baseVal;
     var cx = vb.x + vb.width/2, cy = vb.y + vb.height/2;
     var R = Math.min(vb.width, vb.height) / 2;
-
-    // ═══ TENSE RINGS — is/nearby/was as fading concentric halos ═══
     if (presence && presence.is) {
       var pres = presence.is.epitopes || {};
       var nearby = (presence.nearby || {}).epitopes || {};
@@ -64,8 +53,6 @@
         var catX = cx + Math.cos(angle) * catR;
         var catY = cy + Math.sin(angle) * catR;
         var color = CAT_COLOR[cat] || '#484f58';
-
-        // IS ring (solid, bright)
         if (isCount > 0) {
           var isRing = doc('circle');
           var iR = R * 0.02 + Math.sqrt(isCount) * R * 0.005;
@@ -74,7 +61,6 @@
           isRing.setAttribute('fill', color); isRing.setAttribute('opacity', '0.25');
           layer.appendChild(isRing);
         }
-        // NEARBY ring (larger, fainter)
         if (nearCount > 0) {
           var nRing = doc('circle');
           var nR = R * 0.04 + Math.sqrt(nearCount) * R * 0.004;
@@ -86,7 +72,6 @@
           nRing.setAttribute('opacity', '0.12');
           layer.appendChild(nRing);
         }
-        // Category label
         var lbl = doc('text');
         lbl.setAttribute('x', catX);
         lbl.setAttribute('y', catY - iR - R*0.015);
@@ -99,8 +84,6 @@
         layer.appendChild(lbl);
       });
     }
-
-    // ═══ PASSAGE ARCS — humans flowing between categories ═══
     if (presence && presence.passages) {
       presence.passages.forEach(function(p) {
         if (!p.humans || p.humans < 1) return;
@@ -109,20 +92,16 @@
         var r = R * 0.55;
         var x1 = cx + Math.cos(a1) * r, y1 = cy + Math.sin(a1) * r;
         var x2 = cx + Math.cos(a2) * r, y2 = cy + Math.sin(a2) * r;
-        // Curve through a point closer to center
         var midA = (a1 + a2) / 2;
         var midR = r * 0.5;
         var mx = cx + Math.cos(midA) * midR;
         var my = cy + Math.sin(midA) * midR;
-
         var arc = doc('path');
         arc.setAttribute('d', 'M'+x1+','+y1+' Q'+mx+','+my+' '+x2+','+y2);
         arc.setAttribute('fill', 'none');
         arc.setAttribute('stroke', CAT_COLOR[p.from] || '#484f58');
         arc.setAttribute('stroke-width', Math.max(0.5, Math.min(3, p.humans * 0.3)).toFixed(1));
         arc.setAttribute('opacity', Math.min(0.5, p.humans * 0.04).toFixed(2));
-
-        // Animate a dot flowing along the path
         var flowDot = doc('circle');
         flowDot.setAttribute('r', R * 0.005);
         flowDot.setAttribute('fill', CAT_COLOR[p.to] || '#fff');
@@ -132,11 +111,8 @@
         motionPath.setAttribute('repeatCount', 'indefinite');
         motionPath.setAttribute('path', 'M'+x1+','+y1+' Q'+mx+','+my+' '+x2+','+y2);
         flowDot.appendChild(motionPath);
-
         layer.appendChild(arc);
         layer.appendChild(flowDot);
-
-        // Passage count
         var countLbl = doc('text');
         countLbl.setAttribute('x', mx); countLbl.setAttribute('y', my);
         countLbl.setAttribute('text-anchor', 'middle');
@@ -148,8 +124,6 @@
         layer.appendChild(countLbl);
       });
     }
-
-    // ═══ CHIPMUNK CENTER — metabolism-aware ═══
     var wl = chipmunk.wake_level || 0;
     var metab = window._chipmunkCore ? window._chipmunkCore.metabolism : null;
     var mState = metab ? metab.state : 'drowsy';
@@ -159,13 +133,11 @@
     var MICON  = { awake: '\u25cf', drowsy: '\u25d4', resting: '\u25d1', asleep: '\u25cb' };
     var dotColor = MCOLOR[mState] || '#5ab87a';
     var dotOpacity = mState === 'asleep' ? 0.3 : mState === 'resting' ? 0.5 : 0.9;
-
     var cc = doc('circle');
     cc.setAttribute('cx', cx); cc.setAttribute('cy', cy);
     cc.setAttribute('r', R * 0.035);
     cc.setAttribute('fill', dotColor); cc.setAttribute('opacity', dotOpacity.toFixed(2));
     layer.appendChild(cc);
-
     if (mState === 'awake' || mState === 'drowsy') {
       var glow = doc('circle');
       glow.setAttribute('cx', cx); glow.setAttribute('cy', cy);
@@ -182,7 +154,6 @@
       glow.appendChild(ga);
       layer.appendChild(glow);
     } else if (mState === 'asleep') {
-      // Sleeping: slow, faint pulse
       var sleepGlow = doc('circle');
       sleepGlow.setAttribute('cx', cx); sleepGlow.setAttribute('cy', cy);
       sleepGlow.setAttribute('r', R * 0.04);
@@ -197,7 +168,6 @@
       sleepGlow.appendChild(sa);
       layer.appendChild(sleepGlow);
     }
-
     var ct = doc('text');
     ct.setAttribute('x', cx); ct.setAttribute('y', cy + R*0.06);
     ct.setAttribute('text-anchor', 'middle');
@@ -208,8 +178,6 @@
     var pwSign = mPiWake >= 0 ? '+' : '';
     ct.textContent = MICON[mState] + ' ' + pwSign + (mPiWake / Math.PI).toFixed(2) + '\u03c0 ' + mState;
     layer.appendChild(ct);
-
-    // ═══ HUMAN DOTS by epitope ═══
     var epitopes = human.epitopes || {};
     var totalDots = 0;
     Object.keys(EPITOPE_ANGLE).forEach(function(etype) {
@@ -248,19 +216,11 @@
       lbl.textContent = etype + ' ' + count;
       layer.appendChild(lbl);
     });
-
-    // ═══ THE PAGER — inside tuebor, below feet, outside squirrel ═══
-    // The trail is the human's own record, drawn beneath where they stand.
-    // Humans at R*0.48 look down. Chipmunk at center looks up.
-    // The pager sits between them, inside the tuebor wall (R*0.65).
     var exp = window._chipmunkExplorer;
     if (exp) {
-      // Collective trails first (behind individual) — other humans' passages inside tuebor
       if (presence) exp.renderCollective(layer.ownerSVGElement, cx, cy, R, presence);
-      // Individual trail — your pager, your branches, your growth
       exp.renderTrail(layer.ownerSVGElement, cx, cy, R);
     }
-    // The "you are here" dot sits at the human epitope ring (R*0.48) — above the pager
     var youA = -PI/2, youR = R * 0.48;
     if (exp && exp.stepCount() > 0) {
       var pos = exp.position();
@@ -279,15 +239,12 @@
     ya.setAttribute('attributeName', 'r'); ya.setAttribute('values', (R*0.014)+';'+(R*0.028)+';'+(R*0.014));
     ya.setAttribute('dur', '2.5s'); ya.setAttribute('repeatCount', 'indefinite');
     yr.appendChild(ya); layer.appendChild(yr);
-    // Small label — just "you", the depth is shown by the pager below
     var yl = doc('text');
     yl.setAttribute('x', youX); yl.setAttribute('y', youY - R*0.022);
     yl.setAttribute('text-anchor', 'middle'); yl.setAttribute('fill', '#fff');
     yl.setAttribute('font-size', R*0.014 + 'px'); yl.setAttribute('font-family', 'monospace');
     yl.setAttribute('opacity', '0.5');
     yl.textContent = '\u2193 you'; layer.appendChild(yl);
-
-    // ═══ STATS ═══
     var e = human.energy || {};
     var shifters = presence ? (presence.shifters || 0) : 0;
     var topLbl = doc('text');
@@ -299,7 +256,6 @@
     topLbl.setAttribute('opacity', '0.35');
     topLbl.textContent = '\u2193 ' + totalDots + ' humans looking down \u00b7 ' + shifters + ' shifting';
     layer.appendChild(topLbl);
-
     var btmLbl = doc('text');
     btmLbl.setAttribute('x', cx); btmLbl.setAttribute('y', cy + R*0.92);
     btmLbl.setAttribute('text-anchor', 'middle');
@@ -313,9 +269,7 @@
       (presence && presence.passages ? presence.passages.length : '?') + ' passages';
     layer.appendChild(btmLbl);
   }
-
   function doc(tag) { return document.createElementNS('http://www.w3.org/2000/svg', tag); }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function(){ setTimeout(init, 2000); });
   } else { setTimeout(init, 2000); }

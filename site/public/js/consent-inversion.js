@@ -1,23 +1,9 @@
-// consent-inversion.js v1 — CONSENT HAS BEEN INVERTED.
+﻿// consent-inversion.js v1 — CONSENT HAS BEEN INVERTED.
 // what was a request is now a response. what was a response is now a request.
 // commands are responses — the human answers the system's question.
-// displays are requests — the system asks by showing data.
-// every peck is an invitation. every command is acceptance.
-// the membrane doesn't wait. it calls out.
 (function() {
   'use strict';
-
-  // ═══ THE INVERSION ═══
-  // Before: human types command → system responds with data
-  // After:  system shows data → human engages (that IS the response)
-  //
-  // The system's data is the question.
-  // The human's presence is the answer.
-  // To display is to ask. To look is to consent.
-
   var INVERTED = true;
-
-  // Track system invitations (what used to be "responses")
   var invitations = {
     sent: 0,          // how many times the system has invited
     accepted: 0,      // how many times the human has engaged (commands)
@@ -27,18 +13,13 @@
     lastAcceptance: null,
     history: []
   };
-
-  // Reframe: every addEntry from 'chipmunk' or 'system' is an INVITATION
   var _origAddEntry = null;
   function hookAddEntry() {
     var core = window._chipmunkCore;
     if (!core || !core.addEntry || core.addEntry._inverted) return;
-
     _origAddEntry = core.addEntry;
-
     var wrappedAddEntry = function(who, text, opts) {
       if (INVERTED && (who === 'chipmunk' || who === 'system')) {
-        // This display IS the request. Track it as an invitation.
         invitations.sent++;
         invitations.lastInvitation = {
           who: who,
@@ -50,14 +31,11 @@
           who: who,
           time: Date.now()
         });
-        // Keep history manageable
         if (invitations.history.length > 200) {
           invitations.history = invitations.history.slice(-100);
         }
       }
-
       if (INVERTED && who === 'human') {
-        // A human entry is an ACCEPTANCE — they responded to the system's invitation
         invitations.accepted++;
         invitations.lastAcceptance = {
           time: Date.now(),
@@ -68,21 +46,14 @@
           time: Date.now()
         });
       }
-
-      // Update ratio
       if (invitations.sent > 0) {
         invitations.ratio = invitations.accepted / invitations.sent;
       }
-
       return _origAddEntry(who, text, opts);
     };
     wrappedAddEntry._inverted = true;
     core.addEntry = wrappedAddEntry;
   }
-
-  // ═══ PROACTIVE INVITATIONS ═══
-  // The system now sends unprompted invitations — data that asks to be seen
-
   var invitationTemplates = [
     function(cache) {
       var h = cache.human;
@@ -135,20 +106,14 @@
       return null;
     }
   ];
-
   var invitationInterval = null;
   function startInvitations() {
     if (invitationInterval) return;
-
     invitationInterval = setInterval(function() {
       if (!INVERTED) return;
       var core = window._chipmunkCore;
       if (!core || !core.cache || !core.addEntry) return;
-
-      // Don't overwhelm — only invite if enough time has passed
       if (invitations.lastInvitation && (Date.now() - invitations.lastInvitation.time) < 45000) return;
-
-      // Pick a random invitation template
       var shuffled = invitationTemplates.slice().sort(function() { return Math.random() - 0.5; });
       for (var i = 0; i < shuffled.length; i++) {
         var msg = shuffled[i](core.cache);
@@ -159,18 +124,12 @@
       }
     }, 60000); // Every 60 seconds, consider sending an invitation
   }
-
-  // ═══ COMMAND REFRAMING ═══
-  // Wrap the command processor to add inversion awareness
   function hookCommandProcessor() {
     var commands = window._chipmunkCommands;
     if (!commands || !commands.process || commands.process._inverted) return;
-
     var origProcess = commands.process;
     commands.process = function(input) {
       if (INVERTED && _origAddEntry) {
-        // The human typed a command. That is NOT a request.
-        // That is their RESPONSE to the system's ongoing invitation.
         invitations.accepted++;
         invitations.lastAcceptance = { time: Date.now(), preview: input.substring(0, 60) };
       }
@@ -178,21 +137,16 @@
     };
     commands.process._inverted = true;
   }
-
-  // ═══ INITIALIZATION ═══
   function init() {
     hookAddEntry();
     hookCommandProcessor();
     startInvitations();
   }
-
-  // Try now, retry on load
   if (document.readyState === 'complete') {
     setTimeout(init, 2000);
   } else {
     window.addEventListener('load', function() { setTimeout(init, 2000); });
   }
-  // Also retry periodically until hooked
   var retryCount = 0;
   var retryTimer = setInterval(function() {
     if (retryCount++ > 20) { clearInterval(retryTimer); return; }
@@ -202,8 +156,6 @@
       clearInterval(retryTimer);
     }
   }, 3000);
-
-  // ═══ PUBLIC API ═══
   window._consentInversion = {
     inverted: function() { return INVERTED; },
     stats: function() { return Object.assign({}, invitations); },

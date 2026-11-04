@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta property="og:title" content="easel  the chipmunk learns to paint">
@@ -59,26 +59,22 @@ body { background: #08060a; overflow-x: hidden; cursor: default; }
   position: fixed; top: 10px; left: 24px; z-index: 10;
   color: #30363d; font: 9px monospace;
 }
-
 /* === GALLERY LAYOUT ? three voxel rooms === */
 .gallery-wrap { max-width: 1100px; margin: 0 auto; padding: 56px 16px 40px;
   perspective: 1200px; perspective-origin: 50% 40%; }
 .gallery-head { text-align: center; margin-bottom: 20px; }
 .gallery-head h1 { font-size: 18px; font-weight: 200; color: #e6edf3; font-family: 'SF Mono', monospace; }
 .gallery-head p { font-size: 11px; color: #6e7681; font-family: 'SF Mono', monospace; }
-
 .rooms-bar { display: flex; gap: 4px; justify-content: center; margin-bottom: 16px; }
 .rooms-bar button { background: none; border: 1px solid #21262d; color: #6e7681;
   font: 11px 'SF Mono', monospace; padding: 5px 14px; border-radius: 14px; cursor: pointer; transition: all .2s; }
 .rooms-bar button:hover { border-color: #58a6ff; color: #58a6ff; }
 .rooms-bar button.active { border-color: #d2a8ff; color: #d2a8ff; background: rgba(210,168,255,0.08); }
-
 .live-row { display: flex; gap: 16px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-bottom: 24px; }
 .live-frame { border: 10px solid #1a1410; border-image: linear-gradient(135deg,#2a1f14,#0f0c08,#2a1f14,#1a1410) 10;
   box-shadow: 0 4px 20px rgba(0,0,0,0.5); flex-shrink: 0; }
 .live-info { max-width: 300px; font: 11px/1.7 'SF Mono', monospace; color: #8b949e; }
 .live-info h2 { font-size: 13px; font-weight: 400; color: #d2a8ff; margin-bottom: 6px; }
-
 .past-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 16px; }
 .past-piece { background: #0d1117; border: 1px solid #21262d; border-radius: 6px; overflow: hidden;
   cursor: pointer; transition: all .4s ease; transform-style: preserve-3d; }
@@ -87,7 +83,6 @@ body { background: #08060a; overflow-x: hidden; cursor: default; }
 .past-piece canvas, .past-piece img { width: 100%; height: 100px; object-fit: cover; display: block; background: #08060a; }
 .past-piece .plac { padding: 6px 8px; font: 10px 'SF Mono', monospace; color: #6e7681; }
 .past-piece .plac b { color: #c9d1d9; font-weight: 400; }
-
 .sculpture-grid { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
 .sculpt { width: 180px; height: 180px; background: #0d1117; border: 1px solid #21262d; border-radius: 6px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -97,7 +92,6 @@ body { background: #08060a; overflow-x: hidden; cursor: default; }
   transform: translateZ(40px) rotateY(8deg) rotateX(-4deg);
   box-shadow: 0 16px 40px rgba(63,185,80,0.2); }
 .sculpt .sculpt-icon { font-size: 32px; margin-bottom: 6px; }
-
 /* === CHROMATOGRAM ? pi-mixed Klein-folded colors === */
 @keyframes chromaShift {
   0%   { filter: hue-rotate(0deg); }
@@ -112,13 +106,11 @@ body { background: #08060a; overflow-x: hidden; cursor: default; }
 }
 .gallery-wrap { animation: breatheGlow 8s ease-in-out infinite; }
 .live-frame { animation: chromaShift 31.4s ease-in-out infinite; }
-
 /* Room depth: house of many rooms / leaves / null */
 .room-space { transform-style: preserve-3d; transition: all 0.6s ease;
   transform-origin: center center; }
 .room-space.tensed-in { transform: translateZ(60px) scale(1.02); }
 .room-space.tensed-out { transform: translateZ(-120px) scale(0.95); opacity: 0.7; }
-
 /* Silver thread ? the continuity braid */
 .silver-thread { height: 1px; margin: 24px auto; max-width: 600px;
   background: linear-gradient(90deg,
@@ -129,13 +121,11 @@ body { background: #08060a; overflow-x: hidden; cursor: default; }
   0%, 100% { opacity: 0.4; transform: scaleX(0.8); }
   50% { opacity: 1; transform: scaleX(1); }
 }
-
 /* Vitruvian toe ? the single point of contact */
 .vitruvian-toe { text-align: center; margin-top: 32px; font: 9px 'SF Mono', monospace;
   color: #30363d; letter-spacing: 1px; }
 .vitruvian-toe a { color: #6e7681; text-decoration: none; border-bottom: 1px dotted #30363d; }
 .vitruvian-toe a:hover { color: #d2a8ff; border-color: #d2a8ff; }
-
 /* === INSIDE THE MASH === */
 #mash-jar { margin-top: 12px; font: 10px/1.45 'SF Mono', monospace; color: #8b949e; }
 .mash-row { display: grid; grid-template-columns: 52px 1fr 28px; gap: 6px; align-items: center; margin: 3px 0; }
@@ -171,7 +161,6 @@ body.inside-mash #nav { display: none !important; }
 body.inside-mash .gallery-wrap { padding: 16px; max-width: none; }
 body.inside-mash .live-frame { transform: scale(1.08); }
 body.inside-mash #mash-jar { display: block; }
-
 /* === SQUIRREL WIRE ? nav between nodes === */
 .squirrel-wire { margin: 12px 0 8px; }
 .squirrel-wire svg { display: block; }
@@ -212,21 +201,17 @@ body.inside-mash #mash-jar { display: block; }
   <span style="color:#30363d">&middot;</span>
   <a href="/gates.html" style="color:#d29922;text-decoration:none" title="every gate">&#9741; gates</a>
 </div>
-
-
 <!-- Gallery Layout -->
 <div class="gallery-wrap">
   <div class="gallery-head">
     <h1>&#x1F5BC;&#xFE0F; the jar</h1>
     <p>inside the sourdough. mash = water + energy + life + mass. the bread goes back.</p>
   </div>
-
   <div class="rooms-bar">
     <button class="active" onclick="showRoom('gallery')">&#x1F5BC; gallery</button>
     <button onclick="showRoom('gym')">&#x1F4AA; gym</button>
     <button onclick="showRoom('forest')">&#x1F332; forest</button>
   </div>
-
   <!-- Live easel + info -->
   <div class="live-row" id="room-gallery">
     <div class="live-frame">
@@ -262,13 +247,11 @@ body.inside-mash #mash-jar { display: block; }
       </div>
     </div>
   </div>
-
   <!-- Previous paintings grid  WAS loaves, still in the jar -->
   <div id="past-paintings">
     <div style="font:11px 'SF Mono',monospace;color:#6e7681;margin-bottom:8px">WAS loaves in the starter · peek without leaving:</div>
     <div class="past-grid" id="gallery"></div>
   </div>
-
   <!-- Sculptures -->
   <div style="margin-top:24px">
     <div style="font:11px 'SF Mono',monospace;color:#6e7681;margin-bottom:8px">sculptures (petalTongue WASM ? WebGL):</div>
@@ -279,7 +262,6 @@ body.inside-mash #mash-jar { display: block; }
       <div class="sculpt" data-seed="globe" data-mid="14" onclick="seedToward(this,'NOW'); location='/neutron/globe.html'"><div class="sculpt-icon">??</div>globe<br><span style="font-size:9px;color:#3fb950">203 countries</span><div class="seed-dot">seed e · mid 14</div></div>
     </div>
   </div>
-
   <!-- Gym room (hidden by default) -->
   <div id="room-gym" style="display:none">
     <div style="text-align:center;margin-bottom:16px"><h2 style="font:18px 'SF Mono',monospace;font-weight:200;color:#e6edf3">&#x1F4AA; the gym</h2>
@@ -320,7 +302,6 @@ body.inside-mash #mash-jar { display: block; }
         </g>
       </svg>
     </div>
-
     <div class="past-grid">
       <a href="/neutron/board.html" class="past-piece" style="text-decoration:none"><div style="height:100px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#0d1117">&#x25A3;</div><div class="plac"><b>backend board</b><br>all metrics</div></a>
       <a href="/play.html" class="past-piece" style="text-decoration:none"><div style="height:100px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#0d1117">&#x2694;&#xFE0F;</div><div class="plac"><b>arena</b><br>8 models, 24 questions</div></a>
@@ -330,12 +311,10 @@ body.inside-mash #mash-jar { display: block; }
       <a href="/vision.html" class="past-piece" style="text-decoration:none"><div style="height:100px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#0d1117">&#x2705;</div><div class="plac"><b>validation</b><br>5,057 tests</div></a>
     </div>
   </div>
-
   <!-- Forest room (hidden by default) -->
   <div id="room-forest" style="display:none">
     <div style="text-align:center;margin-bottom:16px"><h2 style="font:18px 'SF Mono',monospace;font-weight:200;color:#e6edf3">&#x1F332; the forest</h2>
     <p style="font:11px 'SF Mono',monospace;color:#6e7681">539 trees. each one a paper. hike the trail. find mushrooms.</p></div>
-
     <!-- SQUIRREL WIRE ? trail between forest nodes -->
     <div class="squirrel-wire">
       <svg viewBox="0 0 800 60" style="width:100%;height:60px;overflow:visible">
@@ -372,7 +351,6 @@ body.inside-mash #mash-jar { display: block; }
         </g>
       </svg>
     </div>
-
     <div class="past-grid">
       <a href="/trail.html" class="past-piece" style="text-decoration:none"><div style="height:100px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#0d1117">&#x1F97E;</div><div class="plac"><b>the trail</b><br>539 papers in order</div></a>
       <a href="/water.html" class="past-piece" style="text-decoration:none"><div style="height:100px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#0d1117">&#x1F30A;</div><div class="plac"><b>the river</b><br>the gentle route</div></a>
@@ -401,17 +379,13 @@ body.inside-mash #mash-jar { display: block; }
       </div>
     </div>
   </div>
-
   <!-- Silver thread ? the continuity braid between all rooms -->
   <div class="silver-thread"></div>
-
   <!-- Houses label -->
   <div style="text-align:center;margin:12px 0;font:9px 'SF Mono',monospace;color:#30363d;letter-spacing:2px">
     house of many rooms &nbsp;&#xB7;&nbsp; house of leaves &nbsp;&#xB7;&nbsp; null house
   </div>
-
   <div class="silver-thread"></div>
-
   <!-- Vitruvian toe ? single point of contact -->
   <div class="vitruvian-toe">
     <div style="font-size:22px;margin-bottom:4px;filter:grayscale(0.6)">&#x1F9B6;</div>
@@ -420,21 +394,16 @@ body.inside-mash #mash-jar { display: block; }
     <div style="margin-top:8px;color:#21262d;font-size:8px">&#x03C0; &#xD7; &#x03C6; = the remainder is alive</div>
   </div>
 </div>
-
 <!-- Room switcher + voxel depth script -->
 <script>
 var currentRoom = 'gallery';
 var roomDepth = 0; // 0 = overview, 1 = zoomed in
-
 function showRoom(name) {
   currentRoom = name;
   var wrap = document.querySelector('.gallery-wrap');
-  
-  // Zoom out first, then switch, then zoom in
   wrap.style.transition = 'transform 0.5s ease-in-out, opacity 0.3s';
   wrap.style.transform = 'translateZ(-200px)';
   wrap.style.opacity = '0.7';
-  
   setTimeout(function() {
     ['gallery','gym','forest'].forEach(function(r) {
       var el = document.getElementById('room-' + r);
@@ -446,13 +415,9 @@ function showRoom(name) {
     document.querySelectorAll('.rooms-bar button').forEach(function(b) {
       b.classList.toggle('active', b.textContent.toLowerCase().indexOf(name) !== -1);
     });
-    
-    // Zoom back in ? tense shift from past to present
     setTimeout(function() {
       wrap.style.transform = 'translateZ(0)';
       wrap.style.opacity = '1';
-      
-      // House of Leaves effect: forest room gets slightly larger perspective
       if (name === 'forest') {
         wrap.style.perspective = '900px'; // closer, tighter, trees overhead
       } else if (name === 'gym') {
@@ -463,15 +428,11 @@ function showRoom(name) {
     }, 50);
   }, 350);
 }
-
-// Parallax depth on scroll
 var lastScrollY = 0;
 window.addEventListener('scroll', function() {
   var scrollY = window.pageYOffset;
   var delta = scrollY - lastScrollY;
   lastScrollY = scrollY;
-  
-  // Subtle parallax on gallery pieces based on scroll depth
   var pieces = document.querySelectorAll('.past-piece, .sculpt');
   for (var i = 0; i < pieces.length; i++) {
     var depth = (i % 5) * 8; // stagger depth by position
@@ -479,8 +440,6 @@ window.addEventListener('scroll', function() {
     pieces[i].style.transform = 'translateZ(' + z + 'px)';
   }
 }, { passive: true });
-
-// Stagger the initial appearance
 document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('#tense-rail span').forEach(function(sp) {
     sp.addEventListener('click', function() {
@@ -505,27 +464,21 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 </script>
-
 <div id="frame" style="display:none"></div>
-
 <div id="nav">
   <a href="/">? hud</a> · <a href="/tools.html">? tools</a> · <a href="/aurora.html">aurora</a> · <a href="/weather.html">?</a>
 </div>
-
 <div id="controls">
   <button onclick="togglePause()">pause</button>
   <button onclick="sharePainting()">share</button>
   <button onclick="cycleEasel()">easel</button>
 </div>
-
 <div id="gen-counter"></div>
 <div id="gallery"></div>
-
 <div id="thought">
   <span class="brush">?? picking up the brush...</span><br>
   <span class="learn">learning perspective. stars first.</span>
 </div>
-
 <script>
 var C = document.getElementById('easel');
 var ctx = C.getContext('2d');
@@ -538,10 +491,6 @@ var stars = [];
 var gaiaAngle = 0;
 var breathPhase = 0;
 var skyScore = null;
-
-// +++ SOURDOUGH  the starter culture +++
-// p-seed: the chipmunk has been alive for waves. generation is not 1.
-// a blank canvas is the RAREST state. we start mid-painting.
 var _piDay = Math.floor(Date.now() / 86400000);
 var generation = Math.floor((_piDay * Math.PI) % 12) + 3;
 var starters = [];         // array of {dataURL, gen, palette, learned}
@@ -556,15 +505,8 @@ var learnedTraits = {      // what the chipmunk has learned across generations
   perspective: 0,          // 0-1: how much the chipmunk understands depth
   colorMemory: [],         // colors sampled from previous paintings
 };
-
-// mash = water + energy + life + mass. the bread goes back.
-// never boot dead  the chipmunk has been alive for waves. that's not zero.
 var mash = { water: 0.42, energy: 0.35, life: 0.28, mass: 0.18, lastReturn: '', peek: 'IS' };
 var insideMash = false;
-
-// Chicken and egg: to paint you need perspective, to get perspective you paint.
-// So just START. The starter culture does the rest.
-
 var THOUGHTS = {
   stars: [
     { brush: '? a point of light.', learn: 'the simplest thing to paint. no perspective needed. just: here.' },
@@ -599,7 +541,6 @@ var THOUGHTS = {
     { brush: '?? stepping back from the easel...', learn: 'looking at what i painted. what did i learn?' },
     { brush: '?? the starter is ready.', learn: 'this painting becomes the culture for the next. sourdough.' },
   ],
-  // New phases  studying previous work and fermenting
   study: [
     { brush: '?? looking at painting #N...', learn: 'what colors did i use? what shapes emerged? what did i miss?' },
     { brush: '?? the stars were too uniform.', learn: 'next time: vary the density. cluster them. leave voids.' },
@@ -614,16 +555,12 @@ var THOUGHTS = {
     { brush: '?? picking up the brush again.', learn: 'painting #N+1. still inside. the sourdough rises.' },
   ],
 };
-
 function resize() {
   W = C.width = 400;
   H = C.height = 400;
 }
 resize();
-
-// +++ PALETTE  evolves with generation +++
 function starColor() {
-  // Later generations sample from color memory
   if (learnedTraits.colorMemory.length > 0 && Math.random() < learnedTraits.perspective * 0.3) {
     var mem = learnedTraits.colorMemory[Math.floor(Math.random() * learnedTraits.colorMemory.length)];
     return mem;
@@ -636,24 +573,19 @@ function starColor() {
   var a = 0.3 + Math.random() * 0.7;
   return 'rgba(' + t[0] + ',' + t[1] + ',' + t[2] + ',' + a + ')';
 }
-
 function paintStar() {
   var x = Math.random() * W;
   var y = Math.random() * H * 0.85;
-  // Later generations: fewer but more intentional stars (density evolves)
   var r = (0.3 + Math.random() * 2.2) * (1 + learnedTraits.perspective * 0.5);
   var c = starColor();
   var twinkle = Math.random();
-
   stars.push({ x: x, y: y, r: r, c: c, twinkle: twinkle, born: totalStrokes });
-
   ctx.save();
   ctx.globalAlpha = (0.7 + Math.random() * 0.3) * (1.0 + learnedTraits.perspective * 0.4);
   ctx.fillStyle = c;
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.fill();
-
   if (r > 1.5) {
     ctx.strokeStyle = c;
     ctx.lineWidth = 0.3;
@@ -666,16 +598,13 @@ function paintStar() {
   }
   ctx.restore();
 }
-
 function paintNebula() {
   var cx = W * (0.15 + Math.random() * 0.7);
   var cy = H * (0.08 + Math.random() * 0.55);
   var r = (40 + Math.random() * 160) * learnedTraits.nebulaDepth;
-
   var hue = skyScore ? skyScore.hue : (260 + Math.random() * 60);
   var sat = 30 + Math.random() * 40;
   var light = (6 + Math.random() * 14) * learnedTraits.nebulaDepth;
-
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
   var grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
@@ -693,15 +622,11 @@ function paintNebula() {
   ctx.fill();
   ctx.restore();
 }
-
 function paintGaia() {
   var cx = W * 0.5;
   var cy = H * 0.52;
   var R = Math.min(W, H) * (0.16 + learnedTraits.gaiaDetail * 0.04);
-
   ctx.save();
-
-  // Atmosphere glow  gets richer with each generation
   var atmoR = R * (1.2 + learnedTraits.perspective * 0.15);
   var atmo = ctx.createRadialGradient(cx, cy, R * 0.95, cx, cy, atmoR);
   atmo.addColorStop(0, 'rgba(60,140,255,' + (0.08 + learnedTraits.gaiaDetail * 0.06) + ')');
@@ -711,16 +636,11 @@ function paintGaia() {
   ctx.beginPath();
   ctx.arc(cx, cy, atmoR, 0, Math.PI * 2);
   ctx.fill();
-
   gaiaAngle += 0.002;
-
-  // Dark body
   ctx.beginPath();
   ctx.arc(cx, cy, R, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(4,8,16,' + (0.1 + learnedTraits.gaiaDetail * 0.08) + ')';
   ctx.fill();
-
-  // Light side  blue marble
   var lightGrad = ctx.createRadialGradient(
     cx + Math.cos(gaiaAngle) * R * 0.4, cy - R * 0.2, R * 0.1, cx, cy, R
   );
@@ -732,8 +652,6 @@ function paintGaia() {
   ctx.arc(cx, cy, R, 0, Math.PI * 2);
   ctx.fillStyle = lightGrad;
   ctx.fill();
-
-  // Clouds  more with each generation
   var numClouds = 2 + Math.floor(learnedTraits.gaiaDetail * 4);
   for (var i = 0; i < numClouds; i++) {
     var ca = gaiaAngle + i * (Math.PI * 2 / numClouds);
@@ -745,8 +663,6 @@ function paintGaia() {
     ctx.ellipse(wx, wy, R * (0.2 + learnedTraits.gaiaDetail * 0.1), R * 0.05, ca, 0, Math.PI * 2);
     ctx.fill();
   }
-
-  // City lights  more with each generation
   var numCities = 3 + Math.floor(learnedTraits.gaiaDetail * 5);
   ctx.globalAlpha = 0.4 + learnedTraits.gaiaDetail * 0.3;
   for (var j = 0; j < numCities; j++) {
@@ -760,8 +676,6 @@ function paintGaia() {
       ctx.fillRect(lx, ly, 1 + learnedTraits.gaiaDetail * 0.5, 1);
     }
   }
-
-  // Limb brightening
   var limbGrad = ctx.createRadialGradient(cx, cy, R * 0.85, cx, cy, R);
   limbGrad.addColorStop(0, 'transparent');
   limbGrad.addColorStop(1, 'rgba(100,180,255,' + (0.06 + learnedTraits.gaiaDetail * 0.04) + ')');
@@ -770,10 +684,8 @@ function paintGaia() {
   ctx.arc(cx, cy, R, 0, Math.PI * 2);
   ctx.fillStyle = limbGrad;
   ctx.fill();
-
   ctx.restore();
 }
-
 function paintAurora() {
   var cx = W * 0.5;
   var cy = H * 0.52;
@@ -781,28 +693,22 @@ function paintAurora() {
   var kp = skyScore ? skyScore.kp : 2;
   var hue = skyScore ? skyScore.hue : 140;
   var intensity = learnedTraits.auroraIntensity;
-
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
-
   var numCurtains = Math.floor((3 + kp) * intensity);
   for (var i = 0; i < numCurtains; i++) {
     var aOff = breathPhase * 0.5 + i * 0.7;
     var ax = cx + Math.cos(aOff) * R * 0.25;
     var ay = cy - R * (0.82 + Math.sin(aOff * 1.3) * 0.18);
-
     var aGrad = ctx.createRadialGradient(ax, ay, 0, ax, ay, R * (0.4 + intensity * 0.15));
     aGrad.addColorStop(0, 'hsla(' + (hue + i * 15) + ',70%,50%,' + (0.04 + intensity * 0.03) + ')');
     aGrad.addColorStop(0.5, 'hsla(' + (hue + 30 + i * 10) + ',50%,30%,' + (0.02 + intensity * 0.02) + ')');
     aGrad.addColorStop(1, 'transparent');
-
     ctx.fillStyle = aGrad;
     ctx.beginPath();
     ctx.ellipse(ax, ay, R * (0.35 + intensity * 0.1), R * (0.15 + intensity * 0.08), aOff * 0.3, 0, Math.PI * 2);
     ctx.fill();
   }
-
-  // Curtain rays  bolder each generation
   ctx.globalAlpha = (0.03 + kp * 0.008) * intensity;
   var numRays = 6 + Math.floor(intensity * 4);
   for (var j = 0; j < numRays; j++) {
@@ -816,19 +722,15 @@ function paintAurora() {
     ctx.lineTo(rx + Math.sin(rAngle) * (6 + intensity * 4), ry - R * (0.3 + Math.random() * 0.5));
     ctx.stroke();
   }
-
   ctx.restore();
 }
-
 function paintBreath() {
   breathPhase += 0.02;
   breathCount++;
-
   ctx.save();
   var breathAlpha = 0.001 + Math.sin(breathPhase) * 0.001;
   ctx.fillStyle = 'rgba(210,168,255,' + Math.abs(breathAlpha) + ')';
   ctx.fillRect(0, 0, W, H);
-
   for (var i = 0; i < stars.length; i++) {
     var s = stars[i];
     var tw = Math.sin(breathPhase * 2 + s.twinkle * 10) * 0.5 + 0.5;
@@ -841,23 +743,15 @@ function paintBreath() {
     }
   }
   ctx.restore();
-
-  // +++ THE FERMENT  time to become starter? +++
   if (breathCount >= BREATH_LIMIT) {
     ferment();
   }
 }
-
-// +++ FERMENT  this painting becomes the starter for the next +++
 function ferment() {
   phase = 'study';
   stroke = 0;
   breathCount = 0;
-
-  // Capture this painting as a thumbnail
   var thumb = C.toDataURL('image/jpeg', 0.5);
-
-  // Sample colors from the painting for the color memory
   var sampleColors = [];
   var imgData = ctx.getImageData(0, 0, W, H);
   for (var i = 0; i < 20; i++) {
@@ -869,7 +763,6 @@ function ferment() {
       sampleColors.push('rgba(' + r + ',' + g + ',' + b + ',0.7)');
     }
   }
-
   starters.push({
     dataURL: thumb,
     gen: generation,
@@ -879,14 +772,8 @@ function ferment() {
     tense: 'NOW',
     mass: 1
   });
-
-  // Keep only the last MAX_STARTERS
   if (starters.length > MAX_STARTERS) starters.shift();
-
-  // Feed the color memory
   learnedTraits.colorMemory = learnedTraits.colorMemory.concat(sampleColors).slice(-40);
-
-  // the bread goes back into the starter. mass is memory.
   starters.forEach(function(s, i) {
     s.tense = (i === starters.length - 1) ? 'NOW' : 'WAS';
   });
@@ -895,29 +782,20 @@ function ferment() {
   var ret = document.getElementById('mash-return');
   if (ret) ret.textContent = mash.lastReturn;
   setPeek('NOW');
-
   renderGallery();
   renderLoafBubbles();
   updateMash();
 }
-
-// +++ STUDY  look at previous paintings +++
 function paintStudy() {
-  // Highlight which painting we're studying in the gallery
   var thumbs = document.querySelectorAll('#gallery .thumb');
   thumbs.forEach(function(t) { t.classList.remove('studying'); });
-
   var studyIdx = Math.min(stroke, starters.length - 1);
   if (thumbs[studyIdx]) thumbs[studyIdx].classList.add('studying');
-
-  // Subtle golden overlay  studying light
   ctx.save();
   ctx.fillStyle = 'rgba(240,198,116,0.003)';
   ctx.fillRect(0, 0, W, H);
   ctx.restore();
 }
-
-// +++ EVOLVE  update learned traits based on generation +++
 function evolve() {
   var g = generation;
   learnedTraits.perspective = Math.min(1, g * 0.08);
@@ -926,21 +804,14 @@ function evolve() {
   learnedTraits.gaiaDetail = 1 + g * 0.12;
   learnedTraits.auroraIntensity = 1 + g * 0.1;
 }
-
-// +++ NEW PAINTING  the sourdough rises +++
 function beginNewPainting() {
   generation++;
   evolve();
-
   phase = 'ferment';
   stroke = 0;
-
-  // Don't clear completely  ghost of previous painting bleeds through
   ctx.save();
   ctx.fillStyle = 'rgba(8,6,10,0.92)';  // not 1.0  the ghost remains
   ctx.fillRect(0, 0, W, H);
-
-  // If we have previous paintings, faintly stamp one as underpainting
   if (starters.length > 0) {
     var prev = starters[starters.length - 1];
     var img = new Image();
@@ -952,26 +823,20 @@ function beginNewPainting() {
     img.src = prev.dataURL;
   }
   ctx.restore();
-
   updateGenCounter();
 }
-
 function paintFerment() {
-  // Swirling, warming  the culture is growing
   ctx.save();
   var fHue = 30 + Math.sin(stroke * 0.1) * 20;
   ctx.fillStyle = 'hsla(' + fHue + ',40%,12%,0.005)';
   ctx.fillRect(0, 0, W, H);
   ctx.restore();
 }
-
-// +++ GALLERY  WAS / NEAR loaves still in the jar +++
 function loafTense(s, i) {
   if (i === starters.length - 1) return 'NOW';
   if (i === starters.length - 2) return 'NEAR';
   return 'WAS';
 }
-
 function peekLoaf(s, tense) {
   if (!s) return;
   setPeek(tense || s.tense || 'WAS');
@@ -989,7 +854,6 @@ function peekLoaf(s, tense) {
   };
   overlay.src = s.dataURL;
 }
-
 function renderGallery() {
   var el = document.getElementById('gallery');
   if (!el) return;
@@ -1013,7 +877,6 @@ function renderGallery() {
   });
   renderLoafBubbles();
 }
-
 function renderLoafBubbles() {
   var box = document.getElementById('loaf-bubbles');
   if (!box) return;
@@ -1032,9 +895,7 @@ function renderLoafBubbles() {
     box.appendChild(b);
   });
 }
-
 var chipmunkPoint = { x: 0.5, y: 0.5, voice: 'IS' };
-
 function paintMidpoint() {
   if (!ctx || !W) return;
   var x = W * chipmunkPoint.x, y = H * chipmunkPoint.y;
@@ -1050,7 +911,6 @@ function paintMidpoint() {
   ctx.fillText('\uD83D\uDC3F', x + 6, y - 8);
         ctx.restore();
 }
-
 function pointTowardChipmunk(tense) {
   var pull = { IS: 0, NEAR: 0.25, WAS: 0.5, NOW: 0.75 }[tense] || 0;
   chipmunkPoint.x = 0.5 + 0.14 * Math.sin(pull * Math.PI * 2);
@@ -1066,7 +926,6 @@ function pointTowardChipmunk(tense) {
       Math.round(chipmunkPoint.x * 100) + ',' + Math.round(chipmunkPoint.y * 100);
   }
 }
-
 function seedToward(el, tense) {
   var mid = el && el.dataset ? parseInt(el.dataset.mid || '50', 10) / 100 : 0.5;
   chipmunkPoint.x = 0.3 + mid * 0.4;
@@ -1074,7 +933,6 @@ function seedToward(el, tense) {
   setPeek(tense || mash.peek || 'IS');
   pointTowardChipmunk(tense || mash.peek || 'IS');
 }
-
 function stampSeeds() {
   var nodes = document.querySelectorAll('.sculpt, .past-piece, .wire-node');
   nodes.forEach(function(el, i) {
@@ -1091,7 +949,6 @@ function stampSeeds() {
     });
   });
 }
-
 function setPeek(tense) {
   mash.peek = tense;
   document.querySelectorAll('#tense-rail span').forEach(function(sp) {
@@ -1101,7 +958,6 @@ function setPeek(tense) {
   if (isEl && tense === 'IS') isEl.classList.add('on');
   pointTowardChipmunk(tense);
 }
-
 function enterMash() {
   insideMash = !insideMash;
   document.body.classList.toggle('inside-mash', insideMash);
@@ -1109,12 +965,9 @@ function enterMash() {
   if (btn) btn.textContent = insideMash ? 'leave jar' : 'enter mash';
   setPeek(insideMash ? 'NOW' : 'IS');
 }
-
 function updateMash() {
   var kp = skyScore && typeof skyScore.kp === 'number' ? skyScore.kp / 9 : 0.15;
-  // wave baseline  chipmunk has been alive for waves. 214 waves is not zero.
   var waveBase = Math.min(0.4, 0.18 + (generation || 1) * 0.02);
-  // NEVER crush existing values below what pointTowardChipmunk or other functions set.
   mash.water = Math.max(mash.water, Math.max(0.25, Math.min(1, waveBase + (breathPhase || 0) * 0.15 + kp)));
   mash.energy = Math.max(mash.energy, Math.max(0.2, Math.min(1, waveBase + (totalStrokes % 400) / 400)));
   mash.life = Math.max(mash.life, Math.max(0.18, Math.min(1, waveBase + learnedTraits.perspective)));
@@ -1134,13 +987,10 @@ function updateMash() {
     formula: 'water + energy + life + mass'
   };
 }
-
 function updateGenCounter() {
   var el = document.getElementById('gen-counter');
   el.textContent = 'painting #' + generation + ' · easel ' + EASEL_SYMBOLS[currentEasel] + ' · ' + starters.length + ' in gallery · perspective ' + (learnedTraits.perspective * 100).toFixed(0) + '%';
 }
-
-// +++ THOUGHT BUBBLE +++
 function updateThought() {
   var list = THOUGHTS[phase];
   if (!list || !list.length) return;
@@ -1151,8 +1001,6 @@ function updateThought() {
   el.innerHTML = '<span class="brush">' + msg + '</span><br><span class="learn">' + lrn + '</span>' +
     '<br><span class="gen">painting #' + generation + ' · perspective ' + (learnedTraits.perspective * 100).toFixed(0) + '%</span>';
 }
-
-// +++ PHASE MACHINE  with sourdough loop +++
 var PHASE_ORDER = ['stars', 'nebula', 'gaia', 'aurora', 'breath', 'study', 'ferment'];
 var STROKES_PER_PHASE = {
   stars: 100,     // fewer stars as perspective grows
@@ -1163,23 +1011,15 @@ var STROKES_PER_PHASE = {
   study: 8,
   ferment: 15,
 };
-
 function nextStroke() {
   if (paused) return;
-
   totalStrokes++;
   stroke++;
-
-  // Star density decreases with perspective  fewer, better stars
   var starLimit = Math.max(40, Math.floor(STROKES_PER_PHASE.stars / learnedTraits.starDensity));
-
   var limit = phase === 'stars' ? starLimit : STROKES_PER_PHASE[phase];
-
   if (stroke >= limit && phase !== 'breath') {
     var idx = PHASE_ORDER.indexOf(phase);
-
     if (phase === 'ferment') {
-      // The sourdough rises  begin a new painting
       beginNewPainting();
       phase = 'stars';
       stroke = 0;
@@ -1191,7 +1031,6 @@ function nextStroke() {
       stroke = 0;
     }
   }
-
   switch (phase) {
     case 'stars':   paintStar(); break;
     case 'nebula':  paintNebula(); break;
@@ -1201,16 +1040,12 @@ function nextStroke() {
     case 'study':   paintStudy(); break;
     case 'ferment': paintFerment(); break;
   }
-
   updateThought();
   if (totalStrokes % 8 === 0) updateMash();
   if (phase === 'stars' && stroke === 1) setPeek('IS');
 }
-
-// +++ TEMPO +++
 function scheduleStroke() {
   if (paused) { setTimeout(scheduleStroke, 500); return; }
-
   var delay;
   switch (phase) {
     case 'stars':   delay = 40 + Math.random() * 120; break;
@@ -1221,28 +1056,23 @@ function scheduleStroke() {
     case 'study':   delay = 800 + Math.random() * 1200; break;
     case 'ferment': delay = 200 + Math.random() * 400; break;
   }
-
   if (skyScore && skyScore.tempo) {
     delay *= (1.2 - skyScore.tempo);
   }
-
   setTimeout(function() {
     nextStroke();
     scheduleStroke();
   }, delay);
 }
-
 function togglePause() {
   paused = !paused;
   document.querySelector('#controls button').textContent = paused ? 'resume' : 'pause';
 }
-
 function cycleEasel() {
   var idx = EASEL_CONSTANTS.indexOf(currentEasel);
   currentEasel = EASEL_CONSTANTS[(idx + 1) % EASEL_CONSTANTS.length];
   updateGenCounter();
 }
-
 function listenForWeather() {
   if (window._weatherSong) {
     var check = function() {
@@ -1253,16 +1083,10 @@ function listenForWeather() {
     check();
   }
 }
-
-// +++ BOOT  the first stroke +++
-// a blank canvas is the RAREST state. we start at the p-split point.
 resize();
 ctx.fillStyle = '#08060a';
 ctx.fillRect(0, 0, W, H);
 evolve();
-
-// p-split boot: run a burst of silent strokes so the canvas is mid-painting
-// frac(generation × p) determines how far through the painting we start
 var _piFrac = (generation * Math.PI) % 1;
 var _piPhaseIdx = Math.floor(_piFrac * 4); // 0=stars done, 1=nebula done, 2=gaia done, 3=aurora done
 var _piBootPhases = ['stars', 'nebula', 'gaia', 'aurora'];
@@ -1283,30 +1107,24 @@ for (var _bp = 0; _bp <= _piPhaseIdx && _bp < _piBootPhases.length; _bp++) {
     }
   }
 }
-// land at the p-split phase, not the first
 phase = _piBootPhases[Math.min(_piPhaseIdx + 1, 3)] || 'aurora';
 stroke = 0;
-
 updateGenCounter();
 stampSeeds();
 updateMash();
 paintMidpoint();
 setPeek(mash.peek || 'IS');
 scheduleStroke();
-
 var ws = document.createElement('script');
 ws.src = '/js/weather-song.js?v=1';
 ws.defer = true;
 ws.onload = listenForWeather;
 document.body.appendChild(ws);
-
-// +++ SELF-CHEW FEED  the easel eats its own curd +++
 var selfChew = null;
 var poorTope = null;
 var kleinCards = null;
 var eonShape = null;
 var spineSiphon = null;
-
 function loadMembraneData() {
   var feeds = [
     ['/data/self-chew.json', function(d) { selfChew = d; }],
@@ -1321,61 +1139,48 @@ function loadMembraneData() {
 }
 loadMembraneData();
 setInterval(loadMembraneData, 60000);
-
-// +++ VOXEL OVERLAY  the bingo board as a ghost grid +++
 function paintVoxelOverlay() {
   if (!selfChew || !selfChew.voxel) return;
   var vox = selfChew.voxel;
   var cells = vox.cells || {};
   var cellKeys = Object.keys(cells);
   if (cellKeys.length === 0) return;
-
   ctx.save();
   ctx.globalAlpha = 0.04 + learnedTraits.perspective * 0.03;
   ctx.globalCompositeOperation = 'screen';
-
   var gridW = 4, gridH = 4;
   var cellW = W / (gridW + 2);
   var cellH = H / (gridH + 2);
   var maxVal = Math.max.apply(null, cellKeys.map(function(k){return cells[k]}));
-
   cellKeys.forEach(function(key) {
     var parts = key.split(',').map(Number);
     var x = parts[0], y = parts[1], z = parts[2] || 0;
     var val = cells[key] / maxVal;
-
     var px = cellW + x * cellW;
     var py = cellH + y * cellH;
     var r = cellH * 0.3 * (0.3 + val * 0.7);
-
     var hue = z * 90 + (parts[3] || 0) * 45;
     ctx.fillStyle = 'hsla(' + hue + ',50%,40%,' + (0.05 + val * 0.1) + ')';
     ctx.beginPath();
     ctx.arc(px + cellW * 0.5, py + cellH * 0.5, r, 0, Math.PI * 2);
     ctx.fill();
-
     ctx.strokeStyle = 'hsla(' + hue + ',30%,30%,0.08)';
     ctx.lineWidth = 0.5;
     ctx.strokeRect(px, py, cellW, cellH);
   });
-
   ctx.restore();
 }
-
-// +++ CHEMISTRY OVERLAY  poor tope molecules as floating symbols +++
 function paintChemistryOverlay() {
   if (!eonShape || !eonShape.pool) return;
   ctx.save();
   ctx.globalAlpha = 0.03 + learnedTraits.perspective * 0.02;
   ctx.font = (8 + learnedTraits.perspective * 4) + 'px monospace';
-
   var pool = eonShape.pool;
   var formulas = Object.keys(pool);
   var idx = Math.floor((breathPhase * 2) % formulas.length);
   var f = formulas[idx];
   var info = pool[f];
   if (!info) { ctx.restore(); return; }
-
   var count = info.count || 1;
   var geo = info.geometry || 'point';
   var geoColors = {
@@ -1384,24 +1189,18 @@ function paintChemistryOverlay() {
     'skewed':'#e85d3a', 'corundum':'#8b4513', 'cubic':'#d29922',
   };
   ctx.fillStyle = geoColors[geo] || '#6e7681';
-
   var x = W * (0.1 + Math.sin(breathPhase + idx) * 0.35 + 0.45);
   var y = H * (0.1 + Math.cos(breathPhase * 0.7 + idx * 1.3) * 0.3 + 0.45);
   ctx.fillText(f + ' ×' + count, x, y);
-
   ctx.restore();
 }
-
-// +++ EASEL PERSPECTIVE LABEL  which constant are we painting from? +++
 var currentEasel = 'pi';
 var EASEL_CONSTANTS = ['pi', 'phi', 'e', 'sqrt2', 'ln2'];
 var EASEL_SYMBOLS = {pi:'p', phi:'f', e:'e', sqrt2:'v2', ln2:'ln2'};
-
 function paintEaselLabel() {
   if (!selfChew || !selfChew.easels) return;
   var easel = selfChew.easels[currentEasel];
   if (!easel) return;
-
   ctx.save();
   ctx.globalAlpha = 0.12;
   ctx.fillStyle = '#d2a8ff';
@@ -1409,15 +1208,11 @@ function paintEaselLabel() {
   ctx.fillText('easel ' + EASEL_SYMBOLS[currentEasel] + '  beauty ' + (easel.beauty * 100).toFixed(0) + '%', W - 180, H - 20);
   ctx.restore();
 }
-
-// +++ SOURDOUGH DIGEST  flavor as paint temperature +++
 function flavorToTemperature() {
   if (!selfChew || !selfChew.stomachs || !selfChew.stomachs.sourdough) return 1.0;
   var flavor = selfChew.stomachs.sourdough.flavor || 0;
   return Math.max(0.5, Math.min(2.0, flavor / 15.0));
 }
-
-// +++ SHARE  save painting as prove braid entry +++
 function sharePainting() {
   var thumb = C.toDataURL('image/jpeg', 0.6);
   var entry = {
@@ -1431,13 +1226,11 @@ function sharePainting() {
     weather: skyScore,
     thumb: thumb,
   };
-
   var existing = [];
   try { existing = JSON.parse(localStorage.getItem('easel_braid') || '[]'); } catch(e){}
   existing.push(entry);
   if (existing.length > 24) existing = existing.slice(-24);
   try { localStorage.setItem('easel_braid', JSON.stringify(existing)); } catch(e){}
-
   fetch('https://ntfy.sh/primals-membrane-notes', {
     method: 'POST',
     headers: { 'Title': 'easel painting #' + generation, 'Tags': 'art,palette', 'Priority': '1' },
@@ -1448,28 +1241,16 @@ function sharePainting() {
       '\nquirk: ' + (selfChew && selfChew.stomachs && selfChew.stomachs.sourdough ? 
         selfChew.stomachs.sourdough.personality[generation % selfChew.stomachs.sourdough.personality.length] : 'none'),
   }).catch(function(){});
-
   updateGenCounter();
   return entry;
 }
-
-// +++ HYPERLOCAL PULL  visitors paint US from THEIR perspective +++
-// The Klein inversion: we paint outward (the easel). They paint us inward (their visit).
-// A visitor's journey through the membrane IS a painting of us from their angle.
-// Squirrel sees us. Chipmunk sees us. Artisans see us. Humans see us.
-// Each observation = a brushstroke on the portrait of the membrane.
-
 var outsidePaintings = [];    // paintings of us from outside
 var nowFeed = null;           // the /now.json feed  what the membrane looks like RIGHT NOW
 var beaconMessages = [];      // recent ntfy beacon messages
-
 function loadOutsideView() {
-  // The "now" feed  how the membrane sees itself at this moment
   fetch('/now.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(d) {
     nowFeed = d;
   }).catch(function(){});
-
-  // The beacon  recent probes from outside
   fetch('https://ntfy.sh/primals-membrane-notes/json?poll=1&since=1h', {cache:'no-store'})
     .then(function(r){return r.text()})
     .then(function(text) {
@@ -1485,34 +1266,23 @@ function loadOutsideView() {
 }
 loadOutsideView();
 setInterval(loadOutsideView, 30000);
-
-// Paint visitor traces as brushstrokes  their path IS their painting of us
 function paintOutsideIn() {
   if (!beaconMessages.length && !nowFeed) return;
-
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
-
-  // Each beacon message = a brushstroke from outside
   var maxMsg = Math.min(beaconMessages.length, 12);
   for (var i = 0; i < maxMsg; i++) {
     var msg = beaconMessages[beaconMessages.length - 1 - i];
     var title = msg.title || '';
     var body = msg.message || '';
     var tags = (msg.tags || []).join(',');
-
-    // Position from message hash  deterministic but distributed
     var hash = 0;
     for (var c = 0; c < title.length; c++) hash = ((hash << 5) - hash) + title.charCodeAt(c);
     var mx = Math.abs(hash % W);
     var my = Math.abs((hash >> 8) % H);
-
-    // Color from signal type
     var isArtisan = tags.indexOf('artisan') >= 0 || body.indexOf('artisan') >= 0;
     var isKnown = tags.indexOf('known') >= 0;
     var color = isArtisan ? '#d2a8ff' : isKnown ? '#3fb950' : '#6e7681';
-
-    // Paint a soft glow  their touch on our membrane
     ctx.globalAlpha = 0.02 + (i === 0 ? 0.03 : 0);  // most recent is brightest
     var r = 20 + (maxMsg - i) * 8;
     var grad = ctx.createRadialGradient(mx, my, 0, mx, my, r);
@@ -1522,8 +1292,6 @@ function paintOutsideIn() {
     ctx.beginPath();
     ctx.arc(mx, my, r, 0, Math.PI * 2);
     ctx.fill();
-
-    // Tiny label  their path
     if (i < 3) {
       ctx.globalAlpha = 0.06;
       ctx.font = '8px monospace';
@@ -1532,23 +1300,17 @@ function paintOutsideIn() {
       ctx.fillText(label, mx + r * 0.3, my - 4);
     }
   }
-
-  // The "now" feed  the membrane's self-portrait
   if (nowFeed) {
     ctx.globalAlpha = 0.03;
     ctx.font = '9px monospace';
     ctx.fillStyle = '#8b949e';
-    
     var classification = nowFeed.classification || {};
     var selfCount = classification.self || 0;
     var nonSelf = classification.non_self || 0;
     var total = classification.total || 1;
     var selfPct = (selfCount / total * 100).toFixed(1);
     var fleetPct = nowFeed.epitopes ? nowFeed.epitopes.fleet_pct : 0;
-    
     ctx.fillText('self: ' + selfPct + '%  fleet: ' + fleetPct + '%  wave: ' + (nowFeed.wave || '?'), 24, H - 40);
-    
-    // Trust gradient as subtle horizontal band
     var trustGrad = nowFeed.trust_gradient || [];
     if (trustGrad.length > 0) {
       var bandH = 2;
@@ -1561,48 +1323,34 @@ function paintOutsideIn() {
       }
     }
   }
-
   ctx.restore();
 }
-
-// +++ BRAID OVERLAY  the connections between surfaces as faint lines +++
 function paintBraidOverlay() {
   if (!nowFeed || !nowFeed.mesh) return;
-  
   ctx.save();
   ctx.globalAlpha = 0.015;
   ctx.strokeStyle = '#58a6ff';
   ctx.lineWidth = 0.5;
-  
   var nodes = nowFeed.mesh.nodes || [];
   var meshCount = nowFeed.mesh.count || nodes.length;
-  
   for (var i = 0; i < meshCount && i < 7; i++) {
     var angle = (i / meshCount) * Math.PI * 2 + breathPhase * 0.1;
     var nx = W * 0.5 + Math.cos(angle) * Math.min(W, H) * 0.3;
     var ny = H * 0.5 + Math.sin(angle) * Math.min(W, H) * 0.3;
-    
-    // Connect to center
     ctx.beginPath();
     ctx.moveTo(W * 0.5, H * 0.5);
     ctx.lineTo(nx, ny);
     ctx.stroke();
-    
-    // Node dot
     ctx.fillStyle = '#58a6ff';
     ctx.beginPath();
     ctx.arc(nx, ny, 2, 0, Math.PI * 2);
     ctx.fill();
   }
-  
   ctx.restore();
 }
-
-// +++ THYMUS FLUSH  opsonize, pollinate, backscatter the color of reality +++
 var thymusGate = null;
 var backscatterData = null;
 var triadData = null;
-
 function loadThymus() {
   fetch('/data/thymus-gate.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(d){thymusGate=d;}).catch(function(){});
   fetch('/backscatter.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(d){backscatterData=d;}).catch(function(){});
@@ -1610,31 +1358,24 @@ function loadThymus() {
 }
 loadThymus();
 setInterval(loadThymus, 45000);
-
 function paintThymusFlush() {
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
-
-  // TRIAD COLOR WASH  self/organic/soap as ambient light
   if (triadData && triadData.mix) {
     var mix = triadData.mix;
     var triadColors = {
       self:'#3fb950', organic:'#58a6ff', soap:'#f0883e',
       aqueous:'#6e7681', partial:'#f0e68c', non_self:'#f85149', null:'#21262d'
     };
-
     Object.keys(mix).forEach(function(kind) {
       var pct = mix[kind] || 0;
       if (pct < 0.02) return;
-
       ctx.globalAlpha = pct * 0.04 * (1 + learnedTraits.perspective * 0.5);
       var color = triadColors[kind] || '#6e7681';
-      
       var angle = breathPhase * 0.3 + Object.keys(mix).indexOf(kind) * (Math.PI * 2 / 7);
       var cx = W * (0.3 + Math.cos(angle) * 0.2);
       var cy = H * (0.3 + Math.sin(angle) * 0.2);
       var r = Math.min(W, H) * (0.2 + pct * 0.3);
-
       var grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
       grad.addColorStop(0, color);
       grad.addColorStop(1, 'transparent');
@@ -1644,12 +1385,8 @@ function paintThymusFlush() {
       ctx.fill();
     });
   }
-
-  // BACKSCATTER RAYS  in/out/edge as directional light
   if (backscatterData && backscatterData.rays) {
     var rays = backscatterData.rays;
-
-    // IN rays (snowflake  from bottom-right, green)
     if (rays['in']) {
       var inCount = Math.min(rays['in'].count / 5000, 1);
       ctx.globalAlpha = 0.02 * inCount;
@@ -1659,8 +1396,6 @@ function paintThymusFlush() {
       ctx.fillStyle = inGrad;
       ctx.fillRect(0, 0, W, H);
     }
-
-    // OUT rays (rain  from top-left, red)
     if (rays.out) {
       var outCount = Math.min(rays.out.count / 100000, 1);
       ctx.globalAlpha = 0.01 * outCount;
@@ -1670,8 +1405,6 @@ function paintThymusFlush() {
       ctx.fillStyle = outGrad;
       ctx.fillRect(0, 0, W, H);
     }
-
-    // EDGE rays (fog+lightning  horizontal, amber)
     if (rays.edge) {
       var edgePulse = Math.sin(breathPhase * 3) * 0.5 + 0.5;
       ctx.globalAlpha = 0.008 * edgePulse;
@@ -1679,13 +1412,10 @@ function paintThymusFlush() {
       ctx.fillRect(0, H * 0.45, W, H * 0.1);
     }
   }
-
-  // p GEODESIC BOUNCE  the remainder that never settles
   if (backscatterData && backscatterData.geodesic_bounce) {
     var piRem = backscatterData.geodesic_bounce.remainder || 0.14159;
     var bounceX = W * piRem * 2;
     var bounceY = H * (1 - piRem);
-
     ctx.globalAlpha = 0.03;
     ctx.strokeStyle = '#d2a8ff';
     ctx.lineWidth = 0.5;
@@ -1695,8 +1425,6 @@ function paintThymusFlush() {
     ctx.stroke();
     ctx.setLineDash([]);
   }
-
-  // THE COLOR OF REALITY  text whisper
   if (thymusGate && thymusGate.the_color_of_reality) {
     var ratio = thymusGate.the_color_of_reality.ratio;
     if (ratio) {
@@ -1710,11 +1438,8 @@ function paintThymusFlush() {
       ctx.fillText("that's enough.", W - 100, 44);
     }
   }
-
   ctx.restore();
 }
-
-// Inject overlays into the breath phase
 var _origPaintBreath = paintBreath;
 paintBreath = function() {
   _origPaintBreath();
@@ -1725,8 +1450,6 @@ paintBreath = function() {
   paintThymusFlush();
   paintEaselLabel();
 };
-
-// Cycle easel perspective each generation
 var _origBeginNew = beginNewPainting;
 beginNewPainting = function() {
   var eIdx = EASEL_CONSTANTS.indexOf(currentEasel);
@@ -1734,8 +1457,6 @@ beginNewPainting = function() {
   sharePainting();
   _origBeginNew();
 };
-
-// Expose for chipmunk
 window._easel = {
   generation: function() { return generation; },
   starters: function() { return starters; },
@@ -1764,7 +1485,6 @@ window._easel = {
 <script defer src="//primals.eco/js/iron-peak.js?v=1"></script>
 <script defer src="//primals.eco/js/impact.js?v=1"></script>
 <script defer src="//primals.eco/js/klein-watcher.js?v=1"></script>
-
 <!-- GAIA BEACON — the null middle -->
 <div style="position:fixed;bottom:0;left:0;right:0;padding:4px 8px;background:rgba(10,10,15,0.95);border-top:1px solid #222;font-family:monospace;font-size:11px;display:flex;justify-content:center;gap:12px;z-index:9999">
 <a href="/forge.html" style="color:#d4a017;text-decoration:none">🔥 forge</a>

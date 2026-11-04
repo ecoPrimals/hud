@@ -1,14 +1,9 @@
-// sort-playground.js v1 — the inverted playground
+﻿// sort-playground.js v1 — the inverted playground
 // chipmunk looks in at entities and sorts. humans watch, learn, assist.
 // humans get suggestions. humans make suggestions back.
-// confidence 83.3% → target 85%. 214 entities need help (114 partial + 100 null).
 (function() {
   'use strict';
-
-  // ═══ ENTITIES NEEDING HELP — from the investigation ═══
-  // Chipmunk presents these one at a time. Humans vote.
   var ENTITIES = [
-    // Null layer — 100 entities, classifiers couldn't decide
     { id: 'dykema', name: 'Dykema Gossett', edges: 317, current: 'null', confidence: 0.0,
       desc: 'the law firm that wrote Michigan\'s charter school law in 1993.',
       why: '317 edges. they drafted the legal framework. everywhere but nowhere.',
@@ -49,8 +44,6 @@
       why: 'purpose foundation. what purpose? whose purpose?',
       question: 'a foundation with a generic name and 222 connections. what does it do?',
       methods: ['cascade_null'], connections: ['governance', 'charter_schools', 'funding'] },
-
-    // More null entities
     { id: 'great_lakes_education', name: 'Great Lakes Education Project', edges: 198, current: 'null', confidence: 0.0,
       desc: 'devos-funded lobbying group for school choice in michigan.',
       why: '198 edges. political advocacy entity. who do they serve?',
@@ -81,8 +74,6 @@
       why: '203 edges. for-profit education. J.C. Huizenga founded it.',
       question: 'a for-profit company running 90 schools. business or education?',
       methods: ['phase3_employed', 'cascade_null'], connections: ['charter_schools', 'profit', 'grand_rapids'] },
-
-    // Partial layer — entities stuck in the wall
     { id: 'sheffield', name: 'Sheffield', edges: 141, current: 'partial', confidence: 0.45,
       desc: '141 edges. low confidence. the classifiers disagree.',
       why: 'the data says something but what? 45% confidence.',
@@ -109,14 +100,11 @@
       question: 'a state authority that took over schools, failed, and vanished. experiment or harm?',
       methods: ['banks_governance', 'phase3_institution'], connections: ['schools', 'state_control', 'failure'] },
   ];
-
   var _panel = null;
   var _currentIdx = 0;
   var _votes = {};  // entity_id → { vote: string, timestamp: number }
   var _active = false;
   var _addEntry = null;
-
-  // ═══ SORT COLORS ═══
   var SORT_COLORS = {
     'self': '#3fb950',
     'non-self': '#f85149',
@@ -124,8 +112,6 @@
     'null': '#484f58',
     'skip': '#8b949e',
   };
-
-  // ═══ BUILD THE PANEL ═══
   function createPanel() {
     if (_panel) return;
     _panel = document.createElement('div');
@@ -141,59 +127,40 @@
     window.addEventListener('keydown', onKey);
     renderEntity();
   }
-
   function onKey(e) {
     if (!_active) return;
     if (e.key === 'Escape') { deactivate(); return; }
     if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextEntity(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); prevEntity(); }
-    // Number keys for voting
     if (e.key === '1') vote('self');
     if (e.key === '2') vote('non-self');
     if (e.key === '3') vote('partial');
     if (e.key === '4') vote('null');
     if (e.key === '0' || e.key === 's') vote('skip');
   }
-
-  // ═══ RENDER CURRENT ENTITY ═══
   function renderEntity() {
     if (!_panel) return;
     var ent = ENTITIES[_currentIdx];
     var votedCount = Object.keys(_votes).length;
     var pctDone = Math.round(votedCount / ENTITIES.length * 100);
-
     var html = '';
-
-    // Header
     html += '<div style="padding:12px 16px;border-bottom:1px solid rgba(33,38,45,0.8);display:flex;justify-content:space-between;align-items:center">';
     html += '<span style="color:#58a6ff;font-size:11px;font-weight:bold">\u{1F43F} sort playground</span>';
     html += '<span style="color:#484f58;font-size:9px">' + (_currentIdx + 1) + '/' + ENTITIES.length + ' \u00b7 ' + votedCount + ' voted \u00b7 ' + pctDone + '%</span>';
     html += '<span style="cursor:pointer;color:#484f58;font-size:14px" onclick="window._sortPlayground.deactivate()">\u2715</span>';
     html += '</div>';
-
-    // Progress bar
     html += '<div style="height:2px;background:#161b22">';
     html += '<div style="height:2px;background:#58a6ff;width:' + ((_currentIdx + 1) / ENTITIES.length * 100) + '%;transition:width 0.3s"></div>';
     html += '</div>';
-
-    // Entity card
     html += '<div style="padding:16px">';
-
-    // Name + current classification
     var sortColor = SORT_COLORS[ent.current] || '#484f58';
     html += '<div style="font-size:18px;font-weight:bold;color:#e6edf3;margin-bottom:4px">' + ent.name + '</div>';
     html += '<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">';
     html += '<span style="background:' + sortColor + '22;color:' + sortColor + ';padding:2px 8px;border-radius:8px;font-size:9px;border:1px solid ' + sortColor + '44">' + ent.current + '</span>';
     html += '<span style="color:#484f58;font-size:9px">' + ent.edges + ' edges \u00b7 ' + (ent.confidence * 100).toFixed(0) + '% confidence</span>';
     html += '</div>';
-
-    // Description
     html += '<div style="color:#8b949e;font-size:11px;margin-bottom:8px">' + ent.desc + '</div>';
-
-    // Why chipmunk is showing this
     html += '<div style="color:#d2a8ff;font-size:10px;margin-bottom:12px;font-style:italic">\u{1F43F} ' + ent.why + '</div>';
-
-    // Connections
     if (ent.connections && ent.connections.length) {
       html += '<div style="margin-bottom:12px">';
       html += '<span style="color:#484f58;font-size:8px">connected to: </span>';
@@ -202,8 +169,6 @@
       });
       html += '</div>';
     }
-
-    // Methods tried
     if (ent.methods && ent.methods.length) {
       html += '<div style="margin-bottom:16px">';
       html += '<span style="color:#484f58;font-size:8px">methods tried: </span>';
@@ -212,21 +177,15 @@
       });
       html += '</div>';
     }
-
-    // The question
     html += '<div style="background:rgba(88,166,255,0.05);border:1px solid rgba(88,166,255,0.15);border-radius:8px;padding:12px;margin-bottom:16px">';
     html += '<div style="color:#c9d1d9;font-size:12px">' + ent.question + '</div>';
     html += '</div>';
-
-    // Chipmunk's guess — what the machine leans toward
     var guess = ent.confidence > 0.5 ? 'self' : ent.confidence > 0.3 ? 'partial' : ent.edges > 200 ? 'partial' : 'null';
     html += '<div style="margin-bottom:10px;font-size:9px">';
     html += '<span style="color:#484f58">\u{1F43F} chipmunk leans: </span>';
     html += '<span style="color:' + (SORT_COLORS[guess] || '#484f58') + '">' + guess + '</span>';
     html += '<span style="color:#21262d"> \u2014 but i\u2019m not sure. that\u2019s why you\u2019re here.</span>';
     html += '</div>';
-
-    // Vote buttons
     var existingVote = _votes[ent.id];
     html += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">';
     ['self', 'non-self', 'partial', 'null', 'skip'].forEach(function(v, vi) {
@@ -241,8 +200,6 @@
       html += '">' + v + ' <span style="color:#484f58;font-size:8px">(' + key + ')</span></button>';
     });
     html += '</div>';
-
-    // Human note input
     html += '<div style="display:flex;gap:4px;margin-bottom:12px">';
     html += '<input id="sort-note-input" type="text" placeholder="add a note about this entity\u2026" style="';
     html += 'flex:1;background:rgba(22,27,34,0.8);border:1px solid rgba(33,38,45,0.6);';
@@ -253,17 +210,12 @@
     html += 'color:#58a6ff;padding:6px 10px;border-radius:8px;cursor:pointer;';
     html += 'font-family:monospace;font-size:10px;">\u2192 send</button>';
     html += '</div>';
-
     html += '</div>';
-
-    // Navigation
     html += '<div style="padding:8px 16px;border-top:1px solid rgba(33,38,45,0.8);display:flex;justify-content:space-between;align-items:center">';
     html += '<button onclick="window._sortPlayground.prev()" style="background:none;border:none;color:' + (_currentIdx > 0 ? '#8b949e' : '#21262d') + ';cursor:pointer;font-family:monospace;font-size:10px">\u2190 prev</button>';
     html += '<span style="color:#484f58;font-size:8px">\u2190/\u2192 navigate \u00b7 1-4 vote \u00b7 0 skip \u00b7 ESC close</span>';
     html += '<button onclick="window._sortPlayground.next()" style="background:none;border:none;color:#8b949e;cursor:pointer;font-family:monospace;font-size:10px">next \u2192</button>';
     html += '</div>';
-
-    // Summary bar at bottom
     if (votedCount > 0) {
       var counts = { self: 0, 'non-self': 0, partial: 0, null: 0, skip: 0 };
       Object.keys(_votes).forEach(function(k) { counts[_votes[k].vote] = (counts[_votes[k].vote] || 0) + 1; });
@@ -275,10 +227,7 @@
       });
       html += '</div>';
     }
-
     _panel.innerHTML = html;
-
-    // Focus note input on Enter in note field
     setTimeout(function() {
       var noteInput = document.getElementById('sort-note-input');
       if (noteInput) {
@@ -289,19 +238,13 @@
       }
     }, 50);
   }
-
-  // ═══ ACTIONS ═══
   function vote(classification) {
     var ent = ENTITIES[_currentIdx];
     _votes[ent.id] = { vote: classification, timestamp: Date.now() };
-
-    // Send to chipmunk as a note
     if (_addEntry) {
       _addEntry('human', '<span style="color:' + (SORT_COLORS[classification] || '#8b949e') + '">\u25cf</span> ' +
         ent.name + ' \u2192 <b>' + classification + '</b>');
     }
-
-    // Send to squirrel via the HUD touch endpoint
     sendToSquirrel('sort_vote', {
       entity: ent.id,
       name: ent.name,
@@ -310,10 +253,7 @@
       confidence: ent.confidence,
       edges: ent.edges,
     });
-
     renderEntity();
-
-    // Chipmunk learns — show an insight every few votes
     var votedCount = Object.keys(_votes).length;
     if (votedCount === 3 && _addEntry) {
       _addEntry('chipmunk', '<span class="dim">\u{1F43F} 3 votes in. i\u2019m starting to see your pattern. keep going.</span>');
@@ -327,34 +267,26 @@
     } else if (votedCount === 15 && _addEntry) {
       _addEntry('chipmunk', '<span class="dim">\u{1F43F} 15. every vote pushes confidence from 83.3% toward 85%. the membrane learns from you.</span>');
     }
-
-    // Auto-advance after a short delay
     setTimeout(function() {
       if (_currentIdx < ENTITIES.length - 1) nextEntity();
     }, 600);
   }
-
   function sendNote() {
     var noteInput = document.getElementById('sort-note-input');
     if (!noteInput || !noteInput.value.trim()) return;
     var note = noteInput.value.trim();
     var ent = ENTITIES[_currentIdx];
-
     if (_addEntry) {
       _addEntry('human', '<span style="color:#8b949e">\u270e</span> ' + ent.name + ': "' + note + '"');
     }
-
     sendToSquirrel('sort_note', {
       entity: ent.id,
       name: ent.name,
       note: note,
     });
-
     noteInput.value = '';
   }
-
   function sendToSquirrel(type, data) {
-    // Send via the HUD's touch/signal endpoint
     var payload = { type: type, data: data, ts: Date.now() };
     try {
       var xhr = new XMLHttpRequest();
@@ -362,22 +294,16 @@
       xhr.setRequestHeader('Content-Type', 'application/json');
       xhr.send(JSON.stringify(payload));
     } catch(e) {}
-
-    // Also store locally
     if (window._hudStash) {
       window._hudStash.addNote('sort:' + type + ':' + data.entity + ':' + (data.vote || data.note || ''), {});
     }
   }
-
   function nextEntity() {
     if (_currentIdx < ENTITIES.length - 1) { _currentIdx++; renderEntity(); }
   }
-
   function prevEntity() {
     if (_currentIdx > 0) { _currentIdx--; renderEntity(); }
   }
-
-  // ═══ LIFECYCLE ═══
   function activate(addEntry, onDone) {
     if (_active) { deactivate(); return false; }
     _addEntry = addEntry;
@@ -386,12 +312,10 @@
     createPanel();
     return true;
   }
-
   function deactivate() {
     _active = false;
     if (_panel) { _panel.remove(); _panel = null; }
     window.removeEventListener('keydown', onKey);
-
     var votedCount = Object.keys(_votes).length;
     if (votedCount > 0 && _addEntry) {
       var counts = { self: 0, 'non-self': 0, partial: 0, 'null': 0, skip: 0 };
@@ -406,7 +330,6 @@
         '<span class="dim">/playground to continue \u00b7 /explore [entity] to dig deeper</span>');
     }
   }
-
   function getSummary() {
     return {
       voted: Object.keys(_votes).length,
@@ -414,7 +337,6 @@
       votes: JSON.parse(JSON.stringify(_votes)),
     };
   }
-
   window._sortPlayground = {
     activate: activate,
     deactivate: deactivate,

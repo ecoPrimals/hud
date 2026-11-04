@@ -1,4 +1,4 @@
-// night-rhythm.js — close eyes, tight, expand, feel 1/π
+﻿// night-rhythm.js — close eyes, tight, expand, feel 1/π
 // OH YEAH. click the moon to breathe.
 (function () {
   'use strict';
@@ -6,9 +6,7 @@
   var phase = 0; // 0 closed → 1 tight → 2 expand → 3 rhythm
   var t0 = 0;
   var raf = 0;
-
   function el(id) { return document.getElementById(id); }
-
   function build() {
     if (el('night-rhythm')) return;
     var b = document.createElement('button');
@@ -27,7 +25,6 @@
     document.body.appendChild(b);
     b.addEventListener('click', toggle);
   }
-
   function toggle() {
     var b = el('night-rhythm');
     var on = b.getAttribute('aria-pressed') === 'true';
@@ -45,11 +42,9 @@
     phase = 0;
     breathe();
   }
-
   function breathe() {
     var elapsed = (performance.now() - t0) / 1000;
     var label = el('night-rhythm-label');
-    // 0-2s close, 2-4s tight, 4-8s expand, 8+ rhythm
     var msg, dim, scale;
     if (elapsed < 2) {
       msg = 'close eyes…';
@@ -77,13 +72,11 @@
     document.documentElement.style.transition = 'filter .2s';
     raf = requestAnimationFrame(breathe);
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', build);
   } else {
     build();
   }
-
   fetch('/data/rhythm-of-the-night.json').then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) { if (d) window._nightRhythm = d; }).catch(function () {});
 })();

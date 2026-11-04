@@ -1,10 +1,8 @@
-// vole.js — fieldMouse at the edge.
+﻿// vole.js — fieldMouse at the edge.
 // does not invent organs. walks between them.
 // listen · speak · sing · write  →  language
-// paint is the remainder (a mark not yet a letter)
 (function () {
   'use strict';
-
   var PI = Math.PI;
   var BEAT = Math.round(1000 * PI);
   var FACES = ['listen', 'speak', 'write', 'sing'];
@@ -16,7 +14,6 @@
     paint: '#f0883e',
     language: '#c9d1d9'
   };
-
   var state = {
     paper: null,
     face: 0,
@@ -25,26 +22,21 @@
     last: { verb: 'listen', mark: '…', language: '' },
     mixed: { ears: false, fire: false, song: false, paint: false }
   };
-
   function el(id) { return document.getElementById(id); }
-
   function take(arr, fallback) {
     if (!arr || !arr.length) return fallback;
     return arr[Math.floor(Math.random() * arr.length)];
   }
-
   function pushUnique(bucket, mark) {
     if (!mark) return;
     var list = state.lexicon[bucket];
     if (list.indexOf(mark) === -1) list.push(mark);
     if (list.length > 9) list.shift();
   }
-
   function mixLayers() {
     var mixed = { ears: false, fire: false, song: false, paint: false };
     var heard = null, said = null, sung = null, written = null, painted = null;
     var seed = (state.paper && state.paper.seed_lexicon) || {};
-
     if (window._ears && window._ears.canals) {
       mixed.ears = true;
       var c = window._ears.canals;
@@ -67,16 +59,13 @@
       mixed.paint = true;
       painted = window._selfPaint.palette[0].from || window._selfPaint.palette[0].hex;
     }
-
     heard = heard || take(seed.heard, 'quiet is a confirm');
     said = said || take(seed.said, 'we sit');
     sung = sung || take(seed.sung, 'one star is one flower');
     written = take(seed.written, 'π');
     painted = painted || take(seed.painted, 'aurora green');
-
     return { mixed: mixed, heard: heard, said: said, sung: sung, written: written, painted: painted };
   }
-
   function practice(verb, marks) {
     if (verb === 'listen') { pushUnique('heard', marks.heard); return marks.heard; }
     if (verb === 'speak') { pushUnique('said', marks.said); return marks.said; }
@@ -84,7 +73,6 @@
     if (verb === 'write') { pushUnique('written', marks.written); return marks.written; }
     return '';
   }
-
   function formLanguage() {
     var L = state.lexicon;
     if (!(L.heard.length && L.said.length && L.sung.length && L.written.length)) return '';
@@ -94,7 +82,6 @@
       ' · wrote ' + L.written[L.written.length - 1] +
       ' → language';
   }
-
   function tellFire(sentence) {
     if (!sentence) return;
     try {
@@ -117,7 +104,6 @@
       window._campfire.feed('object', ['language where four verbs met.']);
     }
   }
-
   function build() {
     if (el('vole-organ')) return;
     var box = document.createElement('div');
@@ -135,7 +121,6 @@
       '<div id="vole-lang">language forms when the four meet</div>' +
       '<div id="vole-mix"></div>';
     document.body.appendChild(box);
-
     var css = document.createElement('style');
     css.textContent =
       '#vole-organ{position:fixed;left:10px;bottom:118px;z-index:6;width:196px;' +
@@ -156,7 +141,6 @@
       '#vole-mix{margin-top:4px;font-size:8px;color:#6e7681}';
     document.head.appendChild(css);
   }
-
   function paint() {
     var verb = FACES[state.face];
     var vEl = el('vole-verb');
@@ -190,7 +174,6 @@
         (m.ears || m.fire || m.song || m.paint ? '' : 'seed lexicon · organs waking');
     }
   }
-
   function beat() {
     var marks = mixLayers();
     state.mixed = marks.mixed;
@@ -215,7 +198,6 @@
     };
     paint();
   }
-
   function run() {
     build();
     fetch('/data/vole-language.json')
@@ -230,7 +212,6 @@
         setInterval(beat, BEAT);
       });
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 800); });
   } else {

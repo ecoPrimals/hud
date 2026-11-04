@@ -1,37 +1,25 @@
-// epitope-ring.js — the eye. A stabilized topology on other topologies.
+﻿// epitope-ring.js — the eye. A stabilized topology on other topologies.
 // IS (pupil) spins fastest. NEARBY (iris) counter-rotates. WAS (sclera) drifts.
 // When green and blue align → focus. Photons enter the red dotted cornea.
-// Complexity increases spin. The difference between in and out IS relative speed.
-// Passages as chord lines between epitopes.
-// Fleet count as the outer halo. Billboard text orbits the ring.
-// Can render standalone (in #d-presence) OR injected into the membrane SVG.
 (function() {
   'use strict';
   var _m = window._membrane || {};
   var svgNS = 'http://www.w3.org/2000/svg';
   var el = _m.el || function(tag,a,p){var e=document.createElementNS(svgNS,tag);if(a)Object.keys(a).forEach(function(k){e.setAttribute(k,a[k]);});if(p)p.appendChild(e);return e;};
-
   var PI = Math.PI;
   var TAU = PI * 2;
-
   var EP_COLORS = {
     MEMBRANE:'#3fb950', INVESTIGATION:'#f0883e', IMMUNE:'#a371f7',
     TOPOLOGY:'#58a6ff', SCIENCE:'#79c0ff', SIGNAL:'#d2a8ff',
     OTHER:'#6e7681', UNKNOWN:'#484f58'
   };
-
   var SORT_COLORS = {
     'self': '#3fb950', 'non-self': '#e85d3a', 'partial': '#f0883e', 'null': '#484f58'
   };
-
   var EP_ORDER = ['MEMBRANE','INVESTIGATION','IMMUNE','TOPOLOGY','SCIENCE','SIGNAL','OTHER'];
-
-
-
   function polarToCart(cx, cy, r, angleRad) {
     return { x: cx + r * Math.cos(angleRad), y: cy + r * Math.sin(angleRad) };
   }
-
   function arcPath(cx, cy, r, startAngle, endAngle) {
     var s = polarToCart(cx, cy, r, startAngle);
     var e = polarToCart(cx, cy, r, endAngle);
@@ -40,8 +28,6 @@
            ' A ' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 ' + largeArc + ' 1 ' +
            e.x.toFixed(1) + ' ' + e.y.toFixed(1);
   }
-
-  // Create standalone ring SVG (for #d-presence card)
   function ensureRingSvg() {
     var existing = document.getElementById('epitope-ring-svg');
     if (existing) { existing.innerHTML = ''; return existing; }
@@ -54,11 +40,6 @@
     svg.setAttribute('style', 'max-width:400px;margin:0 auto;display:block');
     return svg;
   }
-
-  // ─── Core ring renderer ───
-  // opts: { cx, cy, rIS, rNearby, rWas, rFleet, rLabel, group, fontSize, showCenter, showLegend }
-  // If group is provided, renders INTO that SVG group (membrane injection).
-  // Otherwise creates a standalone SVG in #d-presence.
   function renderRing(presence, dashboard, scanSort, opts) {
     opts = opts || {};
     var cx = opts.cx || 200, cy = opts.cy || 200;
@@ -70,33 +51,25 @@
     var fontSize = opts.fontSize || 9;
     var showCenter = opts.showCenter !== false;
     var showLegend = opts.showLegend !== false;
-
     var svg;
     if (opts.group) {
-      // Injected mode: render into provided SVG group
       svg = opts.group;
       svg.innerHTML = '';
     } else {
       svg = ensureRingSvg();
       if (!svg) return null;
     }
-
     var et = presence.epitope_tense || {};
     var eg = presence.epitope_gravity || {};
     var passages = presence.passages || [];
-
-    // Calculate total gravity for proportional arcs
     var totalGravity = 0;
     EP_ORDER.forEach(function(ep) {
       totalGravity += (eg[ep] ? eg[ep].count : 0) + 1;
     });
-
-    // Assign angles proportional to gravity
     var angles = {};
     var gapAngle = 0.04;
     var usableAngle = TAU - gapAngle * EP_ORDER.length;
     var currentAngle = -PI / 2;
-
     EP_ORDER.forEach(function(ep) {
       var gravity = (eg[ep] ? eg[ep].count : 0) + 1;
       var arcAngle = (gravity / totalGravity) * usableAngle;
@@ -107,14 +80,10 @@
       };
       currentAngle += arcAngle + gapAngle;
     });
-
-    // Background circle
     el('circle', {
       cx: cx, cy: cy, r: rOuter + 5,
       fill: 'none', stroke: '#161b22', 'stroke-width': '1'
     }, svg);
-
-    // ── Sort state ring (outermost, behind everything) ──
     if (scanSort) {
       var sortG = el('g', { opacity: '0.25', id: 'ring-sort-state' }, svg);
       var sc = scanSort.sort || scanSort.summary || {};
@@ -135,7 +104,6 @@
             'stroke-linecap': 'round',
             opacity: '0.7'
           }, sortG);
-          // Label at midpoint
           var mid = polarToCart(cx, cy, rSort + 8, sortAngle + span / 2);
           el('text', {
             x: mid.x.toFixed(1), y: mid.y.toFixed(1),
@@ -147,9 +115,6 @@
         });
       }
     }
-
-    // ── WAS ring (outer) — sclera, structural memory ──
-    // Spins slowest. The difference between layers IS relative speed.
     var wasGroup = el('g', { opacity: '0.4' }, svg);
     wasGroup.setAttribute('class', 'ring-was');
     wasGroup.style.transformOrigin = cx + 'px ' + cy + 'px';
@@ -166,9 +131,6 @@
         'stroke-width': thickness.toFixed(1), 'stroke-linecap': 'round', opacity: '0.5'
       }, wasGroup);
     });
-
-    // ── NEARBY ring (middle) — iris, aperture control ──
-    // Spins at medium rate. When aligned with IS → focus event.
     var nearbyGroup = el('g', { opacity: '0.7' }, svg);
     nearbyGroup.setAttribute('class', 'ring-nearby');
     nearbyGroup.style.transformOrigin = cx + 'px ' + cy + 'px';
@@ -185,9 +147,6 @@
         'stroke-width': thickness.toFixed(1), 'stroke-linecap': 'round', opacity: '0.7'
       }, nearbyGroup);
     });
-
-    // ── IS ring (inner) — pupil, sharpest focus ──
-    // Spins fastest. Complexity increases spin rate.
     var isGroup = el('g', {}, svg);
     isGroup.setAttribute('class', 'ring-is');
     isGroup.style.transformOrigin = cx + 'px ' + cy + 'px';
@@ -212,8 +171,6 @@
         attributeName: 'r', values: '4;7;4', dur: '2s', repeatCount: 'indefinite'
       }, pulse);
     });
-
-    // ── Passage chords ──
     var chordGroup = el('g', { opacity: '0.4' }, svg);
     passages.forEach(function(p) {
       var fromA = angles[p.from];
@@ -238,9 +195,6 @@
         fill: EP_COLORS[p.to] || '#6e7681', opacity: '0.6'
       }, chordGroup);
     });
-
-    // ── NORTHGATE STORIES — chipmunk pushes braids outward ──
-    // All roads lead to Rome. Stories saturate the null range [0,π].
     var ng = window._northgate;
     if (ng && ng.stories && ng.stories.length > 0) {
       var storyG = el('g', { opacity: '0.6', id: 'ring-northgate' }, svg);
@@ -248,7 +202,6 @@
       ng.stories.forEach(function(story, si) {
         var angle = -PI/2 + (si / Math.max(ng.stories.length, 1)) * TAU;
         var pos = polarToCart(cx, cy, storyR, angle);
-        // Story dot — size by intrigue, color by type
         var sColor = story.type === 'braid' ? '#f0883e' :
                      story.type === 'signal' ? '#3fb950' :
                      story.type === 'wake' ? '#d2a8ff' : '#484f58';
@@ -257,7 +210,6 @@
           cx: pos.x.toFixed(1), cy: pos.y.toFixed(1),
           r: sR.toFixed(1), fill: sColor, opacity: '0.7'
         }, storyG);
-        // Pulse the most recent story
         if (si === ng.stories.length - 1) {
           el('animate', {
             attributeName: 'r', values: sR.toFixed(1) + ';' + (sR + 3).toFixed(1) + ';' + sR.toFixed(1),
@@ -268,7 +220,6 @@
             dur: '2s', repeatCount: 'indefinite'
           }, dot);
         }
-        // Line from story dot inward toward center — the road to Rome
         if (story.from) {
           var fromA = angles[story.from];
           if (fromA) {
@@ -282,8 +233,6 @@
           }
         }
       });
-
-      // π-saturation arc — how much of [0,π] is filled
       if (ng.saturation > 0) {
         var satAngle = (ng.saturation / PI) * TAU;  // map [0,π] → [0,2π]
         var satR = rOuter + 20;
@@ -293,7 +242,6 @@
           'stroke-linecap': 'round', opacity: '0.4',
           'stroke-dasharray': '1,2'
         }, storyG);
-        // Label
         var satPos = polarToCart(cx, cy, satR + 8, -PI/2 + satAngle / 2);
         el('text', {
           x: satPos.x.toFixed(1), y: satPos.y.toFixed(1),
@@ -302,8 +250,6 @@
         }, storyG).textContent = '\u03c0-sat ' + (ng.saturation / PI * 100).toFixed(0) + '%';
       }
     }
-
-    // ── Fleet halo ──
     if (dashboard) {
       var fleetIps = dashboard.fleet_ips || 0;
       var humanIps = dashboard.human_ips || 1;
@@ -319,8 +265,6 @@
         'stroke-linecap': 'round', opacity: '0.4'
       }, svg);
     }
-
-    // ── Labels ──
     var labelGroup = el('g', {}, svg);
     EP_ORDER.forEach(function(ep) {
       var a = angles[ep];
@@ -330,15 +274,12 @@
       var nearC = t.nearby || 0; if (typeof nearC === 'object') nearC = nearC.humans || nearC.count || 0;
       var wasC = t.was || 0; if (typeof wasC === 'object') wasC = wasC.humans || wasC.count || 0;
       var total = isC + nearC + wasC;
-
       var minArc = 0.15;
       if (arcSpan < minArc && total === 0) return;
-
       var labelR = arcSpan < 0.3 ? rLabel + 12 : rLabel;
       var pos = polarToCart(cx, cy, labelR, a.mid);
       var angleDeg = (a.mid * 180 / PI);
       var flip = (angleDeg > 90 && angleDeg < 270) || (angleDeg < -90);
-
       el('text', {
         x: pos.x.toFixed(1), y: pos.y.toFixed(1),
         fill: EP_COLORS[ep] || '#6e7681',
@@ -349,7 +290,6 @@
                    ' ' + pos.x.toFixed(1) + ' ' + pos.y.toFixed(1) + ')',
         opacity: total > 0 ? '1' : '0.35'
       }, labelGroup).textContent = ep.toLowerCase() + ' ' + isC + '/' + nearC + '/' + wasC;
-
       if (total > 0) {
         var tickStart = polarToCart(cx, cy, rOuter + 2, a.mid);
         var tickEnd = polarToCart(cx, cy, labelR - 4, a.mid);
@@ -360,8 +300,6 @@
         }, labelGroup);
       }
     });
-
-    // ═══ NULL-π FIELD — background gradient black(0) to white(π) ═══
     var ng = window._northgate;
     var piSat = ng ? ng.saturation / PI : 0;
     var voidOp = Math.max(0.1, 0.6 - piSat * 0.2);
@@ -375,8 +313,6 @@
         fill: '#ffffff', opacity: (piSat * 0.1).toFixed(3)
       }, svg);
     }
-
-    // ── Center text ──
     if (showCenter) {
       el('text', {
         x: cx, y: cy - 12, fill: '#3fb950', 'font-size': '24', 'font-weight': 'bold',
@@ -394,8 +330,6 @@
         x: cx, y: cy + 28, fill: '#6e7681', 'font-size': '10',
         'text-anchor': 'middle', 'font-family': 'monospace'
       }, svg).textContent = ((presence.was || {}).count || 0) + ' was';
-
-      // Cascade context: null from above, projection from below
       var cas = window._cascade;
       if (cas) {
         var epLayer = cas[2];  // epitope is layer 2
@@ -413,8 +347,6 @@
         }
       }
     }
-
-    // ── Null-π scale bar: black(0)→white(π) ──
     var scaleY = 375;
     var scaleW = 60;
     var scaleX = cx - scaleW / 2;
@@ -448,26 +380,18 @@
         fill: '#f0883e', 'font-size': '3.5', 'font-family': 'monospace', 'text-anchor': 'middle'
       }, svg).textContent = (piSat * 100).toFixed(0) + '%';
     }
-
     if (showLegend && !opts.group) {
       el('text', {
         x: cx, y: 385, fill: '#484f58', 'font-size': '7',
         'text-anchor': 'middle', 'font-family': 'monospace'
       }, svg).textContent = 'pupil=IS · iris=NEARBY · sclera=WAS · cornea=fleet:human · nerves=passages';
     }
-
-    // ── EYE SPIN ──
-    // Each layer spins at a different rate. Relative speed = the boundary.
-    // IS (pupil) = fastest. WAS (sclera) = slowest. Difference = observation.
-    // Complexity (alive epitopes) accelerates all layers.
     var isCount = (presence.is || {}).count || 1;
     var complexity = Math.max(1, isCount);
     var speedScale = Math.sqrt(complexity) / PI;  // faster with more activity
-    // IS: π rad/min, NEARBY: 1 rad/min, WAS: 1/π rad/min (all × complexity)
     var durIS     = Math.max(8, 60 / (PI * speedScale));      // fastest
     var durNearby = Math.max(15, 60 / (1 * speedScale));      // medium
     var durWas    = Math.max(30, 60 / (speedScale / PI));      // slowest
-    // IS and NEARBY counter-rotate — when they align, green+blue overlap = FOCUS
     if (isGroup) {
       var aIS = el('animateTransform', {
         attributeName: 'transform', type: 'rotate',
@@ -489,7 +413,6 @@
         dur: durWas.toFixed(1) + 's', repeatCount: 'indefinite'
       }, wasGroup);
     }
-    // Northgate stories spin with nearby (pollinator layer)
     var ngG = svg.querySelector('#ring-northgate');
     if (ngG) {
       el('animateTransform', {
@@ -498,7 +421,6 @@
         dur: durNearby.toFixed(1) + 's', repeatCount: 'indefinite'
       }, ngG);
     }
-    // Chords spin with NEARBY (they connect through the iris)
     if (chordGroup) {
       el('animateTransform', {
         attributeName: 'transform', type: 'rotate',
@@ -506,8 +428,6 @@
         dur: durNearby.toFixed(1) + 's', repeatCount: 'indefinite'
       }, chordGroup);
     }
-
-    // ── SORT RING SPIN — topology sorting in motion ──
     var sortG = svg.querySelector('#ring-sort-state');
     if (sortG) {
       el('animateTransform', {
@@ -516,8 +436,6 @@
         dur: Math.max(45, durWas * 1.5).toFixed(1) + 's', repeatCount: 'indefinite'
       }, sortG);
       sortG.setAttribute('opacity', '0.55');
-
-      // Cross-spinning dots — 4 classification markers orbiting the sort ring
       var crossG = el('g', {}, svg);
       var crossR = rOuter + 12;
       var crossColors = ['#3fb950', '#e85d3a', '#58a6ff', '#f0e68c'];
@@ -544,16 +462,11 @@
         dur: '12s', repeatCount: 'indefinite'
       }, crossG);
     }
-
     return svg;
   }
-
-  // Legacy wrapper
   function renderEpitopeRing(presence, dashboard) {
     return renderRing(presence, dashboard, null, {});
   }
-
-  // Billboard ring
   function renderBillboardRing(svg, billboardText, cx, cy, r) {
     if (!svg || !billboardText) return;
     var lines = billboardText.split('\n').filter(function(l) { return l.trim().length > 0; });
@@ -576,8 +489,6 @@
       }, billboardG).textContent = line.trim().substring(0, 50);
     });
   }
-
-  // Expose
   window._epitopeRing = {
     render: renderEpitopeRing,
     renderRing: renderRing,
@@ -586,8 +497,6 @@
     EP_COLORS: EP_COLORS,
     SORT_COLORS: SORT_COLORS
   };
-
-  // Auto-render in HUD card
   if (window._piBus) {
     var dashCache = null, sortCache = null;
     window._piBus.sub('/dashboard.json', function(d) { dashCache = d; }, 'slow');

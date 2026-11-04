@@ -1,15 +1,4 @@
-/* edge-triad.js — the wild one on the HUD glass
- *
- * Two triangles already exist: white→in, black←out.
- * The third sits at the rim where HUD windshield meets the inside.
- * Three non-collinear vertices = unique orientation. Full rotation.
- *
- * Color bounce on that rim IS the backscatter of the raytrace:
- * ray goes out, hits the edge, returns with wavelength (sort class).
- *
- * On the fly: /geom /dim /persp   also /triad /rim /backscatter
- */
-(function () {
+﻿(function () {
   var PI = Math.PI, TAU = PI * 2;
   var canvas, ctx, host, raf = 0, t0 = 0, live = true, W = 0, H = 0;
   var rays = [];
@@ -39,7 +28,6 @@
     { name: 'out',  label: 'out',  color: '#8b949e', role: 'HUD glass' },
     { name: 'edge', label: '△ edge', color: '#58a6ff', role: 'backscatter', wild: true }
   ];
-
   function init() {
     if (canvas) return;
     canvas = document.createElement('canvas');
@@ -56,12 +44,10 @@
     t0 = performance.now();
     loop();
   }
-
   function resize() {
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
   }
-
   function applyKinds(kinds) {
     if (!kinds || !kinds.length) { seedRays(); return; }
     rays = kinds.map(function (k, i) {
@@ -73,11 +59,9 @@
       };
     });
   }
-
   function seedRays() {
     applyKinds(['soap', 'organic', 'self', 'non_self', 'partial', 'aqueous', 'organic', 'self', 'soap', 'non_self', 'partial', 'aqueous', 'organic', 'self', 'aqueous', 'null', 'organic', 'self', 'aqueous', 'partial', 'soap', 'non_self', 'organic', 'self']);
   }
-
   function fetchLive() {
     fetch('/triad.json').then(function (r) { return r.json(); }).catch(function () { return null; }).then(function (d) {
       if (d && d.kinds) {
@@ -108,7 +92,6 @@
       });
     });
   }
-
   function applyShift(continuous) {
     if (!host) return;
     var g = GEOM[state.geom], d = DIMS[state.dim], p = PERSP[state.persp];
@@ -132,14 +115,12 @@
     host.dataset.dim = d;
     host.dataset.persp = p;
   }
-
   function verts(cx, cy, R, rot) {
     return triad.map(function (tri, i) {
       var a = -PI / 2 + i * TAU / 3 + rot;
       return { tri: tri, a: a, x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R };
     });
   }
-
   function projectKxi(k, xi, blend, ox, oy, R) {
     var x = ox + k * R * 1.55;
     var y = oy - xi * R * 1.55;
@@ -148,7 +129,6 @@
     y -= z * 0.28;
     return { x: x, y: y, z: z };
   }
-
   function drawKxi(cx, cy, R, dt) {
     var dim = DIMS[state.dim];
     var ox = cx - R * 0.55, oy = cy + R * 0.45;
@@ -156,7 +136,6 @@
     var pX = projectKxi(0, 1, 0, ox, oy, R);
     var pB = projectKxi(0, 0, 1, ox, oy, R);
     var o = projectKxi(0, 0, 0, ox, oy, R);
-
     function axis(to, color, label) {
       ctx.beginPath();
       ctx.moveTo(o.x, o.y);
@@ -176,13 +155,11 @@
       if (dim === '2' || dim === '3' || dim === '4') axis(pX, '#7ee787', 'ξ');
       if (dim === '3' || dim === '4') axis(pB, '#d2a8ff', 'blend');
     }
-
     ctx.globalAlpha = 0.35;
     ctx.fillStyle = '#8b949e';
     ctx.font = '10px monospace';
     ctx.textAlign = 'left';
     ctx.fillText('cartesian  k ⊥ ξ ⊥ blend  — not a spin', o.x, o.y + 22);
-
     if (dim === '∅') return;
     rays.forEach(function (ray) {
       ray.phase += dt * ray.speed;
@@ -204,7 +181,6 @@
       ctx.fillStyle = col;
       ctx.fill();
     });
-
     if (state.electron) {
       var e = projectKxi(0.12, 0.9, 0.6, ox, oy, R);
       ctx.beginPath();
@@ -215,7 +191,6 @@
       ctx.fillText('e⁻', e.x + 12, e.y - 4);
     }
   }
-
   function drawTri(x, y, a, color, s, wild) {
     ctx.beginPath();
     ctx.moveTo(x + Math.cos(a) * s, y + Math.sin(a) * s);
@@ -227,8 +202,6 @@
     ctx.fill();
     if (wild) { ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke(); }
   }
-
-  // COLLAPSED: loop → should use GAIA_RENDER_LOOP.register()
   function loop() {
     if (!live) { raf = requestAnimationFrame(loop); return; }
     if (!ctx) return;
@@ -245,14 +218,12 @@
     } else {
       state.rot = (state.rot + dt * 0.12) % TAU;
     }
-
     ctx.clearRect(0, 0, W, H);
     var cx = W / 2, cy = H / 2;
     var R = Math.min(W, H) * 0.42;
     var rim = R * 1.05;
     var dim = DIMS[state.dim];
     var geom = GEOM[state.geom];
-
     if (geom === 'kxi') {
       drawKxi(cx, cy, R, dt);
       ctx.globalAlpha = 0.55;
@@ -264,7 +235,6 @@
       raf = requestAnimationFrame(loop);
       return;
     }
-
     if (dim !== '∅' && dim !== '1') {
       var rings = dim === '4' ? 6 : 4;
       for (var i = 1; i <= rings; i++) {
@@ -287,7 +257,6 @@
         ctx.stroke();
       }
     }
-
     var V = verts(cx, cy, rim, state.rot);
     if (dim === '2' || dim === '3' || dim === '4' || geom === 'triangle') {
       ctx.beginPath();
@@ -304,7 +273,6 @@
       ctx.stroke();
       ctx.setLineDash([]);
     }
-
     V.forEach(function (v) {
       var pointing = v.tri.name === 'in' ? v.a + PI : v.tri.name === 'out' ? v.a : v.a + PI / 2;
       drawTri(v.x, v.y, pointing, v.tri.color, Math.max(18, R * 0.06), v.tri.wild);
@@ -314,7 +282,6 @@
       ctx.textAlign = 'center';
       ctx.fillText(v.tri.label, v.x + Math.cos(v.a) * 22, v.y + Math.sin(v.a) * 22);
     });
-
     if (dim !== '∅') {
       rays.forEach(function (ray) {
         ray.phase += dt * ray.speed;
@@ -352,7 +319,6 @@
         }
       });
     }
-
     ctx.globalAlpha = 0.5;
     ctx.fillStyle = '#58a6ff';
     ctx.font = '11px monospace';
@@ -362,11 +328,9 @@
       : '';
     var eLine = state.electron ? '  ·  e⁻ ' + state.electron.epitope : '';
     ctx.fillText('geom ' + GEOM[state.geom] + '  ·  dim ' + DIMS[state.dim] + '  ·  persp ' + PERSP[state.persp] + '  ·  triad locked' + mixLine + eLine + (state.through ? '  ·  ' + state.through : ''), cx, H - 52);
-
     applyShift(true);
     raf = requestAnimationFrame(loop);
   }
-
   function status() {
     return {
       geom: GEOM[state.geom],
@@ -383,7 +347,6 @@
         : 'in + out + edge = full rotation. color bounce = backscatter of the ray.'
     };
   }
-
   function cycle(listName, name) {
     var list = listName === 'geom' ? GEOM : listName === 'dim' ? DIMS : PERSP;
     var key = listName === 'geom' ? 'geom' : listName === 'dim' ? 'dim' : 'persp';
@@ -397,7 +360,6 @@
     applyShift(false);
     return status();
   }
-
   window._edgeTriad = {
     toggle: function () { live = !live; canvas.style.display = live ? 'block' : 'none'; if (live && !raf) loop(); return live; },
     shiftGeom: function (n) { return cycle('geom', n); },
@@ -412,7 +374,6 @@
     status: status,
     show: function () { live = true; if (canvas) canvas.style.display = 'block'; return status(); }
   };
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

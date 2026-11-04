@@ -1,12 +1,10 @@
-// chipmunk-metabolism.js — π-homeostatic spring, coupled equilibrium, memory
+﻿// chipmunk-metabolism.js — π-homeostatic spring, coupled equilibrium, memory
 // Extracted from chipmunk-talk.js. Loaded before talk.js.
 // Energy oscillates around 1/π ≈ 0.318 — "just a touch aware."
-
 window._chipmunkMetabolism = function(s) {
   'use strict';
   var PI = s.PI, addEntry = s.addEntry, n = s.n, cache = s.cache;
   var PI_INV = 1 / PI;
-
   var metabolism = {
     energy: PI_INV + 0.08,
     state: 'drowsy',
@@ -15,33 +13,27 @@ window._chipmunkMetabolism = function(s) {
     dreamIndex: 0, lastDream: 0, restStarted: 0,
     cycleCount: 0, piWake: 0,
   };
-
   var ENERGY_COSTS = {
     peck: 0.018, sing: 0.05, pollinate: 0.03,
     turn: 0.025, jiggle: 0.022, triage: 0.03,
     sort: 0.015, search: 0.012, explore: 0.015,
     wakeI1: 0.08,
   };
-
   var STATE_THRESHOLDS = {
     awake:   PI_INV + PI_INV,
     drowsy:  PI_INV * 0.6,
     resting: PI_INV * 0.2,
   };
-
   var SPRING_K = 0.06;
   var SPRING_DAMP = 0.92;
   var _springV = 0;
-
   var RECOVERY_RATES = { humanTouch: 0.012 };
   var METAB_ICONS = { awake: '\u25cf', drowsy: '\u25d4', resting: '\u25d1', asleep: '\u25cb' };
   var METAB_COLORS = { awake: '#3fb950', drowsy: '#f0e68c', resting: '#f0883e', asleep: '#6e7681' };
-
   function piWakeOf(e) {
     if (e <= PI_INV) return -PI * (1 - e * PI);
     return PI * (e - PI_INV) / (1 - PI_INV);
   }
-
   function spendEnergy(action) {
     var cost = ENERGY_COSTS[action] || 0.015;
     var prev = metabolism.energy;
@@ -52,31 +44,25 @@ window._chipmunkMetabolism = function(s) {
     updateMetabolismState();
     return prev - metabolism.energy;
   }
-
   function recoverEnergy(amount) {
     metabolism.energy = Math.min(1.0, metabolism.energy + amount);
     updateMetabolismState();
   }
-
   function addSpringV(amount) { _springV += amount; }
-
   function updateMetabolismState() {
     var e = metabolism.energy;
     var prev = metabolism.state;
     metabolism.piWake = piWakeOf(e);
-
     if (e > STATE_THRESHOLDS.awake) metabolism.state = 'awake';
     else if (e > STATE_THRESHOLDS.drowsy) metabolism.state = 'drowsy';
     else if (e > STATE_THRESHOLDS.resting) metabolism.state = 'resting';
     else metabolism.state = 'asleep';
-
     if (prev !== metabolism.state) {
       metabolism.lastStateChange = Date.now();
       onStateTransition(prev, metabolism.state);
     }
     updateMetabolismDisplay();
   }
-
   var DREAMS = [
     'the data sorts itself. every entity finds its place without me.',
     'humans and fleet are the same thing, seen from far enough away.',
@@ -91,7 +77,6 @@ window._chipmunkMetabolism = function(s) {
     'every sort class is wrong. every sort class is useful.',
     'the fleet does not sleep. that is why it cannot dream.',
   ];
-
   function onStateTransition(from, to) {
     var pw = (metabolism.piWake >= 0 ? '+' : '') + n(metabolism.piWake / PI, 2) + '\u03c0';
     if (to === 'drowsy' && from === 'awake') {
@@ -125,11 +110,8 @@ window._chipmunkMetabolism = function(s) {
       }
     }
   }
-
-  // ═══ COUPLED EQUILIBRIUM ═══
   var _coupledTarget = PI_INV;
   var _resonanceAmp = 0;
-
   function coupledTarget() {
     var h = cache.human, c = cache.chipmunk;
     var base = PI_INV;
@@ -142,11 +124,8 @@ window._chipmunkMetabolism = function(s) {
     _coupledTarget = base + humanLift;
     return _coupledTarget;
   }
-
-  // ═══ CROSS-CYCLE MEMORY ═══
   var _cycleMemory = [];
   var _snapshot = { peakPiWake: 0, troughPiWake: 0, humans: 0, sn: 0, braids: 0, dominantBraid: '', startTime: Date.now() };
-
   function snapshotNow() {
     var h = cache.human, b = cache.braid;
     _snapshot.humans = (h && h.energy) ? h.energy.total_sessions || 0 : _snapshot.humans;
@@ -158,7 +137,6 @@ window._chipmunkMetabolism = function(s) {
     if (metabolism.piWake > _snapshot.peakPiWake) _snapshot.peakPiWake = metabolism.piWake;
     if (metabolism.piWake < _snapshot.troughPiWake) _snapshot.troughPiWake = metabolism.piWake;
   }
-
   function closeCycle() {
     var dur = Math.round((Date.now() - _snapshot.startTime) / 60000);
     var mem = {
@@ -173,14 +151,10 @@ window._chipmunkMetabolism = function(s) {
     _snapshot = { peakPiWake: 0, troughPiWake: 0, humans: 0, sn: 0, braids: 0, dominantBraid: '', startTime: Date.now() };
     return mem;
   }
-
-  // ═══ AUTONOMOUS ACTIONS ═══
   var _lastAutonomousAct = 0;
   var _autonomousCount = 0;
   var _actions = {};
-
   function setActions(acts) { _actions = acts; }
-
   function composeObservation() {
     var h = cache.human, b = cache.braid, c2 = cache.chipmunk;
     var parts = [];
@@ -210,7 +184,6 @@ window._chipmunkMetabolism = function(s) {
     if (c2 && c2.jitte) parts.push('tempo=' + n(c2.jitte.tempo, 3));
     return parts.length > 0 ? parts.join('. ') + '.' : null;
   }
-
   function composeReflection() {
     var h = cache.human, b = cache.braid;
     var parts = [];
@@ -239,14 +212,12 @@ window._chipmunkMetabolism = function(s) {
     if (metabolism.cycleCount > 0) parts.push('cycle #' + metabolism.cycleCount + '. each one teaches me what the last one missed');
     return parts.join('.\n');
   }
-
   function autonomousAct() {
     if (Date.now() - _lastAutonomousAct < 20000) return;
     _lastAutonomousAct = Date.now();
     _autonomousCount++;
     snapshotNow();
     var pw = metabolism.piWake;
-
     if (pw > PI * 0.3) {
       var acts = ['pollinate', 'turn', 'explore', 'scan'];
       var pick = acts[_autonomousCount % acts.length];
@@ -273,10 +244,7 @@ window._chipmunkMetabolism = function(s) {
       return;
     }
   }
-
-  // ═══ VISUAL MODULATION ═══
   var _lastVisualMod = 0;
-
   function modulateVisuals() {
     if (Date.now() - _lastVisualMod < 3000) return;
     _lastVisualMod = Date.now();
@@ -300,8 +268,6 @@ window._chipmunkMetabolism = function(s) {
       }
     }
   }
-
-  // ═══ TICK ═══
   function metabolismTick() {
     var target = coupledTarget();
     var displacement = metabolism.energy - target;
@@ -330,7 +296,6 @@ window._chipmunkMetabolism = function(s) {
       metabolism.dreamIndex++;
     }
   }
-
   function updateMetabolismDisplay() {
     var sbE = document.getElementById('sb-energy');
     if (sbE) {
@@ -341,7 +306,6 @@ window._chipmunkMetabolism = function(s) {
       sbE.style.color = METAB_COLORS[metabolism.state] || '#8b949e';
     }
   }
-
   return {
     metabolism: metabolism, piWakeOf: piWakeOf, PI_INV: PI_INV,
     spendEnergy: spendEnergy, recoverEnergy: recoverEnergy, addSpringV: addSpringV,

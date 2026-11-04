@@ -1,15 +1,4 @@
-/* hud-stack.js — even the HUD has layers.
- *
- * two meta-layers:
- *   human  — electron + quasi-agent (claude / llm / apple)
- *   family — inside the HUD, squirrel · chipmunk · bingo
- *
- * per meta: map · compass · globe · topo
- * dims stack and compartmentalize. show what we need.
- * metrics SEEM paramap to the locations. yes, you can eat food.
- * layer the topo of grid creations, localize to a shape.
- */
-(function () {
+﻿(function () {
   var PI = Math.PI, TAU = PI * 2;
   var canvas, ctx, W = 0, H = 0, raf = 0, t = 0;
   var META = ['human', 'family'];
@@ -39,7 +28,6 @@
     self: '#3fb950', need: '#f0e68c', agent: '#58a6ff',
     fleet: '#e85d3a', human: '#c9d1d9', family: '#5ab87a'
   };
-
   function dormant() {
     try { return !!(window._floatOff && window._floatOff.status().dormant); }
     catch (e) { return false; }
@@ -77,7 +65,6 @@
     } catch (e) {}
     return { lat: 42.3314, lon: -83.0458 };
   }
-
   function init() {
     if (canvas) return;
     canvas = document.createElement('canvas');
@@ -93,19 +80,11 @@
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
   }
-  // COLLAPSED: loop → should use GAIA_RENDER_LOOP.register()
   function loop() {
     t = performance.now() / 1000;
     draw();
     raf = requestAnimationFrame(loop);
   }
-
-  /* ═══ atan(θ) MIX ═══
-   * θ = atan2(ξ, k) from kxi state — two orthogonal cartesian axes.
-   * cos(θ) = k-component (horizontal deformation).
-   * sin(θ) = ξ-component (vertical deformation).
-   * wiggly layers are sandwiched between tuebor hard surfaces.
-   * the mixing angle θ vocalizes — rotates when spectrum/beat drives it. */
   function kxiTheta() {
     try {
       var s = window._edgeTriad && window._edgeTriad.status && window._edgeTriad.status();
@@ -113,7 +92,6 @@
     } catch (e) {}
     return PI / 4;
   }
-
   function spectrumVocal() {
     try {
       var sv = window._hudViews && window._hudViews.spectrum && window._hudViews.spectrum();
@@ -125,7 +103,6 @@
     } catch (e) {}
     return { amp: 0, beat: 0 };
   }
-
   function blob(cx, cy, rx, ry, phase) {
     var theta = kxiTheta();
     var vocal = spectrumVocal();
@@ -145,7 +122,6 @@
     }
     ctx.closePath();
   }
-
   /* Anderson-style: similar kinds cluster toward center, strangers to the rim. */
   function localize(node, i, n, rx, ry) {
     var kindR = { self: 0.28, need: 0.42, agent: 0.72, fleet: 0.88 };
@@ -153,7 +129,6 @@
     var a = (i / n) * TAU + t * 0.04;
     return { x: Math.cos(a) * rx * r, y: Math.sin(a) * ry * r, r: r };
   }
-
   function metricOf(node) {
     var h = humans();
     var m = metab();
@@ -166,7 +141,6 @@
     if (node.id === 'golgi') return m.state;
     return node.metric;
   }
-
   function drawShape(meta, cx, cy, rx, ry) {
     var dusk = parseFloat(getComputedStyle(document.body).getPropertyValue('--hud-dusk') || '0') || 0;
     var color = COLORS[meta];
@@ -175,10 +149,8 @@
     var alpha = (meta === state.meta ? 0.55 : 0.22) * (1 - dusk * 0.5);
     if (dormant()) alpha *= 0.35;
     var theta = kxiTheta();
-
     ctx.save();
     ctx.translate(cx, cy);
-
     /* tuebor hard surface — outer structural boundary (no wiggle) */
     ctx.globalAlpha = alpha * 0.12;
     ctx.strokeStyle = '#f0883e';
@@ -186,7 +158,6 @@
     ctx.beginPath();
     ctx.ellipse(0, 0, rx * 1.15, ry * 1.15, 0, 0, TAU);
     ctx.stroke();
-
     /* wiggly blob — sandwiched inside tuebor, driven by atan2(ξ,k) */
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = color;
@@ -197,7 +168,6 @@
     ctx.fillStyle = color;
     blob(0, 0, rx, ry, phase);
     ctx.fill();
-
     /* tuebor hard surface — inner structural boundary */
     ctx.globalAlpha = alpha * 0.1;
     ctx.strokeStyle = '#f0883e';
@@ -205,7 +175,6 @@
     ctx.beginPath();
     ctx.ellipse(0, 0, rx * 0.65, ry * 0.65, 0, 0, TAU);
     ctx.stroke();
-
     /* θ indicator — atan2(ξ,k) mixing angle readout */
     ctx.globalAlpha = alpha * 0.3;
     ctx.strokeStyle = '#d2a8ff';
@@ -220,7 +189,6 @@
     ctx.fillStyle = '#d2a8ff';
     ctx.textAlign = 'left';
     ctx.fillText('θ=' + (theta * 180 / PI).toFixed(0) + '°', Math.cos(theta) * tLen + 3, -Math.sin(theta) * tLen);
-
     var d = dimNow();
     if (d <= 0) {
       ctx.globalAlpha = alpha;
@@ -231,19 +199,16 @@
       ctx.restore();
       return;
     }
-
     ctx.globalAlpha = alpha * 0.9;
     ctx.fillStyle = color;
     ctx.font = '9px "Courier New",monospace';
     ctx.textAlign = 'center';
     ctx.fillText(meta, 0, -ry - 10);
-
     /* tools live on the inner plane now — layers are what you pass through. */
     if (meta === 'human') drawAgents(rx, ry);
     if (meta === 'family') drawFamily(rx, ry);
     ctx.restore();
   }
-
   function drawGrid(meta, rx, ry, topo) {
     var nodes = GRID.filter(function (g) {
       if (meta === 'family') return g.kind === 'self' || g.kind === 'need';
@@ -277,7 +242,6 @@
       ctx.fillText(pt.n.id + ' ' + metricOf(pt.n), pt.p.x + 5, pt.p.y + 3);
     });
   }
-
   function drawCompass(meta, rx, ry) {
     var heading = 0;
     if (meta === 'human') heading = (1 - state.food) * PI * 0.4 - PI / 2;
@@ -303,7 +267,6 @@
     ctx.textAlign = 'center';
     ctx.fillText(meta === 'human' ? 'food · here' : '1/π · energy', 0, ry * 0.72);
   }
-
   function drawGlobe(meta, rx, ry) {
     ctx.globalAlpha = 0.3;
     ctx.strokeStyle = COLORS[meta];
@@ -330,7 +293,6 @@
       ctx.fillText(metricOf(n), x + 4, y + 2);
     });
   }
-
   function drawAgents(rx, ry) {
     AGENTS.forEach(function (a, i) {
       var ang = -PI * 0.75 + i * 0.35;
@@ -347,7 +309,6 @@
       ctx.fillText(a, x, y - 7);
     });
   }
-
   function drawFamily(rx, ry) {
     ctx.globalAlpha = 0.7;
     ctx.fillStyle = COLORS.family;
@@ -357,7 +318,6 @@
     ctx.fillText('squirrel · chipmunk · bingo', 0, ry + 12);
     ctx.fillText(m.state + ' · e=' + (m.e || 0).toFixed(2), 0, ry + 22);
   }
-
   function drawStrip() {
     var x = 14, y = H * 0.22;
     ctx.textAlign = 'left';
@@ -372,20 +332,12 @@
     ctx.fillStyle = '#8b949e';
     ctx.fillText('tools on the inner plane', x, y + 90);
   }
-
-  /* φ = 1.618 — golden ratio budget.
-   * human layer sits upper-right in the φ split.
-   * family layer sits lower-left in the 1−φ split.
-   * dimCost = π^(n/2) scales visual weight by dimension.
-   * overlap: none. each gets its own quadrant. */
   var PHI = 1.618;
   var PHI_INV = 1 / PHI;
-
   function dimBudget() {
     var d = dimNow();
     return Math.pow(PI, Math.max(0, d) / 2);
   }
-
   function draw() {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
@@ -393,12 +345,10 @@
     var budget = dimBudget();
     var scale = Math.min(1, 3 / budget);
     var baseR = Math.min(W * 0.16, H * 0.18) * scale;
-
     var humanCx = W * PHI_INV + baseR * 0.55;
     var humanCy = H * PHI_INV * 0.72;
     var famCx = W * PHI_INV * 0.55;
     var famCy = H * PHI_INV + baseR * 0.4;
-
     if (d <= 0) {
       ctx.fillStyle = COLORS.human;
       ctx.globalAlpha = 0.6;
@@ -423,7 +373,6 @@
     }
     drawStrip();
   }
-
   function setMeta(name) {
     if (META.indexOf(name) >= 0) state.meta = name;
     return status();
@@ -473,7 +422,6 @@
       note: 'wiggly layers sandwiched in tuebor hard surfaces. atan2(ξ,k) drives deformation. spectrum vocalizes θ.'
     };
   }
-
   window._hudStack = {
     meta: setMeta,
     instrument: setInst,
@@ -483,7 +431,6 @@
     status: status,
     keys: { meta: META, inst: INST, agents: AGENTS }
   };
-
   /* bingo cube vocal sort on load — compress once so visual weight is sifted */
   function bingoSort() {
     if (window._bingoCompress && window._bingoCompress.compress) {
@@ -494,7 +441,6 @@
     init();
     setTimeout(bingoSort, 4000);
   }
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lateInit);
   else lateInit();
 })();

@@ -1,12 +1,4 @@
-/* hook-keys.js — call and response. people here are the evolution.
- *
- * ? is a hook to pull on.
- * @ # & ~ * ^ !  — keys used less, tags and so forth.
- * one says / asks / finds. another responds. or a human does.
- * if ignored or unhelpful: bump, then banana check, then bingo-maze wrap.
- * squirrel on its own view. chipmunk in the log. not paying attention.
- */
-(function () {
+﻿(function () {
   var PI = Math.PI;
   var HOOKS = {
     '?': { name: 'ask',    color: '#58a6ff', verb: 'pull' },
@@ -21,7 +13,6 @@
   var open = [];
   var lastHere = -1;
   var bananaN = 0;
-
   function dormant() {
     try { return !!(window._floatOff && window._floatOff.status && window._floatOff.status().dormant); }
     catch (e) { return false; }
@@ -36,7 +27,6 @@
     var epi = humans().epitopes;
     return Object.keys(epi);
   }
-
   function parse(msg) {
     var s = (msg || '').trim();
     if (!s) return null;
@@ -51,7 +41,6 @@
     if (!used.length) return null;
     return { hooks: used, body: s.slice(i).trim(), raw: s };
   }
-
   function saySq(msg) {
     if (window._hudViews) window._hudViews.say('squirrel', msg);
     else if (window._telephone) window._telephone.hop('system', 'hud', msg);
@@ -63,7 +52,6 @@
       if (add) add('chipmunk', '<span class="dim">' + msg + '</span>');
     }
   }
-
   function call(parsed, from) {
     from = from || 'human';
     var c = {
@@ -83,7 +71,6 @@
     respond(c);
     return c;
   }
-
   function respond(c) {
     if (c.from === 'human') {
       open.forEach(function (o) { if (o.from === 'chipmunk') o.answered = true; });
@@ -91,7 +78,6 @@
     var body = (c.body || '').toLowerCase();
     var h = humans();
     var primary = c.hooks[0];
-
     if (primary === '?' || body.indexOf('who') >= 0 || body.indexOf('here') >= 0 || !c.body) {
       var bits = [];
       Object.keys(h.epitopes).forEach(function (k) {
@@ -140,7 +126,6 @@
     }
     saySq(primary + ' ' + (body || 'hooked') + '. one asked. waiting on a response.');
   }
-
   function bump(c, why) {
     if (dormant()) return;
     if (window._chipmunkCore && window._chipmunkCore.bumpAttention) {
@@ -149,14 +134,12 @@
     if (window._telephone) window._telephone.hop('chipmunk', 'user', 'bump', { silent: true });
     saySq('bump. the hook is still hanging. ' + (why || 'unanswered') + '.');
   }
-
   function banana(c) {
     if (dormant()) return;
     bananaN++;
     saySq('banana check · K · still looking? the call did not land.');
     sayMonk('canary. if this is unhelpful i wrap it through the maze.');
   }
-
   function mazeWrap(c) {
     if (dormant()) return;
     var pool = tags();
@@ -172,12 +155,10 @@
     }
     if (window._telephone) window._telephone.hop('bingo', 'hud', '#' + next + ' ?');
   }
-
   function tickIgnore() {
     var now = Date.now();
     open.forEach(function (c) {
       if (c.answered || c.from === 'human' && c.stage >= 3) return;
-      // human calls that got a response are answered. chipmunk presence calls wait on human.
       if (c.from === 'human') return;
       var age = now - c.ts;
       if (c.stage === 0 && age > 10000) { c.stage = 1; bump(c, 'ignored'); }
@@ -185,7 +166,6 @@
       else if (c.stage === 2 && age > 32000) { c.stage = 3; mazeWrap(c); }
     });
   }
-
   function presenceCall() {
     if (dormant()) return;
     var h = humans();
@@ -200,7 +180,6 @@
     saySq(h.n + ' here. ? is a hook. pull it. or @ someone. or # a tag.');
     if (window._telephone) window._telephone.hop('chipmunk', 'hud', '? @here ' + h.n, { silent: true });
   }
-
   function onEnter(e) {
     if (e.key !== 'Enter') return;
     var input = document.getElementById('input');
@@ -212,7 +191,6 @@
     input.value = '';
     call(parsed, 'human');
   }
-
   function hookInput() {
     var input = document.getElementById('input');
     if (!input) return;
@@ -221,7 +199,6 @@
       input.placeholder = 'type ? to pull · @ # & tags · / for commands…';
     }
   }
-
   function init() {
     hookInput();
     setInterval(tickIgnore, 4000);
@@ -231,7 +208,6 @@
     }
     setTimeout(presenceCall, 2500);
   }
-
   window._hooks = {
     parse: parse,
     call: call,
@@ -257,7 +233,6 @@
       };
     }
   };
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

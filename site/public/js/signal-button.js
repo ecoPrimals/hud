@@ -1,8 +1,7 @@
-// signal-button.js — THE BUTTON entropy collection + doorbell ring + sovereign identity
+﻿// signal-button.js — THE BUTTON entropy collection + doorbell ring + sovereign identity
 // Wave 178: wired through chipmunk/note (port 9761) → sovereign identity flow
 // Reusable: any primals.eco site with the nft-section HTML structure
 (function(){
-  // Live contribution counter — try multiple sources
   var countEl=document.getElementById('nft-count-display');
   if(countEl){
     fetch('/chipmunk.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
@@ -18,7 +17,6 @@
       receipt=document.getElementById('nft-receipt'),
       nameInput=document.getElementById('nft-name'),
       events=[], startTime=Date.now(), needed=30, pressed=false;
-
   function addEvent(t,v){
     if(pressed)return;
     events.push({t:t,v:v,ts:Date.now()-startTime});
@@ -37,12 +35,9 @@
       btn.onmouseleave=function(){btn.style.background='#cc0000';btn.style.boxShadow='none';btn.style.transform='';};
     }
   }
-
   document.addEventListener('mousemove',function(e){addEvent('m',e.clientX^e.clientY);});
   document.addEventListener('keydown',function(e){addEvent('k',e.keyCode||0);});
   document.addEventListener('scroll',function(){addEvent('s',window.scrollY);});
-
-  // Generate fermentation hash from entropy
   function fermentHash(entropy) {
     var h = 0x811c9dc5;
     for (var i = 0; i < entropy.length; i++) {
@@ -51,8 +46,6 @@
     }
     return ((h >>> 0).toString(16)).padStart(8, '0');
   }
-
-  // Generate the fermentation transcript locally (P, not NP)
   function generateTranscript(name, entropyStr, hash) {
     var ts = new Date().toISOString();
     var lines = [
@@ -96,7 +89,6 @@
     ];
     return lines.join('\n');
   }
-
   btn.addEventListener('click',function(){
     if(btn.disabled||pressed)return;
     pressed=true;
@@ -105,27 +97,20 @@
     btn.style.color='#ffaa00';
     btn.style.cursor='wait';
     btn.innerHTML='fermenting...';
-
     var name = (nameInput&&nameInput.value.trim())||'anonymous artisan';
     var entropyStr = events.map(function(e){return e.v;}).join(',');
     var hash = fermentHash(entropyStr + name + Date.now());
     var transcript = generateTranscript(name, entropyStr, hash);
-
-    // Ring the doorbell — chipmunk hears you
-    // gate-msg format: {body, from, to} on /api/gate-msg (port 9761)
     var doorbellPayload = JSON.stringify({
       body: 'THE BUTTON — ferment_' + hash + '() — ' + name + ' — ' + events.length + ' entropy events in ' + Math.round((Date.now()-startTime)/1000) + 's',
       from: 'signal-button:' + hash,
       to: 'chipmunk'
     });
-
-    // Try doorbell on current domain first, then water, then signal
     var doorbellUrls = [
       '/api/gate-msg',
       'https://water.primals.eco/api/gate-msg',
       'https://signal.primals.eco/api/gate-msg'
     ];
-
     var doorbellSent = false;
     function tryDoorbell(i) {
       if (i >= doorbellUrls.length) return;
@@ -140,16 +125,12 @@
       });
     }
     tryDoorbell(0);
-
-    // Show transcript immediately (generated locally — P, not NP)
     receipt.textContent = transcript;
     result.style.display = 'block';
     btn.innerHTML = '✓';
     btn.style.background = '#1a4a1a';
     btn.style.borderColor = '#3fb950';
     btn.style.color = '#3fb950';
-
-    // Add sovereign identity link
     var idLink = document.createElement('div');
     idLink.style.cssText = 'margin-top:1em;padding:1em;background:#0a1a0a;border:1px solid #3fb950;border-radius:6px;text-align:center';
     idLink.innerHTML = '<p style="color:#3fb950;font-size:1em;margin:0 0 .5em">🛡️ You proved you\'re human.</p>'
@@ -157,13 +138,9 @@
       + '<a href="https://water.primals.eco/identity" style="color:#FFE135;font-size:1.1em;font-weight:bold;text-decoration:none">claim your sovereign identity →</a>'
       + '<p style="color:#555;font-size:.75em;margin:.5em 0 0">no email · no password · just a keypair and a handshake</p>';
     result.appendChild(idLink);
-
-    // Store fermentation locally
     localStorage.setItem('ferment-hash', hash);
     localStorage.setItem('ferment-name', name);
     localStorage.setItem('ferment-ts', new Date().toISOString());
-
-    // PROTON PULSE — the fermentation has mass
     if (typeof window.__addProtonMass === 'function') {
       var mass = window.__addProtonMass(hash, events.length, Date.now()-startTime);
       var massEl = document.createElement('p');

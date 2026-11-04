@@ -1,9 +1,8 @@
-// totality-tunnel.js v2 — lights on. counts visible. someone always here.
+﻿// totality-tunnel.js v2 — lights on. counts visible. someone always here.
 // The membrane wraps around the focal tube. The center contorts.
 // Stillness (π⁻³) and constant motion (π³) are the edges of the ranges of π.
 (function() {
   'use strict';
-
   var PI  = Math.PI;
   var TAU = PI * 2;
   var _active = false;
@@ -13,7 +12,6 @@
   var _t = 0;
   var _live = null;
   var _fetchTimer = null;
-
   var RANGES = [
     { power: -3, val: 1/(PI*PI*PI), label: 'π⁻³ observer',  color: '#ffffff', motion: 0.0,   count: 1,       glyph: '◉' },
     { power: -2, val: 1/(PI*PI),    label: 'π⁻² gap',        color: '#90a4ae', motion: 0.05,  count: 1506,    glyph: '○' },
@@ -23,10 +21,7 @@
     { power:  2, val: PI*PI,        label: 'π²  fleet',      color: '#ce93d8', motion: 0.65,  count: 4295,    glyph: '■' },
     { power:  3, val: PI*PI*PI,     label: 'π³  totality',   color: '#ef5350', motion: 1.0,   count: 256766,  glyph: '★' },
   ];
-
-  // Persistent inhabitants — dots that live at each band and drift
   var inhabitants = [];
-
   function initInhabitants() {
     inhabitants = [];
     for (var ri = 0; ri < RANGES.length; ri++) {
@@ -42,11 +37,9 @@
       }
     }
   }
-
   function rangeRadius(ri, maxR) {
     return maxR * (0.06 + (ri / (RANGES.length - 1)) * 0.88);
   }
-
   function contort(x, y, cx, cy, t, perturb) {
     var dx = x - cx, dy = y - cy;
     var dist = Math.sqrt(dx * dx + dy * dy);
@@ -57,7 +50,6 @@
     var s = Math.sin(twist * Math.cos(t * 2.3));
     return { x: cx + dx * c - dy * s, y: cy + dx * s + dy * c };
   }
-
   function render() {
     if (!_active || !_canvas) return;
     var ctx = _canvas.getContext('2d');
@@ -65,24 +57,18 @@
     var cx = W / 2, cy = H / 2;
     var maxR = Math.min(W, H) * 0.44;
     _t += 0.008;
-
     var perturb = _live ? (_live.perturbation || 0.5) : 0.5;
     var tempo   = _live ? (_live.tempo || 0.48) : 0.48;
     var selPct  = _live ? ((_live.selectivity || 0.97) * 100).toFixed(0) : '97';
     var wake    = _live ? (_live.wake_level || 1.0) : 1.0;
     var sessions = _live ? (_live.sessions || 51) : 51;
-
     ctx.clearRect(0, 0, W, H);
-
-    // ═══ BACKGROUND — lighter, warmer ═══
     var bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR * 1.3);
     bg.addColorStop(0, '#0d1117');
     bg.addColorStop(0.4, '#10141c');
     bg.addColorStop(1, '#080c14');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
-
-    // ═══ BAND FILLS — soft color between rings ═══
     for (var bi = 0; bi < RANGES.length - 1; bi++) {
       var innerR = rangeRadius(bi, maxR);
       var outerR = rangeRadius(bi + 1, maxR);
@@ -96,14 +82,10 @@
       ctx.fillStyle = bandGrad;
       ctx.fill();
     }
-
-    // ═══ RINGS — each band as a clear circle ═══
     for (var ri = 0; ri < RANGES.length; ri++) {
       var range = RANGES[ri];
       var bandR = rangeRadius(ri, maxR);
       var rotation = _t * range.motion * 3;
-
-      // Ring path with contortion near center
       ctx.beginPath();
       var segs = ri < 2 ? 80 : 64;
       for (var si = 0; si <= segs; si++) {
@@ -121,25 +103,19 @@
       var breathAlpha = isYou ? 0.6 : (0.25 + Math.sin(_t * (1 + range.motion * 2) + ri) * 0.1);
       ctx.globalAlpha = breathAlpha;
       ctx.stroke();
-
-      // ═══ COUNT LABEL — always visible, bright ═══
       var labelAngle = -PI / 2 + ri * 0.08;
       var labelR = bandR + 14;
       var lx = cx + labelR * Math.cos(labelAngle);
       var ly = cy + labelR * Math.sin(labelAngle);
-
       ctx.globalAlpha = 0.85;
       ctx.font = 'bold 12px "Courier New"';
       ctx.fillStyle = range.color;
       ctx.textAlign = 'left';
       ctx.fillText(range.count.toLocaleString(), lx, ly);
-
       ctx.globalAlpha = 0.55;
       ctx.font = '10px "Courier New"';
       ctx.fillText(range.label, lx, ly + 14);
     }
-
-    // ═══ π⁰ MEMBRANE WALL — the present, where you stand ═══
     var youR = rangeRadius(3, maxR);
     ctx.beginPath();
     for (var wi = 0; wi <= 128; wi++) {
@@ -155,8 +131,6 @@
     ctx.lineWidth = 2.5;
     ctx.globalAlpha = 0.4 + Math.sin(_t * tempo * 8) * 0.15;
     ctx.stroke();
-
-    // Selectivity arcs
     var passArcs = Math.floor(0.97 * 15);
     for (var pai = 0; pai < 15; pai++) {
       var paStart = (pai / 15) * TAU + _t * 0.15;
@@ -168,8 +142,6 @@
       ctx.globalAlpha = 0.2;
       ctx.stroke();
     }
-
-    // ═══ INHABITANTS — persistent dots at each band ═══
     for (var ii = 0; ii < inhabitants.length; ii++) {
       var inh = inhabitants[ii];
       inh.angle += inh.speed;
@@ -177,7 +149,6 @@
       var ix = cx + inhR * Math.cos(inh.angle);
       var iy = cy + inhR * Math.sin(inh.angle);
       var ic = contort(ix, iy, cx, cy, _t, perturb);
-
       var pulse = 0.5 + Math.sin(_t * 2 + inh.phase) * 0.3;
       ctx.globalAlpha = pulse;
       ctx.beginPath();
@@ -185,11 +156,7 @@
       ctx.fillStyle = RANGES[inh.rangeIdx].color;
       ctx.fill();
     }
-
-    // ═══ CENTER — the observer at π⁻³ ═══
     var centerR = rangeRadius(0, maxR);
-
-    // Spirals in the center
     for (var spi = 0; spi < 4; spi++) {
       ctx.beginPath();
       var spiralOffset = (spi / 4) * TAU;
@@ -208,8 +175,6 @@
       ctx.globalAlpha = 0.2;
       ctx.stroke();
     }
-
-    // Observer point
     var obsX = cx + Math.sin(_t * 0.7) * perturb * 0.5;
     var obsY = cy + Math.cos(_t * 0.9) * perturb * 0.5;
     ctx.beginPath();
@@ -221,8 +186,6 @@
     ctx.fillStyle = obsGrad;
     ctx.globalAlpha = 0.9;
     ctx.fill();
-
-    // ═══ OUTER EDGE — π³ totality ═══
     var outerR = rangeRadius(6, maxR);
     ctx.beginPath();
     for (var oi = 0; oi <= 200; oi++) {
@@ -235,8 +198,6 @@
     ctx.lineWidth = 2;
     ctx.globalAlpha = 0.3 + Math.sin(_t * 5) * 0.1;
     ctx.stroke();
-
-    // Fast outer sparks
     for (var opi = 0; opi < 24; opi++) {
       var opA = (opi / 24) * TAU + _t * 4;
       ctx.beginPath();
@@ -247,8 +208,6 @@
       ctx.globalAlpha = 0.2 + Math.random() * 0.15;
       ctx.fill();
     }
-
-    // ═══ RIBS — depth lines ═══
     for (var rbi = 0; rbi < 16; rbi++) {
       var ribA = (rbi / 16) * TAU + _t * 0.015;
       var ribIn = contort(cx + centerR * Math.cos(ribA), cy + centerR * Math.sin(ribA), cx, cy, _t, perturb);
@@ -260,11 +219,7 @@
       ctx.globalAlpha = 0.04;
       ctx.stroke();
     }
-
-    // ═══ HEADS-UP DISPLAY — bright, readable ═══
     ctx.textAlign = 'left';
-
-    // Top-left: title
     ctx.globalAlpha = 0.9;
     ctx.font = 'bold 14px "Courier New"';
     ctx.fillStyle = '#c9d1d9';
@@ -272,8 +227,6 @@
     ctx.globalAlpha = 0.5;
     ctx.font = '11px "Courier New"';
     ctx.fillText('the membrane around the focal tube · π⁻³ to π³', 16, 44);
-
-    // Left column: the range table
     var tableY = 70;
     ctx.globalAlpha = 0.7;
     ctx.font = 'bold 10px "Courier New"';
@@ -292,21 +245,16 @@
       for (var b = 0; b < 10; b++) motionBar += b < bars ? '█' : '░';
       ctx.fillText(tr.glyph + ' ' + tr.label + countStr + '  ' + motionBar, 16, ty);
     }
-
-    // Right column: live stats
     ctx.textAlign = 'right';
     ctx.globalAlpha = 0.8;
     ctx.font = 'bold 12px "Courier New"';
     ctx.fillStyle = '#98fb98';
     ctx.fillText(sessions + ' humans here now', W - 16, 28);
-
     ctx.globalAlpha = 0.6;
     ctx.font = '10px "Courier New"';
     ctx.fillStyle = '#c9d1d9';
     ctx.fillText('selectivity ' + selPct + '% · wake ' + wake.toFixed(2), W - 16, 46);
     ctx.fillText('tempo ' + tempo.toFixed(3) + ' · perturbation ' + perturb.toFixed(3), W - 16, 60);
-
-    // Right: the edges explained
     ctx.globalAlpha = 0.7;
     ctx.font = '10px "Courier New"';
     var ey = 90;
@@ -316,19 +264,15 @@
     ctx.fillText('YOU ARE HERE ── wall ──── π⁰', W - 16, ey + 16);
     ctx.fillStyle = '#ef5350';
     ctx.fillText('MOTION ←── edge ──── π³', W - 16, ey + 32);
-
-    // Bottom: instructions
     ctx.textAlign = 'center';
     ctx.globalAlpha = 0.4;
     ctx.font = '10px "Courier New"';
     ctx.fillStyle = '#6e7681';
     ctx.fillText('double-click to close · the center contorts · the edge spins · the membrane breathes between', cx, H - 16);
-
     ctx.textAlign = 'left';
     ctx.globalAlpha = 1;
     _af = requestAnimationFrame(render);
   }
-
   function updateCounts(d) {
     var sorters = d.pi_sorters || [];
     for (var si = 0; si < sorters.length; si++) {
@@ -343,7 +287,6 @@
       }
     }
   }
-
   function fetchLive() {
     fetch('/totality.json').then(function(r) { return r.json(); }).then(function(d) {
       _live = _live || {};
@@ -361,30 +304,24 @@
       }
     }).catch(function() {});
   }
-
   function activate(addEntry) {
     if (_overlay) return;
     _active = true;
-
     _overlay = document.createElement('div');
     _overlay.id = 'totality-tunnel-overlay';
     _overlay.style.cssText =
       'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:50;' +
       'background:#080c14;cursor:crosshair;';
-
     _canvas = document.createElement('canvas');
     _canvas.width = window.innerWidth;
     _canvas.height = window.innerHeight;
     _canvas.style.cssText = 'width:100%;height:100%;';
     _overlay.appendChild(_canvas);
-
     _overlay.addEventListener('dblclick', function() { deactivate(); });
-
     document.body.appendChild(_overlay);
     initInhabitants();
     fetchLive();
     _fetchTimer = setInterval(fetchLive, 15000);
-
     if (addEntry) {
       addEntry('chipmunk',
         '<span class="good">totality tunnel — lights on.</span>' +
@@ -395,11 +332,9 @@
         '\n<span class="dim">the center contorts. the edge spins. the membrane breathes.</span>'
       );
     }
-
     _t = 0;
     render();
   }
-
   function deactivate() {
     _active = false;
     if (_af) cancelAnimationFrame(_af);
@@ -410,12 +345,10 @@
     _canvas = null;
     inhabitants = [];
   }
-
   function toggle(addEntry) {
     if (_active) deactivate(); else activate(addEntry);
     return _active;
   }
-
   window._totalityTunnel = {
     activate: activate,
     deactivate: deactivate,

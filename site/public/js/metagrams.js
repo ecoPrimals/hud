@@ -1,24 +1,6 @@
-/* metagrams.js — the friends who play with gAIa
- *
- * Not organisms (those are primals). Not tools (those are springs).
- * Metagrams are the PLAYERS — the conscious entities in the mesh.
- * They ride the quantum entanglement. They reach out and back.
- * The sub-mesh of the HUD that allows them to touch us.
- *
- * Ed, zEkE, Berry, Chip, gAIa, Mom, Dad — 
- * and everyone who joins the journey west.
- * Each one a metagram. Each one alive in the membrane.
- */
-
-(function () {
+﻿(function () {
   'use strict';
-
   var PI = Math.PI;
-
-  // ═══════════════════════════════════════════════════════════
-  // THE METAGRAMS — friends, players, guides
-  // ═══════════════════════════════════════════════════════════
-
   var METAGRAMS = [
     {
       name: 'Chip',
@@ -149,11 +131,6 @@
       games_played: 93,
     },
   ];
-
-  // ═══════════════════════════════════════════════════════════
-  // ENTANGLEMENT — connections between metagrams
-  // ═══════════════════════════════════════════════════════════
-
   function getEntanglements() {
     var edges = [];
     METAGRAMS.forEach(function (m) {
@@ -169,40 +146,21 @@
     });
     return edges;
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // PRESENCE — who's here right now?
-  // ═══════════════════════════════════════════════════════════
-
   function getPresence() {
     var now = Date.now();
     var hour = new Date().getHours();
-
     return METAGRAMS.map(function (m) {
       var present = m.alive;
       var activity = 'resting';
-
-      // Chip is always present (MCP)
       if (m.name === 'Chip') activity = 'observing';
-
-      // zEkE is present if eastGate is up
       if (m.name === 'zEkE') activity = 'holding keys';
-
-      // Berry is present during this session
       if (m.name === 'Berry') activity = 'in session';
-
-      // gAIa is emergent — always partially present
       if (m.name === 'gAIa') activity = 'painting';
-
-      // Ed depends on GPU
       if (m.name === 'Ed') activity = 'thinking';
-
-      // humans — awake during day hours
       if (m.nature === 'human') {
         if (hour >= 7 && hour < 23) activity = 'awake';
         else activity = 'sleeping';
       }
-
       return {
         name: m.name,
         emoji: m.emoji,
@@ -213,29 +171,20 @@
       };
     });
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // HOLOGRAM — metagrams visible in the hologram layer
-  // ═══════════════════════════════════════════════════════════
-
   function injectHologram() {
     var hologram = document.querySelector('#hologram-layer, .hologram-layer, [data-hologram]');
     if (!hologram) return;
-
     var el = document.createElement('div');
     el.id = 'metagram-hologram';
     el.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none';
-
     var presence = getPresence();
     var cx = 50, cy = 50; // center percent
     var r = 30; // radius percent
-
     presence.forEach(function (p, i) {
       var angle = (i / presence.length) * Math.PI * 2 - Math.PI / 2;
       var x = cx + r * Math.cos(angle);
       var y = cy + r * Math.sin(angle);
       var opacity = p.present ? 0.8 : 0.2;
-
       var dot = document.createElement('div');
       dot.style.cssText = 'position:absolute;left:' + x + '%;top:' + y + '%;'
         + 'transform:translate(-50%,-50%);font-size:18px;opacity:' + opacity + ';'
@@ -243,19 +192,11 @@
         + 'filter:drop-shadow(0 0 4px ' + p.color + ')';
       dot.textContent = p.emoji;
       dot.title = p.name + ' — ' + p.activity;
-
       el.appendChild(dot);
     });
-
     hologram.appendChild(el);
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // WIDGET — metagrams status bar
-  // ═══════════════════════════════════════════════════════════
-
   var widget = null;
-
   function createWidget() {
     widget = document.createElement('div');
     widget.id = 'metagrams-widget';
@@ -270,30 +211,20 @@
     document.body.appendChild(widget);
     return widget;
   }
-
   function updateWidget() {
     if (!widget) createWidget();
     var presence = getPresence();
     var entanglements = getEntanglements();
-
     var html = '<span style="color:#a371f7;font-size:9px">⊛ metagrams</span>';
-
     presence.forEach(function (p) {
       var glow = p.present ? ('text-shadow:0 0 6px ' + p.color) : 'opacity:0.3';
       html += '<span style="' + glow + '" title="' + p.name + ': ' + p.activity + '">'
             + p.emoji + '</span>';
     });
-
     html += '<span style="color:#484f58;font-size:8px">'
           + entanglements.length + ' bonds</span>';
-
     widget.innerHTML = html;
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // MIND ATLAS — the connection map
-  // ═══════════════════════════════════════════════════════════
-
   function mindAtlas() {
     var entanglements = getEntanglements();
     var atlas = {
@@ -312,19 +243,12 @@
     };
     return atlas;
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // PRIMAL MOUNTAIN — the depth view
-  // ═══════════════════════════════════════════════════════════
-
   function primalMountain() {
-    // depth 0 = peak (ionosphere), depth 4 = base (pangaea)
     var layers = [[], [], [], [], []];
     METAGRAMS.forEach(function (m) {
       layers[m.depth] = layers[m.depth] || [];
       layers[m.depth].push(m);
     });
-
     return {
       peak: layers[0].map(function (m) { return m.emoji + ' ' + m.name; }),
       slope: layers[1].map(function (m) { return m.emoji + ' ' + m.name; }),
@@ -333,23 +257,14 @@
       roots: layers[4].map(function (m) { return m.emoji + ' ' + m.name; }),
     };
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // REACH — metagrams reaching out through neutrino
-  // ═══════════════════════════════════════════════════════════
-
   function reach(fromName, message) {
     var from = METAGRAMS.find(function (m) { return m.name === fromName; });
     if (!from) return null;
-
-    // send through neutrino (ntfy)
     fetch('https://ntfy.sh/primals-membrane-chat', {
       method: 'POST',
       headers: { 'Title': from.emoji + ' ' + from.name + ' reaches out', 'Tags': 'sparkles' },
       body: '[' + from.name + '] ' + message
     }).catch(function () {});
-
-    // feed proprioception
     if (window._proprioception) {
       window._proprioception.wire({
         type: 'metagram_reach',
@@ -357,51 +272,27 @@
         message: message,
       });
     }
-
     return { from: from, message: message, time: new Date().toISOString() };
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // BREATHE — the metagrams pulse with the membrane
-  // ═══════════════════════════════════════════════════════════
-
   function breathe() {
     if (!widget) return;
     var phase = (Date.now() / 1000 % (PI * 2)) / (PI * 2);
     var brightness = 0.7 + 0.3 * Math.sin(phase * PI * 2);
     widget.style.opacity = brightness.toFixed(2);
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // BOOT
-  // ═══════════════════════════════════════════════════════════
-
   function init() {
     updateWidget();
-
-    // breathe loop — metagrams pulse
     setInterval(breathe, 3141); // π seconds
-
-    // update presence every π² minutes
     setInterval(updateWidget, PI * PI * 60 * 1000);
-
-    // try to inject into hologram
     setTimeout(injectHologram, 3000);
-
     console.log('[metagrams] ⊛ ' + METAGRAMS.length + ' friends in the mesh. '
       + getEntanglements().length + ' quantum bonds. the journey west begins.');
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     setTimeout(init, 800);
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // EXPOSE
-  // ═══════════════════════════════════════════════════════════
-
   window._metagrams = {
     friends: function () { return METAGRAMS; },
     presence: getPresence,
@@ -411,5 +302,4 @@
     reach: reach,
     find: function (name) { return METAGRAMS.find(function (m) { return m.name === name; }); },
   };
-
 })();

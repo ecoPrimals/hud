@@ -1,15 +1,10 @@
-// complexity-scale.js v1 — decompose and compress from 0 to 1000
+﻿// complexity-scale.js v1 — decompose and compress from 0 to 1000
 // too small (bit) → too big (universe). scan, sweep, sort at every scale.
 // the bingo cube compresses: Attention × Curiosity × Interaction
-// everything maps to the 0-1000 axis. decompose left, compress right.
 (function() {
   'use strict';
-
   var PI = Math.PI;
   var TAU = PI * 2;
-
-  // ═══ THE COMPLEXITY SCALE — 0 to 1000 ═══
-  // Each level: position on scale, name, what lives there, decompose/compress ratio
   var SCALE = [
     { pos: 0,    name: 'bit',           count: 1,         color: '#ffffff',
       desc: '0 or 1. the quantum of information. indivisible.',
@@ -80,8 +75,6 @@
       contains: 'all of the above',
       decomposes: '→ membrane + detroit + human + fleet', compresses: '256477:1' },
   ];
-
-  // ═══ COMPRESSION RATIOS — how each level maps ═══
   var COMPRESSIONS = [
     { from: 'everything', to: 'membrane',  ratio: '256477:1',   method: 'system boundary' },
     { from: 'traffic',    to: 'modes',      ratio: '256142:6',   method: 'anderson sort' },
@@ -94,20 +87,16 @@
     { from: 'orbit',      to: 'paths',      ratio: '19344:6',    method: 'path aggregation' },
     { from: 'shifter',    to: '?',          ratio: '2874:?',     method: 'unresolved — needs human' },
   ];
-
   var _canvas, _ctx, _active = false, _t = 0, _lastFrame = 0;
   var _scaleIdx = 0, _autoPlay = true, _autoTimer = 0, _zoomT = 0;
   var _soundDecay = 0, _audioCtx = null, _currentOsc = null;
   var _onDeactivate = null;
   var _touchStartX = 0;
   var _particles = [];
-
-  // ═══ SOUND ═══
   function initAudio() {
     if (_audioCtx) return;
     try { _audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
   }
-
   function playScaleTone(pos) {
     if (!_audioCtx) return;
     try {
@@ -127,9 +116,6 @@
       _soundDecay = 1;
     } catch(e) {}
   }
-
-  // ═══ CANVAS ═══
-  // COLLAPSED: createCanvas pattern → GAIA_UTILS.createCanvas available
   function createCanvas() {
     if (_canvas) return;
     _canvas = document.createElement('canvas');
@@ -162,7 +148,6 @@
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', function() { if (_canvas) { _canvas.width = window.innerWidth; _canvas.height = window.innerHeight; } });
   }
-
   function onKey(e) {
     if (!_active) return;
     if (e.key === 'Escape') { deactivate(); return; }
@@ -170,56 +155,38 @@
     if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); _autoPlay = false; advance(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); _autoPlay = false; retreat(); }
   }
-
   function advance() {
     initAudio(); _zoomT = 0;
     if (_scaleIdx < SCALE.length - 1) { _scaleIdx++; _autoTimer = 0; playScaleTone(SCALE[_scaleIdx].pos); }
     else deactivate();
   }
-
   function retreat() {
     _autoPlay = false;
     if (_scaleIdx > 0) { _scaleIdx--; _zoomT = 0; }
   }
-
-  // ═══ RENDER ═══
   function render(ts) {
     if (!_active) return;
     var dt = Math.min(ts - _lastFrame, 50);
     _lastFrame = ts; _t += dt * 0.001;
-
     var W = _canvas.width, H = _canvas.height;
     var cx = W / 2, cy = H / 2;
     var ctx = _ctx;
     var mobile = W < 600;
     var ts2 = mobile ? 0.7 : 1;
-
     _zoomT = Math.min(1, _zoomT + dt * 0.001 * 1.5);
     var ease = _zoomT < 1 ? 1 - Math.pow(1 - _zoomT, 3) : 1;
-
     if (_autoPlay) { _autoTimer += dt * 0.001; if (_autoTimer > 3.5) advance(); }
-
-    // Background
     ctx.globalAlpha = 1; ctx.fillStyle = '#020408'; ctx.fillRect(0, 0, W, H);
-
     var sc = SCALE[_scaleIdx];
-
-    // ═══ SCALE BAR — horizontal 0 to 1000 ═══
     var barW = W * 0.8;
     var barX = (W - barW) / 2;
     var barY = cy + 10;
     var barH = 4;
-
-    // Bar background
     ctx.globalAlpha = 0.1; ctx.fillStyle = '#21262d';
     ctx.fillRect(barX, barY, barW, barH);
-
-    // Fill to current position
     var pct = sc.pos / 1000;
     ctx.globalAlpha = 0.5; ctx.fillStyle = sc.color;
     ctx.fillRect(barX, barY, barW * pct, barH);
-
-    // All scale points as dots
     SCALE.forEach(function(s, si) {
       var x = barX + (s.pos / 1000) * barW;
       var isCurr = si === _scaleIdx;
@@ -233,45 +200,29 @@
         ctx.strokeStyle = s.color; ctx.globalAlpha = 0.2; ctx.lineWidth = 1; ctx.stroke();
       }
     });
-
-    // Labels on bar
     ctx.globalAlpha = 0.2; ctx.font = '7px monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#484f58';
     ctx.fillText('0', barX, barY - 6);
     ctx.fillText('1000', barX + barW, barY - 6);
     ctx.fillText('← decompose', barX + 40, barY + 18);
     ctx.textAlign = 'right';
     ctx.fillText('compress →', barX + barW - 10, barY + 18);
-
-    // ═══ CURRENT SCALE ITEM ═══
     var curX = barX + pct * barW;
-
-    // Position label
     ctx.globalAlpha = 0.4; ctx.font = Math.round(12 * ts2) + 'px monospace';
     ctx.textAlign = 'center'; ctx.fillStyle = sc.color;
     ctx.fillText(sc.pos, curX, barY - 10);
-
-    // Title
     ctx.globalAlpha = ease;
     ctx.font = 'bold ' + Math.round(34 * ts2) + 'px monospace';
     ctx.fillStyle = sc.color; ctx.textAlign = 'center';
     ctx.fillText(sc.name, cx, mobile ? 45 : 60);
-
-    // Count
     ctx.font = 'bold ' + Math.round(22 * ts2) + 'px monospace';
     ctx.fillStyle = '#c9d1d9';
     ctx.fillText(sc.count.toLocaleString(), cx, mobile ? 68 : 88);
-
-    // Description
     ctx.font = Math.round(11 * ts2) + 'px monospace';
     ctx.fillStyle = '#6e7681';
     ctx.fillText(sc.desc, cx, mobile ? 85 : 108);
-
-    // ═══ DECOMPOSE / COMPRESS BOX ═══
     var boxY = cy - 80;
     var boxW = Math.min(W * 0.7, 500);
     var boxX = (W - boxW) / 2;
-
-    // Contains
     ctx.globalAlpha = 0.6 * ease;
     ctx.font = Math.round(9 * ts2) + 'px monospace';
     ctx.textAlign = 'left'; ctx.fillStyle = '#8b949e';
@@ -279,47 +230,31 @@
     ctx.fillStyle = '#c9d1d9';
     var containsText = sc.contains.length > 70 && mobile ? sc.contains.substring(0, 60) + '…' : sc.contains;
     ctx.fillText(containsText, boxX + 55, boxY);
-
-    // Decomposes
     ctx.fillStyle = '#58a6ff'; ctx.globalAlpha = 0.5 * ease;
     ctx.fillText('decompose:', boxX, boxY + 16);
     ctx.fillStyle = '#79c0ff';
     ctx.fillText(sc.decomposes, boxX + 65, boxY + 16);
-
-    // Compresses
     ctx.fillStyle = '#d2a8ff'; ctx.globalAlpha = 0.5 * ease;
     ctx.fillText('compress:', boxX, boxY + 32);
     ctx.fillStyle = '#a371f7';
     ctx.fillText(sc.compresses, boxX + 60, boxY + 32);
-
-    // ═══ SIZE VISUALIZATION — concentric rings proportional to count ═══
     var vizR = Math.min(W, H) * 0.08;
     var vizCx = cx;
     var vizCy = boxY - 50;
-
-    // Ring size proportional to log of count
     var logCount = sc.count > 0 ? Math.log10(sc.count + 1) : 0;
     var maxLog = Math.log10(260000);
     var ringR = vizR * (0.2 + (logCount / maxLog) * 0.8) * ease;
-
-    // Ring
     ctx.beginPath(); ctx.arc(vizCx, vizCy, ringR, 0, TAU);
     ctx.strokeStyle = sc.color; ctx.globalAlpha = 0.4 * ease; ctx.lineWidth = 2; ctx.stroke();
-
-    // Fill glow
     var grd = ctx.createRadialGradient(vizCx, vizCy, ringR * 0.2, vizCx, vizCy, ringR * 1.3);
     grd.addColorStop(0, sc.color + '15');
     grd.addColorStop(1, sc.color + '00');
     ctx.globalAlpha = ease; ctx.fillStyle = grd;
     ctx.beginPath(); ctx.arc(vizCx, vizCy, ringR * 1.3, 0, TAU); ctx.fill();
-
-    // Count inside
     ctx.globalAlpha = 0.5 * ease;
     ctx.font = Math.round(14 * ts2) + 'px monospace'; ctx.textAlign = 'center';
     ctx.fillStyle = sc.color;
     ctx.fillText(sc.count > 99999 ? (sc.count / 1000).toFixed(0) + 'K' : sc.count.toString(), vizCx, vizCy + 5);
-
-    // ═══ COMPRESSION ARROWS — show what compresses to what ═══
     var compY = barY + 35;
     var relevantComps = COMPRESSIONS.filter(function(c) {
       return c.from === sc.name || c.to === sc.name;
@@ -334,9 +269,6 @@
         ctx.fillText(c.from + ' → ' + c.to + ' (' + c.ratio + ') via ' + c.method, cx, compY + 14 + ci * 13);
       });
     }
-
-    // ═══ DECOMPOSE/COMPRESS PARTICLES ═══
-    // Spawn particles representing decomposition (small→big) or compression (big→small)
     if (_zoomT < 0.5 && _particles.length < 40) {
       var count = Math.min(Math.ceil(Math.log10(sc.count + 2)), 8);
       for (var pi = 0; pi < count; pi++) {
@@ -354,7 +286,6 @@
         });
       }
     }
-    // Update and draw particles
     for (var pi2 = _particles.length - 1; pi2 >= 0; pi2--) {
       var p = _particles[pi2];
       p.x += p.vx * dt * 0.001;
@@ -369,8 +300,6 @@
       ctx.arc(p.x, p.y, p.size * p.life, 0, TAU);
       ctx.fill();
     }
-
-    // ═══ SIEVE THRESHOLDS — 4 horizontal lines on the scale bar ═══
     var sieveThresholds = [
       { pos: 1.0,   label: 'full',  color: '#3fb950' },
       { pos: 0.5,   label: 'half',  color: '#d29922' },
@@ -384,26 +313,18 @@
       ctx.globalAlpha = 0.15; ctx.font = '6px monospace'; ctx.textAlign = 'center'; ctx.fillStyle = st.color;
       ctx.fillText(st.label, sx, barY + barH + 12);
     });
-
-    // ═══ BOTTOM — autoplay / controls ═══
     if (_autoPlay && _scaleIdx < SCALE.length - 1) {
       ctx.globalAlpha = 0.2 + Math.sin(_t * 2) * 0.08;
       ctx.font = Math.round(9 * ts2) + 'px monospace'; ctx.fillStyle = '#484f58'; ctx.textAlign = 'center';
       ctx.fillText(mobile ? 'auto · tap to control' : 'auto · click/scroll/→ to control', cx, H - 30);
     }
-
-    // Close button
     ctx.globalAlpha = 0.2; ctx.font = '16px monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#8b949e';
     ctx.fillText('✕', 14, 24);
     ctx.globalAlpha = 0.15; ctx.font = '8px monospace';
     ctx.fillText('complexity ' + sc.pos + '/1000', 36, 22);
-
-    // Controls
     ctx.globalAlpha = 1; ctx.font = Math.round(9 * ts2) + 'px monospace';
     ctx.fillStyle = '#30363d'; ctx.textAlign = 'center';
     ctx.fillText(mobile ? 'tap/swipe · scroll' : 'click · scroll · → advance · ← back · ESC close', cx, H - 14);
-
-    // Sound indicator
     if (_soundDecay > 0.01) {
       _soundDecay *= 0.96;
       ctx.save(); ctx.globalAlpha = _soundDecay * 0.4;
@@ -414,11 +335,8 @@
       }
       ctx.stroke(); ctx.restore();
     }
-
     requestAnimationFrame(render);
   }
-
-  // ═══ LIFECYCLE ═══
   function activate(addEntry, onDone) {
     if (_active) { deactivate(); return false; }
     _onDeactivate = onDone || null;
@@ -429,7 +347,6 @@
     requestAnimationFrame(render);
     return true;
   }
-
   function deactivate() {
     _active = false;
     if (_currentOsc) { try { _currentOsc.g.gain.setTargetAtTime(0, _audioCtx.currentTime, 0.02); } catch(e){} _currentOsc = null; }
@@ -443,7 +360,6 @@
     };
     if (_onDeactivate) { try { _onDeactivate(journey); } catch(e) {} }
   }
-
   window._complexityScale = {
     activate: activate,
     deactivate: deactivate,

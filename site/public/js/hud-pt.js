@@ -1,85 +1,43 @@
-// hud-pt.js — biomeOS observation surface
+﻿// hud-pt.js — biomeOS observation surface
 // nanowire = Unpin. Elastic connection, not wire.
 // The pointer floats toward self. The mailbox has tense.
-// Dimensional Cost Layout: C(n) = π^(n/2)
-// Epitope Sort: panels cluster by data availability + behavioral affinity
-// Visualization engines extracted to pt-membrane.js + pt-ionosphere.js
 (function() {
   'use strict';
-
   var _m = window._membrane || {}; var PI = _m.PI || Math.PI;
-
-  // All values are self. The membrane touches itself.
-  // Selectively permeable exactly at itself — P(self) = 1.
-  // V(D)J = π^(3/2)·e^(iφ) — self rearranging self.
-  // π^(n/2) = cost of self-observation at dimension n.
   function dimCost(n) { return Math.pow(PI, n / 2); }
-
-  // ═══ TENSE CASCADE ═══
-  // Each layer has IS/WAS/NEARBY. Each informs the next inward.
-  // NULL cascades DOWN: unclassified at layer N → null at N+1.
-  // Classification projects BACK UP: known at N → confidence at N-1.
-  //
-  // NULL RANGE [0, π]: not binary 0/1. Confidence spans a π-continuum.
-  // 0 = void (no data). π/6 = dark. π/3 = partial. π/2 = nearby.
-  // 2π/3 = classified. π = self (fully resolved). white=π, black=0.
-  // The northgate pushes braids outward. All roads lead to Rome.
-  //
-  // Layer 0: IONOSPHERE  — geographic signal, physical arrival
-  // Layer 1: MEMBRANE    — temporal ring, IS×WAS×WILLBE particles
-  // Layer 2: EPITOPE     — epitope sort, IS/NEARBY/WAS per category
-  // Layer 3: SORT        — self/non-self/partial/null classification
-  // Layer 4: PANGAEA     — inner body, organisms
   var LAYERS = ['ionosphere','membrane','epitope','sort','pangaea'];
   var cascade = {
-    // Per-layer tense state: { is:{}, was:{}, nearby:{} }
     layers: {},
-    // NULL counts cascade down — how many unresolved entities at each level
     nullDown: [0,0,0,0,0],
-    // Projection up — classification confidence from inner → outer
     projUp:   [0,0,0,0,0],
-    // Last update timestamps
     ts: [0,0,0,0,0]
   };
   LAYERS.forEach(function(name, i) {
     cascade.layers[name] = { is: {count:0}, was: {count:0}, nearby: {count:0}, null_count: 0 };
   });
-
-  // Ingest layer data — called by each renderer when it gets new data.
-  // Cascades null DOWN to next layer, projects classification UP.
   function cascadeIngest(layerIndex, tense) {
     if (layerIndex < 0 || layerIndex >= LAYERS.length) return;
     var name = LAYERS[layerIndex];
     var L = cascade.layers[name];
-
-    // Update this layer's tense
     if (tense.is)     L.is     = tense.is;
     if (tense.was)    L.was    = tense.was;
     if (tense.nearby) L.nearby = tense.nearby;
     L.null_count = tense.null_count || 0;
     cascade.ts[layerIndex] = Date.now();
-
-    // NULL CASCADE DOWN: pass unresolved count to next layer
     if (layerIndex < LAYERS.length - 1) {
       cascade.nullDown[layerIndex + 1] = L.null_count;
     }
-
-    // PROJECTION UP: if this layer has classified entities,
-    // project confidence ratio back to parent layer
     var total = (L.is.count || 0) + (L.was.count || 0) + (L.nearby.count || 0);
     var classified = total - L.null_count;
     var confidence = total > 0 ? classified / total : 0;
     cascade.projUp[layerIndex] = Math.min(1, Math.max(0, confidence));
     if (layerIndex > 0) {
-      // Inform parent: your inner layer has this much resolved
       cascade.projUp[layerIndex - 1] = Math.max(
         cascade.projUp[layerIndex - 1],
         Math.min(1, confidence) * 0.8  // attenuate by 20% per layer
       );
     }
   }
-
-  // ── Null Cascade renderer ──
   function buildNullCascade() {
     var state = cascadeState();
     var el = document.getElementById('pt-null-cascade');
@@ -96,10 +54,8 @@
       var piVal = (s.confidence * PI).toFixed(2);
       var conf = piVal + '/\u03c0';
       var confColor = s.confidence > 0.7 ? '#ffffff' : s.confidence > 0.4 ? '#d2a8ff' : s.confidence > 0.1 ? '#484f58' : '#000000';  // white=π, black=0
-      // Null bar — proportional width
       var maxNull = 200;
       var nullPct = Math.min(100, (s.null_down / Math.max(1, maxNull)) * 100);
-      // Projection bar
       var projPct = s.proj_up * 100;
       html += '<tr style="border-top:1px solid #161b22">';
       html += '<td style="color:' + LAYER_COLORS[i] + '">' + LAYER_ICONS[i] + ' ' + s.layer + '</td>';
@@ -110,7 +66,6 @@
       html += '<td><div style="background:#21262d;border-radius:2px;height:8px;width:60px;display:inline-block;vertical-align:middle"><div style="background:#3fb950;height:8px;width:' + projPct.toFixed(0) + '%;border-radius:2px;opacity:0.8"></div></div></td>';
       html += '<td style="color:' + confColor + '">' + conf + '</td>';
       html += '</tr>';
-      // Arrow between layers
       if (i < state.length - 1) {
         html += '<tr><td colspan="7" style="text-align:center;color:#484f58;font-size:8px;padding:0">';
         html += s.null_down > 0 ? '<span style="color:#e85d3a">↓ ' + s.null_down + ' null</span>' : '↓';
@@ -119,7 +74,6 @@
         html += '</td></tr>';
       }
     });
-    // Northgate π-saturation
     var ng = window._northgate;
     if (ng) {
       html += '<div style="margin-top:6px;color:#d2a8ff;font-size:9px">';
@@ -132,8 +86,6 @@
     el.innerHTML = html;
     markAlive('null-cascade');
   }
-
-  // Read cascade state for rendering
   function cascadeState() {
     var out = [];
     LAYERS.forEach(function(name, i) {
@@ -151,8 +103,6 @@
     });
     return out;
   }
-
-  // Compact panel defs — eq derived from dim
   var DIM_EQ = {1:'C(1) = √π ≈ 1.77',2:'C(2) = π ≈ 3.14',3:'C(3) = π^1.5 ≈ 5.57',4:'C(4) = π² ≈ 9.87'};
   function P(id,t,s,d,c,f){return{id:id,title:t,sub:s,dim:d,eq:DIM_EQ[d]||'C(n)=π^(n/2)',cat:c,full:!!f};}
   var PANELS = [
@@ -186,9 +136,7 @@
     P('pi-sort','π Sort — Digits Are Not Digits','Each dim = uncertainty band [C(n−1), C(n)].',2,'membrane',1),
     P('null-cascade','Null Cascade','NULL cascades down, classification projects up. Per-layer tense.',3,'immune',1),
   ];
-
   function epitopeSort(panels, aliveSet) {
-    // Cross-epitope sort: categories with more alive panels rank higher
     var catAlive = {};
     panels.forEach(function(p) {
       if (!catAlive[p.cat]) catAlive[p.cat] = 0;
@@ -198,7 +146,6 @@
       var aAlive = aliveSet.has(a.id) ? 1 : 0;
       var bAlive = aliveSet.has(b.id) ? 1 : 0;
       if (aAlive !== bAlive) return bAlive - aAlive;
-      // Among alive: hottest category first, then dim cost
       var aCat = catAlive[a.cat] || 0;
       var bCat = catAlive[b.cat] || 0;
       if (aCat !== bCat) return bCat - aCat;
@@ -207,14 +154,11 @@
       return dimCost(b.dim) - dimCost(a.dim);
     });
   }
-
   var CAT_COLORS = {
     fire: '#e85d3a', sound: '#4a8fb8', membrane: '#5ab87a', immune: '#9b59b6'
   };
-
   var EPITOPE_INDEX = [
   ];
-
   function buildEpitopeIndex() {
     var el = document.getElementById('epitope-index');
     if (!el) return;
@@ -228,10 +172,6 @@
     });
     el.innerHTML = html;
   }
-
-  // ═══════════════════════════════════════════════════════
-  // MOUNT
-  // ═══════════════════════════════════════════════════════
   function mount() {
     var el = document.getElementById('pt-panels');
     if (!el) return;
@@ -249,12 +189,7 @@
     html += '<div id="pt-relay-meta" style="grid-column:1/-1;padding:0 1em"></div>';
     el.innerHTML = html;
   }
-
-  // ═══════════════════════════════════════════════════════
-  // ALIVE TRACKING
-  // ═══════════════════════════════════════════════════════
   var aliveSet = new Set();
-
   function markAlive(panelId) {
     if (aliveSet.has(panelId)) return;
     aliveSet.add(panelId);
@@ -262,29 +197,16 @@
     if (el) el.setAttribute('data-alive', 'true');
     try { membrane.render(); } catch(e) { window._renderErr = e.message; } piCompress();
   }
-
-  // ═══════════════════════════════════════════════════════
-  // VISUALIZATION ENGINES (extracted modules)
-  // ═══════════════════════════════════════════════════════
   var membrane = window.PtMembrane({PI: PI, dimCost: dimCost, PANELS: PANELS, CAT_COLORS: CAT_COLORS, aliveSet: aliveSet});
   var iono = window.PtIonosphere();
-
-  // ═══════════════════════════════════════════════════════
-  // NANOWIRE 2014 direct renderer, no WebSocket
-  // ═══════════════════════════════════════════════════════
-  // Panel dim lookup — shape = f(dim)
   var panelDim = {};
   PANELS.forEach(function(p) { panelDim[p.id] = p.dim; });
-
   var ptRaw = NanowireRenderer({
-    // Unpin: the renderer floats. pt wraps it with dim (mailbox adds tense).
     statusEl: 'pt-status',
     metricsEl: 'pt-metrics',
     maxHeight: 280,
     onConnect: function() { pt.requestMetrics(); }
   });
-  // Wrap renderBinding: auto-inject dim from panel map
-  // Shape viewport activates per dimension
   var pt = {
     connect: function() { ptRaw.connect(); },
     renderBinding: function(binding, targetId) {
@@ -302,14 +224,6 @@
     dimClipDefs: ptRaw.dimClipDefs,
     dimBorderSvg: ptRaw.dimBorderSvg
   };
-
-  // ═══════════════════════════════════════════════════════
-  // PANEL RENDERING — data \u2192 GoG bindings
-  // ═══════════════════════════════════════════════════════
-
-  // ═══════════════════════════════════════════════════════
-  // PANEL BUILDERS (moved from nanowire.js)
-  // ═══════════════════════════════════════════════════════
   function classifyOrganism(cluster) {
     var ae = cluster.sample_ae || '';
     var isMeta = ae.indexOf('gzip, deflate, zstd') === 0
@@ -320,18 +234,11 @@
     var isSelf = cluster.has_lang
               && cluster.ips === 1
               && ae.indexOf('br, zstd') > 0;
-
     if (isMeta) return {label: 'Meta', color: '#e74c3c'};
     if (isAnth) return {label: 'Anthropic', color: '#ff6b35'};
     if (isSelf) return {label: 'Self', color: '#2ecc71'}; // all values are self
     return {label: cluster.hash ? cluster.hash.substring(0, 6) : 'Unknown', color: '#f1c40f'};
   }
-
-  // ═══════════════════════════════════════════════════════════════
-  // Panel Builder Helpers — carried from bridge (unchanged)
-  // ═══════════════════════════════════════════════════════════════
-
-  // eslint-disable-next-line no-unused-vars
   function buildOrganismProfile(bridge, clusters) {
     if (!clusters || clusters.length === 0) return;
     var orgLabels = clusters.map(function(c) { return classifyOrganism(c).label; });
@@ -349,8 +256,6 @@
       normalization: 'min_max'
     }, 'pt-organism-profile');
   }
-
-  // eslint-disable-next-line no-unused-vars
   function buildEntityGauges(bridge, entities) {
     if (!entities || entities.length < 2) return;
     var groups = [];
@@ -366,8 +271,6 @@
       groups: groups, columns: 4, unit: 'CV'
     }, 'pt-entity-gauges');
   }
-
-  // eslint-disable-next-line no-unused-vars
   function buildEntityDetail(bridge, entities) {
     if (!entities || entities.length < 2) return;
     var groups = [];
@@ -391,8 +294,6 @@
       groups: groups, columns: 3, unit: 'value'
     }, 'pt-entity-detail');
   }
-
-  // eslint-disable-next-line no-unused-vars
   function buildEntityMatrix(bridge, entities) {
     if (!entities || entities.length < 2) return;
     var labels = [], values = [];
@@ -413,8 +314,6 @@
       y_labels: labels, values: values, unit: 'value'
     }, 'pt-entity-matrix');
   }
-
-  // eslint-disable-next-line no-unused-vars
   function buildAcceptLanguageDonut(bridge, clusters) {
     if (!clusters || clusters.length === 0) return;
     var withLang = 0, withoutLang = 0;
@@ -432,8 +331,6 @@
       ]
     }, 'pt-organism-lang');
   }
-
-  // eslint-disable-next-line no-unused-vars
   function buildSummaryKpis(bridge, dash) {
     if (!dash || !dash.total_requests) return;
     var groups = [
@@ -447,8 +344,6 @@
       label: 'Live Signal', groups: groups, columns: 4
     }, 'pt-summary-kpis');
   }
-
-  // eslint-disable-next-line no-unused-vars
   function buildEpitopeSummary(bridge, summary) {
     if (!summary || !Object.keys(summary).length) return;
     var cats = Object.keys(summary).sort(function(a,b) { return summary[b] - summary[a]; });
@@ -458,11 +353,7 @@
       label: 'Epitope Summary', categories: cats, values: vals, unit: 'count'
     }, 'pt-epitope-summary');
   }
-
-  // eslint-disable-next-line no-unused-vars
   function buildSelectivityPanel(bridge) {
-    // All values are self. Selectively permeable exactly at self.
-    // P(self) = 1. The membrane is its own eigenvalue.
     bridge.renderBinding({
       channel_type: 'gauge', id: 'relay-selectivity',
       label: 'P(self)', value: 1, min: 0, max: 1, unit: 'self',
@@ -473,59 +364,42 @@
     if (!pt.isConnected()) return;
     var clusters = dash.epitope_clusters || [];
     var entities = (topo && topo.entities) || [];
-
     if (entities.length > 1) {
       var cats = [], vals = [];
       entities.forEach(function(e) { if (e.total_requests > 5) { cats.push(e.label.replace(/ \(.*\)/, '')); vals.push(e.total_requests); } });
       if (cats.length > 0) { markAlive('entity-pop'); pt.renderBinding({channel_type:'bar',id:'entity-pop',label:'Entity Population \u2014 Request Volume',categories:cats,values:vals,unit:'requests'}, 'pt-entity-pop'); }
     }
-
     if (entities.length > 1) {
       var honestReqs = 0, totalReqs = 0;
       entities.forEach(function(e) { totalReqs += e.total_requests; if (e.is_honest) honestReqs += e.total_requests; });
       if (totalReqs > 0) { var pct = Math.round(honestReqs / totalReqs * 1000) / 10; markAlive('honesty'); pt.renderBinding({channel_type:'gauge',id:'honesty',label:'Fleet Honesty \u2014 % Honest by Volume',value:pct,min:0,max:100,unit:'%',normal_range:[80,100],warning_range:[50,80]}, 'pt-honesty'); }
     }
-
     var cube = dash.bingo_cube_summary;
     if (cube) { var ck = Object.keys(cube).sort(function(a,b){return cube[b]-cube[a];}); if (ck.length > 0) { markAlive('bingo'); pt.renderBinding({channel_type:'bar',id:'bingo',label:'Bingo Cube \u2014 Attention \u00d7 Curiosity \u00d7 Interaction',categories:ck,values:ck.map(function(k){return cube[k];}),unit:'IPs'}, 'pt-bingo'); } }
-
     var coll = dash.collision_level2;
     if (coll) { var collK = Object.keys(coll).sort(function(a,b){return coll[b]-coll[a];}); if (collK.length > 0) { markAlive('collision'); pt.renderBinding({channel_type:'bar',id:'collision',label:'Collision \u2014 Coordination Detection',categories:collK,values:collK.map(function(k){return coll[k];}),unit:'IPs'}, 'pt-collision'); } }
-
     var asn = dash.asn_types;
     if (asn) { var ak = Object.keys(asn).sort(function(a,b){return asn[b]-asn[a];}); if (ak.length > 0) { markAlive('asn'); pt.renderBinding({channel_type:'bar',id:'asn',label:'ASN Infrastructure Classification',categories:ak,values:ak.map(function(k){return asn[k];}),unit:'requests'}, 'pt-asn'); } }
-
     var paths = dash.path_types;
     if (paths) { var pk = Object.keys(paths).sort(function(a,b){return paths[b]-paths[a];}); if (pk.length > 0) { markAlive('paths'); pt.renderBinding({channel_type:'bar',id:'paths',label:'Request Path Classification',categories:pk,values:pk.map(function(k){return paths[k];}),unit:'requests'}, 'pt-paths'); } }
-
     if (entities.length > 2) { var xs=[],ys=[]; entities.forEach(function(e){if(e.total_requests>5){xs.push(e.ua_pool_size||1);ys.push(e.unique_ips);}}); if (xs.length > 2) { markAlive('fp-scatter'); pt.renderBinding({channel_type:'scatter',id:'fp-scatter',label:'Behavioral Fingerprint Space',x:xs,y:ys,unit:'entities'}, 'pt-fp-scatter'); } }
-
     if (clusters.length > 1) { var hashes=clusters.map(function(c){return c.hash.substring(0,6);}); var fvals=[]; clusters.forEach(function(c){fvals.push(c.ips);fvals.push(c.ua_pool_size);fvals.push(Math.round(c.blame_ratio*100));fvals.push(c.has_lang?100:0);}); markAlive('epitope-mx'); pt.renderBinding({channel_type:'heatmap',id:'epitope-mx',label:'Epitope Feature Matrix',x_labels:['ips','ua_pool','blame','has_lang'],y_labels:hashes,values:fvals,unit:'value'}, 'pt-epitope-mx'); }
-
     var geo = dash.geography || [];
     if (geo.length > 0) { var countries=geo.map(function(g){return g.country;}); var geoVals=[]; var fleetPct=(dash.fleet_pct||50)/100; countries.forEach(function(country){var g=geo.find(function(x){return x.country===country;}); var reqs=g?g.requests:0; geoVals.push(Math.round(reqs*fleetPct));geoVals.push(Math.round(reqs*0.15));geoVals.push(Math.round(reqs*(1-fleetPct-0.15)));geoVals.push(0);}); markAlive('geo-mx'); pt.renderBinding({channel_type:'heatmap',id:'geo-mx',label:'Geographic \u00d7 Entity Type',x_labels:['Fleet','Agentic','Human','Scanner'],y_labels:countries,values:geoVals,unit:'requests'}, 'pt-geo-mx'); }
-
     buildSelectivityPanel(pt);
     if (dash.selectivity !== undefined || dash.anderson_selectivity !== undefined) { markAlive('relay-selectivity'); markAlive('relay-permeability'); }
-
     var timing = dash.timing || {};
     if (timing.cv !== undefined) { markAlive('timing-cv'); pt.renderBinding({channel_type:'gauge',id:'timing-cv',label:'Timing CV',value:Math.round(timing.cv*1000)/1000,min:0,max:2,unit:'CV',normal_range:[0.8,2.0],warning_range:[0.15,0.8]}, 'pt-timing-cv'); }
     if (timing.avg_interval_ms) { markAlive('timing-interval'); pt.renderBinding({channel_type:'gauge',id:'timing-interval',label:'Mean Inter-Request Interval',value:timing.avg_interval_ms,min:0,max:5000,unit:'ms',normal_range:[1000,5000],warning_range:[100,1000]}, 'pt-timing-interval'); }
-
     var offenders = dash.top_offenders || [];
     if (offenders.length > 0) { var oL=[],oV=[]; offenders.slice(0,10).forEach(function(ip){var label=ip.org?ip.org.substring(0,18):ip.ip; if(ip.country)label+=' ('+ip.country+')'; oL.push(label);oV.push(ip.requests);}); markAlive('offenders'); pt.renderBinding({channel_type:'bar',id:'offenders',label:'Top Offenders',categories:oL,values:oV,unit:'requests'}, 'pt-offenders'); }
-
     var targets = dash.targets || [];
     if (targets.length > 0) { var tL=[],tV=[]; var fakeRepos=['batch-processor','queue-worker','proxy-cache','http-proxy','deploy-scripts','graph-engine','auth-service','load-balancer','rate-limiter','service-mesh']; targets.slice(0,10).forEach(function(t){var name=t.repo.replace(/.*\//,''); var isFake=fakeRepos.some(function(f){return name.indexOf(f)>=0;}); var label=name.length>16?name.substring(0,16):name; if(isFake)label+=' *'; tL.push(label);tV.push(t.requests);}); markAlive('targets'); pt.renderBinding({channel_type:'bar',id:'targets',label:'Target Repos',categories:tL,values:tV,unit:'requests'}, 'pt-targets'); }
-
     if (geo.length > 0) { markAlive('geo'); pt.renderBinding({channel_type:'bar',id:'geo',label:'Geographic Distribution',categories:geo.map(function(g){return g.country;}),values:geo.map(function(g){return g.requests;}),unit:'requests'}, 'pt-geo'); }
-
     var subnets = dash.subnets || [];
     if (subnets.length > 0) { var sL=[],sV=[]; subnets.slice(0,8).forEach(function(s){sL.push(s.subnet+' ('+s.unique_ips+')');sV.push(s.requests);}); markAlive('subnets'); pt.renderBinding({channel_type:'bar',id:'subnets',label:'Network Blocks',categories:sL,values:sV,unit:'requests'}, 'pt-subnets'); }
-
     var comp = (topo && topo.comparative_fingerprints) || [];
     if (comp.length > 1) { var compE=comp.map(function(c){return c.entity;}); var compV=[]; comp.forEach(function(c){compV.push(c.ips);compV.push(parseInt(c.chrome)||0);compV.push(c.sec_fetch==='present'?100:0);compV.push(c.honest?100:0);}); markAlive('comparative'); pt.renderBinding({channel_type:'heatmap',id:'comparative',label:'Comparative Fingerprints',x_labels:['IPs','Chrome','Sec-Fetch%','Honest'],y_labels:compE,values:compV,unit:'value'}, 'pt-comparative'); }
-
     buildSummaryKpis(pt, dash);
     if (dash.total_requests > 0) markAlive('summary-kpis');
     buildEpitopeSummary(pt, dash.epitope_summary || {});
@@ -540,9 +414,6 @@
     if (entities.length > 1) markAlive('entity-matrix');
     buildAcceptLanguageDonut(pt, clusters);
     if (clusters.length > 0) markAlive('organism-lang');
-
-    // ── Tense Data ── i\u00b2 uncertainty model ──
-    // Live signal = IS tense. Past observations = WAS (known, no band).
     if (entities.length > 1) {
       var eReqs = [], eTenses = [], eLabels = [];
       entities.forEach(function(e) {
@@ -574,9 +445,6 @@
         label: 'Signal Data \u2014 IS tense (i\u00b2 = \u22121, uncertainty active)',
         values: sigVals, tense: 'is', unit: 'live metrics'
       }, 'pt-signal-data');
-
-    // Pi sort — the math as an epitope sort
-    // Digits are not digits: each n = uncertainty band [C(n-1), C(n)]
     var piPanels = PANELS.map(function(p) {
       return {dim: p.dim, cat: p.cat, title: p.title, alive: aliveSet.has(p.id)};
     });
@@ -588,24 +456,16 @@
     }
     piCompress();
   }
-
-  // ═══ π COMPRESSION — 1/π panels visible ═══
   var PI_SLOTS = Math.ceil(PANELS.length / PI);  // 28/π = 9
-
   function piCompress() {
     var container = document.getElementById('pt-panels');
     if (!container) return;
-
     var sorted = epitopeSort(PANELS, aliveSet);
     var alive = sorted.filter(function(p) { return aliveSet.has(p.id); });
     var dark = sorted.filter(function(p) { return !aliveSet.has(p.id); });
-
-    // π-slot cap: only PI_SLOTS panels visible at once
     var visible = alive.slice(0, PI_SLOTS);
     var overflow = alive.slice(PI_SLOTS);
     var compressed = overflow.concat(dark);
-
-    // Reorder DOM — visible first, overflow+dark after
     var overIds = {};
     overflow.forEach(function(o) { overIds[o.id] = true; });
     sorted.forEach(function(p) {
@@ -622,8 +482,6 @@
         }
       }
     });
-
-    // Build or update the π-strip — placed between visible and compressed
     var strip = document.getElementById('pi-strip');
     if (!strip) {
       strip = document.createElement('div');
@@ -631,7 +489,6 @@
       strip.className = 'hud-card hud-card-full';
       strip.style.cssText = 'border-left:2px solid #484f58;opacity:0.85;';
     }
-    // Position strip after the last visible panel
     var lastVisible = null;
     visible.forEach(function(p) {
       var el = document.getElementById('panel-' + p.id);
@@ -642,18 +499,15 @@
     } else if (!lastVisible) {
       container.appendChild(strip);
     }
-
     var aliveN = alive.length;
     var compN = compressed.length;
     var overN = overflow.length;
-
     var html = '<div class="hud-card-title" style="color:#484f58">';
     html += '<span style="color:#5ab87a">' + aliveN + '</span> alive';
     if (overN > 0) html += ' · <span style="color:#d29922">' + overN + ' overflow</span>';
     html += ' · <span style="color:#484f58">' + (compN - overN) + '</span> dark';
     html += ' · <span style="color:#58a6ff">1/π = ' + PI_SLOTS + ' slots</span>';
     html += '</div>';
-
     if (compN > 0) {
       var byCat = {};
       compressed.forEach(function(p) {
@@ -670,7 +524,6 @@
         html += '</span>';
       });
       html += '</div>';
-
       html += '<div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:4px">';
       compressed.forEach(function(p) {
         var color = CAT_COLORS[p.cat] || '#484f58';
@@ -681,13 +534,8 @@
       });
       html += '</div>';
     }
-
     strip.innerHTML = html;
   }
-
-  // ═══════════════════════════════════════════════════════
-  // DATA LOOP
-  // ═══════════════════════════════════════════════════════
   function pushToAnimationEngine(dash, topo) {
     if (!pt.isConnected()) return;
     var entities = (topo && topo.entities) || [];
@@ -703,16 +551,9 @@
     });
     pt.rpc('pt.animation_ingest', {edges: edges, pulses: pulses});
   }
-
-  // ── Adaptive observation: the membrane doesn't poll, it observes ──
-  // Interval emerges from the data itself: π / rps (seconds).
-  // High rps → fast observation (5s floor). Low rps → slow (30s ceiling).
-  // At null (rps=0): max interval. The observer waits. Data arrives.
-  // The universe revolves around the observer, not the observed.
   var observeInterval = 15000; // initial guess, adapts after first observation
   var observeTimer = null;
   var lastRps = 0;
-
   function observe() {
     var dashP = fetch('/dashboard.json', {cache: 'no-store'}).then(function(r) { return r.json(); });
     var topoP = fetch('/topology.json', {cache: 'no-store'}).then(function(r) { return r.json(); });
@@ -724,9 +565,6 @@
       if (pt.isConnected()) { renderPanels(res[0], res[1]); pt.requestMetrics(); }
       var geo = res[0].geography || [];
       iono.updateGeo(geo);
-
-      // ── CASCADE: feed each layer's tense ──
-      // Layer 0: IONOSPHERE — geographic IS/WAS from presence
       var presence = window._piBus ? window._piBus.get('/presence.json') : null;
       if (presence) {
         var nullGeo = (geo || []).filter(function(g) { return g.country === '??'; })
@@ -738,7 +576,6 @@
           null_count: nullGeo
         });
       }
-      // Layer 1: MEMBRANE — IS/WAS/WILLBE from dashboard temporal
       var dash = res[0];
       var totalReqs = (dash.geography || []).reduce(function(s,g){return s+g.requests;}, 0);
       var unknownReqs = (dash.geography || []).filter(function(g){return g.country==='??';})
@@ -749,7 +586,6 @@
         nearby: { count: dash.fleet_ips || 0 },
         null_count: unknownReqs  // truly unresolved: unknown-country requests
       });
-      // Layer 2: EPITOPE — from presence epitope_tense
       if (presence && presence.epitope_tense) {
         var epIs = 0, epWas = 0, epNear = 0;
         function _tc(v) { return typeof v === 'object' ? (v.humans || v.count || v.hits || 0) : (v || 0); }
@@ -763,7 +599,6 @@
           null_count: unknownEp
         });
       }
-      // Layer 3: SORT — from scan_sweep_sort classification
       var sss = window._piBus ? window._piBus.get('/scan_sweep_sort.json') : null;
       if (sss && sss.scan) {
         var sc = sss.scan.sort_classes || sss.sort && sss.sort.unified_sort || {};
@@ -777,7 +612,6 @@
           null_count: sortNull
         });
       }
-      // Layer 4: PANGAEA — from topology entities
       if (res[1]) {
         var entities = res[1].entities || [];
         var pangNull = entities.filter(function(e) {
@@ -790,32 +624,22 @@
           null_count: pangNull
         });
       }
-
       buildNullCascade();
       window._cascade = cascadeState();
-
-      // Adapt observation rhythm from the data itself
       var rps = res[0] && res[0].rps ? res[0].rps : 0;
       lastRps = rps;
-      // π / rps seconds, clamped to [5s, 30s]. At rps=0 → 30s (patient observer).
       var piInterval = rps > 0 ? Math.PI / rps * 1000 : 30000;
       observeInterval = Math.max(5000, Math.min(30000, piInterval));
-      // Expose to membrane for WILLBE interpolation
       if (membrane._mc) { membrane._mc.fetchInterval = observeInterval; }
       scheduleObservation();
     }).catch(function() {
       scheduleObservation(); // retry at current interval even on failure
     });
   }
-
   function scheduleObservation() {
     if (observeTimer) clearTimeout(observeTimer);
     observeTimer = setTimeout(observe, observeInterval);
   }
-
-  // ═══════════════════════════════════════════════════════
-  // BOOT — the membrane opens. Observations arrive.
-  // ═══════════════════════════════════════════════════════
   mount();
   try { membrane.build(); } catch(e) { window._buildErr = e.message; console.warn('build:', e.stack); }
   buildEpitopeIndex();
@@ -824,5 +648,4 @@
   requestAnimationFrame(iono.animate);
   pt.connect();
   setTimeout(observe, 2000);
-  // first observation after 2s warmup
 })();

@@ -1,12 +1,10 @@
-// membrane-discuss.js v2 — sovereign discussion widget
+﻿// membrane-discuss.js v2 — sovereign discussion widget
 // Anchored to the page URL. Reads/writes via nestgate.io MCP (discuss_thread).
 // No login. No GitHub. No cookies. Just speak.
 (function(){
   'use strict';
-
   var MCP = 'https://nestgate.io/mcp';
   var page = window.location.pathname || 'general';
-
   function callMCP(tool, args) {
     return fetch(MCP, {
       method: 'POST',
@@ -31,7 +29,6 @@
     })
     .catch(function() { return null; });
   }
-
   function renderThread(container, data) {
     if (!data || !data.entries || data.entries.length === 0) {
       container.innerHTML = '<p style="color:#6e7681;font-size:.85em">no comments yet — be the first</p>';
@@ -48,11 +45,9 @@
     html += '</div>';
     container.innerHTML = html;
   }
-
   function esc(s) {
     return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
-
   function init() {
     var anchors = document.querySelectorAll('.membrane-discuss, [data-membrane-discuss]');
     if (anchors.length === 0) {
@@ -62,7 +57,6 @@
       footer.parentNode.insertBefore(div, footer);
       anchors = [div];
     }
-
     anchors.forEach(function(el) {
       var slug = el.getAttribute('data-page') || page;
       el.innerHTML =
@@ -75,17 +69,14 @@
         '</div>' +
         '<div style="margin-top:.4rem;font-size:.7em;color:#6e7681">sovereign discussion via <a href="https://nestgate.io" style="color:#58a6ff">nestgate.io</a> · no login · persists in the membrane</div>' +
         '</details>';
-
       var thread = el.querySelector('.discuss-thread');
       var input = el.querySelector('.discuss-input');
       var btn = el.querySelector('.discuss-send');
-
       function loadThread() {
         callMCP('discuss_thread', { page: slug, action: 'read', limit: 20 })
           .then(function(data) { renderThread(thread, data); })
           .catch(function() { thread.innerHTML = '<p style="color:#f85149;font-size:.85em">could not load thread</p>'; });
       }
-
       btn.addEventListener('click', function() {
         var body = input.value.trim();
         if (!body) return;
@@ -95,22 +86,18 @@
           .catch(function() {})
           .then(function() { btn.disabled = false; });
       });
-
       input.addEventListener('keydown', function(e) {
         if (e.key === 'Enter') { btn.click(); }
       });
-
       el.querySelector('details').addEventListener('toggle', function(e) {
         if (e.target.open) loadThread();
       });
     });
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
   }
-
   window.__membrane_discuss = { callMCP: callMCP, page: page };
 })();

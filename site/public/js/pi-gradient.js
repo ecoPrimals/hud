@@ -1,14 +1,10 @@
-// pi-gradient.js v3 — the dimensional constant ladder
+﻿// pi-gradient.js v3 — the dimensional constant ladder
 // π is the gradient. every constant is π at a different fold.
 // water is the bridge — countable from molecule to galaxy.
-// mol is the fold between quantum and human. c is the fold between human and cosmic.
 (function() {
   'use strict';
-
   var PI = Math.PI;
   var TAU = PI * 2;
-
-  // ═══ THE SCALES — molecule to galaxy, counting water ═══
   var SCALES = [
     { name: 'one molecule',   molecules: 1,          power: 0,    color: '#ffffff',
       desc: 'H₂O. two hydrogens, one oxygen. the quantum datum.',
@@ -41,8 +37,6 @@
       desc: '10⁸⁰ atoms. and between them — the constants hold.',
       detail: '≈ 10⁸⁰ particles in the observable universe', icon: '∞' },
   ];
-
-  // ═══ THE CONSTANTS — each one is π at a dimensional fold ═══
   var CONSTANTS = [
     { name: 'π',            value: PI,          exp: 0,     color: '#58a6ff',
       desc: 'the ratio. discrete → continuous. the first fold.',
@@ -75,7 +69,6 @@
       desc: 'mass ratio. 1836 ≈ 6π⁵. five π-folds between electron and proton.',
       piExpr: '6π⁵ ≈ 1836', piApprox: '1836.153' },
   ];
-
   var _canvas, _ctx, _active = false, _t = 0, _lastFrame = 0;
   var _phase = 0, _scaleIdx = 0, _constIdx = 0;
   var _autoPlay = true, _particles = [], _autoTimer = 0;
@@ -86,18 +79,14 @@
   var _stars = [], _countDisplay = 0, _countTarget = 0;
   var _piDigits = '31415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679';
   var _digitScroll = 0, _phaseTransT = 0, _phaseTransFrom = -1;
-
-  // ═══ SOUND ═══
   function initAudio() {
     if (_audioCtx) return;
     try { _audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
   }
-
   function playScaleTone(power) {
     if (!_audioCtx) return;
     try {
       if (_currentOsc) { try { _currentOsc.g.gain.setTargetAtTime(0, _audioCtx.currentTime, 0.03); } catch(e){} _currentOsc = null; }
-      // Pentatonic mapping: each water zoom step = one note up the scale
       var pentatonic = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]; // semitones
       var noteIdx = Math.min(_scaleIdx, pentatonic.length - 1);
       var baseFreq = 196; // G3
@@ -116,7 +105,6 @@
       _soundDecay = 1;
     } catch(e) {}
   }
-
   function playConstantChord(exp) {
     if (!_audioCtx) return;
     try {
@@ -137,9 +125,6 @@
       _soundDecay = 1;
     } catch(e) {}
   }
-
-  // ═══ CANVAS ═══
-  // COLLAPSED: createCanvas pattern → GAIA_UTILS.createCanvas available
   function createCanvas() {
     if (_canvas) return;
     _canvas = document.createElement('canvas');
@@ -165,9 +150,7 @@
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', onResize);
   }
-
   function onResize() { if (!_canvas) return; _canvas.width = window.innerWidth; _canvas.height = window.innerHeight; }
-
   function onTouchStart(e) {
     if (!_active || !e.touches.length) return;
     _touchStartX = e.touches[0].clientX; _touchStartY = e.touches[0].clientY; _touchStartT = Date.now();
@@ -181,7 +164,6 @@
     else if (dist > 40 && Math.abs(dx) > Math.abs(ch.clientY - _touchStartY)) { _autoPlay = false; if (dx > 0) advance(); else retreat(); }
     e.preventDefault();
   }
-
   function onKey(e) {
     if (!_active) return;
     if (e.key === 'Escape') { deactivate(); return; }
@@ -189,7 +171,6 @@
     if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); _autoPlay = false; advance(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); _autoPlay = false; retreat(); }
   }
-
   function advance() {
     initAudio();
     _zoomT = 0;
@@ -200,7 +181,6 @@
         _autoTimer = 0;
         playScaleTone(SCALES[_scaleIdx].power);
         spawnWaterParticles(_canvas ? _canvas.width / 2 : 400, _canvas ? _canvas.height / 2 : 300);
-        // Haptic at key milestones: mol (idx 3), galaxy (idx 7), universe (idx 9)
         if (navigator.vibrate && (_scaleIdx === 3 || _scaleIdx === 7 || _scaleIdx === 9)) {
           navigator.vibrate([50, 30, 100]);
         }
@@ -214,14 +194,12 @@
       else { _phaseTransFrom = 1; _phaseTransT = 0; _phase = 2; _autoTimer = 0; if (navigator.vibrate) navigator.vibrate([30, 50, 30, 50, 30, 50, 100]); }
     } else { deactivate(); }
   }
-
   function retreat() {
     _autoPlay = false;
     if (_phase === 2) { _phase = 1; _constIdx = CONSTANTS.length - 1; }
     else if (_phase === 1) { if (_constIdx > 0) _constIdx--; else { _phase = 0; _scaleIdx = SCALES.length - 1; } }
     else if (_phase === 0 && _scaleIdx > 0) _scaleIdx--;
   }
-
   function spawnWaterParticles(cx, cy) {
     for (var i = 0; i < 60; i++) {
       var a = Math.random() * TAU;
@@ -230,8 +208,6 @@
         life: 1, size: 1 + Math.random() * 2, blue: true });
     }
   }
-
-  // ═══ STARS ═══
   function initStars() {
     _stars = [];
     for (var i = 0; i < 120; i++) {
@@ -243,7 +219,6 @@
       });
     }
   }
-
   function drawStars(ctx, W, H, t, depth) {
     for (var i = 0; i < _stars.length; i++) {
       var s = _stars[i];
@@ -258,50 +233,35 @@
       ctx.fill();
     }
   }
-
-  // ═══ DRAW HELPERS ═══ (hexToRgb COLLAPSED → shared/utils.js)
   var _u = window.GAIA_UTILS || {};
   function hexToRgb(hex) { return _u.hexToRgb ? (function(o){return [o.r,o.g,o.b]})(_u.hexToRgb(hex)) : [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16)]; }
-
   function drawWaterMolecule(ctx, cx, cy, r, alpha) {
-    // Bond vibration — hydrogens oscillate slightly
     var vib = Math.sin(_t * 8) * 0.03;
     var hLx = cx - r * (0.7 + vib);
     var hLy = cy - r * (0.4 + vib * 0.5);
     var hRx = cx + r * (0.7 - vib);
     var hRy = cy - r * (0.4 + vib * 0.5);
-
-    // Electron cloud glow
     ctx.globalAlpha = alpha * 0.08;
     var cloudGrd = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 1.2);
     cloudGrd.addColorStop(0, 'rgba(88,166,255,0.15)');
     cloudGrd.addColorStop(1, 'rgba(88,166,255,0)');
     ctx.fillStyle = cloudGrd;
     ctx.beginPath(); ctx.arc(cx, cy, r * 1.2, 0, TAU); ctx.fill();
-
-    // Oxygen (center, red)
     ctx.globalAlpha = alpha;
     ctx.fillStyle = '#e85d3a';
     ctx.beginPath(); ctx.arc(cx, cy, r * 0.6, 0, TAU); ctx.fill();
-    // O glow
     ctx.globalAlpha = alpha * 0.2;
     ctx.beginPath(); ctx.arc(cx, cy, r * 0.75, 0, TAU);
     ctx.strokeStyle = '#e85d3a'; ctx.lineWidth = 1; ctx.stroke();
-
-    // Hydrogen atoms
     ctx.globalAlpha = alpha;
     ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(hLx, hLy, r * 0.35, 0, TAU); ctx.fill();
     ctx.beginPath(); ctx.arc(hRx, hRy, r * 0.35, 0, TAU); ctx.fill();
-
-    // Bonds
     ctx.strokeStyle = '#484f58';
     ctx.lineWidth = Math.max(1, r * 0.04);
     ctx.globalAlpha = alpha * 0.6;
     ctx.beginPath(); ctx.moveTo(hLx + (cx - hLx) * 0.4, hLy + (cy - hLy) * 0.4); ctx.lineTo(cx, cy); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(hRx + (cx - hRx) * 0.4, hRy + (cy - hRy) * 0.4); ctx.lineTo(cx, cy); ctx.stroke();
-
-    // Labels
     ctx.globalAlpha = alpha * 0.35;
     ctx.font = Math.round(r * 0.3) + 'px monospace';
     ctx.textAlign = 'center';
@@ -310,34 +270,26 @@
     ctx.fillText('H', hRx, hRy - r * 0.35 - 4);
     ctx.fillStyle = '#e85d3a';
     ctx.fillText('O', cx, cy + r * 0.15);
-
-    // Bond angle label (104.5°)
     ctx.globalAlpha = alpha * 0.12;
     ctx.font = Math.round(r * 0.18) + 'px monospace';
     ctx.fillStyle = '#8b949e';
     ctx.fillText('104.5°', cx, cy + r * 0.45);
   }
-
   function drawRollingCount(ctx, cx, y, target, color, ts2) {
-    // Smooth counter that rolls toward target exponent
     var diff = target - _countDisplay;
     _countDisplay += diff * 0.08;
     if (Math.abs(diff) < 0.01) _countDisplay = target;
-
     var dispPower = Math.round(_countDisplay * 10) / 10;
     var whole = Math.floor(Math.abs(dispPower));
     var frac = Math.abs(dispPower) - whole;
-
     ctx.save();
     ctx.globalAlpha = 0.7;
     ctx.font = 'bold ' + Math.round(24 * ts2) + 'px monospace';
     ctx.textAlign = 'center';
     ctx.fillStyle = color;
-
     if (dispPower < 1) {
       ctx.fillText('1', cx, y);
     } else {
-      // Show 10^n with rolling decimal
       var expStr = dispPower.toFixed(1);
       ctx.fillText('10', cx - 20 * ts2, y);
       ctx.font = 'bold ' + Math.round(16 * ts2) + 'px monospace';
@@ -347,13 +299,11 @@
     }
     ctx.restore();
   }
-
   function drawPiDigitStream(ctx, W, H, t, alpha) {
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.font = '10px monospace';
     ctx.fillStyle = '#58a6ff';
-
     var scrollOffset = (t * 12) % (_piDigits.length * 8);
     for (var d = 0; d < Math.min(60, Math.ceil(W / 10)); d++) {
       var idx = (d + Math.floor(scrollOffset / 8)) % _piDigits.length;
@@ -364,28 +314,23 @@
     }
     ctx.restore();
   }
-
   function drawExponentBar(ctx, W, H, power, maxPower, color) {
     var barW = Math.min(W * 0.7, 500);
     var barH = 4;
     var barX = (W - barW) / 2;
     var barY = H - 70;
     var pct = power / maxPower;
-
     ctx.globalAlpha = 0.15;
     ctx.fillStyle = '#21262d';
     ctx.fillRect(barX, barY, barW, barH);
-
     ctx.globalAlpha = 0.7;
     ctx.fillStyle = color;
     ctx.fillRect(barX, barY, barW * pct, barH);
-
     ctx.globalAlpha = 1;
     ctx.beginPath();
     ctx.arc(barX + barW * pct, barY + barH / 2, 5, 0, TAU);
     ctx.fillStyle = color;
     ctx.fill();
-
     ctx.font = '8px monospace';
     ctx.textAlign = 'left';
     ctx.fillStyle = '#484f58';
@@ -396,42 +341,30 @@
     ctx.fillStyle = color;
     ctx.fillText('10^' + Math.round(power), barX + barW * pct, barY - 6);
   }
-
-  // ═══ RENDER ═══
   function render(ts) {
     if (!_active) return;
     var dt = Math.min(ts - _lastFrame, 50);
     _lastFrame = ts;
     _t += dt * 0.001;
-
     var W = _canvas.width, H = _canvas.height;
     var cx = W / 2, cy = H / 2;
     var ctx = _ctx;
     var mobile = W < 600;
     var ts2 = mobile ? 0.7 : 1;
-
     ctx.globalAlpha = 1;
     ctx.fillStyle = '#020408';
     ctx.fillRect(0, 0, W, H);
-
-    // Subtle blue/water gradient background
     var bgGrd = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.5);
     bgGrd.addColorStop(0, 'rgba(20,40,80,0.08)');
     bgGrd.addColorStop(1, 'rgba(2,4,8,0)');
     ctx.fillStyle = bgGrd;
     ctx.fillRect(0, 0, W, H);
-
-    // Star field — more visible at cosmic scales
     var starDepth = _phase === 0 ? _scaleIdx * 0.3 : _phase === 1 ? 3.5 : 4;
     if (_scaleIdx >= 3 || _phase > 0) drawStars(ctx, W, H, _t, starDepth);
-
-    // π digit stream — flows at bottom during Phase 1 and 2
     if (_phase >= 1) {
       var streamAlpha = _phase === 1 ? 0.04 + _constIdx * 0.01 : 0.08;
       drawPiDigitStream(ctx, W, H, _t, streamAlpha);
     }
-
-    // π watermark — grows with progress
     var progress = _phase === 0 ? _scaleIdx / SCALES.length
       : _phase === 1 ? 0.5 + _constIdx / CONSTANTS.length * 0.4
       : 0.95;
@@ -441,19 +374,14 @@
     ctx.fillStyle = '#58a6ff';
     ctx.fillText('\u03c0', cx, cy);
     ctx.textBaseline = 'alphabetic';
-
     var breath = 1 + Math.sin(_t * PI * 0.3) * 0.015;
     _zoomT = Math.min(1, _zoomT + dt * 0.001 * 1.5);
     var zoomEase = _zoomT < 1 ? 1 - Math.pow(1 - _zoomT, 3) : 1;
-
-    // Autoplay
     if (_autoPlay) {
       _autoTimer += dt * 0.001;
       var interval = _phase === 0 ? 3.5 : _phase === 1 ? 4.0 : 6.0;
       if (_autoTimer > interval) { advance(); }
     }
-
-    // Phase transition flash
     if (_phaseTransT < 1 && _phaseTransFrom >= 0) {
       _phaseTransT = Math.min(1, _phaseTransT + dt * 0.001 * 1.2);
       var flashAlpha = Math.sin(_phaseTransT * PI) * 0.15;
@@ -462,49 +390,34 @@
       ctx.fillRect(0, 0, W, H);
       if (_phaseTransT >= 1) _phaseTransFrom = -1;
     }
-
-    // ═══ PHASE 0: WATER ZOOM — molecule to galaxy ═══
     if (_phase === 0) {
       var sc = SCALES[_scaleIdx];
       var R = Math.min(W, H) * 0.18 * breath;
-
-      // Concentric zoom rings — all previous scales
       for (var si = 0; si < _scaleIdx; si++) {
         var ringR = R * (0.12 + (si / SCALES.length) * 0.88);
         var ringAlpha = 0.03 + (si / SCALES.length) * 0.04;
         ctx.beginPath(); ctx.arc(cx, cy, ringR, 0, TAU);
         ctx.strokeStyle = SCALES[si].color; ctx.globalAlpha = ringAlpha; ctx.lineWidth = 1; ctx.stroke();
       }
-
-      // Current scale visualization
       if (_scaleIdx === 0) {
         var molScale = zoomEase;
         drawWaterMolecule(ctx, cx, cy, R * 0.8 * molScale, 0.85 * molScale);
       } else {
-        // Expanding ripple — animates from inner to full size
         var rExpand = R * (0.3 + 0.7 * zoomEase);
         ctx.beginPath(); ctx.arc(cx, cy, rExpand, 0, TAU);
         ctx.strokeStyle = sc.color; ctx.globalAlpha = 0.6 * zoomEase; ctx.lineWidth = 2; ctx.stroke();
-
-        // Fill glow
         var grd = ctx.createRadialGradient(cx, cy, rExpand * 0.3, cx, cy, rExpand * 1.2);
         var rgb = hexToRgb(sc.color);
         grd.addColorStop(0, 'rgba(' + rgb.join(',') + ',0.06)');
         grd.addColorStop(1, 'rgba(' + rgb.join(',') + ',0)');
         ctx.globalAlpha = zoomEase; ctx.fillStyle = grd;
         ctx.beginPath(); ctx.arc(cx, cy, rExpand * 1.3, 0, TAU); ctx.fill();
-
-        // Tiny water molecule at center
         if (_scaleIdx <= 4) drawWaterMolecule(ctx, cx, cy, R * 0.15, 0.25);
-
-        // Scale icon
         ctx.globalAlpha = 0.15;
         ctx.font = Math.round(60 * ts2) + 'px monospace';
         ctx.textAlign = 'center';
         ctx.fillStyle = sc.color;
         ctx.fillText(sc.icon, cx, cy + 20 * ts2);
-
-        // Mini molecule clusters at larger scales
         if (_scaleIdx >= 2 && _scaleIdx <= 6) {
           var nMini = Math.min(_scaleIdx * 3, 15);
           for (var mi = 0; mi < nMini; mi++) {
@@ -512,7 +425,6 @@
             var mDist = rExpand * (0.5 + Math.sin(mi * 2.3 + _t * 0.3) * 0.3);
             var mx = cx + Math.cos(mAngle) * mDist;
             var my = cy + Math.sin(mAngle) * mDist;
-            // Tiny 3-dot H₂O
             ctx.globalAlpha = 0.12;
             ctx.fillStyle = '#e85d3a';
             ctx.beginPath(); ctx.arc(mx, my, 2, 0, TAU); ctx.fill();
@@ -522,38 +434,26 @@
           }
         }
       }
-
-      // Text
       ctx.globalAlpha = 1;
       ctx.textAlign = 'center';
-
       ctx.font = 'bold ' + Math.round(36 * ts2) + 'px monospace';
       ctx.fillStyle = sc.color;
       ctx.fillText(sc.name, cx, mobile ? 50 : 70);
-
       ctx.font = Math.round(14 * ts2) + 'px monospace';
       ctx.fillStyle = '#6e7681';
       ctx.fillText(sc.detail, cx, mobile ? 68 : 95);
-
       ctx.font = Math.round(12 * ts2) + 'px monospace';
       ctx.fillStyle = '#484f58';
       ctx.fillText(sc.desc, cx, cy + R + (mobile ? 30 : 45));
-
-      // Molecule count — rolling counter
       _countTarget = sc.power;
       drawRollingCount(ctx, cx, mobile ? cy - R - 10 : cy - R - 20, sc.power, sc.color, ts2);
-
       if (sc.molecules > 1) {
         ctx.globalAlpha = 0.35;
         ctx.font = Math.round(10 * ts2) + 'px monospace';
         ctx.fillStyle = '#6e7681';
         ctx.fillText('molecules of water', cx, mobile ? cy - R + 4 : cy - R - 2);
       }
-
-      // Exponent bar
       drawExponentBar(ctx, W, H, sc.power, 80, sc.color);
-
-      // π connection — what constant bridges this scale
       if (_scaleIdx >= 2) {
         ctx.globalAlpha = 0.25;
         ctx.font = Math.round(10 * ts2) + 'px monospace';
@@ -564,8 +464,6 @@
                      'each scale is a π-fold deeper';
         ctx.fillText(piNote, cx, cy + R + (mobile ? 68 : 90));
       }
-
-      // Progress dots — current one breathes
       var dotBarY = H - 50;
       for (var di = 0; di < SCALES.length; di++) {
         var dx = cx + (di - (SCALES.length - 1) / 2) * 22;
@@ -575,44 +473,32 @@
         ctx.fillStyle = di <= _scaleIdx ? SCALES[di].color : '#21262d';
         ctx.globalAlpha = isCurr ? 0.9 : 0.4;
         ctx.fill();
-        // Glow ring on current
         if (isCurr) {
           ctx.beginPath(); ctx.arc(dx, dotBarY, dotR + 3, 0, TAU);
           ctx.strokeStyle = SCALES[di].color; ctx.globalAlpha = 0.2; ctx.lineWidth = 1; ctx.stroke();
         }
       }
-
-      // Autoplay hint
       if (_autoPlay && _scaleIdx < SCALES.length - 1) {
         ctx.globalAlpha = 0.2 + Math.sin(_t * 2) * 0.08;
         ctx.font = Math.round(9 * ts2) + 'px monospace';
         ctx.fillStyle = '#484f58';
         ctx.fillText(mobile ? 'auto · tap to take control' : 'auto · click or → to take control', cx, H - 30);
       }
-
       ctx.globalAlpha = 1;
       ctx.font = Math.round(9 * ts2) + 'px monospace';
       ctx.fillStyle = '#30363d';
       ctx.fillText(mobile ? 'tap · swipe → zoom out' : 'click · → to zoom out · ← zoom in · ESC close', cx, H - 14);
     }
-
-    // ═══ PHASE 1: CONSTANTS — π at every fold ═══
     else if (_phase === 1) {
       var cn = CONSTANTS[_constIdx];
       var fadeIn = zoomEase;
-
-      // All constants as dots on a number line (exponent axis)
       var lineY = cy;
       var lineW = W * 0.7;
       var lineX = (W - lineW) / 2;
-
-      // Exponent axis
       ctx.globalAlpha = 0.15 * fadeIn;
       ctx.strokeStyle = '#30363d';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(lineX, lineY); ctx.lineTo(lineX + lineW, lineY); ctx.stroke();
-
-      // Tick marks for key exponents
       [-34, -23, -11, 0, 8, 23].forEach(function(exp) {
         var x = lineX + ((exp + 40) / 80) * lineW;
         ctx.globalAlpha = 0.2;
@@ -620,68 +506,49 @@
         ctx.font = '7px monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#484f58';
         ctx.fillText('10^' + exp, x, lineY + 16);
       });
-
-      // All constants as circles on the line
       CONSTANTS.forEach(function(c, ci) {
         var x = lineX + ((c.exp + 40) / 80) * lineW;
         var isCurrent = ci === _constIdx;
         var r = isCurrent ? 10 * fadeIn : 4;
-
         ctx.beginPath(); ctx.arc(x, lineY, r, 0, TAU);
         ctx.fillStyle = c.color;
         ctx.globalAlpha = isCurrent ? 0.9 : 0.2;
         ctx.fill();
-
         if (isCurrent) {
           ctx.beginPath(); ctx.arc(x, lineY, r + 4, 0, TAU);
           ctx.strokeStyle = c.color; ctx.globalAlpha = 0.3; ctx.lineWidth = 1.5; ctx.stroke();
         }
-
-        // Label
         ctx.globalAlpha = isCurrent ? 0.9 : 0.15;
         ctx.font = (isCurrent ? 'bold ' : '') + Math.round((isCurrent ? 13 : 8) * ts2) + 'px monospace';
         ctx.textAlign = 'center';
         ctx.fillStyle = c.color;
         ctx.fillText(c.name, x, lineY - r - 8);
       });
-
-      // Autoplay hint for constants
       if (_autoPlay && _constIdx < CONSTANTS.length - 1) {
         ctx.globalAlpha = 0.2 + Math.sin(_t * 2) * 0.08;
         ctx.font = Math.round(9 * ts2) + 'px monospace';
         ctx.textAlign = 'center'; ctx.fillStyle = '#484f58';
         ctx.fillText(mobile ? 'auto · tap to take control' : 'auto · click or → to take control', cx, H - 30);
       }
-
-      // Current constant detail
       ctx.globalAlpha = fadeIn;
       ctx.textAlign = 'center';
-
       ctx.font = 'bold ' + Math.round(42 * ts2) + 'px monospace';
       ctx.fillStyle = cn.color;
       ctx.fillText(cn.name, cx, mobile ? 55 : 75);
-
       ctx.font = Math.round(16 * ts2) + 'px monospace';
       ctx.fillStyle = '#c9d1d9';
       ctx.fillText(cn.piApprox, cx, mobile ? 75 : 100);
-
       ctx.font = Math.round(12 * ts2) + 'px monospace';
       ctx.fillStyle = '#484f58';
       ctx.fillText(cn.desc, cx, mobile ? cy + 65 : cy + 80);
-
-      // π expression
       ctx.font = 'bold ' + Math.round(20 * ts2) + 'px monospace';
       ctx.fillStyle = '#58a6ff';
       ctx.globalAlpha = 0.6;
       ctx.fillText(cn.piExpr, cx, mobile ? cy + 88 : cy + 110);
-
-      // The gradient line — π flows through all constants
       ctx.globalAlpha = 0.08;
       ctx.font = Math.round(80 * ts2) + 'px monospace';
       ctx.fillStyle = '#58a6ff';
       ctx.fillText('π', cx, cy + 30);
-
-      // Progress dots — breathing current
       var cdotY = H - 50;
       for (var cdi = 0; cdi < CONSTANTS.length; cdi++) {
         var cdx = cx + (cdi - (CONSTANTS.length - 1) / 2) * 24;
@@ -696,16 +563,12 @@
           ctx.strokeStyle = CONSTANTS[cdi].color; ctx.globalAlpha = 0.2; ctx.lineWidth = 1; ctx.stroke();
         }
       }
-
       ctx.globalAlpha = 1;
       ctx.font = Math.round(9 * ts2) + 'px monospace';
       ctx.fillStyle = '#30363d';
       ctx.fillText(mobile ? 'tap · swipe to change constant' : 'click · → next constant · ← prev · ESC close', cx, H - 14);
     }
-
-    // ═══ PHASE 2: THE GRADIENT — everything breathes together ═══
     else if (_phase === 2) {
-      // All scales as nested ripples
       SCALES.forEach(function(s, si) {
         var r = Math.min(W, H) * 0.04 * (1 + si * 0.8);
         var pulse = Math.sin(_t * 0.4 + si * 0.5) * 0.03;
@@ -714,15 +577,11 @@
         ctx.globalAlpha = 0.04 + pulse * 0.3;
         ctx.lineWidth = 1; ctx.stroke();
       });
-
-      // Constants as orbiting dots with trails and connection lines
       CONSTANTS.forEach(function(c, ci) {
         var orbit = Math.min(W, H) * 0.15 + ci * 18;
         var angle = _t * 0.15 + ci * (TAU / CONSTANTS.length);
         var px = cx + Math.cos(angle) * orbit;
         var py = cy + Math.sin(angle) * orbit;
-
-        // Orbit trail — fading arc behind the dot
         ctx.beginPath();
         var trailLen = PI * 0.6;
         for (var tr = 0; tr < 20; tr++) {
@@ -734,58 +593,41 @@
         ctx.strokeStyle = c.color;
         ctx.globalAlpha = 0.08;
         ctx.lineWidth = 2; ctx.stroke();
-
-        // Connection line to center (faint)
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py);
         ctx.strokeStyle = c.color;
         ctx.globalAlpha = 0.06 + Math.sin(_t * 0.5 + ci) * 0.03;
         ctx.lineWidth = 0.5; ctx.stroke();
-
-        // Orbiting dot
         var dotPulse = 1 + Math.sin(_t * 2 + ci * 1.3) * 0.3;
         ctx.beginPath(); ctx.arc(px, py, 3 * dotPulse, 0, TAU);
         ctx.fillStyle = c.color;
         ctx.globalAlpha = 0.4 + Math.sin(_t + ci) * 0.2;
         ctx.fill();
-
-        // Glow ring on current dot
         ctx.beginPath(); ctx.arc(px, py, 6 * dotPulse, 0, TAU);
         ctx.strokeStyle = c.color; ctx.globalAlpha = 0.1; ctx.lineWidth = 0.5; ctx.stroke();
-
         ctx.font = '8px monospace';
         ctx.textAlign = 'center';
         ctx.globalAlpha = 0.5;
         ctx.fillText(c.name, px, py - 10);
-
-        // π expression below the dot (faint)
         ctx.globalAlpha = 0.15;
         ctx.font = '6px monospace';
         ctx.fillText(c.piExpr, px, py + 12);
       });
-
-      // Center: water molecule + π overlaid
       drawWaterMolecule(ctx, cx, cy - 5, Math.min(W, H) * 0.04, 0.12);
-
       var piScale = 1 + Math.sin(_t * 0.5) * 0.06;
       ctx.globalAlpha = 0.3 + Math.sin(_t * 0.7) * 0.1;
       ctx.font = Math.round(50 * piScale) + 'px monospace';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#58a6ff';
       ctx.fillText('π', cx, cy + 18);
-
-      // The message
       ctx.globalAlpha = 0.2 + Math.sin(_t * 0.3) * 0.05;
       ctx.font = Math.round(11 * ts2) + 'px monospace';
       ctx.fillStyle = '#8b949e';
       ctx.fillText('every constant is π at a different fold', cx, cy + Math.min(W,H) * 0.3);
       ctx.fillText('water is the bridge — countable at every scale', cx, cy + Math.min(W,H) * 0.3 + 18);
       ctx.fillText('the gradient is the universe', cx, cy + Math.min(W,H) * 0.3 + 36);
-
       ctx.globalAlpha = 0.12;
       ctx.fillText('molecule · drop · mol · cup · human · lake · ocean · star · galaxy · ∞', cx, cy + Math.min(W,H) * 0.3 + 60);
       ctx.fillText('π · e · Nₐ · kB · c · ℏ · G · α', cx, cy + Math.min(W,H) * 0.3 + 76);
-
-      // Slowly appearing deeper text
       var medTime = _autoTimer;
       if (medTime > 3) {
         ctx.globalAlpha = Math.min(0.15, (medTime - 3) * 0.03);
@@ -795,14 +637,11 @@
         ctx.globalAlpha = Math.min(0.12, (medTime - 6) * 0.02);
         ctx.fillText('π is not a number. π is a gradient.', cx, cy + Math.min(W,H) * 0.3 + 118);
       }
-
       ctx.globalAlpha = 0.3;
       ctx.font = Math.round(9 * ts2) + 'px monospace';
       ctx.fillStyle = '#30363d';
       ctx.fillText('click to close · ESC', cx, H - 14);
     }
-
-    // ═══ PARTICLES ═══
     for (var pi = _particles.length - 1; pi >= 0; pi--) {
       var p = _particles[pi];
       p.x += p.vx; p.y += p.vy;
@@ -813,23 +652,17 @@
       ctx.fillStyle = p.blue ? 'rgba(88,166,255,' + (p.life * 0.4) + ')' : 'rgba(255,255,255,' + (p.life * 0.3) + ')';
       ctx.globalAlpha = 1; ctx.fill();
     }
-
-    // ═══ CLOSE BUTTON (top-left) ═══
     ctx.globalAlpha = 0.2;
     ctx.font = '16px monospace';
     ctx.textAlign = 'left';
     ctx.fillStyle = '#8b949e';
     ctx.fillText('✕', 14, 24);
-
-    // Phase label (top-left)
     ctx.globalAlpha = 0.15;
     ctx.font = '8px monospace';
     ctx.fillText(
       _phase === 0 ? 'water zoom' : _phase === 1 ? 'constants' : 'the gradient',
       36, 22
     );
-
-    // ═══ SOUND WAVE INDICATOR ═══
     if (_soundDecay > 0.01) {
       _soundDecay *= 0.96;
       ctx.save();
@@ -843,11 +676,8 @@
       }
       ctx.stroke(); ctx.restore();
     }
-
     requestAnimationFrame(render);
   }
-
-  // ═══ LIFECYCLE ═══
   function activate(addEntry, onDone, opts) {
     if (_active) { deactivate(); return false; }
     _onDeactivate = onDone || null;
@@ -863,7 +693,6 @@
     requestAnimationFrame(render);
     return true;
   }
-
   function deactivate() {
     _active = false;
     if (_currentOsc) { try { _currentOsc.g.gain.setTargetAtTime(0, _audioCtx.currentTime, 0.02); } catch(e){} _currentOsc = null; }
@@ -880,7 +709,6 @@
       reachedConstants: _phase >= 1, completed: _phase >= 2 };
     if (_onDeactivate) { try { _onDeactivate(journey); } catch(e) {} }
   }
-
   window._piGradient = {
     activate: activate,
     deactivate: deactivate,

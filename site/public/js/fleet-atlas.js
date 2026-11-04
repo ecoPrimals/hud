@@ -1,10 +1,8 @@
-// fleet-atlas.js v1 — map the fleet across the world
+﻿// fleet-atlas.js v1 — map the fleet across the world
 // Extends ionosphere with VPS nodes, data centers, backtrace arcs.
 // Your house (Michigan) is the membrane. Everything else is fleet.
-// Loaded after pt-ionosphere.js, cosmic-flavor.js.
 (function() {
   'use strict';
-
   var fl = window._cosmicFlavor;
   var NS = 'http://www.w3.org/2000/svg';
   var _fleetData = null;
@@ -13,14 +11,12 @@
   var _atlasGroup = null;
   var _tooltip = null;
   var _scanData = null;
-
   function el(tag, a, p) {
     var e = document.createElementNS(NS, tag);
     if (a) for (var k in a) e.setAttribute(k, '' + a[k]);
     if (p) p.appendChild(e);
     return e;
   }
-
   function txt(par, x, y, str, fill, size, ex) {
     var a = { x: x, y: y, fill: fill, 'font-size': size, 'text-anchor': 'middle' };
     if (ex) for (var k in a) a[k] = ex[k] || a[k];
@@ -29,9 +25,6 @@
     e.textContent = str;
     return e;
   }
-
-  // ═══ KNOWN DATA CENTERS ═══
-  // Map fleet activity to physical infrastructure
   var DATA_CENTERS = {
     'anthropic_sf': {
       label: 'Anthropic',
@@ -188,8 +181,6 @@
       desc: 'Minimal probe'
     }
   };
-
-  // ═══ THE MEMBRANE — your house ═══
   var HOME = {
     label: 'membrane',
     city: 'Michigan',
@@ -198,9 +189,6 @@
     color: '#3fb950',
     desc: 'Sovereign. Home. One human.'
   };
-
-  // ═══ GHOST CLOUD ═══
-  // 181K IPs, 112K subnets — distributed across VPS worldwide
   var GHOST_CLOUD = {
     label: 'Ghost Cloud',
     requests: 208159,
@@ -230,20 +218,16 @@
       { lon: 4.9, lat: 52.37, label: 'AMS', weight: 0.05 },
     ]
   };
-
   var W = 700, H = 400;
   function proj(lon, lat) {
     return [30 + (lon + 180) / 360 * (W - 60), 20 + (90 - lat) / 180 * (H - 40)];
   }
-
-  // ═══ LOAD DATA ═══
   function loadFleet() {
     return fetch('/detroit-data/fleet.json', { cache: 'no-store' })
       .then(function(r) { return r.json(); })
       .then(function(d) { _fleetData = d; return d; })
       .catch(function() { return null; });
   }
-
   function loadScan() {
     var cs = window._cosmicSurfaces;
     var existing = cs && typeof cs.scanData === 'function' ? cs.scanData() : null;
@@ -253,59 +237,39 @@
       .then(function(d) { _scanData = d; return d; })
       .catch(function() { return null; });
   }
-
-  // ═══ BUILD ATLAS ON IONOSPHERE ═══
   function buildAtlas() {
     var iono = window.PtIonosphere ? window.PtIonosphere : null;
     var svg = document.querySelector('#ionosphere-svg svg');
     if (!svg) return false;
-
     if (_atlasGroup) {
       _atlasGroup.parentNode.removeChild(_atlasGroup);
     }
-
     _atlasGroup = el('g', { id: 'fleet-atlas' }, svg);
-
-    // ── HOME BEACON (enhanced) ──
     var hp = proj(HOME.lon, HOME.lat);
     var homeG = el('g', { id: 'atlas-home', 'class': 'atlas-node' }, _atlasGroup);
-
-    // Pulsing ring
     var homeRing = el('circle', { cx: hp[0], cy: hp[1], r: 18, fill: 'none', stroke: '#3fb950', 'stroke-width': 1, opacity: 0.2 }, homeG);
     el('animate', { attributeName: 'r', values: '10;22;10', dur: '4s', repeatCount: 'indefinite' }, homeRing);
     el('animate', { attributeName: 'opacity', values: '0.3;0.08;0.3', dur: '4s', repeatCount: 'indefinite' }, homeRing);
-
-    // Inner glow
     el('circle', { cx: hp[0], cy: hp[1], r: 5, fill: '#3fb950', opacity: 0.8, filter: 'url(#iono-glow)' }, homeG);
-
-    // House icon (small diamond)
     el('polygon', {
       points: [hp[0], hp[1] - 6, hp[0] + 4, hp[1], hp[0], hp[1] + 4, hp[0] - 4, hp[1]].join(','),
       fill: '#3fb950', opacity: 0.6
     }, homeG);
-
     txt(homeG, hp[0], hp[1] - 12, '🏠 membrane', '#3fb950', 7, { 'font-weight': 'bold' });
     txt(homeG, hp[0], hp[1] + 14, 'Michigan · sovereign · home', '#5ab87a', 5.5);
-
-    // ── DATA CENTERS ──
     var dcKeys = Object.keys(DATA_CENTERS);
     var maxReq = 0;
     dcKeys.forEach(function(k) { if (DATA_CENTERS[k].requests > maxReq) maxReq = DATA_CENTERS[k].requests; });
-
     dcKeys.forEach(function(k) {
       var dc = DATA_CENTERS[k];
       var p = proj(dc.lon, dc.lat);
       var pct = maxReq > 0 ? dc.requests / maxReq : 0;
       var r = Math.max(2, Math.min(12, Math.sqrt(pct) * 12));
-
       var dcG = el('g', { 'class': 'atlas-node atlas-dc', 'data-dc': k }, _atlasGroup);
-
-      // Arc from home to data center
       var mx = (hp[0] + p[0]) / 2;
       var my = Math.min(hp[1], p[1]) - 15 - pct * 60;
       var arcWidth = Math.max(0.3, pct * 4);
       var arcOpacity = Math.max(0.06, pct * 0.3);
-
       el('path', {
         d: 'M ' + hp[0] + ' ' + hp[1] + ' Q ' + mx + ' ' + my + ' ' + p[0] + ' ' + p[1],
         fill: 'none',
@@ -315,8 +279,6 @@
         'stroke-dasharray': dc.class === 'non-self' ? '4,3' : dc.class === 'sovereign' ? 'none' : '2,6',
         'class': 'atlas-arc'
       }, dcG);
-
-      // Glow arc for big ones
       if (pct > 0.1) {
         el('path', {
           d: 'M ' + hp[0] + ' ' + hp[1] + ' Q ' + mx + ' ' + (my - 8) + ' ' + p[0] + ' ' + p[1],
@@ -326,11 +288,8 @@
           filter: 'url(#iono-soft)'
         }, dcG);
       }
-
-      // Node dot — flavor-colored by sort class
       var strangeness = fl ? (fl.SORT_STRANGENESS[dc.class] || 0.5) : 0.5;
       var nodeColor = fl ? fl.flavorHex(strangeness) : dc.color;
-
       el('circle', {
         cx: p[0], cy: p[1], r: r.toFixed(1),
         fill: nodeColor,
@@ -339,8 +298,6 @@
         'class': 'atlas-dot',
         style: 'cursor:pointer'
       }, dcG);
-
-      // Sort class indicator ring
       var ringColor = dc.class === 'non-self' ? '#a371f7' :
                       dc.class === 'sovereign' ? '#3fb950' :
                       dc.class === 'partial' ? '#f0883e' :
@@ -353,97 +310,71 @@
           'stroke-dasharray': '2,2'
         }, dcG);
       }
-
-      // Label
       var labelY = p[1] + r + 8;
       var labelSize = pct > 0.1 ? 6.5 : 5.5;
       txt(dcG, p[0], labelY, dc.label, dc.color, labelSize);
-
       if (pct > 0.05) {
         var reqStr = dc.requests >= 1000000 ? (dc.requests / 1000000).toFixed(1) + 'M' :
                      dc.requests >= 1000 ? (dc.requests / 1000).toFixed(0) + 'K' :
                      dc.requests.toString();
         txt(dcG, p[0], labelY + 8, reqStr + ' reqs', '#484f58', 5);
       }
-
-      // Sort class tag
       if (pct > 0.02) {
         txt(dcG, p[0], labelY + 15, dc.class, ringColor, 4.5, { 'font-style': 'italic' });
       }
-
-      // Hover interaction
       dcG.addEventListener('mouseenter', function() {
         showTooltip(p[0], p[1] - r - 12, dc);
       });
       dcG.addEventListener('mouseleave', hideTooltip);
     });
-
-    // ── GHOST CLOUD ──
     var ghostG = el('g', { id: 'atlas-ghost-cloud' }, _atlasGroup);
-
     GHOST_CLOUD.nodes.forEach(function(node) {
       var p = proj(node.lon, node.lat);
       var r = 2 + node.weight * 20;
-
-      // Fuzzy ghost circle
       el('circle', {
         cx: p[0], cy: p[1], r: r.toFixed(1),
         fill: '#d2a8ff', opacity: (0.04 + node.weight * 0.08).toFixed(2),
         filter: 'url(#iono-soft)'
       }, ghostG);
-
       el('circle', {
         cx: p[0], cy: p[1], r: (r * 0.3).toFixed(1),
         fill: '#d2a8ff', opacity: (0.15 + node.weight * 0.2).toFixed(2)
       }, ghostG);
-
       if (node.weight > 0.06) {
         txt(ghostG, p[0], p[1] + r + 5, node.label, '#d2a8ff', 4.5, { opacity: 0.4 });
       }
     });
-
-    // Ghost cloud label
     txt(ghostG, W / 2, H - 34, '👻 ghost cloud — ' + GHOST_CLOUD.ips.toLocaleString() + ' IPs · ' +
       GHOST_CLOUD.subnets.toLocaleString() + ' subnets · worldwide VPS/proxy',
       '#d2a8ff', 6, { opacity: 0.5 });
-
-    // ── STATS BAR ──
     var totalFleetReqs = 0;
     dcKeys.forEach(function(k) { totalFleetReqs += DATA_CENTERS[k].requests; });
     var statsText = dcKeys.length + ' data centers traced · ' +
       (totalFleetReqs / 1000000).toFixed(1) + 'M fleet requests · ' +
       GHOST_CLOUD.ips.toLocaleString() + ' ghost IPs';
     txt(_atlasGroup, W / 2, H - 8, statsText, '#484f58', 5.5);
-
     _atlasBuilt = true;
     return true;
   }
-
-  // ═══ TOOLTIP ═══
   function showTooltip(x, y, dc) {
     hideTooltip();
     var svg = document.querySelector('#ionosphere-svg svg');
     if (!svg) return;
-
     _tooltip = el('g', { id: 'atlas-tooltip' }, svg);
-
     var lines = [
       dc.label + ' — ' + dc.city,
       dc.requests.toLocaleString() + ' requests · ' + dc.ips + ' IPs',
       'class: ' + dc.class,
       dc.desc
     ];
-
     var tw = 140, th = lines.length * 11 + 8;
     var tx = Math.max(5, Math.min(W - tw - 5, x - tw / 2));
     var ty = Math.max(5, y - th - 5);
-
     el('rect', {
       x: tx, y: ty, width: tw, height: th,
       fill: '#0d1117', stroke: dc.color, 'stroke-width': 0.5,
       rx: 4, opacity: 0.95
     }, _tooltip);
-
     lines.forEach(function(line, i) {
       var color = i === 0 ? dc.color : i === 2 ? (
         dc.class === 'non-self' ? '#a371f7' :
@@ -452,45 +383,34 @@
       txt(_tooltip, tx + tw / 2, ty + 12 + i * 11, line, color, 5.5);
     });
   }
-
   function hideTooltip() {
     if (_tooltip && _tooltip.parentNode) {
       _tooltip.parentNode.removeChild(_tooltip);
     }
     _tooltip = null;
   }
-
-  // ═══ ATLAS TEXT VIEW ═══
   function atlasView() {
     if (fl) fl.updateFromFeeds();
     var lines = [];
-
     lines.push('<span style="color:#4a8fb8">🌐 FLEET ATLAS — every data center, every IP, backtraced</span>');
     lines.push('');
-
-    // Home
     lines.push('<span style="color:#3fb950">🏠 MEMBRANE — Michigan · sovereign · home</span>');
     lines.push('<span style="color:#5ab87a">   the observer. one human. the defense is the record.</span>');
     lines.push('');
-
-    // Data centers sorted by requests
     var dcKeys = Object.keys(DATA_CENTERS);
     dcKeys.sort(function(a, b) { return DATA_CENTERS[b].requests - DATA_CENTERS[a].requests; });
-
     lines.push('<span style="color:#e85d3a">DATA CENTERS — fleet infrastructure</span>');
     dcKeys.forEach(function(k) {
       var dc = DATA_CENTERS[k];
       var reqStr = dc.requests >= 1000000 ? (dc.requests / 1000000).toFixed(1) + 'M' :
                    dc.requests >= 1000 ? Math.round(dc.requests / 1000) + 'K' :
                    dc.requests.toString();
-
       var classColor = dc.class === 'non-self' ? '#a371f7' :
                        dc.class === 'sovereign' ? '#3fb950' :
                        dc.class === 'partial' ? '#f0883e' :
                        dc.class === 'ghost' ? '#d2a8ff' : '#6e7681';
       var strangeness = fl ? (fl.SORT_STRANGENESS[dc.class] || 0.5) : 0.5;
       var pip = fl ? '<span style="color:' + fl.flavorHex(strangeness) + '">●</span>' : '•';
-
       lines.push('  ' + pip + ' <span style="color:' + dc.color + '">' + dc.label + '</span>' +
         ' — <span style="color:#8b949e">' + dc.city + '</span>' +
         ' — <span class="num">' + reqStr + '</span> reqs' +
@@ -498,8 +418,6 @@
         ' <span style="color:' + classColor + '">[' + dc.class + ']</span>');
     });
     lines.push('');
-
-    // Ghost cloud
     lines.push('<span style="color:#d2a8ff">👻 GHOST CLOUD — massive VPS/proxy worldwide</span>');
     lines.push('  <span style="color:#d2a8ff">' +
       GHOST_CLOUD.ips.toLocaleString() + ' IPs · ' +
@@ -519,8 +437,6 @@
     });
     if (ghostLine.trim()) lines.push(ghostLine);
     lines.push('');
-
-    // Summary
     var totalFleet = 0, totalIPs = 0;
     dcKeys.forEach(function(k) {
       totalFleet += DATA_CENTERS[k].requests;
@@ -528,7 +444,6 @@
     });
     totalFleet += GHOST_CLOUD.requests;
     totalIPs += GHOST_CLOUD.ips;
-
     lines.push('<span style="color:#f0e68c">SUMMARY</span>');
     lines.push('  <span class="num">' + dcKeys.length + '</span> data centers identified');
     lines.push('  <span class="num">' + (totalFleet / 1000000).toFixed(1) + 'M</span> fleet requests traced');
@@ -536,33 +451,25 @@
     lines.push('  <span class="num">' + GHOST_CLOUD.nodes.length + '</span> ghost cloud regions');
     lines.push('  ratio: <span style="color:#e85d3a">8:1</span> fleet to human');
     lines.push('  <span style="color:#3fb950">961</span> genuine humans vs <span style="color:#e85d3a">' + totalIPs.toLocaleString() + '</span> fleet entities');
-
-    // Membrane strangeness
     if (fl) {
       var fs = fl.feedStrangeness();
       var memS = fs.membrane || 0.5;
       lines.push('');
       lines.push('  <span style="color:' + fl.flavorHex(memS) + '">membrane strangeness: ' + (memS * 100).toFixed(1) + '%</span>');
     }
-
     lines.push('');
     lines.push('<span class="dim">the ionosphere shows the view from above.');
     lines.push('scroll down on the HUD dashboard to see it.</span>');
-
     return lines.join('\n');
   }
-
-  // ═══ BACKTRACE VIEW ═══
   function backtraceView(query) {
     var lines = [];
     var q = (query || '').toLowerCase().trim();
-
     if (!q) {
       lines.push('<span style="color:#4a8fb8">🔍 BACKTRACE — trace an IP or fleet entity</span>');
       lines.push('<span class="dim">usage: /backtrace [city|company|class]</span>');
       lines.push('');
       lines.push('<span style="color:#8b949e">known targets:</span>');
-
       var dcKeys = Object.keys(DATA_CENTERS);
       dcKeys.forEach(function(k) {
         var dc = DATA_CENTERS[k];
@@ -571,8 +478,6 @@
       lines.push('  <span style="color:#d2a8ff">ghost</span> — 181K IPs worldwide');
       return lines.join('\n');
     }
-
-    // Search
     var found = [];
     var dcKeys = Object.keys(DATA_CENTERS);
     dcKeys.forEach(function(k) {
@@ -584,7 +489,6 @@
         found.push(dc);
       }
     });
-
     if (q === 'ghost' || q === 'proxy' || q === 'vpn' || q === 'vps') {
       lines.push('<span style="color:#d2a8ff">👻 BACKTRACE: Ghost Cloud</span>');
       lines.push('');
@@ -608,12 +512,10 @@
       lines.push('  75.7% single-use IPs — residential + mobile + VPN.</span>');
       return lines.join('\n');
     }
-
     if (found.length === 0) {
       lines.push('<span style="color:#f0883e">no matches for "' + q + '"</span>');
       return lines.join('\n');
     }
-
     found.forEach(function(dc) {
       var classColor = dc.class === 'non-self' ? '#a371f7' :
                        dc.class === 'sovereign' ? '#3fb950' :
@@ -627,23 +529,17 @@
       lines.push('  class: <span style="color:' + classColor + '">' + dc.class + '</span>');
       lines.push('  behavior: <span style="color:#8b949e">' + dc.desc + '</span>');
       lines.push('  fleet ID: <span class="dim">' + (dc.fleet || 'unknown') + '</span>');
-
-      // Distance from home
       var dx = dc.lon - HOME.lon, dy = dc.lat - HOME.lat;
       var distKm = Math.round(Math.sqrt(dx * dx + dy * dy) * 111);
       lines.push('  distance from membrane: <span class="num">~' + distKm.toLocaleString() + ' km</span>');
-
       if (fl) {
         var s = fl.SORT_STRANGENESS[dc.class] || 0.5;
         lines.push('  strangeness: <span style="color:' + fl.flavorHex(s) + '">' + (s * 100).toFixed(0) + '%</span>');
       }
       lines.push('');
     });
-
     return lines.join('\n');
   }
-
-  // ═══ INIT ═══
   function init() {
     loadFleet().then(function() {
       loadScan().then(function() {
@@ -651,8 +547,6 @@
       });
     });
   }
-
-  // Try to build atlas when ionosphere is ready
   var _initTimer = setInterval(function() {
     var svg = document.querySelector('#ionosphere-svg svg');
     if (svg && !_atlasBuilt) {
@@ -660,8 +554,6 @@
       clearInterval(_initTimer);
     }
   }, 3000);
-
-  // ═══ EXPORT ═══
   window._fleetAtlas = {
     buildAtlas: buildAtlas,
     atlasView: atlasView,

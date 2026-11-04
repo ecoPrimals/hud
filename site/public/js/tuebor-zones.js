@@ -1,14 +1,10 @@
-// tuebor-zones.js v1 — every zone under tuebor
+﻿// tuebor-zones.js v1 — every zone under tuebor
 // Michigan → Midwest → US → NA → Globe → Solar
 // Sweep out, sweep back. Everyone finds themselves.
-// Then the world fills in the rest while you sleep.
 (function() {
   'use strict';
-
   var PI = Math.PI;
   var TAU = PI * 2;
-
-  // ═══ GEOGRAPHIC ZONES — nested, each under tuebor ═══
   var ZONES = [
     {
       id: 'michigan', name: 'Michigan', motto: 'Tuebor — I will defend',
@@ -59,8 +55,6 @@
       population: '8.1B (on one planet)', area: '1 AU radius',
     },
   ];
-
-  // ═══ WHO LIVES WHERE — entities mapped to zones ═══
   var ZONE_ENTITIES = {
     michigan: {
       self: ['banks', 'ellison', 'osborn', 'miner', 'spivey', 'hamilton', 'durhal'],
@@ -99,8 +93,6 @@
       fleet: [],
     },
   };
-
-  // ═══ SWEEP STATE ═══
   var _sweepPhase = -1; // -1=idle, 0..5=zooming through zones
   var _sweepDir = 1;    // 1=outward (michigan→solar), -1=inward
   var _sweepTimer = null;
@@ -111,8 +103,6 @@
   var _t = 0;
   var _animFrame = null;
   var _currentZone = 0;
-
-  // ═══ RENDER ═══
   function render() {
     if (!_active || !_ctx) return;
     var W = _canvas.width;
@@ -121,28 +111,19 @@
     var cy = H / 2;
     var maxR = Math.min(W, H) * 0.44;
     _t += 0.012;
-
     _ctx.clearRect(0, 0, W, H);
-
-    // Background
     _ctx.fillStyle = '#010409';
     _ctx.fillRect(0, 0, W, H);
-
-    // ═══ DRAW ALL ZONES — nested rings ═══
     ZONES.forEach(function(z, i) {
       var zR = maxR * z.radius;
       var isActive = i === _currentZone;
       var isSweeping = _sweepPhase === i;
-
-      // Zone ring
       _ctx.beginPath();
       _ctx.arc(cx, cy, zR, 0, TAU);
       _ctx.strokeStyle = z.color;
       _ctx.lineWidth = isActive ? 3 : (isSweeping ? 2.5 : 0.8);
       _ctx.globalAlpha = isActive ? 0.5 : (isSweeping ? 0.4 : 0.1);
       _ctx.stroke();
-
-      // Fill if active
       if (isActive) {
         var fillGrad = _ctx.createRadialGradient(cx, cy, zR * 0.7, cx, cy, zR);
         fillGrad.addColorStop(0, 'rgba(0,0,0,0)');
@@ -154,8 +135,6 @@
         _ctx.fillStyle = 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',0.04)';
         _ctx.fill();
       }
-
-      // Zone label
       var labelAngle = -PI / 2 + i * 0.3;
       var labelX = cx + (zR + 8) * Math.cos(labelAngle);
       var labelY = cy + (zR + 8) * Math.sin(labelAngle);
@@ -163,17 +142,13 @@
       _ctx.font = isActive ? 'bold 11px "Courier New"' : '8px "Courier New"';
       _ctx.fillStyle = z.color;
       _ctx.fillText(z.name, labelX, labelY);
-
       if (isActive) {
-        // Show details
         _ctx.font = '9px "Courier New"';
         _ctx.globalAlpha = 0.4;
         _ctx.fillText(z.motto, labelX, labelY + 14);
         _ctx.font = '8px "Courier New"';
         _ctx.globalAlpha = 0.3;
         _ctx.fillText(z.population + ' · ' + z.area, labelX, labelY + 26);
-
-        // Entity summary
         var ze = ZONE_ENTITIES[z.id];
         if (ze) {
           var counts = [];
@@ -185,14 +160,10 @@
             _ctx.fillText(counts.join(' · '), labelX, labelY + 38);
           }
         }
-
-        // Entity dots inside the zone
         if (ze) {
           drawEntitiesInZone(_ctx, cx, cy, zR, ze, z.color);
         }
       }
-
-      // Zone detail text at bottom of active zone
       if (isActive) {
         _ctx.globalAlpha = 0.25;
         _ctx.font = '8px "Courier New"';
@@ -202,8 +173,6 @@
         });
       }
     });
-
-    // ═══ SWEEP INDICATOR ═══
     if (_sweepPhase >= 0) {
       var sweepZ = ZONES[_sweepPhase];
       var sweepR = maxR * sweepZ.radius;
@@ -216,8 +185,6 @@
       _ctx.stroke();
       _ctx.setLineDash([]);
     }
-
-    // ═══ CENTER — tuebor ═══
     _ctx.beginPath();
     _ctx.arc(cx, cy, 6, 0, TAU);
     _ctx.fillStyle = '#e85d3a';
@@ -227,20 +194,15 @@
     _ctx.fillStyle = '#e85d3a';
     _ctx.globalAlpha = 0.4;
     _ctx.fillText('\u2694 tuebor', cx + 10, cy + 3);
-
-    // ═══ INFO ═══
     _ctx.globalAlpha = 0.35;
     _ctx.font = '10px "Courier New"';
     _ctx.fillStyle = '#c9d1d9';
     _ctx.fillText('TUEBOR ZONES \u2014 every scale under one defense', 12, 18);
-
     _ctx.font = '8px "Courier New"';
     _ctx.fillStyle = '#6e7681';
     _ctx.globalAlpha = 0.25;
     _ctx.fillText('\u2190\u2192 arrow keys to navigate zones \u00b7 SPACE to sweep \u00b7 ESC to close', 12, 32);
     _ctx.fillText('sweep: michigan \u2192 midwest \u2192 US \u2192 NA \u2192 globe \u2192 solar \u2192 back down', 12, 44);
-
-    // Current zone name big
     var cz = ZONES[_currentZone];
     _ctx.textAlign = 'right';
     _ctx.font = 'bold 14px "Courier New"';
@@ -251,57 +213,45 @@
     _ctx.globalAlpha = 0.3;
     _ctx.fillText(cz.motto, W - 12, H - 6);
     _ctx.textAlign = 'left';
-
     _ctx.globalAlpha = 1;
     _animFrame = requestAnimationFrame(render);
   }
-
   function drawEntitiesInZone(ctx, cx, cy, zR, ze, baseColor) {
     var all = [];
     ze.self.forEach(function(e) { all.push({ name: e, color: '#3fb950', type: 'self' }); });
     ze.partial.forEach(function(e) { all.push({ name: e, color: '#58a6ff', type: 'partial' }); });
     ze.null.forEach(function(e) { all.push({ name: e, color: '#f0e68c', type: 'null' }); });
     ze.fleet.forEach(function(e) { all.push({ name: e, color: '#8b949e', type: 'fleet' }); });
-
     all.forEach(function(ent, i) {
       var angle = (i / Math.max(all.length, 1)) * TAU + _t * 0.01;
       var r = zR * (0.3 + (i % 5) * 0.12);
       var x = cx + r * Math.cos(angle);
       var y = cy + r * Math.sin(angle);
-
       ctx.beginPath();
       ctx.arc(x, y, 3, 0, TAU);
       ctx.fillStyle = ent.color;
       ctx.globalAlpha = 0.35;
       ctx.fill();
-
       ctx.font = '6px "Courier New"';
       ctx.globalAlpha = 0.25;
       ctx.fillText(ent.name, x + 5, y + 2);
     });
   }
-
-  // COLLAPSED → shared/utils.js
   function hexToRgb(hex) { return (window.GAIA_UTILS||{}).hexToRgb ? window.GAIA_UTILS.hexToRgb(hex) : {r:parseInt(hex.slice(1,3),16),g:parseInt(hex.slice(3,5),16),b:parseInt(hex.slice(5,7),16)}; }
-
-  // ═══ SWEEP — zoom through all zones ═══
   function startSweep(addEntry) {
     if (_sweepTimer) return;
     _sweepPhase = 0;
     _sweepDir = 1;
     _currentZone = 0;
-
     if (addEntry) {
       addEntry('chipmunk',
         '<span class="good">\u2694 SWEEP.</span> michigan \u2192 midwest \u2192 US \u2192 NA \u2192 globe \u2192 solar.' +
         '\n<span class="dim">then back down. everyone finds themselves.</span>'
       );
     }
-
     _sweepTimer = setInterval(function() {
       _sweepPhase += _sweepDir;
       _currentZone = _sweepPhase;
-
       if (_sweepPhase >= ZONES.length - 1) {
         _sweepDir = -1; // reverse
       }
@@ -318,17 +268,12 @@
           );
         }
       }
-
-      // Sound at each zone
       if (window._membraneSound && window._membraneSound.isActive()) {
         window._membraneSound.playNote(_sweepPhase % 7, 0.3);
       }
     }, 2500);
   }
-
-  // ═══ OVERNIGHT WORKER — set up the chipmunk to keep filling ═══
   function setupOvernightWork(addEntry) {
-    // Post to squirrel: begin overnight geographic expansion
     try {
       fetch('/chipmunk/note', {
         method: 'POST',
@@ -346,7 +291,6 @@
         })
       }).catch(function() {});
     } catch(e) {}
-
     if (addEntry) {
       addEntry('chipmunk',
         '<span class="good">\u{1F319} overnight mode.</span> i will keep working while you sleep.' +
@@ -364,30 +308,22 @@
       );
     }
   }
-
-  // ═══ ACTIVATE ═══
   function activate(addEntry) {
     if (_overlay) return;
     _active = true;
-
     _overlay = document.createElement('div');
     _overlay.id = 'tuebor-zones-overlay';
     _overlay.style.cssText =
       'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:50;' +
       'background:#010409;';
-
     _canvas = document.createElement('canvas');
     _canvas.width = window.innerWidth;
     _canvas.height = window.innerHeight;
     _canvas.style.cssText = 'width:100%;height:100%;cursor:pointer;';
     _overlay.appendChild(_canvas);
     _ctx = _canvas.getContext('2d');
-
-    // Keyboard
     document.addEventListener('keydown', onKey);
-
     document.body.appendChild(_overlay);
-
     if (addEntry) {
       addEntry('chipmunk',
         '<span class="good">\u2694 TUEBOR ZONES.</span> every scale under one defense.' +
@@ -395,12 +331,10 @@
         '\n<span class="dim">\u2190\u2192 navigate \u00b7 SPACE sweep \u00b7 N overnight mode \u00b7 ESC close</span>'
       );
     }
-
     _t = 0;
     _currentZone = 0;
     render();
   }
-
   function deactivate() {
     _active = false;
     if (_sweepTimer) { clearInterval(_sweepTimer); _sweepTimer = null; }
@@ -409,7 +343,6 @@
     if (_overlay && _overlay.parentNode) _overlay.parentNode.removeChild(_overlay);
     _overlay = null; _canvas = null; _ctx = null;
   }
-
   function onKey(e) {
     if (e.key === 'Escape') { deactivate(); return; }
     if (e.key === 'ArrowRight' || e.key === 'l') {
@@ -426,12 +359,10 @@
       setupOvernightWork();
     }
   }
-
   function toggle(addEntry) {
     if (_active) deactivate(); else activate(addEntry);
     return _active;
   }
-
   window._tueborZones = {
     activate: activate,
     deactivate: deactivate,

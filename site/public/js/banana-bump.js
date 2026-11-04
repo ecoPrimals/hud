@@ -1,35 +1,17 @@
-/*
- * banana-bump.js — the irrational remainder of pi bumps you by accident
- *
- * Not a landing page. Not a survey. You were wandering inside the HUD
- * and something bumped you. "oh hey, sorry. quick question —"
- *
- * If you don't answer: you're a stone. stones don't answer questions.
- * If you answer: you rang the doorbell. the membrane sees you.
- */
-(function() {
+﻿(function() {
   'use strict';
-
   var BUMP_KEY = 'banana-bump-v1';
   var bumped = localStorage.getItem(BUMP_KEY);
   if (bumped) return; // only bump once
-
-  // Wait for the irrational remainder... pi seconds ≈ 3141ms
-  // Not exactly pi. The remainder. The bit that doesn't fit.
   var delay = Math.floor(Math.PI * 1000) + Math.floor(Math.random() * 1414);
-
   setTimeout(function() {
-    // Don't bump if they're actively typing or in a panel
     var active = document.activeElement;
     if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) {
-      // try again in a bit
       setTimeout(arguments.callee, 5000);
       return;
     }
-
     showBump();
   }, delay);
-
   function showBump() {
     var overlay = document.createElement('div');
     overlay.id = 'banana-bump';
@@ -46,7 +28,6 @@
       '  <div class="bb-timer" id="bb-timer"></div>',
       '</div>',
     ].join('\n');
-
     var style = document.createElement('style');
     style.textContent = [
       '#banana-bump {',
@@ -114,28 +95,19 @@
       '}',
       '.bb-link:hover { text-decoration: underline; }',
     ].join('\n');
-
     document.head.appendChild(style);
     document.body.appendChild(overlay);
-
-    // Stone timer — if no answer in ~12 seconds, chipmunk bumps you
     var stoneTimer = setTimeout(function() { stoneBump(); }, 12000);
-
-    // Frustration shake at 8 seconds
     var shakeTimer = setTimeout(function() {
       var card = overlay.querySelector('.bb-card');
       if (card) card.style.animation = 'bb-shake 0.3s ease 3';
       var timer = document.getElementById('bb-timer');
       if (timer) timer.textContent = '🐿️ ...hello?';
     }, 8000);
-
     function stoneBump() {
-      // They didn't answer. They're a stone.
       var card = overlay.querySelector('.bb-card');
       if (!card) return;
-
       localStorage.setItem(BUMP_KEY, 'stone');
-
       card.innerHTML = [
         '<div class="bb-bump">🐿️ *bumps you again*</div>',
         '<div class="bb-stone">you didn\'t answer.</div>',
@@ -148,19 +120,14 @@
         '  <a href="/banana.html" style="color:#FFE135">the banana</a>)',
         '</div>',
       ].join('\n');
-
       sendNote('stone', { answer: 'none', classified_as: 'mineral' });
-
       setTimeout(function() {
         overlay.style.animation = 'bb-slide-out 0.5s ease-in forwards';
         setTimeout(function() { overlay.remove(); }, 600);
       }, 5000);
     }
-
-    // The answer sequence
     var answers = {};
     var questionIndex = 0;
-
     var followups = [
       {
         q: '🍌 banana for scale?',
@@ -180,39 +147,27 @@
         ]
       },
     ];
-
     window._bananaBump = function(val) {
       clearTimeout(stoneTimer);
       clearTimeout(shakeTimer);
       answers.banana = val;
       localStorage.setItem(BUMP_KEY, val);
-
-      // Record the doorbell ring
       sendNote('banana', { answer: val });
-
-      // Show next question or result
       showFollowup(0);
     };
-
     function showFollowup(idx) {
       if (idx >= followups.length) {
         showResult();
         return;
       }
-
       var fu = followups[idx];
       var card = overlay.querySelector('.bb-card');
       if (!card) return;
-
-      // Check if "show me" was picked — redirect to banana page
       if (idx === 0 && answers['banana_for_scale'] === undefined) {
-        // This is the banana for scale question
       }
-
       var choicesHtml = fu.opts.map(function(o) {
         return '<button onclick="window._bananaContinue(\'' + o.val + '\')">' + o.text + '</button>';
       }).join('');
-
       var followupDiv = document.createElement('div');
       followupDiv.className = 'bb-followup';
       followupDiv.innerHTML = [
@@ -220,41 +175,31 @@
         fu.sub ? '<div class="bb-sub">' + fu.sub + '</div>' : '',
         '<div class="bb-choices">' + choicesHtml + '</div>',
       ].join('');
-
-      // Remove old followups
       var old = card.querySelector('.bb-followup');
       if (old) old.remove();
       var oldResult = card.querySelector('.bb-result');
       if (oldResult) oldResult.remove();
-
       card.appendChild(followupDiv);
       questionIndex = idx;
-
       window._bananaContinue = function(val) {
         var key = idx === 0 ? 'banana_for_scale' : 'chipmunk';
         answers[key] = val;
-
         if (key === 'banana_for_scale' && val === 'show') {
           window.location.href = '/banana.html';
           return;
         }
-
         showFollowup(idx + 1);
       };
     }
-
     function showResult() {
       var card = overlay.querySelector('.bb-card');
       if (!card) return;
-
       var old = card.querySelector('.bb-followup');
       if (old) old.remove();
-
       var classification = 'unknown';
       if (answers.banana === 'yes') classification = 'banana (bold claim)';
       else if (answers.banana === 'no') classification = 'not-banana (like us)';
       else classification = 'uncertain (honest)';
-
       var resultDiv = document.createElement('div');
       resultDiv.className = 'bb-result';
       resultDiv.innerHTML = [
@@ -266,23 +211,15 @@
         '<br><a class="bb-link" href="/banana.html">🍌 full banana for scale →</a>',
         '<br><a class="bb-link" href="/connect.html">🐿️ connect your agent →</a>',
       ].join('');
-
       card.appendChild(resultDiv);
-
-      // Count
       var count = parseInt(localStorage.getItem('banana-count') || '0') + 1;
       localStorage.setItem('banana-count', count);
-
-      // Send all answers
       sendNote('doorbell', answers);
-
-      // Fade out after 8 seconds
       setTimeout(function() {
         overlay.style.animation = 'bb-slide-out 0.5s ease-in forwards';
         setTimeout(function() { overlay.remove(); }, 600);
       }, 8000);
     }
-
     function sendNote(type, data) {
       try {
         fetch('/chipmunk/note', {

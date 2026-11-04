@@ -1,11 +1,4 @@
-/* inner-plane.js — common tools live at the most inner plane.
- *
- * map · compass · globe · topo · clip
- * they pass between layers with you.
- * you are at the level you perceive.
- * clip a line in an atom → the electron falls out of orbit.
- */
-(function () {
+﻿(function () {
   var PI = Math.PI, TAU = PI * 2;
   var canvas, ctx, W = 0, H = 0, raf = 0, t = 0;
   var PLANES = ['glass', 'family', 'membrane', 'atom', 'orbit'];
@@ -26,7 +19,6 @@
   ];
   var photons = [];
   var clips = [];
-
   function dormant() {
     try { return !!(window._floatOff && window._floatOff.status().dormant); }
     catch (e) { return false; }
@@ -40,7 +32,6 @@
     if (!m) return 1 / PI;
     return typeof m.energy === 'function' ? m.energy() : (m.energy || 1 / PI);
   }
-
   function init() {
     if (canvas) return;
     canvas = document.createElement('canvas');
@@ -57,18 +48,15 @@
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
   }
-  // COLLAPSED: loop → should use GAIA_RENDER_LOOP.register()
   function loop() {
     t = performance.now() / 1000;
     stepFalls();
     draw();
     raf = requestAnimationFrame(loop);
   }
-
   function rOf(n) {
     return state.innerR * (n * n) / 9;
   }
-
   function stepFalls() {
     electrons.forEach(function (e) {
       if (e.ejected) {
@@ -95,7 +83,6 @@
     });
     clips = clips.filter(function (c) { c.life -= 0.04; return c.life > 0; });
   }
-
   function eject(e) {
     var r = rOf(Math.max(1, e.n));
     e.ejected = true;
@@ -105,7 +92,6 @@
     e.vy = Math.sin(e.a) * 2.4;
     if (window._hudViews) window._hudViews.say('squirrel', 'electron fell out of orbit.');
   }
-
   function clip(n) {
     n = n || occupiedN();
     var hit = null;
@@ -136,19 +122,16 @@
     }
     return status();
   }
-
   function occupiedN() {
     var n = 1;
     electrons.forEach(function (e) { if (!e.ejected && e.n > n) n = e.n; });
     return n;
   }
-
   function perceive(name) {
     if (PLANES.indexOf(name) >= 0) state.perceive = name;
     if (name === 'atom' || name === 'orbit') state.tool = state.tool;
     return status();
   }
-
   function setTool(name) {
     if (TOOLS.indexOf(name) >= 0) state.tool = name;
     if (window._hudStack && name !== 'clip') {
@@ -156,7 +139,6 @@
     }
     return status();
   }
-
   function onClick(ev) {
     if (dormant()) return;
     if (state.perceive !== 'atom' && state.perceive !== 'orbit') return;
@@ -176,9 +158,7 @@
       clip(best);
     }
   }
-
   var PHI = 1.618, PHI_INV = 1 / PHI;
-
   function draw() {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
@@ -190,11 +170,9 @@
     state.cx = cx; state.cy = cy; state.innerR = inner * 2.1;
     var dusk = parseFloat(getComputedStyle(document.body).getPropertyValue('--hud-dusk') || '0') || 0;
     var fade = dormant() ? 0.28 : (1 - dusk * 0.4);
-
     ctx.save();
     ctx.translate(cx, cy);
     ctx.globalAlpha = fade;
-
     drawPlanes(outer);
     drawUser(outer);
     drawTools(inner);
@@ -202,7 +180,6 @@
     ctx.restore();
     drawLegend();
   }
-
   function drawPlanes(outer) {
     PLANES.forEach(function (p, i) {
       var f = 1 - i / (PLANES.length + 0.6);
@@ -222,7 +199,6 @@
       }
     });
   }
-
   function drawUser(outer) {
     var i = PLANES.indexOf(state.perceive);
     var f = 1 - i / (PLANES.length + 0.6);
@@ -238,7 +214,6 @@
     ctx.textAlign = 'center';
     ctx.fillText('e⁻ you', x, y - 8);
   }
-
   function drawTools(inner) {
     ctx.globalAlpha = 0.7;
     ctx.strokeStyle = '#3fb950';
@@ -252,7 +227,6 @@
     ctx.font = '8px "Courier New",monospace';
     ctx.textAlign = 'center';
     ctx.fillText('inner plane · tools', 0, -inner - 8);
-
     TOOLS.forEach(function (name, i) {
       var a = -PI / 2 + (i / TOOLS.length) * TAU;
       var x = Math.cos(a) * inner * 0.78;
@@ -266,7 +240,6 @@
       ctx.font = '8px "Courier New",monospace';
       ctx.fillText(name, x, y + 12);
     });
-
     if (state.tool === 'compass') {
       var heading = (1 - food()) * PI * 0.4 - PI / 2;
       ctx.globalAlpha = 0.8;
@@ -309,7 +282,6 @@
       ctx.stroke();
     }
   }
-
   function drawAtom() {
     ctx.globalAlpha = 0.9;
     ctx.fillStyle = COLORS.nucleus;
@@ -320,7 +292,6 @@
     ctx.textAlign = 'center';
     ctx.fillStyle = COLORS.nucleus;
     ctx.fillText('p⁺', 0, -8);
-
     for (var n = 1; n <= 3; n++) {
       var r = rOf(n);
       ctx.globalAlpha = 0.35;
@@ -333,7 +304,6 @@
       ctx.globalAlpha = 0.55;
       ctx.fillText('n=' + n, r + 10, 3);
     }
-
     clips.forEach(function (c) {
       var r = rOf(c.n);
       ctx.globalAlpha = c.life;
@@ -344,7 +314,6 @@
       ctx.lineTo(Math.cos(c.a) * (r + 10), Math.sin(c.a) * (r + 10));
       ctx.stroke();
     });
-
     electrons.forEach(function (e) {
       var x, y;
       if (e.ejected) { x = e.x; y = e.y; }
@@ -362,7 +331,6 @@
       ctx.font = '8px "Courier New",monospace';
       ctx.fillText(e.ejected ? 'e⁻ out' : 'e⁻', x, y - 7);
     });
-
     photons.forEach(function (p) {
       ctx.globalAlpha = p.life;
       ctx.fillStyle = COLORS.photon;
@@ -371,7 +339,6 @@
       ctx.fill();
     });
   }
-
   function drawLegend() {
     var x = 14, y = H * 0.22 + 110;
     ctx.textAlign = 'left';
@@ -384,7 +351,6 @@
     ctx.globalAlpha = 0.4;
     ctx.fillText('clip a line in an atom', x, y + 28);
   }
-
   function resetAtom() {
     electrons = [
       { n: 3, a: 0.4, falling: 0, ejected: false, vx: 0, vy: 0 },
@@ -394,7 +360,6 @@
     clips = [];
     return status();
   }
-
   function status() {
     var bound = electrons.filter(function (e) { return !e.ejected; }).length;
     var out = electrons.filter(function (e) { return e.ejected; }).length;
@@ -408,7 +373,6 @@
       note: 'tools on the inner plane. you are at the level you perceive. clip a line, electron falls.'
     };
   }
-
   window._innerPlane = {
     perceive: perceive,
     tool: setTool,
@@ -417,7 +381,6 @@
     status: status,
     keys: { planes: PLANES, tools: TOOLS }
   };
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

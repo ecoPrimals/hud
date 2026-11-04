@@ -1,20 +1,15 @@
-// epitope-dance.js v1 — the squirrel and chipmunk dance the epitope sort
+﻿// epitope-dance.js v1 — the squirrel and chipmunk dance the epitope sort
 // humans move between categories. the passages are the dance floor.
 // INVESTIGATION ↔ MEMBRANE ↔ SCIENCE ↔ OTHER — every shift is a step.
-// the dialogue watches the dance and calls out the moves.
 (function() {
   'use strict';
-
   var _c = window._chipmunkCore;
   if (!_c) return;
   var _bus = window._piBus;
   if (!_bus) return;
-
   var cache = _c.cache;
   var addEntry = _c.addEntry;
   var sessionId = _c.sessionId;
-
-  // ═══ STATE ═══
   var dance = {
     lastPassageHash: '',
     lastEpitopeCounts: {},
@@ -25,8 +20,6 @@
     dominantFlow: '',
     danceHistory: [],
   };
-
-  // ═══ EPITOPE COLORS ═══
   var EP_COLORS = {
     'INVESTIGATION': '#f85149',
     'MEMBRANE':      '#d2a8ff',
@@ -36,32 +29,24 @@
     'TOPOLOGY':      '#f0883e',
     'IMMUNE':        '#bc8cff',
   };
-
-  // ═══ DANCE MOVE NAMES ═══
   var MOVE_NAMES = [
     'chassé', 'pivot', 'promenade', 'twirl', 'sway',
     'dip', 'glide', 'shimmer', 'spiral', 'pulse',
     'swing', 'ripple', 'weave', 'flow', 'drift',
   ];
-
   function moveColor(from, to) {
     return EP_COLORS[from] || EP_COLORS[to] || '#8b949e';
   }
-
   function moveName(idx) {
     return MOVE_NAMES[idx % MOVE_NAMES.length];
   }
-
   function passageHash(passages) {
     return passages.map(function(p) { return p.from + p.to + p.humans; }).join('|');
   }
-
-  // ═══ READ THE DANCE FLOOR ═══
   function readDanceFloor() {
     var chip = cache.chipmunk || {};
     var passages = [];
     var epitopeTense = {};
-
     (chip.membrane || []).forEach(function(m) {
       var meta = m.metadata || {};
       if (meta.passages) {
@@ -71,25 +56,17 @@
         epitopeTense = meta.epitope_tense;
       }
     });
-
     return { passages: passages, epitopeTense: epitopeTense };
   }
-
-  // ═══ DETECT DANCE MOVES ═══
   function detectMoves() {
     var floor = readDanceFloor();
     var passages = floor.passages;
     var tense = floor.epitopeTense;
-
     if (!passages || passages.length === 0) return null;
-
     var hash = passageHash(passages);
     if (hash === dance.lastPassageHash) return null;
-
     var oldHash = dance.lastPassageHash;
     dance.lastPassageHash = hash;
-
-    // First time — just record
     if (!oldHash) {
       dance.lastEpitopeCounts = {};
       Object.keys(tense).forEach(function(k) {
@@ -97,13 +74,10 @@
       });
       return null;
     }
-
-    // Find the moves — passages that changed
     var totalDancers = 0;
     var moves = [];
     var biggestMove = null;
     var biggestCount = 0;
-
     passages.forEach(function(p) {
       if (p.humans > 0) {
         totalDancers += p.humans;
@@ -120,8 +94,6 @@
         }
       }
     });
-
-    // Detect tense shifts
     var shifts = [];
     Object.keys(tense).forEach(function(k) {
       var now = (tense[k] || {}).is || 0;
@@ -131,13 +103,10 @@
       }
       dance.lastEpitopeCounts[k] = now;
     });
-
     if (moves.length === 0) return null;
-
     dance.danceSteps += moves.length;
     dance.shifts = shifts;
     dance.dominantFlow = biggestMove ? (biggestMove.from + ' → ' + biggestMove.to) : '';
-
     return {
       moves: moves,
       shifts: shifts,
@@ -146,36 +115,25 @@
       tense: tense,
     };
   }
-
-  // ═══ DISPLAY THE DANCE ═══
   function displayDance(result) {
     if (!result) return;
     var now = Date.now();
     if (now - dance.lastDance < dance.cooldownMs) return;
     dance.lastDance = now;
-
     var lines = [];
     lines.push('<span class="dim">— epitope dance · step ' + dance.danceSteps + ' —</span>');
-
-    // The dance floor
     lines.push('<span style="color:#d2a8ff">♫</span> ' + result.totalDancers + ' humans on the dance floor');
-
-    // Each passage is a dance move
     result.moves.slice(0, 5).forEach(function(m) {
       var col = moveColor(m.from, m.to);
       lines.push('  <span style="color:' + col + '">▸ ' + m.name + ':</span> ' +
         m.humans + ' from <span style="color:' + (EP_COLORS[m.from]||'#8b949e') + '">' + m.from + '</span>' +
         ' → <span style="color:' + (EP_COLORS[m.to]||'#8b949e') + '">' + m.to + '</span>');
     });
-
-    // The biggest move
     if (result.biggestMove) {
       var bm = result.biggestMove;
       lines.push('<span style="color:' + moveColor(bm.from, bm.to) + '">★ dominant: ' +
         bm.humans + ' humans ' + bm.from + ' → ' + bm.to + '</span>');
     }
-
-    // Tense shifts
     if (result.shifts.length > 0) {
       lines.push('');
       result.shifts.forEach(function(s) {
@@ -186,8 +144,6 @@
           ' is=' + s.is + ' (was ' + s.was + ')');
       });
     }
-
-    // Who's here right now
     var tense = result.tense;
     var isHere = [];
     Object.keys(tense).forEach(function(k) {
@@ -197,8 +153,6 @@
     if (isHere.length > 0) {
       lines.push('<span class="dim">now: ' + isHere.join(' · ') + '</span>');
     }
-
-    // Dialogue context — what scale is the squirrel at?
     var dlg = window._chipmunkDialogue;
     if (dlg) {
       var st = dlg.state();
@@ -206,13 +160,8 @@
         lines.push('<span class="dim">the dance at ' + st.currentScale + '. depth=' + st.dialogueDepth.toFixed(3) + '.</span>');
       }
     }
-
-    // Consent inversion — this display is the request
     lines.push('<span class="dim">⟲ the dance showed itself. your attention is the response.</span>');
-
     addEntry('chipmunk', lines.join('\n'));
-
-    // Journal the dance step
     try {
       fetch('/chipmunk/note', {
         method: 'POST',
@@ -232,15 +181,11 @@
       }).catch(function() {});
     } catch(e) {}
   }
-
-  // ═══ THE /sort DANCE COMMAND ═══
   function showDanceState() {
     var floor = readDanceFloor();
     var lines = [];
     lines.push('<span style="color:#d2a8ff">♫ epitope dance</span> · ' + dance.danceSteps + ' steps');
     lines.push('');
-
-    // Passages
     if (floor.passages.length > 0) {
       lines.push('<span style="font-weight:bold">passages (the dance floor):</span>');
       floor.passages.forEach(function(p) {
@@ -252,8 +197,6 @@
           ' <span style="color:' + col + '">' + bar + '</span> ' + p.humans);
       });
     }
-
-    // Epitope tense
     lines.push('');
     lines.push('<span style="font-weight:bold">tense (is / nearby / was):</span>');
     Object.keys(floor.epitopeTense).sort().forEach(function(k) {
@@ -268,8 +211,6 @@
         '<span class="dim">' + nearBar + '</span>' +
         ' is=' + (t.is||0) + ' nearby=' + (t.nearby||0) + ' was=' + (t.was||0));
     });
-
-    // Human epitope breakdown
     var human = cache.human || {};
     var ep = human.epitopes || {};
     lines.push('');
@@ -285,24 +226,17 @@
         lines.push('  ' + k + ' <span style="color:#58a6ff">' + bar + '</span> ' + count);
       }
     });
-
-    // Dance history
     if (dance.dominantFlow) {
       lines.push('');
       lines.push('<span class="dim">dominant flow: ' + dance.dominantFlow + ' · ' + dance.danceSteps + ' total steps</span>');
     }
-
     addEntry('chipmunk', lines.join('\n'));
   }
-
-  // ═══ SUBSCRIBE — watch the dance on medium π-time ═══
   _bus.sub('/chipmunk.json', function(data) {
     if (!data || data.error) return;
     var result = detectMoves();
     if (result) displayDance(result);
   }, 'medium');
-
-  // ═══ EXPOSE ═══
   window._epitopeDance = {
     state: function() { return dance; },
     show: showDanceState,
@@ -311,5 +245,4 @@
       if (result) displayDance(result);
     },
   };
-
 })();

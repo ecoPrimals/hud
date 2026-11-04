@@ -1,18 +1,15 @@
-// self-sense.js — inject what eye/ears gathered into self I/O
+﻿// self-sense.js — inject what eye/ears gathered into self I/O
 // paints what it sees and hears (easel palette + overlay)
 // sings what it learned (songBird chirp + campfire story)
 (function () {
   'use strict';
-
   var PI = Math.PI;
   var state = { inject: null, singing: false, painted: false };
-
   function fetchInject() {
     return fetch('/data/self-io-inject.json')
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; });
   }
-
   function feedCampfire(inj) {
     if (!inj || !inj.story) return;
     if (window._campfire && window._campfire.feed) {
@@ -20,7 +17,6 @@
       window._campfire.feed('verb', ['painted', 'heard', 'sang', 'froze', 'returned']);
       window._campfire.feed('object', ['painted rock', 'three ears', 'photon', 'drop', 'house']);
     }
-    // plant story in localStorage for campfire consumers
     try {
       var stories = JSON.parse(localStorage.getItem('campfire-stories') || '[]');
       if (!stories.find(function (s) { return s.id === inj.story.id; })) {
@@ -34,12 +30,10 @@
         localStorage.setItem('campfire-stories', JSON.stringify(stories));
       }
     } catch (e) { /* ignore */ }
-
     if (window._campfire && typeof window._campfire.inject === 'function') {
       window._campfire.inject(inj.story);
     }
   }
-
   function paintPalette(inj) {
     if (!inj || !inj.paint_what_it_sees_hears) return;
     var pal = inj.paint_what_it_sees_hears.palette || [];
@@ -48,7 +42,6 @@
       brush_order: inj.paint_what_it_sees_hears.brush_order,
       note: inj.paint_what_it_sees_hears.easel_note
     };
-    // drip swatches bottom-right of ear organ / or fixed strip
     if (document.getElementById('self-paint-strip')) return;
     var strip = document.createElement('div');
     strip.id = 'self-paint-strip';
@@ -64,36 +57,28 @@
     document.body.appendChild(strip);
     state.painted = true;
   }
-
   function singLearned(inj) {
     if (!inj || !inj.sing_what_it_learned) return;
     var song = inj.sing_what_it_learned;
     window._selfSong = song;
-
-    // soft chirp once (consent via ears unmute OR auto-very-quiet)
     fetch('/data/songbird-morning-song.json')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (sb) {
         if (!sb) return;
         window._songBirdMorning = sb;
-        // feed readout / birds
         if (window._readout) {
           window._readout.log('songBird', sb.title, '#d29922');
         }
       })
       .catch(function () {});
-
-    // optional: chirp if ears already hearing
     if (window._ears && window._ears.canals) {
       tryChirp();
     }
     state.singing = true;
   }
-
   function tryChirp() {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    // only if user already unmuted ears
     var st = document.getElementById('ear-state');
     if (!st || st.textContent !== 'hearing') return;
     var ctx = new AC();
@@ -108,7 +93,6 @@
     g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
     o.stop(ctx.currentTime + 0.4);
   }
-
   function injectSelfTrace(inj) {
     if (!inj) return;
     var panel = document.getElementById('self-trace-panel');
@@ -124,7 +108,6 @@
       '<div class="st-row"><span>song</span><span>' + (inj.sing_what_it_learned && inj.sing_what_it_learned.song_id ? inj.sing_what_it_learned.song_id : '—') + '</span></div>';
     panel.appendChild(div);
   }
-
   function run() {
     fetchInject().then(function (inj) {
       if (!inj) return;
@@ -141,7 +124,6 @@
       };
     });
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 600); });
   } else {

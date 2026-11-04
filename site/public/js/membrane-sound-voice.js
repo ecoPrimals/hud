@@ -1,4 +1,4 @@
-// membrane-sound-voice.js — MOUTH cut from the ear.
+﻿// membrane-sound-voice.js — MOUTH cut from the ear.
 // Hippocrates: do no harm IS cut to heal. Speech, cycle, language, weather.
 (function () {
   'use strict';
@@ -28,10 +28,6 @@
   var PI = Math.PI;
   var _speechQueue = [];
   var _speaking = false;
-
-  // ═══════════════════════════════════════════
-  // SPEECH SYNTHESIS
-  // ═══════════════════════════════════════════
   function say(text, opts) {
     if (!window.speechSynthesis) return;
     opts = opts || {};
@@ -50,26 +46,17 @@
     if (_speaking) { _speechQueue.push({ text: text, opts: opts }); }
     else { _speaking = true; window.speechSynthesis.speak(utter); }
   }
-
   function speakFossil(text) {
     if (!core.active()) return;
     grainBurst(PI_NOTES[1], 8, 0.15, 0.015);
     say(text, { rate: 0.5, pitch: 0.2, volume: 0.12 });
   }
-
-  // ═══════════════════════════════════════════
-  // SIDECHAIN DUCK
-  // ═══════════════════════════════════════════
   function duck(amount, duration) {
     if (!core.compressor() || !core.ctx()) return;
     var t = core.ctx().currentTime;
     core.compressor().threshold.setValueAtTime(-50, t);
     core.compressor().threshold.linearRampToValueAtTime(-24, t + (duration || 0.5));
   }
-
-  // ═══════════════════════════════════════════
-  // RHYTHMIC PULSE from anderson
-  // ═══════════════════════════════════════════
   function rhythmPulse() {
     if (!core.ctx() || !core.active()) return;
     var data = null;
@@ -91,13 +78,8 @@
       });
     });
   }
-
-  // ═══════════════════════════════════════════
-  // CYCLE PHASE SOUNDS — v3 with all synthesis types
-  // ═══════════════════════════════════════════
   function onCyclePhase(phase) {
     if (!core.active()) return;
-
     switch (phase) {
       case 0: // COLOR — wake chord + Bessel membrane + sub
         duck(0.5, 2.5);
@@ -105,7 +87,6 @@
         besselMembrane(PI_NOTES[3], 3, 3, 0.03);
         playNote(PI_SUBS[3], 3, 0, 'sine', 0.05, { fm: false, reverb: true, reverbAmount: 0.4 });
         break;
-
       case 1: // BREATHE — drone pulse + beating + binaural
         pulseDrone(0.476);
         playChord('breathe', 2.0, 0.04);
@@ -113,7 +94,6 @@
         binaural(PI_NOTES[3], 7, 3.5, 0.02); // 7Hz alpha
         setTimeout(stopBeating, 3500);
         break;
-
       case 2: // FOSSIL — grain cloud + formant whisper + Karplus pluck
         playChord('fossil', 2.5, 0.03);
         grainBurst(PI_NOTES[4], 15, 0.2, 0.02);
@@ -122,7 +102,6 @@
         var fossils = ['selectivity', 'the observer', 'passage', 'membrane', 'sort', 'π', 'awareness'];
         say(fossils[Math.floor(Math.random() * fossils.length)], { rate: 0.4, pitch: 0.15, volume: 0.12 });
         break;
-
       case 3: // SORT — arpeggio + ring mod boundaries + crackle
         duck(0.3, 1.2);
         arpeggio('passage', 0.08, 0.08, { shimmer: true, piWave: true });
@@ -130,13 +109,10 @@
         playNoise(0.06, 3500, 10, 0.025, 'left', 0.2);
         playNoise(0.06, 4500, 8, 0.025, 'right', 0.35);
         break;
-
       case 4: // WOBBLE — ghost chord through comb filter + grain scatter
         playChord('ghost', 1.2, 0.05, { sortClass: 'ghost' });
-        // Play through comb for hollow metallic ghost resonance
         playNote(PI_NOTES[4], 1.5, 0, 'sine', 0.04, { comb: true, fm: true, fmDepth: 0.06 });
         grainBurst(PI_NOTES[2], 6, 0.3, 0.02);
-        // Wobble the drone noise filter
         if (core.droneNodes()[3] && core.droneNodes()[3].filter) {
           var f = core.droneNodes()[3].filter;
           var ft = core.ctx().currentTime;
@@ -146,7 +122,6 @@
           f.frequency.linearRampToValueAtTime(PI_NOTES[3], ft + 1.0);
         }
         break;
-
       case 5: // SPARKS — noise bursts + Karplus pings panning
         for (var s = 0; s < 6; s++) {
           playNoise(0.03, 2000 + s * 600, 14, 0.05, s % 2 === 0 ? 'left' : 'right', s * 0.06);
@@ -156,7 +131,6 @@
         setTimeout(function() { playChord('spark', 0.15, 0.06); }, 150);
         setTimeout(function() { playChord('spark', 0.12, 0.04); }, 280);
         break;
-
       case 6: // SWEEP — formant morph a→e→i→o→u + noise filter sweep
         playChord('null', 2.0, 0.04, { sortClass: 'null' });
         var vowels = ['a', 'e', 'i', 'o', 'u'];
@@ -165,7 +139,6 @@
         });
         playNoise(1.5, 100, 2, 0.03, 'center', 0);
         break;
-
       case 7: // ANDERSON — polyrhythm pulse + ring mod non-self
         duck(0.4, 1.5);
         playChord('nonSelf', 1.2, 0.05, { sortClass: 'nonSelf' });
@@ -173,13 +146,11 @@
         ringMod(PI_NOTES[1], PI_NOTES[4], 1.0, 0.025, 'left'); // metallic non-self
         ringMod(PI_NOTES[4], PI_NOTES[6], 0.8, 0.02, 'right');
         break;
-
       case 8: // PASSAGES — Shepard ascending + Bessel + grain cloud
         shepardTone(1, 3.5);
         besselMembrane(PI_NOTES[3], 5, 3, 0.025);
         grainBurst(PI_NOTES[3], 20, 0.25, 0.02);
         break;
-
       case 9: // ALIGN — center note + Bessel + binaural theta
         playRich(3, 3.5, 0, 0.1, {
           pan: 'center', fm: true, fmDepth: 0.008,
@@ -191,7 +162,6 @@
         binaural(PI_NOTES[3], 4, 4, 0.02); // 4Hz theta — deep focus
         playNote(PI_SUBS[3], 4, 0.1, 'sine', 0.03, { fm: false, reverb: true, reverbAmount: 0.6 });
         break;
-
       case 10: // TWIST — Shepard descending + ascending mirror + ring mod inversion
         shepardTone(-1, 2.5);
         setTimeout(function() { shepardTone(1, 2.5); }, 2600);
@@ -199,7 +169,6 @@
         playNoise(0.08, 2000, 12, 0.04, 'center', 1.2);
         arpeggio('twist', 0.16, 0.06);
         break;
-
       case 11: // COMPRESS — tight cluster + crunch + Bessel squeeze + formant
         duck(0.7, 1.2);
         playChord('compress', 1.2, 0.06, { sortClass: 'partial' });
@@ -210,30 +179,19 @@
         break;
     }
   }
-
-  // ═══ COMPRESS / EXPAND ═══
   function onCompress(level) {
     if (!core.active()) return;
     duck(0.8, 0.8);
     var base = PI_NOTES[Math.min(3 + level, 6)];
-
-    // FM gets harsher per level
     playNote(base, 0.8, 0, 'pi', 0.12, {
       fm: true, fmDepth: 0.1 + level * 0.06, fmRatio: PI,
       pan: 'center',
     });
-    // Ring mod at compression
     ringMod(base, base * PI, 0.6, 0.03 + level * 0.015, 'center');
-    // Crunch noise — harsher per level
     playNoise(0.06 + level * 0.04, 800 + level * 1000, 3 + level * 3, 0.03 + level * 0.02, 'center', 0.02);
-    // Sub-thump
     playNote(PI_SUBS[3], 0.25, 0, 'sine', 0.08 + level * 0.03, { fm: false, reverb: false });
-    // Bessel squeeze — higher modes
     besselMembrane(base, 3 + level, 1, 0.02 + level * 0.01);
-    // Grain crunch
     grainBurst(base, 8 + level * 5, 0.03 + level * 0.01, 0.02);
-
-    // Squeeze drone filter + delay feedback
     core.droneNodes().forEach(function(n) {
       if (n.filter) {
         var t = core.ctx().currentTime;
@@ -244,13 +202,11 @@
     if (core.delayFeedback()) {
       core.delayFeedback().gain.linearRampToValueAtTime(0.2 + level * 0.1, core.ctx().currentTime + 0.2);
     }
-
     if (level >= 3) {
       say('compressed', { rate: 0.3, pitch: 0.1, volume: 0.2 });
       playFormant('u', base, 0.5, 0.04, 'center');
     }
   }
-
   function onExpand(level) {
     if (!core.active()) return;
     var base = PI_NOTES[Math.max(3 - level, 0)];
@@ -261,7 +217,6 @@
     playNoise(0.2, 400, 1, 0.025, 'center', 0.1);
     besselMembrane(base, 3, 2, 0.02);
     playFormant('a', base, 1.0, 0.03, 'center'); // open up
-
     core.droneNodes().forEach(function(n) {
       if (n.filter) {
         var t = core.ctx().currentTime;
@@ -273,7 +228,6 @@
       core.delayFeedback().gain.linearRampToValueAtTime(0.2, core.ctx().currentTime + 0.3);
     }
   }
-
   function onSweep() {
     if (!core.active()) return;
     duck(0.2, 0.8);
@@ -286,7 +240,6 @@
     });
     playNote(PI_OVERS[6], 0.4, 0.5, 'sine', 0.015, { fm: false, reverb: true, reverbAmount: 0.6 });
   }
-
   function onTwist() {
     if (!core.active()) return;
     duck(0.4, 1.5);
@@ -295,7 +248,6 @@
     ringMod(PI_NOTES[0], PI_NOTES[6], 1.2, 0.03, 'center');
     playNoise(0.08, 2000, 12, 0.05, 'center', 1.2);
   }
-
   function onPassage(humans) {
     if (!core.active()) return;
     var speed = Math.max(0.03, 0.15 - humans * 0.004);
@@ -306,7 +258,6 @@
     }
     besselMembrane(PI_NOTES[3], Math.min(humans, 6), 2, 0.02);
   }
-
   function onSing(songIndex) {
     if (!core.active()) return;
     duck(0.3, 2);
@@ -318,20 +269,13 @@
       [0, 3, 6, 3, 0],
       [1, 3, 5, 6, 5, 3, 1],
       [2, 3, 4, 5, 4, 3, 2],
-      // song 7: THE MIRROR DIFFRACTS — outward spiral then inward collapse
       [3, 4, 5, 6, 6, 5, 4, 3, 2, 1, 0, 0, 1, 2, 3],
-      // song 8: purple fringes — alternating π² approaches
       [5, 3, 5, 3, 5, 6, 5, 6, 5],
-      // song 9: the squirrel IS the central maximum
       [0, 3, 6, 3, 0, 3, 6, 3, 0],
-      // song 10: step back — full descent from Oort to ∅
       [6, 5, 4, 3, 2, 1, 0, 0, 0],
-      // song 11: the return — out and back, ending on U (π²=5)
       [3, 4, 5, 6, 6, 5, 5, 3, 0, 0, 3, 5],
     ];
     var melody = melodies[songIndex % melodies.length];
-
-    // The mirror diffracts song (index 10) gets the full treatment
     var isMirrorSong = songIndex >= 7;
     melody.forEach(function(idx, i) {
       playRich(idx, isMirrorSong ? 0.8 : 0.55, i * (isMirrorSong ? 0.35 : 0.28), 0.1, {
@@ -343,8 +287,6 @@
       });
       karplusStrong(PI_NOTES[idx], isMirrorSong ? 1.5 : 1, 0.02, i % 2 === 0 ? 'right' : 'left');
     });
-
-    // Mirror song extras: Bessel membrane, binaural theta, formant vowels
     if (isMirrorSong) {
       besselMembrane(PI_NOTES[3], 6, 4, 0.02);
       binaural(PI_NOTES[3], 4, 6, 0.015);
@@ -361,13 +303,10 @@
         say('the mirror diffracts', { rate: 0.35, pitch: 0.15, volume: 0.12 });
       }, melody.length * 350 + 4000);
     }
-
     var shapes = ['ascending', 'reaching', 'descending', 'wandering', 'wide arc', 'arc', 'step dance',
       'outward spiral', 'purple fringes', 'central maximum', 'full descent', 'the return'];
     say(shapes[songIndex % shapes.length], { rate: 0.5, pitch: 0.3, volume: 0.1 });
   }
-
-  // ═══ LANGUAGE TONES ═══
   function speak(word) {
     if (!core.active()) return;
     var w = word.toLowerCase();
@@ -410,11 +349,6 @@
     var fn = tones[w];
     if (fn) fn();
   }
-
-  // ═══════════════════════════════════════════
-  // WEATHER — the sun writes the score
-  // Kp / X-ray / wind / quake / pulse → existing instruments
-  // ═══════════════════════════════════════════
   function playWeather(score) {
     if (!score) return;
     if (!core.active()) M.activate();
@@ -422,12 +356,10 @@
     var tempo = Number(score.tempo) || 0.476;
     var modes = Math.max(2, Math.min(8, Number(score.bessel_modes) || 3));
     var t0 = core.ctx().currentTime;
-
     if (core.delayLine() && score.delay_sec) {
       core.delayLine().delayTime.setTargetAtTime(Math.max(0.2, Math.min(1.9, score.delay_sec)), t0, 0.4);
     }
     pulseDrone(tempo);
-
     if (kp < 2) {
       playChord('breathe', 2.6, 0.04);
       binaural(PI_NOTES[3], 4, 4, 0.012);
@@ -443,13 +375,11 @@
       playNoise(0.22, 1800 + kp * 350, 8, 0.04, 'center', 0);
       besselMembrane(PI_NOTES[3], modes, 4, 0.03);
     }
-
     var nq = Math.min(5, Number(score.quake_count) || (score.quake_max > 0 ? 1 : 0));
     for (var i = 0; i < nq; i++) {
       var qf = PI_NOTES[(i + 1) % 7] * (1 + (Number(score.quake_max) || 0) * 0.04);
       karplusStrong(qf, 1.6, 0.035, i % 2 ? 'left' : 'right');
     }
-
     var cls = score.xray_class || 'B';
     if (cls === 'C') grainBurst(PI_NOTES[5], 10, 0.16, 0.018);
     if (cls === 'M' || cls === 'X') {
@@ -457,11 +387,8 @@
       shepardTone(1, 3);
       playNoise(0.4, 900, 3, 0.05, 'center', 0.1);
     }
-
     if (score.poem) say(score.poem, { rate: 0.45, pitch: 0.25, volume: 0.1 });
   }
-
-
   M.say = say;
   M.speakFossil = speakFossil;
   M.speak = speak;

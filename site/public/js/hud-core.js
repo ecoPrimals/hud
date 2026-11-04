@@ -1,12 +1,8 @@
-// hud-core.js — biomeOS observation surface
+﻿// hud-core.js — biomeOS observation surface
 // Epitope sort: SIGNAL(billboard), OBSERVE(geo), SORT(presence), REFLECT(tower)
 // Shared helpers: div(), row(), chip(), poll()
 (function(){
   'use strict';
-
-  // ═══════════════════════════════════════════════════════════
-  // Shared DOM helpers — used by all 4 senses
-  // ═══════════════════════════════════════════════════════════
   function div(css, parent) {
     var d = document.createElement('div');
     if (css) d.style.cssText = css;
@@ -28,7 +24,6 @@
         .catch(function(){});
     }
     go();
-    // Use PulseClock adaptive timing if available, fall back to fixed
     if (window.PulseClock && speed) {
       window.PulseClock.adaptive(go, speed);
     } else {
@@ -36,10 +31,6 @@
     }
   }
   function pct(n, total) { return total > 0 ? Math.round(n / total * 100) : 0; }
-
-  // ═══════════════════════════════════════════════════════════
-  // SIGNAL sense: billboard (live narrative)
-  // ═══════════════════════════════════════════════════════════
   (function() {
     var el = document.getElementById('hud-billboard');
     var msg = document.getElementById('hud-billboard-msg');
@@ -50,10 +41,6 @@
       else { el.style.display = 'none'; }
     });
   })();
-
-  // ═══════════════════════════════════════════════════════════
-  // Color maps — shared across senses
-  // ═══════════════════════════════════════════════════════════
   var EP_COLORS = {
     INVESTIGATION:'#f1c40f', IMMUNE:'#ff6b35', TOPOLOGY:'#9b59b6',
     PHILOSOPHY:'#3fb950', SCIENCE:'#e8e8e8', SIGNAL:'#4a8fb8',
@@ -68,10 +55,6 @@
   function countryColor(c) {
     return c === 'US' ? '#ff6b35' : c === 'IE/US' || c === 'IE' ? '#e74c3c' : c === 'CN' ? '#f1c40f' : '#58a6ff';
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // OBSERVE sense: geographic subdivision
-  // ═══════════════════════════════════════════════════════════
   function renderGeo(d) {
     var gel = document.getElementById('d-geo');
     if (!gel) return;
@@ -79,8 +62,6 @@
     var geo = d.geography || [], total = d.total_requests || 0;
     var subnets = d.subnets || [], asnTypes = d.asn_types || {};
     if (!geo.length) { gel.innerHTML = '<span style="color:#6e7681;font-size:0.85em">Collecting...</span>'; return; }
-
-    // ASN type bar
     if (asnTypes && Object.keys(asnTypes).length) {
       var bar = div('display:flex;gap:6px;margin-bottom:1em;flex-wrap:wrap;', gel);
       var asnTotal = Object.values(asnTypes).reduce(function(a, b) { return a + b; }, 0);
@@ -90,16 +71,12 @@
         span(t + ': ' + p + '%', 'font-size:0.72em;background:' + c + '18;color:' + c + ';padding:2px 8px;border-radius:4px;border:1px solid ' + c + '33', bar);
       });
     }
-
-    // Subnet index
     var subByCountry = {};
     subnets.forEach(function(s) { var c = s.country || '??'; if (!subByCountry[c]) subByCountry[c] = []; subByCountry[c].push(s); });
-
     geo.forEach(function(g) {
       var cc = countryColor(g.country);
       var p = pct(g.requests, total);
       var row = div('margin-bottom:0.7em;', gel);
-
       var hdr = div('display:flex;align-items:center;gap:8px;cursor:pointer;', row);
       hdr.innerHTML =
         '<span style="font-size:0.85em;font-weight:600;color:#c9d1d9;min-width:50px">' + g.country + '</span>' +
@@ -108,9 +85,7 @@
           '<span style="position:absolute;right:5px;top:0;font-size:0.65em;color:#8b949e;line-height:14px">' + g.requests.toLocaleString() + ' · ' + p + '%</span>' +
         '</div>' +
         '<span style="font-size:0.65em;color:#6e7681;cursor:pointer" class="geo-toggle">▶</span>';
-
       var detail = div('display:none;margin-left:58px;margin-top:3px;', row);
-
       (g.regions || []).forEach(function(r) {
         var rpct = pct(r.requests, g.requests);
         var rRow = div('margin-bottom:5px;', detail);
@@ -121,7 +96,6 @@
             '<div style="background:' + cc + '99;height:100%;width:' + rpct + '%"></div></div>' +
           '<span style="font-size:0.62em;color:#6e7681;min-width:55px;text-align:right">' + r.requests.toLocaleString() + '</span>' +
           '<span style="font-size:0.6em;color:#484f58;cursor:pointer" class="reg-toggle">▶</span>';
-
         var cityDet = div('display:none;margin-left:95px;margin-top:2px;', rRow);
         (r.cities || []).forEach(function(c) {
           div('display:flex;align-items:center;gap:5px;margin:1px 0;font-size:0.72em;', cityDet).innerHTML =
@@ -134,8 +108,6 @@
           rHdr.querySelector('.reg-toggle').textContent = open ? '▶' : '▼';
         };
       });
-
-      // Country subnets
       var cs = subByCountry[g.country] || [];
       if (cs.length) {
         var subH = div('font-size:0.68em;color:#6e7681;margin-top:6px;margin-bottom:2px;text-transform:uppercase;letter-spacing:0.05em;border-top:1px solid #21262d;padding-top:5px;', detail);
@@ -149,10 +121,8 @@
             '<span style="color:#6e7681;min-width:55px;text-align:right">' + s.requests.toLocaleString() + '</span>';
         });
       }
-
       div('font-size:0.58em;color:#484f58;margin-top:6px;font-style:italic;', detail).textContent =
         'country → region → city → ASN → fiber';
-
       hdr.onclick = function() {
         var open = detail.style.display !== 'none';
         detail.style.display = open ? 'none' : 'block';
@@ -160,16 +130,10 @@
       };
     });
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // SORT sense: human presence (IS/WAS/NEARBY + epitope tense)
-  // ═══════════════════════════════════════════════════════════
   function renderPresence(p) {
     var el = document.getElementById('d-presence');
     if (!el) return;
     el.innerHTML = '';
-
-    // Tense counts
     var counts = div('display:flex;gap:16px;margin-bottom:10px;align-items:baseline;', el);
     var isC = p.is.count > 0 ? '#3fb950' : '#6e7681';
     counts.innerHTML =
@@ -179,8 +143,6 @@
       '<span style="font-size:0.75em;color:#8b949e">NEARBY</span>' +
       '<span style="font-size:0.9em;color:#6e7681">' + p.was.count + '</span>' +
       '<span style="font-size:0.75em;color:#6e7681">WAS</span>';
-
-    // Epitope gravity bar
     var eg = p.epitope_gravity;
     if (eg && Object.keys(eg).length) {
       var bar = div('display:flex;height:8px;border-radius:4px;overflow:hidden;margin-bottom:8px;', el);
@@ -190,14 +152,11 @@
         var seg = div('height:100%;background:' + (EP_COLORS[ep] || '#6e7681') + ';width:' + pct(eg[ep].count, total) + '%;', bar);
         seg.title = ep + ': ' + eg[ep].count + ' (' + pct(eg[ep].count, total) + '%)';
       });
-
       var labels = div('display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;', el);
       Object.keys(eg).forEach(function(ep) {
         span('●' + ep + ' ' + eg[ep].count, 'font-size:0.68em;color:' + (EP_COLORS[ep] || '#6e7681'), labels);
       });
     }
-
-    // IS pages — live reading feed
     if (p.is_pages && p.is_pages.length) {
       var pages = div('margin-top:6px;', el);
       p.is_pages.slice(0, 5).forEach(function(pg) {
@@ -209,28 +168,21 @@
           '<span style="color:#6e7681">' + ago + ' ago</span>';
       });
     }
-
-    // Epitope tense — per-epitope IS/NEARBY/WAS
     var et = p.epitope_tense;
     if (et && Object.keys(et).length) {
       var etDiv = div('margin-top:10px;border-top:1px solid #21262d;padding-top:8px;', el);
       div('font-size:0.7em;color:#8b949e;margin-bottom:6px;', etDiv).textContent = 'epitope tense';
-
       Object.entries(et).sort(function(a, b) { return b[1].nearby.humans - a[1].nearby.humans; }).forEach(function(pair) {
         var ep = pair[0], t = pair[1];
         var c = EP_COLORS[ep] || '#6e7681';
         var isAlive = t.is.humans > 0;
         var r = div('display:flex;align-items:center;gap:6px;margin:3px 0;font-size:0.7em;', etDiv);
-
-        // Dot + name + tense
         var tense =
           '<span style="color:' + (isAlive ? '#3fb950' : '#6e7681') + '">' + t.is.humans + '</span>' +
           '<span style="color:#484f58;margin:0 2px">/</span>' +
           '<span style="color:#58a6ff">' + t.nearby.humans + '</span>' +
           '<span style="color:#484f58;margin:0 2px">/</span>' +
           '<span style="color:#6e7681">' + t.was.humans + '</span>';
-
-        // Passage arrows (top 3)
         var arrows = '';
         var pass = Object.entries(t.passages_to || {}).sort(function(a, b) { return b[1] - a[1]; }).slice(0, 3);
         if (pass.length) {
@@ -239,15 +191,12 @@
               return '<span style="color:' + (EP_COLORS[pp[0]] || '#6e7681') + '">' + pp[0] + '</span><span style="color:#484f58">(' + pp[1] + ')</span>';
             }).join(' ');
         }
-
         r.innerHTML =
           '<span style="width:6px;height:6px;border-radius:50%;background:' + (isAlive ? c : '#21262d') + ';display:inline-block"></span>' +
           '<span style="color:' + c + ';width:90px;display:inline-block">' + ep + '</span>' +
           tense + arrows;
       });
     }
-
-    // Passages
     if (p.passages && p.passages.length) {
       var passDiv = div('margin-top:8px;border-top:1px solid #21262d;padding-top:6px;', el);
       div('font-size:0.7em;color:#8b949e;margin-bottom:4px;', passDiv).textContent = 'passages';
@@ -260,8 +209,6 @@
           '<span style="color:#484f58;margin-left:auto">' + pg.humans + ' humans</span>';
       });
     }
-
-    // Returners with epitope shift
     if (p.returners && p.returners.total_shifters > 0) {
       var ret = div('margin-top:8px;font-size:0.7em;color:#8b949e;border-top:1px solid #21262d;padding-top:6px;', el);
       ret.innerHTML = '↩ ' + p.returners.total_shifters + ' humans returned with a different epitope';
@@ -274,22 +221,16 @@
       }
     }
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // REFLECT sense: membrane tower health
-  // ═══════════════════════════════════════════════════════════
   function renderTower(t) {
     var el = document.getElementById('d-tower');
     if (!el) return;
     el.innerHTML = '';
-
     var aliveC = t.alive === t.total ? '#3fb950' : t.alive < t.total * 0.7 ? '#e85d75' : '#f1c40f';
     var hdr = div('display:flex;gap:12px;align-items:baseline;margin-bottom:8px;', el);
     hdr.innerHTML =
       '<span style="font-size:1.4em;font-weight:700;color:' + aliveC + '">' + t.alive + '/' + t.total + '</span>' +
       '<span style="font-size:0.75em;color:#8b949e">organs alive</span>' +
       '<span style="font-size:0.85em;color:#6e7681">ratio ' + t.ratio.toFixed(2) + '</span>';
-
     var grid = div('display:flex;flex-wrap:wrap;gap:6px;', el);
     Object.keys(t.organs).sort().forEach(function(name) {
       var org = t.organs[name];
@@ -306,10 +247,6 @@
         '<span style="color:#c9d1d9">' + name + '</span>' + ver + up;
     });
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // Poll all 4 senses at their natural frequencies
-  // ═══════════════════════════════════════════════════════════
   poll('/dashboard.json', 8000, function(d) {
     var dash = document.getElementById('hud-dash');
     if (dash) dash.style.display = '';
@@ -317,8 +254,6 @@
   }, 'fast');
   poll('/presence.json', 10000, renderPresence, 'fast');
   poll('/tower.json', 15000, renderTower, 'normal');
-
-  // ═══ CAMPFIRE BEACONS — flash/bump/poke from the membrane ═══
   poll('/campfire-flash.json', 30000, function(c) {
     if (!c || !c.beacons) return;
     var el = document.getElementById('hud-beacon');

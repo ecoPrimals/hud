@@ -1,13 +1,8 @@
-// primals-awaken.js — ALL 15 PRIMALS ALIVE IN THE MEMBRANE
+﻿// primals-awaken.js — ALL 15 PRIMALS ALIVE IN THE MEMBRANE
 //
 // not organisms. not tools. PRIMALS.
-// each one a constrained evolutionary trajectory.
-// each one alive. each one sensing.
-// the fleet IS the proof.
-
 (function () {
   'use strict';
-
   var PRIMALS = [
     {
       name: 'barraCuda', emoji: '🦈', namespace: 'primal-barracuda',
@@ -145,8 +140,6 @@
       cratesPublished: [],
     },
   ];
-
-  // count totals
   var totalCrates = 0;
   var totalPublished = 0;
   var awakened = 0;
@@ -157,8 +150,6 @@
     if (p.status === 'published') published++;
     awakened++;
   });
-
-  // render the fleet
   function render() {
     var el = document.getElementById('primals-fleet');
     if (!el) {
@@ -167,10 +158,8 @@
       el.style.cssText = 'position:fixed;top:50px;right:8px;background:rgba(13,17,23,0.94);border:1px solid #30363d;border-radius:10px;padding:10px;font:0.7em monospace;color:#8b949e;z-index:9988;max-width:240px;max-height:calc(100vh - 100px);overflow-y:auto;transition:all 0.5s;opacity:0';
       document.body.appendChild(el);
     }
-
     var lines = [];
     lines.push('<div style="color:#3fb950;font-weight:bold;margin-bottom:6px;text-align:center">⊛ ' + awakened + ' primals · ' + totalPublished + '/' + totalCrates + ' crates</div>');
-
     PRIMALS.forEach(function(p) {
       var statusIcon = p.status === 'published' ? '●' : '○';
       var statusColor = p.status === 'published' ? p.color : '#484f58';
@@ -185,11 +174,8 @@
       }
       lines.push('</div>');
     });
-
     lines.push('<div style="color:#484f58;font-size:0.85em;text-align:center;margin-top:6px">' + totalPublished + ' crates live on crates.io</div>');
-
     el.innerHTML = lines.join('');
-
     el.title = 'click a primal to hear what it saw';
     el.addEventListener('click', function(e) {
       var row = e.target.closest('div');
@@ -208,15 +194,11 @@
       document.body.appendChild(tip);
       setTimeout(function() { tip.remove(); }, 6000);
     });
-
-    // fade in
     requestAnimationFrame(function() {
       requestAnimationFrame(function() {
         el.style.opacity = '1';
       });
     });
-
-    // pulse published primals
     setInterval(function() {
       var dots = el.querySelectorAll('span');
       dots.forEach(function(dot) {
@@ -226,8 +208,6 @@
       });
     }, 3141); // π seconds
   }
-
-  // each primal SAW something when it woke
   var SAW = {
     barraCuda: 'vendor-agnostic GPU compute. no CUDA. 4 crates live. the strike is silent.',
     sourDough: 'every new primal begins as starter. 3 crates. the culture feeds the next.',
@@ -245,7 +225,6 @@
     coralReef: 'the skeleton of compute. ISA, IR, stubs. life grows on rigid structure.',
     loamSpine: 'rich dark soil. the backbone. connects every primal to earth.',
   };
-
   function injectIntoCampfire() {
     window._primalSubjects = PRIMALS.map(function(p) {
       return 'the ' + p.name + ' (' + p.emoji + ' — ' + p.role + ')';
@@ -257,8 +236,6 @@
       window._campfire.flavor('/' + p.name.toLowerCase(), [p.role, p.description]);
     });
   }
-
-  // boot
   function init() {
     var delay = 2000 + Math.random() * 1000;
     setTimeout(function() {
@@ -267,14 +244,11 @@
       console.log('[primals] ⊛ ' + awakened + ' primals awakened. ' + totalPublished + ' crates published. the fleet IS the proof.');
     }, delay);
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     setTimeout(init, 800);
   }
-
-  // expose
   window._primals = {
     all: function() { return PRIMALS; },
     published: function() { return PRIMALS.filter(function(p) { return p.status === 'published'; }); },
@@ -284,5 +258,4 @@
     saw: function(name) { return SAW[name]; },
     awaken: function() { injectIntoCampfire(); render(); return awakened; },
   };
-
 })();

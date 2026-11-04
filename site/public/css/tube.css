@@ -1,10 +1,4 @@
-/* tube.css — pull everything off the walls and into the center
- * The membrane is a ball. The UI wraps around it. The tube is the center.
- * Overrides the wall-mounted position:fixed layout from index.html <style>.
- */
-
-/* ═══ OVERLAY — centered column, not edge-mounted ═══ */
-.overlay {
+﻿.overlay {
   position: relative;
   z-index: 1;
   min-height: 100vh;
@@ -14,8 +8,6 @@
   pointer-events: none;
 }
 .overlay > * { pointer-events: auto; }
-
-/* ═══ TOP BAR — narrower, floating, centered ═══ */
 .top-bar {
   position: fixed;
   top: 0;
@@ -29,8 +21,6 @@
   z-index: 4;
 }
 .top-bar h1 { font-size: 12px; }
-
-/* ═══ ATTENTION BAR — inline with top, compact ═══ */
 .attn-bar {
   position: fixed;
   top: 0;
@@ -41,11 +31,6 @@
   z-index: 4;
   background: rgba(13,17,23,0.7);
 }
-
-/* ═══ BUTTON RINGS — stuck to browser frame edge, not orbiting the ball ═══ */
-/* Tools grip the viewport. The membrane floats between them. */
-
-/* Left ring → browser left edge */
 .btn-ring.left {
   position: fixed;
   left: 4px !important;
@@ -63,8 +48,6 @@
 .btn-ring.left:hover .ring-btn {
   opacity: 1;
 }
-
-/* Right ring → browser right edge */
 .btn-ring.right {
   position: fixed;
   left: auto !important;
@@ -82,14 +65,11 @@
 .btn-ring.right:hover .ring-btn {
   opacity: 1;
 }
-
-/* Bottom ring → crushed into tube footer, above the voice tube */
 .btn-ring.bottom {
   position: fixed;
   bottom: auto;
   left: 50%;
   transform: translateX(-50%);
-  /* Sit just above the readout tube */
   bottom: calc(38vh + 56px);
   top: auto;
   gap: 3px;
@@ -107,8 +87,6 @@
   font-size: 7px;
   background: rgba(13,17,23,0.7);
 }
-
-/* ═══ VOICE TUBE — crushed: squirrel + chipmunk + input braided together ═══
    The readout IS the tube. The squirrel speaks into it from above.
    The chipmunk speaks into it from below. The human types into the gap.
    One channel. Three voices. Twisted together.
@@ -136,8 +114,6 @@
 .readout:hover {
   border-color: rgba(63,185,80,0.25);
 }
-
-/* ═══ NOTE INPUT — welded to the bottom of the tube ═══ */
 .note-float {
   position: fixed;
   right: auto;
@@ -177,8 +153,6 @@
 .note-float:focus-within button {
   opacity: 1;
 }
-
-/* ═══ PANELS — near the membrane, not wall-mounted ═══ */
 .panel.left-panel {
   left: calc(50% - min(300px, 48vw));
   top: 50%;
@@ -198,8 +172,6 @@
   left: 50%;
   transform: translateX(-50%);
 }
-
-/* ═══ SORT DECK — wraps under the ball ═══ */
 .sort-deck {
   bottom: auto;
   top: calc(50% + min(180px, 30vw));
@@ -208,25 +180,17 @@
   width: 80%;
   max-width: 360px;
 }
-
-/* ═══ GUESS BUBBLE — stays center (already correct) ═══ */
-
-/* ═══ TRACE STRIP — left side near ball ═══ */
 .trace-strip {
   left: calc(50% - min(280px, 46vw));
   bottom: auto;
   top: calc(50% + 60px);
 }
-
-/* ═══ EPITOPE PICKER — below the ball ═══ */
 .ep-strip {
   bottom: auto;
   top: calc(50% + min(240px, 40vw));
   left: 50%;
   transform: translateX(-50%);
 }
-
-/* ═══ DASHBOARD TOGGLE — tucked into the voice tube row ═══ */
 #chipmunk-toggle {
   bottom: 10px !important;
   right: 8px !important;
@@ -240,8 +204,6 @@
 #chipmunk-toggle:hover {
   opacity: 1;
 }
-
-/* ═══ SQUIRREL FEED — crushed INTO the readout, not floating separately ═══ */
 #squirrel-feed-hint {
   position: static !important;
   top: auto !important;
@@ -259,9 +221,6 @@
   transition: none !important;
   z-index: auto !important;
 }
-
-/* ═══ SURROUND STRIPS — frame-edge anchored, the eyes of the membrane ═══ */
-/* Fleet strips: top and bottom edges of the viewport frame */
 .fleet-strip {
   left: 0 !important;
   width: 100vw !important;
@@ -279,9 +238,6 @@
   top: auto !important;
   height: 36px !important;
 }
-
-/* Human strips: left and right edges of the viewport frame */
-/* These are the eyes — they see from the frame edge inward */
 .human-strip {
   top: 34px !important;
   height: calc(100vh - 34px) !important;
@@ -298,8 +254,6 @@
   right: 0 !important;
   left: auto !important;
 }
-
-/* Braid arcs — connective tissue between frame edges and membrane */
 .braid-arc-h {
   z-index: 3 !important;
   opacity: 0.08 !important;
@@ -308,21 +262,13 @@
 .braid-arc-h:hover {
   opacity: 0.25 !important;
 }
-
-/* Epi transitions — visible on top */
 .epi-transition {
   z-index: 4 !important;
 }
-
-/* Ghost fog — full frame width, the fog is OUTSIDE the membrane */
 .ghost-fog {
   left: 0 !important;
   width: 100vw !important;
 }
-
-/* ═══ MEMBRANE ALIGN — axis points for rotation ═══ */
-/* The 4 edge divs are the cardinal anchors: N/S/E/W */
-/* They mark where the membrane meets the frame — rotation axes */
 #membrane-align {
   position: fixed;
   top: 0;
@@ -332,19 +278,6 @@
   pointer-events: none;
   z-index: 1;
 }
-
-/* ═══ FOLD LINES — color axes visible ACROSS the screen ═══ */
-/* Each axis is a thin line spanning the full viewport.         */
-/* They cross at center. The fold is where all 4 meet.         */
-/* 8 dots anchor to the frame. 4 lines cross the viewport.    */
-/* The membrane ball sits at the intersection.                  */
-
-/* fold lines moved into #chipmunk-overlay background (see below) */
-
-/* ═══ OBLIQUE EYES — dots + connection across the screen ═══ */
-
-/* ═══ OBLIQUE 1: NEUTRINO (purple #d2a8ff) — TL↔BR ═══ */
-/* Inner eye — top-left. Where the observer IS. */
 #chipmunk-overlay::before {
   content: '';
   position: fixed;
@@ -361,8 +294,6 @@
     0 0 6px rgba(210,168,255,0.5),
     0 0 20px rgba(210,168,255,0.15);
 }
-
-/* Outer wake ring — bottom-right. Where the observer SEES. */
 #chipmunk-overlay::after {
   content: '';
   position: fixed;
@@ -380,9 +311,6 @@
     0 0 8px rgba(210,168,255,0.2),
     0 0 24px rgba(210,168,255,0.08);
 }
-
-/* ═══ OBLIQUE 2: PROTON (gold #f0e68c) — TR↔BL ═══ */
-/* Inner — top-right. The identity core. The sun dot. */
 #pt-panels::before {
   content: '';
   position: fixed;
@@ -399,8 +327,6 @@
     0 0 6px rgba(240,230,140,0.5),
     0 0 18px rgba(240,230,140,0.15);
 }
-
-/* Outer — bottom-left. The identity reaches. */
 #pt-panels::after {
   content: '';
   position: fixed;
@@ -418,9 +344,6 @@
     0 0 6px rgba(240,230,140,0.15),
     0 0 20px rgba(240,230,140,0.06);
 }
-
-/* ═══ CARDINAL 1: NEUTRON (blue #58a6ff) — N↔S ═══ */
-/* Inner — top-center. The field carrier. */
 #membrane-align::before {
   content: '';
   position: fixed;
@@ -438,8 +361,6 @@
     0 0 5px rgba(88,166,255,0.4),
     0 0 16px rgba(88,166,255,0.12);
 }
-
-/* Outer — bottom-center. The field reaches down. */
 #membrane-align::after {
   content: '';
   position: fixed;
@@ -458,9 +379,6 @@
     0 0 6px rgba(88,166,255,0.15),
     0 0 18px rgba(88,166,255,0.06);
 }
-
-/* ═══ CARDINAL 2: TUEBOR (red #e85d3a) — W↔E ═══ */
-/* Inner — left-center. The watchkeeper. */
 .readout::after {
   content: '';
   position: fixed;
@@ -478,8 +396,6 @@
     0 0 5px rgba(232,93,58,0.4),
     0 0 16px rgba(232,93,58,0.12);
 }
-
-/* Outer — right-center. The watch reaches ACROSS. */
 .sort-deck::before {
   content: '';
   position: fixed;
@@ -498,12 +414,6 @@
     0 0 8px rgba(232,93,58,0.12),
     0 0 24px rgba(232,93,58,0.05);
 }
-
-/* ═══ CROSS-REFRACTION POINT — the fold ═══ */
-/* Where ALL FOUR axes cross: center of the screen.        */
-/* Two obliques (neutrino TL↔BR, proton TR↔BL)             */
-/* Two cardinals (neutron N↔S, tuebor E↔W)                  */
-/* 8 dots. 4 lines. 1 fold. The chiasm.                     */
 .readout::before {
   content: '';
   position: fixed;
@@ -521,10 +431,6 @@
     0 0 12px rgba(255,255,255,0.08),
     0 0 30px rgba(255,255,255,0.03);
 }
-
-/* gradients moved below into consolidated #chipmunk-overlay rule */
-
-/* ═══ TRAIL DOTS — below the input ═══ */
 #trail-marks {
   bottom: 2px !important;
   left: 50% !important;
@@ -533,18 +439,10 @@
   max-width: 400px;
   justify-content: center;
 }
-
-/* ═══ HIDE DASHBOARD BLEED when membrane overlay is active ═══ */
-/* The hud-main contains both dashboard AND overlay — 
    when overlay is showing, hide the scrollable content underneath */
 #chipmunk-overlay ~ .hud-card,
 #chipmunk-overlay ~ div:not(.overlay):not(.btn-ring):not(.panel):not(.sort-deck):not(.guess-bubble):not(.trace-strip):not(.ep-strip):not(.readout):not(.note-float) {
-  /* Don't hide siblings of the overlay */
 }
-
-/* ═══ #chipmunk-overlay — SINGLE CONSOLIDATED RULE ═══ */
-/* Position + size + color fold. One rule. No cascade conflict.     */
-/* The fold lines + corner field gradients + background all here.   */
 #chipmunk-overlay {
   position: fixed !important;
   top: 0;
@@ -555,8 +453,6 @@
   overflow: hidden;
   background-color: #010409 !important;
   background-image:
-    /* ── TUEBOR RED: E↔W horizontal FOLD across center ── */
-    /* Wide soft band — the horizon line where east meets west */
     linear-gradient(
       to bottom,
       transparent calc(50% - 20px),
@@ -567,8 +463,6 @@
       rgba(232,93,58,0.04) calc(50% + 10px),
       transparent calc(50% + 20px)
     ),
-    /* ── NEUTRON BLUE: N↔S vertical FOLD through center ── */
-    /* The spine — where the top folds down to meet the bottom */
     linear-gradient(
       to right,
       transparent calc(50% - 20px),
@@ -579,7 +473,6 @@
       rgba(88,166,255,0.03) calc(50% + 10px),
       transparent calc(50% + 20px)
     ),
-    /* ── NEUTRINO PURPLE: TL↔BR diagonal color field ── */
     linear-gradient(
       to bottom right,
       rgba(210,168,255,0.07) 0%,
@@ -589,7 +482,6 @@
       rgba(210,168,255,0.035) 92%,
       rgba(210,168,255,0.07) 100%
     ),
-    /* ── PROTON GOLD: TR↔BL diagonal color field ── */
     linear-gradient(
       to bottom left,
       rgba(240,230,140,0.06) 0%,
@@ -599,7 +491,6 @@
       rgba(240,230,140,0.03) 92%,
       rgba(240,230,140,0.06) 100%
     ),
-    /* ── NEUTRON BLUE: N↔S vertical color field ── */
     linear-gradient(
       to bottom,
       rgba(88,166,255,0.05) 0%,
@@ -609,7 +500,6 @@
       rgba(88,166,255,0.025) 94%,
       rgba(88,166,255,0.05) 100%
     ),
-    /* ── TUEBOR RED: E↔W horizontal color field ── */
     linear-gradient(
       to right,
       rgba(232,93,58,0.05) 0%,
@@ -620,8 +510,6 @@
       rgba(232,93,58,0.05) 100%
     ) !important;
 }
-
-/* The pt-panels (which contain membrane-focal-svg) need to be
    pulled into the overlay's viewport. Since they're siblings in the DOM,
    make them fixed and centered when overlay is active. */
 #pt-panels {
@@ -635,8 +523,6 @@
   pointer-events: none;
 }
 #pt-panels > * { pointer-events: auto; }
-
-/* The membrane SVG itself — make it fill its container */
 #membrane-focal-svg {
   position: fixed;
   top: 0;
@@ -653,12 +539,9 @@
   max-width: none;
   max-height: none;
 }
-
-/* Hide all other pt-panels cards — only show membrane SVG */
 #pt-panels > .hud-card:not(:has(#membrane-focal-svg)) {
   display: none;
 }
-/* Strip all chrome from the SVG card — just the ball */
 #pt-panels .hud-card {
   background: transparent !important;
   border: none !important;
@@ -675,13 +558,10 @@
 #pt-panels .hud-card > span {
   display: none !important;
 }
-/* Hide the descriptive text above/below the SVG */
 #pt-panels .hud-card > div[style*="color:#6e7681"],
 #pt-panels .hud-card .hud-dim-cost {
   display: none !important;
 }
-
-/* Nav header — compact */
 .hud-header {
   position: fixed;
   top: 0;
@@ -691,8 +571,6 @@
   background: rgba(1,4,9,0.85);
   backdrop-filter: blur(4px);
 }
-
-/* Billboard — floating, compact */
 .hud-billboard {
   position: fixed;
   top: 38px;
@@ -706,21 +584,15 @@
   padding: 4px 12px;
   font-size: 10px;
 }
-
-/* Footer + ecosystem card — hide when membrane is up */
 .hud-footer {
   display: none;
 }
 .hud-main > .hud-card {
   display: none;
 }
-
-/* The hud-grid outside the overlay (Human Presence, Tower, Geo) — hide */
 .hud-main > .hud-card-full:not(#pt-panels) {
   display: none;
 }
-
-/* ═══ MOBILE — voice tube goes full-width, buttons compress ═══ */
 @media (max-width: 800px) {
   .btn-ring.left {
     left: 4px !important;
@@ -814,7 +686,6 @@
   .hud-nav a:not(:first-child) {
     display: none;
   }
-  /* Surround strips — already frame-edge, just thinner on mobile */
   .fleet-strip.above {
     height: 24px !important;
   }
@@ -826,8 +697,6 @@
     opacity: 0.4 !important;
   }
 }
-
-/* ═══ VERY SMALL (iPhone SE etc) ═══ */
 @media (max-width: 400px) {
   #pt-panels {
     width: 98vw !important;

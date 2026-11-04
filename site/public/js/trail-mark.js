@@ -1,23 +1,9 @@
-// trail-mark.js — leave footprints so the stories know where to find eco
+﻿// trail-mark.js — leave footprints so the stories know where to find eco
 //
 // Every journey leaves a mark. When we double back,
-// we can see where we came from. The trail is:
-//
-//   wave 174:
-//   sound → harder → harder → rest → cellular → map → twist → purple →
-//   step back → diffraction → hypothesis → sing → return → listen → trail
-//
-// This module creates visible trail markers on the page —
-// small persistent dots showing the path through this session.
-// Each dot links back to the surface where that piece lives.
-// The trail is the footprint. The footprint is sovereign.
-//
 (function() {
   'use strict';
-
   var PI = Math.PI;
-
-  // ═══ THE TRAIL — what we built, in order ═══
   var TRAIL = [
     {
       step: 1, name: 'sound',
@@ -118,21 +104,17 @@
       file: 'trail-mark.js',
     },
   ];
-
   var _container = null;
   var _active = false;
-
   function activate() {
     if (_container) return;
     _active = true;
-
     _container = document.createElement('div');
     _container.id = 'trail-marks';
     _container.style.cssText =
       'position:fixed;bottom:4px;left:4px;right:4px;z-index:40;' +
       'display:flex;gap:3px;align-items:flex-end;pointer-events:none;' +
       'padding:2px 4px;';
-
     TRAIL.forEach(function(t) {
       var dot = document.createElement('a');
       dot.href = t.url;
@@ -153,29 +135,23 @@
       });
       _container.appendChild(dot);
     });
-
-    // Label at end
     var label = document.createElement('span');
     label.style.cssText =
       'font:7px "Courier New",monospace;color:#484f58;white-space:nowrap;' +
       'pointer-events:auto;margin-left:4px;opacity:0.3;';
     label.textContent = 'wave 174 · ' + TRAIL.length + ' steps · eco trail';
     _container.appendChild(label);
-
     document.body.appendChild(_container);
   }
-
   function deactivate() {
     _active = false;
     if (_container && _container.parentNode) _container.parentNode.removeChild(_container);
     _container = null;
   }
-
   function toggle() {
     if (_active) deactivate(); else activate();
     return _active;
   }
-
   function trailView() {
     var lines = ['<span style="color:#f0e68c">\ud83d\udc3e TRAIL \u2014 wave 174 footprints</span>'];
     lines.push('<span class="dim">double back. see where we came from.</span>');
@@ -190,8 +166,6 @@
     lines.push('<span class="dim">the footprints are here. the stories will find them.</span>');
     return lines.join('\n');
   }
-
-  // Auto-activate on load
   if (document.readyState === 'complete') {
     setTimeout(activate, 3000);
   } else {
@@ -199,7 +173,6 @@
       setTimeout(activate, 3000);
     });
   }
-
   window._trailMark = {
     activate: activate,
     deactivate: deactivate,

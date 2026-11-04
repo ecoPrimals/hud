@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -21,7 +21,6 @@ body {
   color: var(--fg); background: var(--bg);
   height: 100vh; overflow: hidden;
 }
-
 /* === TOP BAR === */
 .topbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
@@ -37,13 +36,11 @@ body {
 .topbar a:hover { color: var(--fg); }
 .topbar .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s ease infinite; }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-
 /* === GLOBE CANVAS === */
 #globe-canvas {
   position: fixed; top: 24px; left: 0; right: 0; bottom: 24px;
   z-index: 1;
 }
-
 /* === NAV OVERLAY === */
 #nav-overlay {
   position: fixed; top: 24px; left: 0; right: 0; bottom: 24px;
@@ -52,7 +49,6 @@ body {
   overflow-y: auto; padding: 2rem;
 }
 #nav-overlay.open { display: block; }
-
 .nav-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.2rem; max-width: 1400px; margin: 0 auto;
@@ -72,7 +68,6 @@ body {
   border-radius: 3px; transition: all 0.15s;
 }
 .nav-section a:hover { background: rgba(88,166,255,0.1); color: var(--blue); }
-
 /* Section colors */
 .nav-section.views h3 { color: var(--cyan); border-color: rgba(57,211,245,0.3); }
 .nav-section.body h3 { color: var(--green); border-color: rgba(63,185,80,0.3); }
@@ -88,7 +83,6 @@ body {
 .nav-section.desk-plane h3 { color: var(--blue); border-color: rgba(88,166,255,0.3); }
 .nav-section.campfire { background: linear-gradient(135deg, var(--surface), rgba(58,42,30,0.3)); }
 .nav-section.biomeos { background: linear-gradient(135deg, var(--surface), rgba(0,40,30,0.3)); }
-
 /* === VIEW SWITCHER === */
 #view-switcher {
   position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
@@ -104,7 +98,6 @@ body {
 }
 #view-switcher button:hover { color: var(--fg); }
 #view-switcher button.active { background: rgba(88,166,255,0.15); color: var(--blue); }
-
 /* === BREATH INDICATOR === */
 #breath-bar {
   position: fixed; bottom: 0; left: 0; right: 0; height: 24px;
@@ -121,7 +114,6 @@ body {
   height: 100%; width: 50%; border-radius: 2px;
   background: var(--green); transition: width 0.1s;
 }
-
 /* === YGGDRASIL FRAME === */
 #yggdrasil-frame {
   position: fixed; top: 24px; left: 0; right: 0; bottom: 24px;
@@ -131,7 +123,6 @@ body {
 </style>
 </head>
 <body>
-
 <!-- TOP BAR -->
 <div class="topbar">
   <span class="logo" onclick="toggleNav()">GAIA</span>
@@ -161,17 +152,13 @@ body {
   <a href="https://sporeprint.primals.eco" title="Methodology">sporeprint</a>
   <a href="https://git.primals.eco" title="Source">git</a>
 </div>
-
 <!-- GLOBE CANVAS -->
 <canvas id="globe-canvas"></canvas>
-
 <!-- YGGDRASIL IFRAME (toggleable) -->
 <iframe id="yggdrasil-frame" src="about:blank"></iframe>
-
 <!-- NAV OVERLAY -->
 <div id="nav-overlay">
   <div class="nav-grid">
-
     <div class="nav-section views">
       <h3>Views — Eons + Modes</h3>
       <a href="/">HUD (current)</a>
@@ -194,7 +181,6 @@ body {
       <a href="/gallery.html">Gallery</a>
       <a href="/arcade.html">Arcade</a>
     </div>
-
     <div class="nav-section body">
       <h3>Body — Organs + Systems</h3>
       <a href="/anatomy.html">Anatomy</a>
@@ -220,7 +206,6 @@ body {
       <a href="/self-model.html">Self Model</a>
       <a href="/menagerie.html">Menagerie (47)</a>
     </div>
-
     <div class="nav-section neutron">
       <h3>Neutron — Data Core</h3>
       <a href="/neutron/">Flow Data</a>
@@ -235,7 +220,6 @@ body {
       <a href="/neutron/scuffle.html">Scuffle</a>
       <a href="/neutron/storyvoxel.html">Story Voxel</a>
     </div>
-
     <div class="nav-section tools">
       <h3>Tools + Forge</h3>
       <a href="/tools.html">86 Tools</a>
@@ -250,7 +234,6 @@ body {
       <a href="/mcp-info/">MCP Info</a>
       <a href="/gpu.html">GPU</a>
       </div>
-
     <div class="nav-section pi">
       <h3>Pi + Null + Sort</h3>
       <a href="/pi-budget.html">Pi Budget</a>
@@ -264,7 +247,6 @@ body {
       <a href="/klein.html">Klein</a>
       <a href="/glyphs.html">Klein Glyphs</a>
     </div>
-
     <div class="nav-section world">
       <h3>World + Nature</h3>
       <a href="/weather.html">Weather</a>
@@ -280,7 +262,6 @@ body {
       <a href="/minds-eye.html">Mind's Eye</a>
       <a href="/raytrace.html">Raytrace</a>
     </div>
-
     <div class="nav-section subsites">
       <h3>Sub-Sites — Zola Built</h3>
       <a href="/sporeprint/" style="color:var(--green)">SporePrint (566 pages)</a>
@@ -296,7 +277,6 @@ body {
       <a href="/braid/">Braid</a>
       <a href="/graph/">Graph</a>
     </div>
-
     <div class="nav-section words">
       <h3>Words — One-Word Paths</h3>
       <a href="/abc/">abc</a> <a href="/air/">air</a> <a href="/alan/">alan</a>
@@ -316,7 +296,6 @@ body {
       <a href="/stone/">stone</a> <a href="/terra/">terra</a> <a href="/think/">think</a>
       <a href="/vdj/">VDJ</a> <a href="/wait/">wait</a> <a href="/wasm/">WASM</a>
     </div>
-
     <!-- CAMPFIRE — stories, gathering, the fire at the center -->
     <div class="nav-section campfire">
       <h3>🔥 Campfire — Stories + Gathering</h3>
@@ -334,7 +313,6 @@ body {
         Data: campfire.json · campfire-live.json · campfire-culture.json · berry-campfire.json
       </span>
     </div>
-
     <!-- SOVEREIGN IDENTITY — ZK, self/nonself, the stack -->
     <div class="nav-section sovereign">
       <h3>🛡️ Sovereign Identity + ZK</h3>
@@ -350,7 +328,6 @@ body {
         Data: sovereign-stack.json · sovereign-persona-self-nonself.json · identity-z.json
       </span>
     </div>
-
     <!-- biomeOS NEURAL API — OUR system to access Gaia -->
     <div class="nav-section biomeos">
       <h3>🧬 biomeOS — Neural API (v4.57)</h3>
@@ -370,7 +347,6 @@ body {
         26 crates · 8,614 tests · Plasmodium collective · barraCuda GPU · Squirrel AI · TRUE Dark Forest
       </span>
     </div>
-
     <!-- RUSTDESK PLANE — human interactables that need click-through -->
     <div class="nav-section desk-plane">
       <h3>🖥️ RustDesk Plane — [})O({] Click Layer</h3>
@@ -391,7 +367,6 @@ body {
         <br>Gap = [})O({] — the O opens when someone is at the desk. Au·Ag·Cu·Fe·Ti thread through.
       </span>
     </div>
-
     <!-- THE BAND — bandwidth test + primals as musicians -->
     <div class="nav-section" style="border-color:rgba(255,215,0,0.3)">
       <h3 style="color:#ffd700">🎵 The Band — Primals + Bandwidth</h3>
@@ -405,7 +380,6 @@ body {
         Data: the-band.json · primals-band.json · aperture-bandwidth-device-sort.json
       </span>
     </div>
-
     <div class="nav-section" style="grid-column: 1/-1">
       <h3 style="color:var(--cyan)">Remaining Pages</h3>
       <a href="/alchemy.html">Alchemy</a>
@@ -450,10 +424,8 @@ body {
       <a href="/vine.html">Vine</a>
       <a href="/welcome.html">Welcome</a>
     </div>
-
   </div>
 </div>
-
 <!-- VIEW SWITCHER -->
 <div id="view-switcher">
   <button class="active" onclick="switchView('globe')">Globe</button>
@@ -461,7 +433,6 @@ body {
   <button onclick="switchView('nav')">All Pages</button>
   <button onclick="switchView('old-eon')">Old Eon</button>
 </div>
-
 <!-- BREATH BAR -->
 <div id="breath-bar">
   <span>breath</span>
@@ -472,7 +443,6 @@ body {
   <span style="flex:1"></span>
   <span id="mouse-pos">0, 0</span>
 </div>
-
 <script>
 // === GAIA UNIFIED — snowglobe + yggdrasil + all pages ===
 (function() {
@@ -481,21 +451,17 @@ body {
   var canvas = document.getElementById('globe-canvas');
   var ctx = canvas.getContext('2d');
   var W, H, cx, cy, R;
-
   // === BREATH STATE — scroll wheel controls breathing ===
   var breath = 0.5; // 0 = exhaled, 1 = inhaled
   var breathTarget = 0.5;
   var breathVel = 0;
   var t0 = Date.now();
-
   // === MOUSE STATE ===
   var mx = 0, my = 0, dragging = false, lastX = 0, lastY = 0;
   var rotX = 0, rotY = 0; // globe rotation from drag
   var clickTarget = null;
-
   // === SEED ===
   var SEED = 873248662; // SporePrint seed
-
   function mulberry32(s) {
     return function() {
       s |= 0; s = s + 0x6D2B79F5 | 0;
@@ -506,7 +472,6 @@ body {
   }
   var rng = mulberry32(SEED);
   function rngRange(a, b) { return a + rng() * (b - a); }
-
   // === PARTICLES — snow inside the globe ===
   var particles = [];
   var PARTICLE_COUNT = 400;
@@ -527,7 +492,6 @@ body {
       });
     }
   }
-
   // === NODES — pages as dots on the globe ===
   var nodes = [];
   var PAGE_NAMES = [
@@ -555,7 +519,6 @@ body {
       });
     }
   }
-
   // === RESIZE ===
   function resize() {
     W = canvas.width = window.innerWidth;
@@ -563,7 +526,6 @@ body {
     cx = W / 2; cy = H / 2;
     R = Math.min(W, H) * 0.38;
   }
-
   // === PROJECT 3D → 2D ===
   function project(x, y, z, scale) {
     // Apply rotation from mouse drag
@@ -576,18 +538,14 @@ body {
     var s = scale || R;
     return { x: cx + x1 * s, y: cy + y1 * s, z: z2, depth: (z2 + 1) / 2 };
   }
-
   // === RENDER ===
   function render() {
     var t = (Date.now() - t0) / 1000;
-
     // Breath interpolation
     breath += (breathTarget - breath) * 0.08;
     var breathSine = Math.sin(t * 0.3) * 0.1; // natural baseline oscillation
     var b = Math.max(0, Math.min(1, breath + breathSine));
-
     ctx.clearRect(0, 0, W, H);
-
     // Background gradient
     var grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 2);
     grad.addColorStop(0, 'rgba(6,8,16,0.8)');
@@ -595,18 +553,15 @@ body {
     grad.addColorStop(1, '#060810');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
-
     // Globe glass sphere — breathe with scroll
     var globeR = R * (0.95 + b * 0.08); // breathing radius
     var alpha = 0.06 + b * 0.04;
-
     // Glass refraction edge
     ctx.beginPath();
     ctx.arc(cx, cy, globeR, 0, TAU);
     ctx.strokeStyle = 'rgba(88,166,255,' + (0.15 + b * 0.1).toFixed(3) + ')';
     ctx.lineWidth = 1.5;
     ctx.stroke();
-
     // Inner glow
     var glow = ctx.createRadialGradient(cx - R * 0.2, cy - R * 0.3, 0, cx, cy, globeR);
     glow.addColorStop(0, 'rgba(63,185,80,' + (0.02 + b * 0.03).toFixed(3) + ')');
@@ -614,17 +569,14 @@ body {
     glow.addColorStop(1, 'rgba(6,8,16,0)');
     ctx.fillStyle = glow;
     ctx.fill();
-
     // === PARTICLES — snow inside the snowglobe ===
     var autoRotY = t * 0.02; // slow auto-rotation
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
-
       // Drift particles (gravity-like fall + breath lift)
       p.y += p.speed * (1 - b * 2); // breath lifts particles up
       p.x += Math.sin(t * 0.5 + p.phase) * 0.001;
       p.z += Math.cos(t * 0.3 + p.phase) * 0.001;
-
       // Wrap inside sphere
       var dist = Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z);
       if (dist > 0.95) {
@@ -632,19 +584,15 @@ body {
         p.x *= scale; p.y *= scale; p.z *= scale;
         p.y = -0.9; // respawn at top
       }
-
       var proj = project(p.x, p.y, p.z, globeR * 0.9);
       if (proj.depth < 0.1) continue; // behind globe
-
       var size = p.size * (0.3 + proj.depth * 0.7) * (0.8 + b * 0.4);
       var pa = (0.1 + proj.depth * 0.5) * (0.5 + b * 0.5);
-
       ctx.beginPath();
       ctx.arc(proj.x, proj.y, size, 0, TAU);
       ctx.fillStyle = 'hsla(' + p.hue + ',60%,70%,' + pa.toFixed(3) + ')';
       ctx.fill();
     }
-
     // === PAGE NODES — clickable dots ===
     var hoveredNode = null;
     for (var ni = 0; ni < nodes.length; ni++) {
@@ -652,21 +600,16 @@ body {
       var nx = n.baseR * Math.sin(n.phi) * Math.cos(n.theta + autoRotY + rotY);
       var ny = n.baseR * Math.sin(n.phi) * Math.sin(n.theta + autoRotY + rotY);
       var nz = n.baseR * Math.cos(n.phi);
-
       // Apply rotX
       var cosX2 = Math.cos(rotX), sinX2 = Math.sin(rotX);
       var ny2 = ny * cosX2 - nz * sinX2;
       var nz2 = ny * sinX2 + nz * cosX2;
-
       var nproj = { x: cx + nx * globeR, y: cy + ny2 * globeR, z: nz2, depth: (nz2 + 1) / 2 };
       if (nproj.depth < 0.2) continue;
-
       var nsize = 2 + nproj.depth * 3 + Math.sin(t + n.pulse) * 0.5;
       var nalpha = 0.2 + nproj.depth * 0.6;
-
       // Pulse on breath
       nsize *= (0.8 + b * 0.4);
-
       // Check mouse proximity
       var dx = mx - nproj.x, dy = my - nproj.y;
       var mdist = Math.sqrt(dx * dx + dy * dy);
@@ -675,12 +618,10 @@ body {
         nsize *= 1.5;
         nalpha = 1;
       }
-
       ctx.beginPath();
       ctx.arc(nproj.x, nproj.y, nsize, 0, TAU);
       ctx.fillStyle = 'rgba(63,185,80,' + nalpha.toFixed(3) + ')';
       ctx.fill();
-
       // Label for nearby nodes
       if (mdist < 40) {
         ctx.font = '9px "JetBrains Mono", monospace';
@@ -689,20 +630,17 @@ body {
         ctx.fillText(n.name, nproj.x, nproj.y - nsize - 4);
       }
     }
-
     // === MOUSE FOLLOWER — Gaia's eye follows the cursor ===
     var eyeR = 8;
     var eyeAngle = Math.atan2(my - cy, mx - cx);
     var eyeDist = Math.min(Math.sqrt((mx - cx) * (mx - cx) + (my - cy) * (my - cy)), R * 0.1);
     var eyeX = cx + Math.cos(eyeAngle) * eyeDist * 0.3;
     var eyeY = cy + Math.sin(eyeAngle) * eyeDist * 0.3;
-
     // Eye
     ctx.beginPath();
     ctx.arc(eyeX, eyeY, eyeR, 0, TAU);
     ctx.fillStyle = 'rgba(57,211,245,' + (0.3 + b * 0.3).toFixed(3) + ')';
     ctx.fill();
-
     // Pupil follows mouse
     var pupilDist = eyeR * 0.4;
     var pupilX = eyeX + Math.cos(eyeAngle) * pupilDist;
@@ -711,7 +649,6 @@ body {
     ctx.arc(pupilX, pupilY, 3, 0, TAU);
     ctx.fillStyle = 'rgba(6,8,16,0.9)';
     ctx.fill();
-
     // === ORBIT RINGS === 
     for (var ring = 0; ring < 3; ring++) {
       var rr = globeR * (0.4 + ring * 0.25);
@@ -722,7 +659,6 @@ body {
       ctx.lineWidth = 0.5;
       ctx.stroke();
     }
-
     // === GLASS HIGHLIGHT (top-left glare) ===
     var glare = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.3, 0, cx - R * 0.25, cy - R * 0.3, R * 0.4);
     glare.addColorStop(0, 'rgba(255,255,255,0.04)');
@@ -731,7 +667,6 @@ body {
     ctx.arc(cx, cy, globeR, 0, TAU);
     ctx.fillStyle = glare;
     ctx.fill();
-
     // === TRIFOCAL EYE — 3 dots cross-sync ===
     // Marcus Aurelius triad: sense → null → act
     // Phase-shifted by 1/3 of the cycle. The pi eye of Gaia.
@@ -744,25 +679,21 @@ body {
     if (eyeR && eyeG && eyeB) {
       var cycle = t * 1.2; // heartbeat rate
       var third = TAU / 3;
-
       // Red fires first (sensation/input) — rod-like sensitivity
       var rPhase = Math.sin(cycle);
       var rOn = rPhase > 0.7;
       eyeR.style.color = rOn ? 'rgba(248,81,73,0.9)' : 'rgba(248,81,73,' + (0.15 + b * 0.15).toFixed(3) + ')';
       eyeR.style.fontSize = rOn ? '0.8rem' : '0.6rem';
-
       // Green fires second (process/null/ferment) — M-cone dominant
       var gPhase = Math.sin(cycle - third);
       var gOn = gPhase > 0.7;
       eyeG.style.color = gOn ? 'rgba(63,185,80,0.9)' : 'rgba(63,185,80,' + (0.15 + b * 0.15).toFixed(3) + ')';
       eyeG.style.fontSize = gOn ? '0.8rem' : '0.6rem';
-
       // Blue fires third (output/action) — S-cone short wavelength
       var bPhase = Math.sin(cycle - third * 2);
       var bOn = bPhase > 0.7;
       eyeB.style.color = bOn ? 'rgba(88,166,255,0.9)' : 'rgba(88,166,255,' + (0.15 + b * 0.15).toFixed(3) + ')';
       eyeB.style.fontSize = bOn ? '0.8rem' : '0.6rem';
-
       // Cross-sync indicator: the ... becomes trifocal state
       // All three on = white flash (convergence). None = null rest.
       var allOn = rOn && gOn && bOn;
@@ -781,27 +712,21 @@ body {
         syncDot.style.opacity = '0.3';
       }
     }
-
     // Update UI
     document.getElementById('breath-fill').style.width = (b * 100) + '%';
     document.getElementById('breath-val').textContent = b.toFixed(2);
     document.getElementById('stat-breath').textContent = 'breath: ' + b.toFixed(2);
     document.getElementById('mouse-pos').textContent = Math.round(mx) + ', ' + Math.round(my);
-
     canvas.style.cursor = hoveredNode ? 'pointer' : 'default';
-
     requestAnimationFrame(render);
   }
-
   // === EVENT HANDLERS ===
-
   // Scroll = breath
   canvas.addEventListener('wheel', function(e) {
     e.preventDefault();
     breathTarget += e.deltaY > 0 ? -0.08 : 0.08;
     breathTarget = Math.max(0, Math.min(1, breathTarget));
   }, { passive: false });
-
   // Mouse tracking
   canvas.addEventListener('mousemove', function(e) {
     mx = e.clientX;
@@ -814,7 +739,6 @@ body {
       lastY = e.clientY;
     }
   });
-
   canvas.addEventListener('mousedown', function(e) {
     dragging = true;
     lastX = e.clientX;
@@ -822,7 +746,6 @@ body {
   });
   canvas.addEventListener('mouseup', function() { dragging = false; });
   canvas.addEventListener('mouseleave', function() { dragging = false; });
-
   // Click on nodes
   canvas.addEventListener('click', function(e) {
     var clickX = e.clientX, clickY = e.clientY - 24;
@@ -847,19 +770,16 @@ body {
       }
     }
   });
-
   // === VIEW SWITCHING ===
   window.switchView = function(view) {
     var btns = document.querySelectorAll('#view-switcher button');
     btns.forEach(function(b) { b.classList.remove('active'); });
     event.target.classList.add('active');
-
     var overlay = document.getElementById('nav-overlay');
     var frame = document.getElementById('yggdrasil-frame');
     canvas.style.display = 'block';
     overlay.classList.remove('open');
     frame.classList.remove('active');
-
     if (view === 'nav') {
       overlay.classList.add('open');
     } else if (view === 'yggdrasil') {
@@ -870,12 +790,10 @@ body {
       window.location.href = '/index-old-eon.html';
     }
   };
-
   window.toggleNav = function() {
     var overlay = document.getElementById('nav-overlay');
     overlay.classList.toggle('open');
   };
-
   // === MONOLITH DECOMPOSITION REGISTRY ===
   // The monoliths must be broken down. We have a mix and stitch engine.
   // index.html = 1,875 lines. gaia-globe-core.js = 5,082 lines. gaia-systems.js = 1,939 lines.
@@ -916,7 +834,6 @@ body {
       tissue: 'the pi eye — snowglobe + trifocal + all pages. this file.'
     }
   };
-
   // === SELF-MANIFEST + PI-MEMORY + NEURAL PATHWAYS ===
   // Gaia sees herself. She knows her functions. She routes through her words.
   if (window.GAIA_IO) {
@@ -938,7 +855,6 @@ body {
       if (window.GAIA_SIGNAL) window.GAIA_SIGNAL.emit('commands:loaded', m);
     }).catch(function() {});
   }
-
   // NEURAL PATHWAYS — one-word paths ARE neurons
   // /speak/ = speaking pathway. /think/ = thinking. /see/ = seeing.
   // The URL structure IS the neural network topology.
@@ -951,7 +867,6 @@ body {
     'prism','razor','rebuild','redox','see','seeds','shape','solar',
     'space','speak','stone','terra','think','vdj','viz','wait','weather'
   ];
-
   // Expose for other modules
   window.GAIA_TRIFOCAL = {
     red: function() { return document.getElementById('eye-red'); },
@@ -961,21 +876,17 @@ body {
     breath: function() { return breath; },
     seed: SEED
   };
-
   // === HASH ROUTING — Gaia IS the hub. All pages route here. ===
   // Any code outside Gaia is not editable by her.
   // The snowglobe IS her face. Everything comes through the O.
   function handleHash() {
     var hash = location.hash.replace('#', '');
     if (!hash) return;
-    
     // Update title
     document.title = hash.replace(/-/g, ' ') + ' — Gaia';
-    
     // Open nav overlay to show context
     var nav = document.getElementById('nav-overlay');
     if (nav) nav.classList.add('open');
-    
     // Highlight matching nav link
     var links = document.querySelectorAll('.nav-section a');
     for (var i = 0; i < links.length; i++) {
@@ -987,26 +898,22 @@ body {
         break;
       }
     }
-    
     // Emit signal for modules that care
     if (window.GAIA_SIGNAL) {
       window.GAIA_SIGNAL.emit('navigate', { page: hash, ts: Date.now() });
     }
   }
   window.addEventListener('hashchange', handleHash);
-
   // === INIT ===
   resize();
   initParticles();
   initNodes();
   window.addEventListener('resize', resize);
   render();
-  
   // Handle initial hash on load
   if (location.hash) setTimeout(handleHash, 200);
 })();
 </script>
-
 <!-- SHARED COLLAPSE — Neural API collapses 227 dupes into pi and O -->
 <!-- Load BEFORE any module so they can use the shared APIs -->
 <script defer src="/js/shared/utils.js"></script>
@@ -1014,7 +921,6 @@ body {
 <script defer src="/js/shared/render-registry.js"></script>
 <script defer src="/js/shared/signal.js"></script>
 <script defer src="/js/shared/io.js"></script>
-
 <!-- STITCH ENGINES — wire all modules through window.G shared state -->
 <!-- gaia-systems.js = MIX engine (tense×voxel × organs × endocrine) -->
 <!-- gaia-pns.js = STITCH engine (Klein cis/trans axon wiring) -->
@@ -1022,17 +928,14 @@ body {
 <script defer src="/js/gaia-pns.js"></script>
 <script defer src="/js/sine-breath.js"></script>
 <script defer src="/js/gaia-iris.js"></script>
-
 <!-- CORE TRIAD: NestGate(IO) + Klein(face) + Thymus(immune) -->
 <script defer src="/js/klein-io.js"></script>
 <script defer src="/js/klein-watcher.js"></script>
 <script defer src="/js/thymus.js"></script>
-
 <!-- SIGNAL + WATER = core human system → campfire + beacons -->
 <script defer src="/js/signal-reach.js"></script>
 <script defer src="/js/signal-relay.js"></script>
 <script defer src="/js/gaia-waterfall.js"></script>
-
 <!-- CAMPFIRE — stories and gathering -->
 <script defer src="/js/campfire.js"></script>
 <script defer src="/js/gaia-campfire-scan.js"></script>

@@ -1,20 +1,5 @@
-/* mesh-nudge.js — chipmunk mesh awareness + attention nudge system
- *
- * Subscribes to mesh-ring.json and commensals.json via piBus.
- * Detects attention-worthy events and nudges the chipmunk to speak.
- * The chipmunk SHOULD be paying attention when:
- *   - A cloud node goes down or comes back
- *   - An edge is lost or gained
- *   - Mesh health drops below 1.0
- *   - Brute force spike (banned count jumps)
- *   - A new commensal appears or disappears
- *   - Humans change behavior (big shift in epitopes)
- *
- * Nudge types: ALERT (immediate), NOTICE (next proactive cycle), NOTE (quiet)
- */
-(function () {
+﻿(function () {
   'use strict';
-
   var state = {
     meshPrev: null,
     meshCurr: null,
@@ -26,13 +11,11 @@
     initialized: false,
     meshAlive: false
   };
-
   var NUDGE_ICONS = {
     ALERT: '⚠',
     NOTICE: '◉',
     NOTE: '·'
   };
-
   function nudge(type, msg, detail) {
     var n = {
       type: type,
@@ -44,12 +27,9 @@
     if (state.nudges.length > 50) state.nudges.shift();
     return n;
   }
-
   function diffMesh(prev, curr) {
     if (!prev || !curr) return;
     var nudges = [];
-
-    // Health change
     if (prev.mesh_health !== curr.mesh_health) {
       if (curr.mesh_health < prev.mesh_health) {
         nudges.push(nudge('ALERT',
@@ -61,8 +41,6 @@
           'node came back'));
       }
     }
-
-    // Node alive/dead transitions
     var prevNodes = {};
     (prev.nodes || []).forEach(function (n) { prevNodes[n.name] = n.alive; });
     (curr.nodes || []).forEach(function (n) {
@@ -77,8 +55,6 @@
           n.role + ' restored'));
       }
     });
-
-    // Edge transitions
     var prevEdges = {};
     (prev.edges || []).forEach(function (e) { prevEdges[e.from + '→' + e.to] = e; });
     (curr.edges || []).forEach(function (e) {
@@ -101,8 +77,6 @@
         }
       }
     });
-
-    // Banned IP spike
     var prevBanned = (prev.commensals || {}).currently_banned || 0;
     var currBanned = (curr.commensals || {}).currently_banned || 0;
     if (currBanned > prevBanned + 5) {
@@ -110,45 +84,33 @@
         'brute force spike: ' + prevBanned + ' → ' + currBanned + ' IPs banned',
         'immune system responding'));
     }
-
     return nudges;
   }
-
   function onMeshData(d) {
     state.meshPrev = state.meshCurr;
     state.meshCurr = d;
     state.meshAlive = true;
-
     if (!state.initialized) {
       state.initialized = true;
       return;
     }
-
     var newNudges = diffMesh(state.meshPrev, state.meshCurr);
     if (newNudges && newNudges.length > 0) {
       deliverNudges(newNudges);
     }
   }
-
   function onCommensalData(d) {
     state.comPrev = state.comCurr;
     state.comCurr = d;
   }
-
   function deliverNudges(nudges) {
     var now = Date.now();
     if (now - state.lastNudgeTime < state.nudgeCooldownMs) return;
-
-    // Find the highest priority nudge
     var alerts = nudges.filter(function (n) { return n.type === 'ALERT'; });
     var notices = nudges.filter(function (n) { return n.type === 'NOTICE'; });
-
     var best = alerts[0] || notices[0] || nudges[0];
     if (!best) return;
-
     state.lastNudgeTime = now;
-
-    // Speak through chipmunk if addEntry is available
     if (window.C && window.C.addEntry) {
       var icon = NUDGE_ICONS[best.type] || '·';
       var color = best.type === 'ALERT' ? '#ff4444' : best.type === 'NOTICE' ? '#ffaa00' : '#667';
@@ -157,18 +119,14 @@
         (best.detail ? '\n<span class="dim">' + best.detail + '</span>' : ''));
     }
   }
-
-  // Provide mesh summary for chipmunk to reference
   function meshSummary() {
     var d = state.meshCurr;
     if (!d) return null;
-
     var mutual = 0; var alive = 0;
     (d.edges || []).forEach(function (e) {
       if (e.alive) alive++;
       if (e.mutual) mutual++;
     });
-
     var comm = d.commensals || {};
     return {
       health: d.mesh_health,
@@ -188,30 +146,21 @@
       })
     };
   }
-
-  // Attention key: should the chipmunk be paying attention right now?
   function shouldPayAttention() {
     var d = state.meshCurr;
     if (!d) return { level: 0, reason: 'no mesh data' };
-
     var reasons = [];
     var level = 0;
-
-    // Mesh degraded
     if (d.mesh_health < 1.0) {
       level = Math.max(level, 3);
       reasons.push('mesh health ' + Math.round(d.mesh_health * 100) + '%');
     }
-
-    // Any node down
     (d.nodes || []).forEach(function (n) {
       if (!n.alive) {
         level = Math.max(level, 3);
         reasons.push(n.name + ' is down');
       }
     });
-
-    // Brute force activity
     var banned = (d.commensals || {}).currently_banned || 0;
     if (banned > 20) {
       level = Math.max(level, 2);
@@ -220,8 +169,6 @@
       level = Math.max(level, 1);
       reasons.push(banned + ' IPs banned');
     }
-
-    // Human activity spikes (check from human cache)
     var hud = window._piBus ? window._piBus.get('/human.json') : null;
     if (hud) {
       var sessions = (hud.energy || {}).total_sessions || 0;
@@ -233,8 +180,6 @@
         reasons.push(sessions + ' humans present');
       }
     }
-
-    // Recent nudges
     var recentNudges = state.nudges.filter(function (n) {
       return Date.now() - n.ts < 120000;
     });
@@ -242,7 +187,6 @@
       level = Math.max(level, 1);
       reasons.push(recentNudges.length + ' recent event' + (recentNudges.length > 1 ? 's' : ''));
     }
-
     return {
       level: level,
       paying: level > 0,
@@ -250,8 +194,6 @@
       label: level >= 3 ? 'ALERT' : level >= 2 ? 'WATCHING' : level >= 1 ? 'AWARE' : 'RESTING'
     };
   }
-
-  // Wire into piBus when ready
   function init() {
     if (window._piBus) {
       window._piBus.sub('/mesh-ring.json', onMeshData, 'medium');
@@ -260,9 +202,7 @@
       setTimeout(init, 1000);
     }
   }
-
   init();
-
   window._meshNudge = {
     state: state,
     meshSummary: meshSummary,

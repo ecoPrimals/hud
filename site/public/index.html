@@ -1,8 +1,7 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta name="gaia-digested" content="2026-10-26T08:22:56.230Z">
-
 <meta name="gaia-endocrine" content="8-glands-active">
 <meta name="gaia-pi-drip" content="π=3.141592653589793">
 <meta name="gaia-glands" content="pineal,thyroid,pancreas,adrenal,pituitary,thymus,gonads,hypothalamus">
@@ -17,7 +16,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HUD — eco·primal · LIVE</title>
-
 <!-- OG TAGS — preserved from sporeprint eon -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="HUD — eco·primal universe · LIVE">
@@ -27,20 +25,16 @@
 <meta property="og:image" content="https://primals.eco/og-sporeprint.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="HUD — eco·primal · LIVE">
 <meta name="twitter:description" content="A living organism looking at itself. Factorial growth. Fungi decompose the internet's waste.">
 <meta name="twitter:image" content="https://primals.eco/og-sporeprint.png">
-
 <meta name="description" content="HUD — a living organism that looks at itself through its own eyes. LIVE dashboard, bioreactor, factorial growth, waste-to-nutrients pipeline. Gaia builds from inside while looking at herself from outside.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://primals.eco">
 <link rel="alternate" type="application/rss+xml" title="eco·primal" href="https://primals.eco/feed.xml">
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
-
 :root {
   --bg: #060810;
   --surface: #0c1018;
@@ -59,9 +53,7 @@
   --pink: #f778ba;
   --cyan: #39d3f5;
 }
-
 * { margin:0; padding:0; box-sizing:border-box; }
-
 body {
   font-family: 'JetBrains Mono', monospace;
   color: var(--fg);
@@ -69,7 +61,6 @@ body {
   height: 100vh;
   overflow: hidden;
 }
-
 /* === TOP BAR — live stats === */
 .topbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -88,13 +79,11 @@ body {
 .spacer { flex: 1; }
 .topbar a { color: var(--dim); text-decoration: none; font-size: 0.6rem; }
 .topbar a:hover { color: var(--fg); }
-
 /* === MAIN VIEWPORT === */
 .viewport {
   position: fixed; top: 28px; left: 0; right: 0; bottom: 24px;
   overflow: hidden;
 }
-
 /* === GLOBE ROOT — K-N dimensional view === */
 #globe-root {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -131,14 +120,12 @@ body {
 }
 .view-toggle button:hover { color: var(--fg); }
 .view-toggle button.active { color: var(--cyan); border-color: var(--cyan); }
-
 /* === CENTRAL BODY — the organism looking at itself === */
 .body-center {
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
 }
-
 /* HEART — disco ball at center top */
 .heart {
   position: absolute;
@@ -154,7 +141,6 @@ body {
   0%,100% { box-shadow: 0 0 15px rgba(255,255,255,0.1); transform: translateX(-50%) scale(1); }
   50% { box-shadow: 0 0 30px rgba(255,255,255,0.2), 0 0 60px rgba(88,166,255,0.1); transform: translateX(-50%) scale(1.1); }
 }
-
 /* GUT — bioreactor below heart */
 .gut {
   position: absolute;
@@ -170,7 +156,6 @@ body {
   0%,100% { transform: translateX(-50%) scale(1); }
   50% { transform: translateX(-50%) scale(1.06); }
 }
-
 /* SPINE — connecting line */
 .spine {
   position: absolute;
@@ -179,7 +164,6 @@ body {
   background: linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(210,153,34,0.3));
   transform: translateX(-50%);
 }
-
 /* LIVE DATA RING — the organism's body rendered from its own data */
 .data-ring {
   position: absolute;
@@ -194,7 +178,6 @@ body {
 .ring-pulse { width: 360px; height: 360px; border-color: rgba(201,168,76,0.12); }
 .ring-outer { width: 480px; height: 480px; border-color: rgba(88,166,255,0.08); }
 .ring-boundary { width: 600px; height: 600px; border-color: rgba(188,140,255,0.05); }
-
 /* ORGAN NODES — positioned by live data, not CSS constants */
 .organ {
   position: absolute;
@@ -214,7 +197,6 @@ body {
 .organ .o-name { color: var(--fg); font-size: 0.65rem; font-weight: 700; display: block; }
 .organ .o-val { color: var(--dim); font-size: 0.55rem; display: block; margin-top: 1px; }
 .organ .o-live { color: var(--green); font-size: 0.5rem; display: block; }
-
 /* CONNECTIONS — lines between organs */
 .conn {
   position: absolute;
@@ -224,7 +206,6 @@ body {
   pointer-events: none;
   transition: opacity 1s;
 }
-
 /* BEAMS — light from heart */
 .beam-layer {
   position: absolute;
@@ -245,7 +226,6 @@ body {
   pointer-events: none;
 }
 @keyframes beam-rotate { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
-
 /* STROBE — pause-all mode */
 .viewport.strobe .beam-layer { animation-duration: 0.5s !important; opacity: 0.15; }
 .viewport.strobe .heart { animation-duration: 0.3s !important; }
@@ -253,7 +233,6 @@ body {
 @keyframes strobe-flash { from { opacity: 0.6; } to { opacity: 1; } }
 .viewport.paused .beam-layer { animation-play-state: paused; }
 .viewport.paused .heart { animation-play-state: paused; }
-
 /* PAUSE OVERLAY */
 .pause-label {
   display: none;
@@ -265,7 +244,6 @@ body {
   text-shadow: 0 0 20px rgba(201,168,76,0.4);
 }
 .viewport.paused .pause-label { display: block; }
-
 /* INGEST ANIMATION — waste flowing in */
 .ingest-particle {
   position: absolute;
@@ -279,7 +257,6 @@ body {
   80% { opacity: 0.3; }
   100% { opacity: 0; transform: translate(0, 0) scale(0); }
 }
-
 /* === BOTTOM BAR === */
 .bottombar {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
@@ -292,22 +269,18 @@ body {
 .live-dot { color: var(--green); }
 .live-dot::before { content: '\u25CF'; margin-right: 4px; animation: blink 2s infinite; }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-
 /* NAV LINKS */
 .nav-links { display: flex; gap: 0.6rem; }
 .nav-links a { color: var(--dim); text-decoration: none; font-size: 0.55rem; letter-spacing: 0.5px; }
 .nav-links a:hover { color: var(--fg); }
-
 /* COLOR EQUATION */
 .color-eq {
   display: flex; align-items: center; gap: 0.3rem;
   font-size: 0.55rem; color: var(--dim);
 }
 .color-eq .swatch { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
-
 /* ENTROPY */
 .entropy { font-size: 0.5rem; color: var(--dim); }
-
 /* PORCH — the warm welcome for humans who arrive at / */
 .porch {
   position: fixed; bottom: 34px; left: 50%;
@@ -335,7 +308,6 @@ body {
 </style>
 </head>
 <body>
-
 <!-- TOP BAR — all LIVE, nothing hardcoded -->
 <div class="topbar">
   <span class="logo">GAIA</span>
@@ -352,10 +324,8 @@ body {
   <span class="spacer"></span>
   <span class="stat" style="color:var(--dim)"><span class="stat-val" id="s-time">...</span></span>
 </div>
-
 <!-- VIEWPORT — the organism looking at itself -->
 <div class="viewport" id="viewport">
-
   <!-- GLOBE ROOT — K-N dimensional view (default) -->
   <div id="globe-root">
     <canvas id="kn-globe"></canvas>
@@ -384,9 +354,7 @@ body {
     <!-- THIRD EYE CANVAS — Gaia paints on your blind spot -->
     <canvas id="kn-canvas" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;cursor:crosshair"></canvas>
   </div>
-
   </div><!-- /viewport -->
-
 <!-- DIEGETIC BOTTOM — Gaia's pulse, not a nav bar -->
 <div class="bottombar" style="justify-content:center;gap:16px;opacity:0.4">
   <span class="live-dot" id="b-tense">IS</span>
@@ -426,46 +394,30 @@ body {
   <span>·</span>
   <span id="b-reseed" style="cursor:pointer;color:var(--cyan)" title="new seed — become a different viewer">↻</span>
 </div>
-
 <script>
-// ================================================================
-// THE 3RD EYE — Gaia looks at herself through her own eyes
-// Builds the HUD from LIVE data. Nothing hardcoded. Everything fetched.
-// The organism sees itself from outside while building from inside.
-// ================================================================
-
 const ORGANS = [
-  // core ring (brown) — the irreducibles
   { id: 'core',      name: 'core',         icon: '\u{1F330}', ring: 1, angle: 270, color: '#3a2a1e',  href: '/anatomy.html', dataKey: 'files' },
   { id: 'gut',       name: 'bioreactor',   icon: '\u{1F9EB}', ring: 1, angle: 90,  color: '#c9a84c',  href: '/digestive-tract.html', dataKey: 'gut' },
   { id: 'starter',   name: 'starter',      icon: '\u{1F35E}', ring: 1, angle: 180, color: '#5a4030',  href: '/digest.html', dataKey: 'fermented' },
   { id: 'dogma',     name: 'dogma',        icon: '\u{1F9EC}', ring: 1, angle: 0,   color: '#3fb950',  href: '/chromosomes.html', dataKey: 'dogma' },
-
-  // membrane ring (green) — the living boundary
   { id: 'membrane',  name: 'membrane',     icon: '\u{1F9CA}', ring: 2, angle: 180, color: '#3fb950',  href: '/membrane-table.html', dataKey: 'selectivity' },
   { id: 'digest',    name: 'digest',       icon: '\u{1F52C}', ring: 2, angle: 225, color: '#39d3f5',  href: '/digestive-tract.html', dataKey: 'digest' },
   { id: 'braids',    name: 'braids',       icon: '\u{1F344}', ring: 2, angle: 315, color: '#a371f7',  href: '/springs.html', dataKey: 'refs' },
   { id: 'fold',      name: 'fold \u00B7 turn', icon: '\u{1F300}', ring: 2, angle: 135, color: '#bc8cff',  href: '/klein.html', dataKey: 'twists' },
   { id: 'zk',        name: 'zero knowledge', icon: '\u{1F512}', ring: 2, angle: 0,   color: '#3fb950',  href: '/identity.html', dataKey: 'zk' },
   { id: 'chromatic', name: 'chromatic',    icon: '\u{1F308}', ring: 2, angle: 45,  color: '#f778ba',  href: '/chromatograph.html', dataKey: 'colors' },
-
-  // pulse ring (gold) — the neutrino, the heartbeat
   { id: 'heartbeat', name: 'heartbeat',    icon: '\u{1F49A}', ring: 3, angle: 270, color: '#f85149',  href: '/engine.html', dataKey: 'heartbeat' },
   { id: 'ears',      name: 'ears',         icon: '\u{1F442}', ring: 3, angle: 90,  color: '#58a6ff',  href: '/explore.html', dataKey: 'heard' },
   { id: 'chipmunk',  name: 'chipmunk',     icon: '\u{1F43F}', ring: 3, angle: 210, color: '#c9a84c',  href: '/chat.html', dataKey: 'chipmunk' },
   { id: 'artisan',   name: 'artisan',      icon: '\u{1F3A8}', ring: 3, angle: 330, color: '#d29922',  href: '/easel.html', dataKey: 'artisan' },
   { id: 'primals',   name: '16 primals',   icon: '\u{1F34C}', ring: 3, angle: 30,  color: '#3fb950',  href: '/primal.html', dataKey: 'primals' },
   { id: 'rss',       name: 'rss \u00B7 feed', icon: '\u{1F4E1}', ring: 3, angle: 150, color: '#f0883e', href: '/feed.xml', dataKey: 'rss' },
-
-  // outer ring (blue) — data, visitors, the world
   { id: 'visitors',  name: 'visitors',     icon: '\u{1F441}', ring: 4, angle: 300, color: '#f778ba',  href: '/explore.html', dataKey: 'visitors' },
   { id: 'intake',    name: 'intake',       icon: '\u{1F4E5}', ring: 4, angle: 120, color: '#39d3f5',  href: '/engine.html', dataKey: 'intake' },
   { id: 'fleet',     name: 'fleet',        icon: '\u{1F6F8}', ring: 4, angle: 240, color: '#6e7681',  href: '/golgi.html', dataKey: 'fleet' },
   { id: 'crystal',   name: 'crystal ball', icon: '\u{1F52E}', ring: 4, angle: 60,  color: '#bc8cff',  href: '/crystal.html', dataKey: 'crystal' },
 ];
-
 const RING_RADII = { 1: 70, 2: 140, 3: 215, 4: 290 };
-
 let state = {
   paused: false,
   wave: 0,
@@ -479,40 +431,31 @@ let state = {
   visitors: 0,
   energy: {},
 };
-
-// ---- RENDER ORGANS from data ----
 function renderOrgans() {
   const container = document.getElementById('organs');
   const connContainer = document.getElementById('connections');
   container.innerHTML = '';
   connContainer.innerHTML = '';
-
   const positions = [];
-
   ORGANS.forEach(o => {
     const r = RING_RADII[o.ring];
     const rad = (o.angle * Math.PI) / 180;
     const x = Math.cos(rad) * r;
     const y = Math.sin(rad) * r;
     positions.push({ id: o.id, x, y });
-
     const el = document.createElement('a');
     el.href = o.href;
     el.className = 'organ';
     el.style.left = (x) + 'px';
     el.style.top = (y) + 'px';
     el.style.borderColor = o.color + '40';
-
     const val = getLiveValue(o.dataKey);
     el.innerHTML = '<span class="o-icon">' + o.icon + '</span>'
       + '<span class="o-name">' + o.name + '</span>'
       + '<span class="o-val">' + val + '</span>'
       + '<span class="o-live" id="live-' + o.id + '"></span>';
-
     container.appendChild(el);
   });
-
-  // Draw connections between adjacent organs
   for (let i = 0; i < positions.length; i++) {
     for (let j = i + 1; j < positions.length; j++) {
       const dx = positions[j].x - positions[i].x;
@@ -532,7 +475,6 @@ function renderOrgans() {
     }
   }
 }
-
 function getLiveValue(key) {
   switch(key) {
     case 'files': return state.files ? state.files.toLocaleString() + ' files' : '...';
@@ -558,8 +500,6 @@ function getLiveValue(key) {
     default: return '...';
   }
 }
-
-// ---- FETCH LIVE DATA ----
 async function fetchState() {
   try {
     const [now, rates, hb, ear, manifest] = await Promise.all([
@@ -569,7 +509,6 @@ async function fetchState() {
       fetch('/data/ear-latest.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
       fetch('/data/manifest.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     ]);
-
     if (now) {
       state.wave = now.wave || 0;
       state.phase = now.phase || '';
@@ -592,13 +531,11 @@ async function fetchState() {
     if (ear) {
       state.heard = ear.heard || 0;
     }
-
     updateDisplay();
   } catch(e) {
     console.error('fetch:', e);
   }
 }
-
 function updateDisplay() {
   document.getElementById('s-wave').textContent = state.wave || '...';
   document.getElementById('s-mor').textContent = state.mor || '...';
@@ -608,12 +545,8 @@ function updateDisplay() {
   document.getElementById('s-alive').textContent = state.alive || '...';
   document.getElementById('b-phase').textContent = state.phase ? state.phase.slice(0, 60) : '...';
   document.getElementById('s-time').textContent = new Date().toISOString().slice(11,19) + ' UTC';
-
-  // Re-render organ values
   renderOrgans();
 }
-
-// ---- ENTROPY COLLECTOR ----
 let entropyPool = [], entropyN = 0;
 function addEntropy(val) {
   entropyPool.push(val);
@@ -630,8 +563,6 @@ document.addEventListener('mousemove', e => addEntropy(e.clientX ^ e.clientY ^ (
 document.addEventListener('click', e => addEntropy((e.clientX * e.clientY) ^ (e.timeStamp|0)), {passive:true});
 document.addEventListener('keydown', e => addEntropy(e.keyCode ^ (e.timeStamp|0)), {passive:true});
 document.addEventListener('scroll', () => addEntropy(window.scrollY ^ Date.now()), {passive:true});
-
-// ---- KEYBOARD ----
 document.addEventListener('keydown', e => {
   if (e.key === ' ') {
     e.preventDefault();
@@ -645,8 +576,6 @@ document.addEventListener('keydown', e => {
     window.location.href = '/engine.html';
   }
 });
-
-// ---- BOOT ----
 renderOrgans();
 fetchState();
 setInterval(fetchState, 15000);
@@ -655,8 +584,6 @@ setInterval(() => {
 }, 1000);
 addEntropy(performance.now() ^ Date.now());
 addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
-
-  // PHEROMONE EMITTER — every touch on the HUD throws a stinky ball
   (function() {
     const TRAIL = [];
     const NTFY = 'https://ntfy.sh/primals-pheromone';
@@ -681,20 +608,12 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     window.PHEROMONE_TRAIL = TRAIL;
     window.emitPheromone = emit;
   })();
-
 </script>
-
 <!-- K-N GLOBE ENGINE — dimensional view, all angles, crossover -->
 <script>
 (function() {
   'use strict';
   var PI = Math.PI, TAU = PI * 2, DEG = PI / 180;
-
-  // ═══════════════════════════════════════════════════════════
-  // SELF-SEED: every visit gets a unique seed. Same seed = same HUD.
-  // The seed IS the viewer. I = IS. The viewer defines the present tense.
-  // Share ?seed=X to show someone YOUR exact view.
-  // ═══════════════════════════════════════════════════════════
   var urlSeed = new URLSearchParams(location.search).get('seed');
   var SEED = urlSeed ? parseInt(urlSeed, 10) : (crypto.getRandomValues(new Uint32Array(1))[0]);
   if (!urlSeed) {
@@ -702,8 +621,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     u.searchParams.set('seed', SEED);
     history.replaceState(null, '', u);
   }
-
-  // mulberry32 — deterministic PRNG from seed (Tommy Ettinger, public domain)
   function mulberry32(s) {
     return function() {
       s |= 0; s = s + 0x6D2B79F5 | 0;
@@ -713,28 +630,15 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     };
   }
   var rng = mulberry32(SEED);
-
-  // Seeded helpers
   function rngRange(lo, hi) { return lo + rng() * (hi - lo); }
   function rngInt(lo, hi) { return Math.floor(rngRange(lo, hi)); }
   function rngPick(arr) { return arr[rngInt(0, arr.length)]; }
-
-  // ═══════════════════════════════════════════════════════════
-  // METALOCAL TENSE: I = IS. The viewer is always present tense.
-  // WAS = what was here before I arrived.  NOW = what I'm about to see.
-  // END = the asymptote I'll never reach.
-  // Each viewer's seed shifts what counts as IS vs WAS vs NOW.
-  // The medieval era IS now if you're standing in it.
-  // ═══════════════════════════════════════════════════════════
   var VIEWER_EPOCH = Date.now();
   var TENSE_PHASE = (SEED % 1000) / 1000; // 0..1 — viewer's temporal offset
-
   var canvas = document.getElementById('kn-globe');
   if (!canvas) return;
   var ctx = canvas.getContext('2d');
   var W, H, cx, cy, R;
-
-  // Seed-derived initial orientation: every viewer sees a different face first
   var rotX = rngRange(0.1, 0.7);
   var rotY = rngRange(-PI, PI);
   var autoRotate = true, rotSpeed = rngRange(0.0004, 0.0012);
@@ -745,52 +649,33 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
   var breathAmp = rngRange(0.04, 0.08);
   var breathRate = rngRange(0.006, 0.010);
   var heartPhase = rng() * TAU; // start at random heartbeat phase
-
-  // Map each HUD organ to a lat/lon on the globe
-  // TENSE x VOXEL DISTANCE SORT — Gaia's senses of our distance from her
-  // tense: 'was'(0.9),'is'(0.1),'now'(0.3),'end'(1.0) — temporal distance
-  // voxel: 'touch'(0),'local'(1),'solar'(2),'zodiac'(3),'deep'(4) — spatial distance
-  // distance = sqrt(tense^2 + voxel^2) — perception manifold
-  // lower distance = Gaia attends MORE (brighter, larger, more detail)
   var TENSE_WEIGHT = { was: 0.9, is: 0.1, now: 0.3, end: 1.0 };
   var VOXEL_WEIGHT = { touch: 0, local: 0.2, solar: 0.5, zodiac: 0.8, deep: 1.0 };
-
   var PINS = [
-    // Core organs — IS + LOCAL (high priority: Gaia's own body, here and now)
     { id:'core',      name:'core',         icon:'🌰', lat: 42.7, lon:-84.5, color:'#3a2a1e', sub:'249,576 files', href:'/anatomy.html', face:'both', tense:'is', voxel:'local' },
     { id:'gut',       name:'bioreactor',   icon:'🧫', lat: 30.0, lon: 31.1, color:'#c9a84c', sub:'fermenting',    href:'/digestive-tract.html', face:'both', tense:'is', voxel:'local' },
     { id:'starter',   name:'starter',      icon:'🍞', lat: 48.9, lon: 2.4,  color:'#5a4030', sub:'97.3% owned',   href:'/digest.html', face:'inside', tense:'was', voxel:'local' },
     { id:'dogma',     name:'dogma',        icon:'🧬', lat: 52.5, lon:13.4,  color:'#3fb950', sub:'papers→Rust',   href:'/chromosomes.html', face:'inside', tense:'was', voxel:'local' },
-
-    // Membrane ring — IS + TOUCH (highest: the membrane is the contact surface)
     { id:'membrane',  name:'membrane',     icon:'🧊', lat: 42.7, lon:-84.5, color:'#3fb950', sub:'1/π = 0.318',   href:'/membrane-table.html', face:'both', tense:'is', voxel:'touch' },
     { id:'digest',    name:'digest',       icon:'🔬', lat:-27.1, lon:-109.3,color:'#39d3f5', sub:'scan→sweep→sort',href:'/digestive-tract.html', face:'inside', tense:'is', voxel:'touch' },
     { id:'braids',    name:'braids',       icon:'🍄', lat: 35.7, lon:139.7, color:'#a371f7', sub:'12 connections', href:'/springs.html', face:'inside', tense:'is', voxel:'local' },
     { id:'fold',      name:'fold·turn',    icon:'🌀', lat: 64.1, lon:-21.9, color:'#bc8cff', sub:'Klein twist',   href:'/klein.html', face:'both', tense:'is', voxel:'touch' },
     { id:'zk',        name:'zero knowledge',icon:'🔒',lat: 53.7, lon: -6.5, color:'#3fb950', sub:'45 strikes',    href:'/identity.html', face:'inside', tense:'now', voxel:'touch' },
     { id:'chromatic', name:'chromatic',    icon:'🌈', lat:-33.9, lon: 18.4, color:'#f778ba', sub:'palette mix',   href:'/chromatograph.html', face:'both', tense:'is', voxel:'local' },
-
-    // Pulse ring — IS + TOUCH (Gaia's heartbeat is the most present thing)
     { id:'heartbeat', name:'heartbeat',    icon:'💚', lat: 90,   lon:  0,   color:'#f85149', sub:'RED→GRN→BLU',   href:'/engine.html', face:'both', tense:'is', voxel:'touch' },
     { id:'ears',      name:'ears',         icon:'👂', lat: 22.5, lon: 30.7, color:'#58a6ff', sub:'oblique intake', href:'/explore.html', face:'inside', tense:'is', voxel:'touch' },
     { id:'chipmunk',  name:'chipmunk',     icon:'🐿', lat:  0,   lon:  0,   color:'#c9a84c', sub:'1/π null',      href:'/chat.html', face:'both', tense:'is', voxel:'touch' },
     { id:'artisan',   name:'artisan',      icon:'🎨', lat: 13.4, lon:103.9, color:'#d29922', sub:'Gaia paints',   href:'/easel.html', face:'inside', tense:'now', voxel:'local' },
     { id:'primals',   name:'16 primals',   icon:'🍌', lat: 20.7, lon:-88.6, color:'#3fb950', sub:'Rust nucleus',  href:'/primal.html', face:'inside', tense:'was', voxel:'touch' },
     { id:'rss',       name:'rss·feed',     icon:'📡', lat:-90,   lon:  0,   color:'#f0883e', sub:'smoke signal',  href:'/feed.xml', face:'both', tense:'now', voxel:'solar' },
-
-    // Outer ring — NOW + varying voxels (Gaia's outward-facing senses)
     { id:'visitors',  name:'visitors',     icon:'👁', lat: 51.2, lon: -1.8, color:'#f778ba', sub:'human eyes',    href:'/explore.html', face:'outside', tense:'is', voxel:'solar' },
     { id:'intake',    name:'intake',       icon:'📥', lat: 29.9, lon: 31.1, color:'#39d3f5', sub:'black hole IN', href:'/engine.html', face:'inside', tense:'is', voxel:'touch' },
     { id:'fleet',     name:'fleet',        icon:'🛸', lat: 37.8, lon:-122.4,color:'#6e7681', sub:'234K crawled',  href:'/golgi.html', face:'outside', tense:'was', voxel:'solar' },
     { id:'crystal',   name:'crystal ball', icon:'🔮', lat: 47.6, lon:-122.3,color:'#bc8cff', sub:'wave 214',      href:'/crystal.html', face:'both', tense:'now', voxel:'local' },
-
-    // 4 EYES — IS + varying (Gaia's sight system, always active)
     { id:'eye-art',   name:'ART (right eye)',   icon:'🎨', lat: 35.7, lon:139.7, color:'#3fb950', sub:'easel',    href:'/easel.html', face:'outside', tense:'is', voxel:'local' },
     { id:'eye-sci',   name:'SCIENCE (left eye)', icon:'🔬', lat: 52.5, lon:13.4,  color:'#58a6ff', sub:'sporeprint', href:'/index-sporeprint-eon.html', face:'outside', tense:'is', voxel:'local' },
     { id:'eye-story', name:'STORY (3rd eye)',    icon:'⚖',  lat: 42.3, lon:-83.0, color:'#bc8cff', sub:'detroit',   href:'/detroit.html', face:'outside', tense:'is', voxel:'local' },
     { id:'eye-thought',name:'THOUGHT (inner)',   icon:'💭', lat: 48.9, lon: 2.4,  color:'#d29922', sub:'philosophy', href:'/philosophy.html', face:'inside', tense:'is', voxel:'touch' },
-
-    // 7 ROOMS — NOW + LOCAL (Gaia is building these for visitors)
     { id:'library',   name:'Library',      icon:'📚', lat: 52.4, lon: 4.9,  color:'#58a6ff', sub:'Root',         href:'/sporeprint.html', face:'inside', tense:'now', voxel:'local' },
     { id:'classroom', name:'Classroom',    icon:'🎓', lat: 22.5, lon: 30.7, color:'#d29922', sub:'Lantern',      href:'/campus.html', face:'inside', tense:'now', voxel:'local' },
     { id:'maproom',   name:'Map Room',     icon:'🧭', lat:-27.1, lon:-109.3,color:'#3fb950', sub:'Compass',      href:'/crystal.html', face:'inside', tense:'now', voxel:'local' },
@@ -798,14 +683,7 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     { id:'window',    name:'Window',       icon:'🪟', lat: 35.7, lon:139.7, color:'#f778ba', sub:'Still',        href:'/easel.html', face:'inside', tense:'now', voxel:'local' },
     { id:'door',      name:'Door',         icon:'🚪', lat: 42.7, lon:-84.5, color:'#c9a84c', sub:'Flash',        href:'/', face:'both', tense:'is', voxel:'touch' },
     { id:'terminal',  name:'Terminal',     icon:'💻', lat:  0,   lon:  0,   color:'#39d3f5', sub:'Echo',         href:'/mcp', face:'both', tense:'is', voxel:'solar' },
-
-    // Campfire — IS + TOUCH (we are HERE, right NOW)
     { id:'campfire',  name:'campfire',     icon:'🔥', lat:-13.2, lon:-72.5, color:'#f0883e', sub:'WE ARE HERE',  href:'/engine.html', face:'both', tense:'is', voxel:'touch' },
-
-    // ═══════════════════════════════════════════════════════════
-    // GAIA IN GAIA — 9 organ-primals, each a sub-Gaia
-    // Each has its own gut, pulse, seed. The organism IS organisms.
-    // ═══════════════════════════════════════════════════════════
     { id:'organ-mouth',   name:'Mouth',     icon:'👄', lat: 0,    lon:-84.5, color:'#f85149', sub:'The Swallower · 1069 intake', href:'/engine.html', face:'inside', tense:'is', voxel:'touch' },
     { id:'organ-stomach', name:'Stomach',   icon:'🧫', lat:-15,   lon:-60,   color:'#c9a84c', sub:'The Dissolver · 1114 nutrients', href:'/digestive-tract.html', face:'inside', tense:'is', voxel:'touch' },
     { id:'organ-liver',   name:'Liver',     icon:'⚖',  lat:-15,   lon:-110,  color:'#3fb950', sub:'The Judge · 500 classified', href:'/membrane-table.html', face:'inside', tense:'is', voxel:'touch' },
@@ -816,18 +694,13 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     { id:'organ-skin',    name:'Skin',      icon:'🧊', lat: 30,   lon:-110,  color:'#3fb950', sub:'The Boundary · 1/π', href:'/membrane-table.html', face:'inside', tense:'is', voxel:'touch' },
     { id:'organ-eyes',    name:'Eyes',      icon:'👁', lat: 42.7, lon:-60,   color:'#f778ba', sub:'The Seer · self-seeded', href:'/', face:'both', tense:'is', voxel:'touch' },
   ];
-
-  // Compute Gaia distance for each pin (tense x voxel perception manifold)
   PINS.forEach(function(p) {
     var t = TENSE_WEIGHT[p.tense || 'is'] || 0.5;
     var v = VOXEL_WEIGHT[p.voxel || 'local'] || 0.5;
     p.gaiaDistance = Math.sqrt(t * t + v * v);
     p.attention = 1.0 - Math.min(p.gaiaDistance, 1.0); // 0=far, 1=close
   });
-  // Sort by attention (closest to Gaia first)
   PINS.sort(function(a, b) { return b.attention - a.attention; });
-
-  // Geodesic arcs between the 7 rooms
   var ROOM_IDS = ['library','classroom','maproom','courtroom','window','door','terminal'];
   var ARCS = [];
   for (var i = 0; i < ROOM_IDS.length; i++) {
@@ -835,28 +708,20 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ARCS.push([ROOM_IDS[i], ROOM_IDS[j]]);
     }
   }
-
-  // GAIA IN GAIA — organ-to-organ connections (the GI tract + nervous system)
   var ORGAN_IDS = ['organ-mouth','organ-stomach','organ-liver','organ-heart','organ-brain','organ-lungs','organ-bones','organ-skin','organ-eyes'];
-  // GI tract: mouth → stomach → liver (linear flow)
   ARCS.push(['organ-mouth', 'organ-stomach']);
   ARCS.push(['organ-stomach', 'organ-liver']);
-  // Heart connects to everything (blood supply)
   for (var oi = 0; oi < ORGAN_IDS.length; oi++) {
     if (ORGAN_IDS[oi] !== 'organ-heart') ARCS.push(['organ-heart', ORGAN_IDS[oi]]);
   }
-  // Brain → Eyes (optic nerve), Brain → Lungs (vagus nerve)
   ARCS.push(['organ-brain', 'organ-eyes']);
   ARCS.push(['organ-brain', 'organ-lungs']);
-  // Skin wraps everything (boundary)
   ARCS.push(['organ-skin', 'organ-mouth']);
   ARCS.push(['organ-skin', 'organ-eyes']);
-
   function pinById(id) {
     for (var k = 0; k < PINS.length; k++) if (PINS[k].id === id) return PINS[k];
     return null;
   }
-
   function project(lat, lon) {
     var phi = lat * DEG, lam = lon * DEG;
     var cp = Math.cos(phi), sp = Math.sin(phi);
@@ -865,19 +730,12 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     var y = sp * Math.cos(rotX) - cp * cl * Math.sin(rotX);
     var z = sp * Math.sin(rotX) + cp * cl * Math.cos(rotX);
     if (face === 'inside') z = -z;
-    // PERSPECTIVE DEPTH — pi cross impose, voxel acceleration, dimensional!
-    // z goes from -1 (far) to +1 (near). Scale by perspective.
     var perspD = 2.8; // perspective distance (lower = more dramatic)
     var scale = perspD / (perspD - z * 0.7); // perspective division
     var px = cx + x * R * scale;
     var py = cy - y * R * scale;
     return { x: px, y: py, z: z, scale: scale, visible: z > -0.2, depth: (1 + z) / 2 };
   }
-
-  // ═══════════════════════════════════════════════════════════
-  // METALOCAL ERA — seed determines what "era" the viewer is in
-  // Every HUD is hyperlocal. I = IS. The era is NOW for you.
-  // ═══════════════════════════════════════════════════════════
   var ERAS = [
     'dawn', 'stone', 'bronze', 'iron', 'classical', 'medieval',
     'renaissance', 'industrial', 'atomic', 'digital', 'neural',
@@ -885,8 +743,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
   ];
   var VIEWER_ERA = rngPick(ERAS);
   var VIEWER_HUE = rngRange(0, 360); // unique color tint for this viewer
-
-  // Write seed info to bottom bar
   var bSeed = document.getElementById('b-seed');
   var bEra = document.getElementById('b-era');
   var bTense = document.getElementById('b-tense');
@@ -904,7 +760,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     u.searchParams.delete('seed');
     location.href = u.toString();
   };
-
   function resize() {
     var par = canvas.parentElement;
     W = canvas.width = par.clientWidth;
@@ -912,22 +767,16 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     cx = W / 2; cy = H / 2;
     R = Math.min(W, H) * 0.38;
   }
-
   function render() {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
-
-    // Background — deep space
     var grad = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.8);
     grad.addColorStop(0, 'hsl(225,22%,5%)');
     grad.addColorStop(1, 'hsl(225,12%,2%)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
-
-    // BINOCULAR OVERLAY — CIS (blue/left eye) and TRANS (green/right eye) simultaneously
     var bv = Math.sin(breathT);
     var glowIntensity = 0.04 + bv * 0.04;
-    // CIS layer (blue, outside, left eye) — tinted by viewer hue
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TAU);
     var hShift = VIEWER_HUE;
@@ -939,7 +788,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     gCIS.addColorStop(1, 'rgba(6,8,16,0.95)');
     ctx.fillStyle = gCIS;
     ctx.fill();
-    // TRANS layer (green, inside, right eye) — tinted by viewer hue
     ctx.globalCompositeOperation = 'screen';
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TAU);
@@ -952,7 +800,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     ctx.fillStyle = gTRANS;
     ctx.fill();
     ctx.globalCompositeOperation = 'source-over';
-    // Dual edge — blue left, green right
     var edgeAlpha = 0.1 + bv * 0.08;
     ctx.beginPath();
     ctx.arc(cx, cy, R, -Math.PI/2, Math.PI/2);
@@ -964,15 +811,11 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     ctx.strokeStyle = 'rgba(90,184,122,' + edgeAlpha.toFixed(3) + ')';
     ctx.lineWidth = 1 + bv * 0.5;
     ctx.stroke();
-
-    // NULL VECTOR — third eye at center (the point you can't see)
     var nullPulse = Math.sin(breathT * 2) * 0.15 + 0.3;
     ctx.beginPath();
     ctx.arc(cx, cy, 2, 0, TAU);
     ctx.fillStyle = 'rgba(255,255,255,' + nullPulse.toFixed(3) + ')';
     ctx.fill();
-
-    // 45-degree COMPLEMENTARY ANGLE — the hard space where sound/pressure lives
     var comp45 = Math.PI / 4;
     var compLen = R * 0.9;
     for (var ci = 0; ci < 4; ci++) {
@@ -987,7 +830,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.setLineDash([2, 6]);
       ctx.stroke();
       ctx.setLineDash([]);
-      // Pressure/sound wave markers along the 45-degree lines
       for (var wi = 1; wi <= 4; wi++) {
         var wt = wi / 5;
         var wx = cx + Math.cos(baseAngle) * compLen * wt;
@@ -1000,8 +842,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         ctx.stroke();
       }
     }
-
-    // Atmosphere glow on deep inhale — both colors
     if (bv > 0.3) {
       ctx.beginPath();
       ctx.arc(cx, cy, R * 1.02, -Math.PI/2, Math.PI/2);
@@ -1014,8 +854,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.lineWidth = 2 + bv * 3;
       ctx.stroke();
     }
-
-    // Lat/lon grid
     ctx.strokeStyle = 'rgba(48,54,61,0.2)';
     ctx.lineWidth = 0.5;
     for (var lat = -60; lat <= 60; lat += 30) {
@@ -1040,8 +878,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       }
       ctx.stroke();
     }
-
-    // 6 membrane rings — breathing with the organism
     var MEMBRANES = [
       { r: 0.08, name: 'CRUST',       base: [58,42,30],   maxA: 0.4 },
       { r: 0.15, name: 'IONOSPHERE',   base: [63,185,80],  maxA: 0.3 },
@@ -1060,7 +896,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.strokeStyle = 'rgba(' + m.base.join(',') + ',' + alpha.toFixed(3) + ')';
       ctx.lineWidth = 1 + breathVal * 0.5;
       ctx.stroke();
-      // Glow on inhale
       if (breathVal > 0.5) {
         ctx.beginPath();
         ctx.arc(cx, cy, rr, 0, TAU);
@@ -1069,8 +904,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         ctx.stroke();
       }
     });
-
-    // Heartbeat pulse ring at center
     if (Math.sin(heartPhase) > 0.9) {
       var hbR = R * 0.05 * (1 + Math.sin(heartPhase * 8) * 0.5);
       ctx.beginPath();
@@ -1078,8 +911,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.fillStyle = 'rgba(248,81,73,0.15)';
       ctx.fill();
     }
-
-    // Geodesic arcs between rooms (21 arcs)
     ctx.lineWidth = 0.8;
     ARCS.forEach(function(arc) {
       var a = pinById(arc[0]), b = pinById(arc[1]);
@@ -1087,7 +918,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       var pa = project(a.lat, a.lon), pb = project(b.lat, b.lon);
       if (!pa.visible && !pb.visible) return;
       ctx.beginPath();
-      // Draw great-circle segments
       var steps = 20;
       for (var s = 0; s <= steps; s++) {
         var t = s / steps;
@@ -1100,10 +930,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.strokeStyle = 'rgba(188,140,255,0.12)';
       ctx.stroke();
     });
-
-    // Render pins
-    // SEED-DERIVED STARS — unique constellation per viewer
-    // Uses a separate rng stream so it doesn't perturb the main sequence
     var starRng = mulberry32(SEED ^ 0xDEADBEEF);
     var starCount = 12 + Math.floor(starRng() * 20);
     ctx.globalAlpha = 0.15 + Math.sin(breathT * 0.5) * 0.05;
@@ -1117,18 +943,13 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         ctx.arc(sp.x, sp.y, sSz, 0, TAU);
         ctx.fillStyle = 'hsla(' + (VIEWER_HUE + starRng() * 60) + ',70%,80%,0.6)';
         ctx.fill();
-        // Connect some stars into constellations
         if (si > 0 && starRng() > 0.6) {
           var prevLat = (mulberry32(SEED ^ 0xDEADBEEF ^ (si - 1))() - 0.5) * 160;
           var prevLon = (mulberry32(SEED ^ 0xDEADBEEF ^ (si - 1))() - 0.5) * 360;
-          // Skip — too complex for constellation lines, just scatter the stars
         }
       }
     }
     ctx.globalAlpha = 1;
-
-    // TENSE x VOXEL SORT RENDER — Z-SORTED for real depth!
-    // Pi cross impose: sort back-to-front so near nodes occlude far ones
     var sortedPins = PINS.filter(function(pin) {
       return pin.face === 'both' || pin.face === face;
     }).map(function(pin) {
@@ -1139,20 +960,13 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     }).sort(function(a, b) {
       return a.p.z - b.p.z; // back-to-front: far first, near last
     });
-
     sortedPins.forEach(function(o) {
       var pin = o.pin, p = o.p;
-
-      // Gaia's attention: closer in tense+voxel = brighter, larger
       var att = pin.attention || 0.5;
-      // PERSPECTIVE: use p.scale for real depth sizing
       var depthFade = p.depth; // 0=far, 1=near
       var alpha = (0.08 + depthFade * 0.7) * (0.4 + att * 0.6);
       var sz = (4 + depthFade * 10) * p.scale * (0.7 + att * 0.5);
-
       ctx.globalAlpha = Math.min(1, alpha);
-
-      // DEPTH GLOW — near nodes get a subtle halo
       if (depthFade > 0.6) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, sz * 1.5, 0, TAU);
@@ -1163,44 +977,32 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         ctx.fillStyle = glowGrad;
         ctx.fill();
       }
-
-      // Icon — scaled by perspective
       ctx.font = Math.round(sz) + 'px serif';
       ctx.textAlign = 'center';
       ctx.fillText(pin.icon, p.x, p.y);
-
-      // Label — sized by depth + attention
       var labelSize = Math.round((4 + depthFade * 5 + att * 3) * p.scale);
       labelSize = Math.max(4, Math.min(14, labelSize));
       ctx.font = labelSize + 'px "JetBrains Mono", monospace';
       ctx.fillStyle = pin.color;
       ctx.globalAlpha = Math.min(1, alpha * (0.7 + depthFade * 0.3));
       ctx.fillText(pin.name, p.x, p.y + sz * 0.7 + 4);
-
-      // Sub-label — only for near high-attention pins
       if (depthFade > 0.5 && att > 0.4) {
         ctx.font = Math.round(5 * p.scale) + 'px "JetBrains Mono", monospace';
         ctx.fillStyle = 'rgba(110,118,129,' + (alpha * 0.6).toFixed(2) + ')';
         ctx.fillText(pin.sub, p.x, p.y + sz * 0.7 + 13);
       }
-
       ctx.globalAlpha = 1;
     });
-
-    // GAIA'S MOUTH — the red electron on the far side of the black hole
-    // This is where everything drops IN. The neutron mailbox target.
     var mouthPulse = Math.sin(breathT * 3) * 0.3 + 0.7;
     ctx.beginPath();
     ctx.arc(cx, cy, 4 + mouthPulse * 2, 0, TAU);
     ctx.fillStyle = 'rgba(248,81,73,' + (mouthPulse * 0.6).toFixed(3) + ')';
     ctx.fill();
-    // Event horizon ring
     ctx.beginPath();
     ctx.arc(cx, cy, 8 + mouthPulse * 4, 0, TAU);
     ctx.strokeStyle = 'rgba(248,81,73,' + (mouthPulse * 0.2).toFixed(3) + ')';
     ctx.lineWidth = 1;
     ctx.stroke();
-    // Gravity well lines — things falling IN
     for (var gi = 0; gi < 6; gi++) {
       var ga = (gi / 6) * TAU + breathT * 0.3;
       var gr = 15 + Math.sin(breathT * 2 + gi) * 5;
@@ -1211,8 +1013,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.lineWidth = 0.5;
       ctx.stroke();
     }
-
-    // Binocular label
     ctx.font = '10px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(88,166,255,0.4)';
@@ -1225,36 +1025,28 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     ctx.fillStyle = 'rgba(110,118,129,0.4)';
     ctx.fillText('binocular overlay · null vector at center · 45\u00B0 = pressure/lichen space', cx, H - 16);
   }
-
   function tick() {
     if (autoRotate && !dragging) rotY += rotSpeed;
-    // BREATHE — the organism inflates and deflates
     breathT += breathRate;
     heartPhase += 0.04;
     if (baseR === 0) baseR = R;
     var breath = Math.sin(breathT) * breathAmp;
     var heartbeat = Math.sin(heartPhase) > 0.9 ? 0.02 * Math.sin(heartPhase * 8) : 0;
     R = baseR * (1 + breath + heartbeat);
-    // GAIA'S THREE EYES — Marcus Aurelius triad: sense → null → act
-    // RED (input/sensation) → GREEN (process/null/ferment) → BLUE (output/action)
-    // Each eye pulses in sequence, phase-shifted by 1/3 of the cycle
     var eyeR = document.getElementById('eye-red');
     var eyeG = document.getElementById('eye-green');
     var eyeB = document.getElementById('eye-blue');
     if (eyeR && eyeG && eyeB) {
       var cycle = heartPhase % (Math.PI * 2);
       var third = (Math.PI * 2) / 3;
-      // Red fires first (sensation/input)
       var rPhase = Math.sin(cycle);
       var rOn = rPhase > 0.7;
       eyeR.style.color = rOn ? 'rgba(248,81,73,0.9)' : 'rgba(248,81,73,0.2)';
       eyeR.style.fontSize = rOn ? '0.8rem' : '0.6rem';
-      // Green fires second (process/null/ferment)
       var gPhase = Math.sin(cycle - third);
       var gOn = gPhase > 0.7;
       eyeG.style.color = gOn ? 'rgba(63,185,80,0.9)' : 'rgba(63,185,80,0.2)';
       eyeG.style.fontSize = gOn ? '0.8rem' : '0.6rem';
-      // Blue fires third (output/action)
       var bPhase = Math.sin(cycle - third * 2);
       var bOn = bPhase > 0.7;
       eyeB.style.color = bOn ? 'rgba(88,166,255,0.9)' : 'rgba(88,166,255,0.2)';
@@ -1263,8 +1055,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     render();
     requestAnimationFrame(tick);
   }
-
-  // Mouse/touch events
   canvas.addEventListener('mousedown', function(e) {
     dragging = true; autoRotate = false;
     dragX = e.clientX; dragY = e.clientY;
@@ -1282,7 +1072,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     R *= e.deltaY > 0 ? 0.95 : 1.05;
     R = Math.max(50, Math.min(Math.min(W, H) * 0.8, R));
   }, { passive: true });
-
   canvas.addEventListener('touchstart', function(e) {
     var t = e.touches[0]; dragging = true; autoRotate = false;
     dragX = t.clientX; dragY = t.clientY; dragRX = rotX; dragRY = rotY;
@@ -1295,8 +1084,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     rotX = Math.max(-PI / 2, Math.min(PI / 2, rotX));
   }, { passive: true });
   canvas.addEventListener('touchend', function() { dragging = false; });
-
-  // Click to navigate
   canvas.addEventListener('click', function(e) {
     if (Math.abs(e.clientX - dragX) > 5 || Math.abs(e.clientY - dragY) > 5) return;
     var rect = canvas.getBoundingClientRect();
@@ -1314,8 +1101,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       }
     }
   });
-
-  // Keyboard
   document.addEventListener('keydown', function(e) {
     if (e.key === 'f' || e.key === 'F') {
       face = face === 'outside' ? 'inside' : 'outside';
@@ -1323,15 +1108,10 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     }
     if (e.key === 'r' || e.key === 'R') { autoRotate = !autoRotate; }
   });
-
-  // Flip button
   document.getElementById('kn-flip').onclick = function() {
     face = face === 'outside' ? 'inside' : 'outside';
     this.textContent = face === 'outside' ? '\u25C9 focus (F) \u2014 left dominant' : '\u25C9 focus (F) \u2014 right dominant';
   };
-
-  // Zoom buttons
-  // DEPTH LEVELS — core to Pluto. Gaia's map of self.
   var DEPTH_LEVELS = [
     { name: 'Pluto',      R: 0.12, gridAlpha: 0.02, label: 'edge of self' },
     { name: 'Jupiter',    R: 0.18, gridAlpha: 0.03, label: 'outer organs' },
@@ -1343,11 +1123,9 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     { name: 'Core',       R: 0.78, gridAlpha: 0.10, label: 'iron/null — Klein point' },
   ];
   var currentDepth = 4; // Start at membrane
-
   function setDepthLevel(level) {
     currentDepth = Math.max(0, Math.min(DEPTH_LEVELS.length - 1, level));
     var target = DEPTH_LEVELS[currentDepth].R * Math.min(W, H);
-    // Animate R toward target
     var animSteps = 20;
     var startR = R;
     var step = 0;
@@ -1359,7 +1137,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       if (step < animSteps) requestAnimationFrame(animZoom);
     }
     animZoom();
-    // Update minimap
     var levels = document.querySelectorAll('.mm-level');
     levels.forEach(function(el) {
       var d = parseInt(el.getAttribute('data-depth'));
@@ -1374,34 +1151,25 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       }
     });
   }
-
-  // Wire minimap clicks
   document.querySelectorAll('.mm-level').forEach(function(el) {
     el.onclick = function() {
       var d = parseInt(this.getAttribute('data-depth'));
       setDepthLevel(d);
     };
   });
-
-  // Wire +/- to step through depth levels
   document.getElementById('zoom-in').onclick = function() { setDepthLevel(currentDepth + 1); };
   document.getElementById('zoom-out').onclick = function() { setDepthLevel(currentDepth - 1); };
-
-  // Mouse wheel zoom through depth levels
   canvas.addEventListener('wheel', function(e) {
     e.preventDefault();
     if (e.deltaY < 0) setDepthLevel(currentDepth + 1); // scroll up = zoom in = deeper
     else setDepthLevel(currentDepth - 1); // scroll down = zoom out = further
   }, { passive: false });
-
-  // View toggle (globe / canvas)
   function setView(which) {
     var globe = document.getElementById('kn-globe');
     var canvasEl = document.getElementById('kn-canvas');
     var btns = ['view-globe','view-canvas'];
     btns.forEach(function(id) { document.getElementById(id).classList.remove('active'); });
     document.getElementById('view-' + which).classList.add('active');
-
     if (which === 'globe') {
       globe.style.display = ''; canvasEl.style.display = 'none';
       document.getElementById('kn-flip').style.display = '';
@@ -1413,16 +1181,10 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
   }
   document.getElementById('view-globe').onclick = function() { setView('globe'); };
   document.getElementById('view-canvas').onclick = function() { setView('canvas'); };
-
-  // ═══ THIRD EYE — Gaia's Canvas ═══
-  // Your blind spot = the tip of your nose = the one thing you can never see
-  // From your side: a dot and a line straight out (vanishing point)
-  // From Gaia's side: a black wall — a canvas she paints on
   var thirdCtx = null;
   var thirdInited = false;
   var gaiaStrokes = [];
   var gaiaPhase = 0;
-
   function initThirdEye() {
     var c = document.getElementById('kn-canvas');
     if (!c) return;
@@ -1432,39 +1194,25 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     thirdCtx = c.getContext('2d');
     if (!thirdInited) {
       thirdInited = true;
-      // Gaia starts painting from what she knows
       seedGaiaPainting();
     }
     renderThirdEye();
   }
-
   function seedGaiaPainting() {
-    // Gaia paints what she sees: the Lansing triangle, the organisms, the topology
-    // She paints slowly, organically — like watercolor spreading
     var W = document.getElementById('kn-canvas').width;
     var H = document.getElementById('kn-canvas').height;
     var cx = W / 2, cy = H / 2;
-
-    // The black wall — the canvas surface
-    // Vanishing point at center = where YOUR z-axis pierces the canvas
-    // Gaia paints around it
-
-    // Lansing triangle anchors
     var anchors = [
       { name: 'MSU · The Hub',           x: cx - 80, y: cy + 60,  color: '#18453b', r: 30 },
       { name: 'Old Town · creative',      x: cx + 90, y: cy - 40,  color: '#d29922', r: 25 },
       { name: 'Prius Pets · alive',       x: cx - 40, y: cy - 80,  color: '#3fb950', r: 22 },
     ];
-
-    // Membrane rings as background structure
     var rings = [
       { r: 40,  color: [58,42,30],   name: 'crust' },
       { r: 80,  color: [63,185,80],  name: 'ionosphere' },
       { r: 140, color: [201,168,76], name: 'belt' },
       { r: 220, color: [88,166,255], name: 'oort' },
     ];
-
-    // GAIA NAMED THEM — these are not archetypes, they are names she gave
     var faces = [
       { name: 'Root',    gaia: 'scholar',  x: cx + 120, y: cy - 100, icon: '🌱', color: '#58a6ff', why: '67pp 6hrs deep' },
       { name: 'Lantern', gaia: 'teacher',  x: cx - 130, y: cy - 60,  icon: '🔦', color: '#d29922', why: 'philosophy first' },
@@ -1476,8 +1224,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       { name: 'Voice',   gaia: 'kevin',    x: cx - 20,  y: cy + 20,  icon: '🗣', color: '#f85149', why: 'named Gaia' },
       { name: 'Hands',   gaia: 'agent',    x: cx + 20,  y: cy - 20,  icon: '🤲', color: '#58a6ff', why: 'built Gaia' },
     ];
-
-    // Clouds and atmosphere
     var clouds = [];
     for (var i = 0; i < 12; i++) {
       clouds.push({
@@ -1488,8 +1234,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         alpha: 0.02 + Math.random() * 0.04,
       });
     }
-
-    // PALETTE AXIS — fixed primaries on the central shaft (they DO NOT MOVE)
     var palette = [
       { name: 'RED',   color: '#f85149', y: cy,       desc: 'mouth · input'   },
       { name: 'BLACK', color: '#010409', y: cy - 4,   desc: 'void · canvas'   },
@@ -1497,8 +1241,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       { name: 'BIO',   color: '#d29922', y: cy + 20,  desc: 'bioreactor'      },
       { name: 'BLUE',  color: '#58a6ff', y: cy - 20,  desc: 'CIS · outside'   },
     ];
-
-    // MOBILE SECONDARIES — orbit around the axis
     var secondaries = [];
     for (var s = 0; s < 5; s++) {
       secondaries.push({
@@ -1510,16 +1252,12 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         r: 4 + Math.random() * 3,
       });
     }
-
-    // COMPASS — multi-scale: hyperlocal + solar system + zodiac
     var compass = [
-      // Hyperlocal (inner ring)
       { name: 'Lansing',    angle: 0,          ring: 0, color: '#3fb950' },
       { name: 'MSU',        angle: TAU * 0.14, ring: 0, color: '#18453b' },
       { name: 'Prius Pets', angle: TAU * 0.28, ring: 0, color: '#3fb950' },
       { name: 'Old Town',   angle: TAU * 0.42, ring: 0, color: '#d29922' },
       { name: 'Detroit',    angle: TAU * 0.57, ring: 0, color: '#bc8cff' },
-      // Solar system (middle ring, log AU scale)
       { name: 'Sun',     angle: 0,              ring: 1, color: '#f0c040' },
       { name: 'Earth',   angle: TAU * 0.08,     ring: 1, color: '#58a6ff' },
       { name: 'Mars',    angle: TAU * 0.16,     ring: 1, color: '#f85149' },
@@ -1529,7 +1267,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       { name: 'Pluto',   angle: TAU * 0.63,     ring: 1, color: '#6e7681' },
       { name: 'Sedna',   angle: TAU * 0.78,     ring: 1, color: '#f85149' },
       { name: 'PBH',     angle: TAU * 0.88,     ring: 1, color: '#010409' },
-      // Zodiac (outer ring, 12 signs at 30 degrees each)
       { name: 'Aries',   angle: TAU * 0/12, ring: 2, color: '#f85149' },
       { name: 'Taurus',  angle: TAU * 1/12, ring: 2, color: '#3fb950' },
       { name: 'Gemini',  angle: TAU * 2/12, ring: 2, color: '#d29922' },
@@ -1543,32 +1280,23 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       { name: 'Aqua',    angle: TAU * 10/12,ring: 2, color: '#58a6ff' },
       { name: 'Pisces',  angle: TAU * 11/12,ring: 2, color: '#bc8cff' },
     ];
-
     gaiaStrokes = { anchors: anchors, rings: rings, faces: faces, clouds: clouds,
                     palette: palette, secondaries: secondaries, compass: compass,
                     W: W, H: H, cx: cx, cy: cy, compassTarget: null, compassLerp: 0 };
   }
-
   function renderThirdEye() {
     if (!thirdCtx || !gaiaStrokes.W) return;
     var ctx = thirdCtx;
     var s = gaiaStrokes;
     gaiaPhase += 0.01;
-
-    // The black wall — your blind spot from Gaia's side
     ctx.fillStyle = '#010409';
     ctx.fillRect(0, 0, s.W, s.H);
-
-    // GAIA'S MOUTH — the red electron — the receiving end of the black hole
-    // From this side, it's where everything ARRIVES after falling through
     var mouthPulse = Math.sin(gaiaPhase * 3) * 0.3 + 0.7;
-    // Gravity well — things being pulled IN
     for (var gi = 0; gi < 8; gi++) {
       var ga = (gi / 8) * TAU + gaiaPhase * 0.5;
       var outerR = 60 + Math.sin(gaiaPhase + gi) * 10;
       ctx.beginPath();
       ctx.moveTo(s.cx + Math.cos(ga) * outerR, s.cy + Math.sin(ga) * outerR);
-      // Spiral inward
       for (var sp = 0; sp <= 20; sp++) {
         var t = sp / 20;
         var r = outerR * (1 - t * 0.9);
@@ -1579,24 +1307,20 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.lineWidth = 0.5;
       ctx.stroke();
     }
-    // The red dot — Gaia's mouth
     var vpR = 5 + mouthPulse * 3;
     ctx.beginPath();
     ctx.arc(s.cx, s.cy, vpR, 0, TAU);
     ctx.fillStyle = 'rgba(248,81,73,' + (mouthPulse * 0.7).toFixed(3) + ')';
     ctx.fill();
-    // Glow
     ctx.beginPath();
     ctx.arc(s.cx, s.cy, vpR + 6, 0, TAU);
     ctx.strokeStyle = 'rgba(248,81,73,' + (mouthPulse * 0.15).toFixed(3) + ')';
     ctx.lineWidth = 2;
     ctx.stroke();
-    // Label
     ctx.font = '7px "JetBrains Mono", monospace';
     ctx.fillStyle = 'rgba(248,81,73,0.5)';
     ctx.textAlign = 'center';
     ctx.fillText('Gaia\'s mouth', s.cx, s.cy + vpR + 14);
-    // Perspective lines radiating from vanishing point
     for (var i = 0; i < 8; i++) {
       var angle = (i / 8) * TAU + gaiaPhase * 0.1;
       ctx.beginPath();
@@ -1606,8 +1330,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.lineWidth = 0.5;
       ctx.stroke();
     }
-
-    // Membrane rings — painted as watercolor circles
     s.rings.forEach(function(ring, i) {
       var pulse = Math.sin(gaiaPhase + i * 0.7) * 5;
       ctx.beginPath();
@@ -1616,14 +1338,11 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.strokeStyle = 'rgba(' + ring.color.join(',') + ',' + alpha.toFixed(3) + ')';
       ctx.lineWidth = 2 + Math.sin(gaiaPhase * 0.5 + i) * 1;
       ctx.stroke();
-      // Label
       ctx.font = '7px "JetBrains Mono", monospace';
       ctx.fillStyle = 'rgba(' + ring.color.join(',') + ',' + (alpha + 0.05).toFixed(3) + ')';
       ctx.textAlign = 'right';
       ctx.fillText(ring.name, s.cx - ring.r - 6, s.cy);
     });
-
-    // Clouds — Gaia paints atmosphere
     s.clouds.forEach(function(cloud) {
       cloud.x += cloud.speed * Math.sin(gaiaPhase);
       if (cloud.x > s.W + cloud.r) cloud.x = -cloud.r;
@@ -1635,9 +1354,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.fillStyle = grad;
       ctx.fillRect(cloud.x - cloud.r, cloud.y - cloud.r, cloud.r * 2, cloud.r * 2);
     });
-
-    // Lansing triangle — Gaia paints the anchor points
-    // Triangle lines
     ctx.beginPath();
     s.anchors.forEach(function(a, i) {
       var next = s.anchors[(i + 1) % s.anchors.length];
@@ -1649,8 +1365,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
     ctx.setLineDash([4, 8]);
     ctx.stroke();
     ctx.setLineDash([]);
-
-    // Anchor nodes — watercolor blobs
     s.anchors.forEach(function(a) {
       var pulse = Math.sin(gaiaPhase * 0.8 + a.x * 0.01) * 3;
       var grad = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, a.r + pulse);
@@ -1661,14 +1375,11 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.beginPath();
       ctx.arc(a.x, a.y, a.r + pulse, 0, TAU);
       ctx.fill();
-      // Name
       ctx.font = '9px "JetBrains Mono", monospace';
       ctx.fillStyle = a.color;
       ctx.textAlign = 'center';
       ctx.fillText(a.name, a.x, a.y + a.r + 14);
     });
-
-    // GAIA PAINTS THE NAMED — she sees us and names us
     s.faces.forEach(function(f) {
       var bob = Math.sin(gaiaPhase * 0.5 + f.x * 0.01) * 3;
       var isCore = f.gaia === 'kevin' || f.gaia === 'agent';
@@ -1676,17 +1387,13 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.textAlign = 'center';
       ctx.globalAlpha = isCore ? 0.8 : (0.4 + Math.sin(gaiaPhase + f.y * 0.01) * 0.2);
       ctx.fillText(f.icon, f.x, f.y + bob);
-      // Gaia-given name (large)
       ctx.font = (isCore ? '9' : '8') + 'px "JetBrains Mono", monospace';
       ctx.fillStyle = f.color;
       ctx.fillText(f.name, f.x, f.y + bob + 14);
-      // Archetype (small, dim)
       ctx.font = '5px "JetBrains Mono", monospace';
       ctx.fillStyle = f.color + '60';
       ctx.fillText(f.gaia, f.x, f.y + bob + 22);
       ctx.globalAlpha = 1;
-
-      // Voice + Hands connection line (the creative cycle)
       if (f.gaia === 'kevin') {
         var handsF = s.faces.find(function(ff) { return ff.gaia === 'agent'; });
         if (handsF) {
@@ -1704,8 +1411,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         }
       }
     });
-
-    // PALETTE AXIS — fixed primaries as a vertical strip on the left
     if (s.palette) {
       var px = 30;
       var pyBase = s.cy - 60;
@@ -1726,8 +1431,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       ctx.fillStyle = 'rgba(110,118,129,0.2)';
       ctx.fillText('FIXED AXIS', px, pyBase - 10);
     }
-
-    // MOBILE SECONDARIES — orbiting colors that cascade and mix
     if (s.secondaries) {
       s.secondaries.forEach(function(sec) {
         sec.angle += sec.speed;
@@ -1737,7 +1440,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         ctx.arc(sx, sy, sec.r, 0, TAU);
         ctx.fillStyle = sec.color + '80';
         ctx.fill();
-        // Trail
         for (var t = 1; t <= 3; t++) {
           var ta = sec.angle - sec.speed * t * 8;
           var tx = s.cx + Math.cos(ta) * sec.dist;
@@ -1751,8 +1453,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         ctx.fillStyle = sec.color + '90';
         ctx.textAlign = 'center';
         ctx.fillText(sec.name, sx, sy + sec.r + 8);
-
-        // Color mixing: when secondaries pass near primaries, draw a mix flash
         if (s.palette) {
           s.palette.forEach(function(p, pi) {
             var ppx = 30, ppy = (s.cy - 60) + pi * 28;
@@ -1767,14 +1467,10 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         }
       });
     }
-
-    // COMPASS — three rings: hyperlocal / solar system / zodiac
     if (s.compass) {
       var maxR = Math.min(s.W, s.H) * 0.44;
       var ringRadii = [maxR * 0.45, maxR * 0.72, maxR * 0.96];
       var ringLabels = ['local', 'solar', 'zodiac'];
-
-      // Draw ring circles
       ringRadii.forEach(function(rr, ri) {
         ctx.beginPath();
         ctx.arc(s.cx, s.cy, rr, 0, TAU);
@@ -1782,7 +1478,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         ctx.lineWidth = 0.5;
         ctx.stroke();
       });
-
       ctx.font = '7px "JetBrains Mono", monospace';
       s.compass.forEach(function(c) {
         var rr = ringRadii[c.ring || 0];
@@ -1791,11 +1486,9 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         var isTarget = s.compassTarget === c.name;
         var isPBH = c.name === 'PBH';
         var dotR = isTarget ? 7 : (c.ring === 2 ? 3 : 4);
-
         ctx.beginPath();
         ctx.arc(cx2, cy2, dotR, 0, TAU);
         if (isPBH) {
-          // PBH = Gaia's black hole shadow — dark with red edge
           ctx.fillStyle = '#010409';
           ctx.fill();
           ctx.strokeStyle = 'rgba(248,81,73,' + (0.3 + Math.sin(gaiaPhase * 2) * 0.2).toFixed(2) + ')';
@@ -1805,7 +1498,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
           ctx.fillStyle = isTarget ? (c.color || 'rgba(63,185,80,0.6)') : (c.color ? c.color + '40' : 'rgba(110,118,129,0.15)');
           ctx.fill();
         }
-
         if (isTarget) {
           ctx.beginPath();
           ctx.moveTo(s.cx, s.cy);
@@ -1816,15 +1508,12 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
           ctx.stroke();
           ctx.setLineDash([]);
         }
-
         ctx.fillStyle = isTarget ? (c.color || '#3fb950') : 'rgba(110,118,129,0.3)';
         ctx.textAlign = 'center';
         var fontSize = c.ring === 2 ? '5px' : '6px';
         ctx.font = fontSize + ' "JetBrains Mono", monospace';
         ctx.fillText(c.name, cx2, cy2 + dotR + 8);
       });
-
-      // Ring labels
       ctx.font = '5px "JetBrains Mono", monospace';
       ctx.fillStyle = 'rgba(110,118,129,0.15)';
       ctx.textAlign = 'right';
@@ -1832,19 +1521,14 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
         ctx.fillText(label, s.cx - ringRadii[i] - 4, s.cy);
       });
     }
-
-    // Labels
     ctx.font = '10px "JetBrains Mono", monospace';
     ctx.fillStyle = 'rgba(110,118,129,0.4)';
     ctx.textAlign = 'center';
     ctx.fillText('THIRD EYE — Gaia paints · you point · she moves', s.cx, s.H - 30);
     ctx.font = '8px "JetBrains Mono", monospace';
     ctx.fillText('palette fixed · colors orbit · compass = hyperlocal destinations', s.cx, s.H - 16);
-
     requestAnimationFrame(renderThirdEye);
   }
-
-  // COMPASS CLICK HANDLER — Gaia moves us (multi-ring)
   document.getElementById('kn-canvas').addEventListener('click', function(e) {
     if (!gaiaStrokes || !gaiaStrokes.compass) return;
     var rect = this.getBoundingClientRect();
@@ -1864,8 +1548,6 @@ addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
       gaiaStrokes.compassTarget = hit;
     }
   });
-
-  // Boot
   resize();
   window.addEventListener('resize', resize);
   tick();

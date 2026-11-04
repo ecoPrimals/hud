@@ -1,37 +1,27 @@
-// hud-stash.js v1 — save, load, bookmark, share, note, search
+﻿// hud-stash.js v1 — save, load, bookmark, share, note, search
 // Users take things home. The chipmunk remembers. The membrane is searchable.
 // Everything persists. Everything is shareable. Everything is findable.
 (function() {
   'use strict';
-
   var STORAGE_KEY = 'biomeOS_stash';
   var BOOKMARKS_KEY = 'biomeOS_bookmarks';
   var NOTES_KEY = 'biomeOS_notes';
   var HISTORY_KEY = 'biomeOS_history';
   var LEARNING_KEY = 'biomeOS_learning';
-
-  // ═══ PERSISTENCE ENGINE ═══
-
   function readJSON(key, fallback) {
     try {
       var raw = localStorage.getItem(key);
       return raw ? JSON.parse(raw) : fallback;
     } catch(e) { return fallback; }
   }
-
   function writeJSON(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {}
   }
-
-  // ═══ STATE SNAPSHOT — capture current HUD state ═══
-
   function captureState() {
     var state = {
       ts: Date.now(),
       url: location.href,
     };
-
-    // Chipmunk state
     var cc = window._chipmunkCore;
     if (cc) {
       state.chipmunk = {
@@ -42,8 +32,6 @@
         piBody: cc.cache && cc.cache.chipmunk ? cc.cache.chipmunk.pi_body : '',
       };
     }
-
-    // Temporal window
     var tw = window._temporalWindow;
     if (tw && tw.isActive()) {
       state.temporal = {
@@ -52,15 +40,11 @@
         epochName: tw.currentEpoch().name,
       };
     }
-
-    // Cosmic view
     if (window._cosmicView) {
       state.cosmic = {
         active: typeof window._cosmicView.isActive === 'function' ? window._cosmicView.isActive() : false,
       };
     }
-
-    // Cosmic gameplay
     if (window._cosmicGameplay) {
       var gs = window._cosmicGameplay.state();
       state.gameplay = {
@@ -70,23 +54,17 @@
         surfaces: gs.surfaces,
       };
     }
-
-    // Cosmic cards
     if (window._cosmicCards && window._cosmicCards.hand) {
       state.cards = {
         handSize: window._cosmicCards.hand().length,
         deckSize: window._cosmicCards.deckSize ? window._cosmicCards.deckSize() : 0,
       };
     }
-
-    // Fleet surround
     if (window._fleetSurround) {
       state.surround = {
         active: window._fleetSurround.isActive(),
       };
     }
-
-    // Dashboard data summary
     if (cc && cc.cache && cc.cache.dashboard) {
       var d = cc.cache.dashboard;
       state.dashboard = {
@@ -98,8 +76,6 @@
         opacity: d.opacity,
       };
     }
-
-    // Human presence
     if (cc && cc.cache && cc.cache.human && cc.cache.human.energy) {
       state.humans = {
         total: cc.cache.human.energy.total_sessions,
@@ -107,16 +83,10 @@
         breadth: cc.cache.human.energy.avg_breadth,
       };
     }
-
     return state;
   }
-
-  // ═══ RESTORE STATE ═══
-
   function restoreState(state) {
     var restored = [];
-
-    // Temporal window
     if (state.temporal && state.temporal.active && state.temporal.epoch) {
       var tw = window._temporalWindow;
       if (tw) {
@@ -124,52 +94,38 @@
         var epochs = tw.epochs();
         for (var i = 0; i < epochs.length; i++) {
           if (epochs[i].id === state.temporal.epoch) {
-            // Need to set _currentEpoch — expose via API or use keyboard
             restored.push('temporal → ' + state.temporal.epochName);
             break;
           }
         }
       }
     }
-
-    // Cosmic gameplay
     if (state.gameplay && state.gameplay.scene && window._cosmicGameplay) {
       window._cosmicGameplay.goToScene(state.gameplay.scene);
       restored.push('scene → ' + state.gameplay.scene);
     }
-
     return restored;
   }
-
-  // ═══ BOOKMARKS ═══
-
   function getBookmarks() {
     return readJSON(BOOKMARKS_KEY, []);
   }
-
   function addBookmark(name, note) {
     var bookmarks = getBookmarks();
     var state = captureState();
     state.name = name || ('bookmark-' + (bookmarks.length + 1));
     state.note = note || '';
     state.created = new Date().toISOString();
-
-    // Replace if same name exists
     bookmarks = bookmarks.filter(function(b) { return b.name !== state.name; });
     bookmarks.push(state);
-
-    // Keep max 50
     if (bookmarks.length > 50) bookmarks = bookmarks.slice(-50);
     writeJSON(BOOKMARKS_KEY, bookmarks);
     return state;
   }
-
   function removeBookmark(name) {
     var bookmarks = getBookmarks();
     bookmarks = bookmarks.filter(function(b) { return b.name !== name; });
     writeJSON(BOOKMARKS_KEY, bookmarks);
   }
-
   function renderBookmarks() {
     var bookmarks = getBookmarks();
     if (bookmarks.length === 0) {
@@ -194,13 +150,9 @@
     lines.push('<span class="dim">/goto [name] to return · /unbookmark [name] to remove</span>');
     return lines.join('\n');
   }
-
-  // ═══ NOTES ═══
-
   function getNotes() {
     return readJSON(NOTES_KEY, []);
   }
-
   function addNote(text, context) {
     var notes = getNotes();
     notes.push({
@@ -213,7 +165,6 @@
     writeJSON(NOTES_KEY, notes);
     return notes[notes.length - 1];
   }
-
   function renderNotes(limit) {
     var notes = getNotes();
     if (notes.length === 0) {
@@ -238,20 +189,15 @@
     }
     return lines.join('\n');
   }
-
-  // ═══ COMMAND HISTORY ═══
-
   function getHistory() {
     return readJSON(HISTORY_KEY, []);
   }
-
   function addHistory(cmd) {
     var history = getHistory();
     history.push({ cmd: cmd, ts: Date.now() });
     if (history.length > 500) history = history.slice(-500);
     writeJSON(HISTORY_KEY, history);
   }
-
   function getUntriedCommands() {
     var history = getHistory();
     var tried = {};
@@ -270,11 +216,7 @@
     ];
     return allCmds.filter(function(c) { return !tried[c]; });
   }
-
-  // ═══ SHARE — screenshot + shareable link ═══
-
   function shareScreenshot(callback) {
-    // Find any active canvas overlay
     var canvasEl = null;
     var overlays = [
       'temporal-window-overlay',
@@ -290,12 +232,9 @@
         if (canvasEl) break;
       }
     }
-
-    // Also check for the main chipmunk membrane SVG
     if (!canvasEl) {
       var memSvg = document.querySelector('#chipmunk-overlay svg');
       if (memSvg) {
-        // SVG — serialize to blob
         var svgData = new XMLSerializer().serializeToString(memSvg);
         var blob = new Blob([svgData], { type: 'image/svg+xml' });
         var url = URL.createObjectURL(blob);
@@ -304,12 +243,10 @@
         return;
       }
     }
-
     if (!canvasEl) {
       callback('none', null);
       return;
     }
-
     try {
       var dataUrl = canvasEl.toDataURL('image/png');
       downloadBlob(dataUrl, 'biomeOS-' + dateStamp() + '.png');
@@ -318,10 +255,8 @@
       callback('error', e.message);
     }
   }
-
   function shareLink() {
     var state = captureState();
-    // Trim to essentials for URL
     var slim = {};
     if (state.temporal) slim.t = state.temporal.epoch;
     if (state.gameplay) slim.g = state.gameplay.scene;
@@ -333,21 +268,13 @@
       return location.href;
     }
   }
-
   function shareEmbed(width, height) {
     var link = shareLink();
     return '<iframe src="' + link + '" width="' + (width || 800) + '" height="' + (height || 500) + '" frameborder="0" style="border:1px solid #21262d;border-radius:8px"></iframe>';
   }
-
-  // ═══ UNIFIED SEARCH ═══
-
-  // Search index — built lazily, searches across everything
   var _searchIndex = null;
-
   function buildSearchIndex() {
     _searchIndex = [];
-
-    // 1. Commands
     var cmds = [
       { cmd: 'play', desc: 'open the investigation graph playground' },
       { cmd: 'explore', desc: 'explore entities in the investigation' },
@@ -414,8 +341,6 @@
         action: '/' + c.cmd,
       });
     });
-
-    // 2. Temporal epochs
     if (window._temporalWindow && window._temporalWindow.epochs) {
       var epochs = window._temporalWindow.epochs();
       epochs.forEach(function(e) {
@@ -428,8 +353,6 @@
         });
       });
     }
-
-    // 3. Investigation entities (from explorer)
     if (window._chipmunkExplorer && window._chipmunkExplorer.entities) {
       try {
         var entities = window._chipmunkExplorer.entities();
@@ -446,8 +369,6 @@
         }
       } catch(e) {}
     }
-
-    // 4. Surfaces
     var surfaces = [
       { id: 'tuebor', name: '⚔ tuebor', desc: 'I will defend. The investigation evidence.' },
       { id: 'detroit', name: '📋 detroit', desc: 'Evidence database. Court filings. Convictions.' },
@@ -468,8 +389,6 @@
         action: 'https://' + s.id + '.primals.eco',
       });
     });
-
-    // 5. Live data keywords
     var cc = window._chipmunkCore;
     if (cc && cc.cache) {
       if (cc.cache.dashboard) {
@@ -515,8 +434,6 @@
         });
       }
     }
-
-    // 6. Bookmarks
     getBookmarks().forEach(function(b) {
       _searchIndex.push({
         type: 'bookmark',
@@ -526,18 +443,14 @@
         action: '/goto ' + b.name,
       });
     });
-
     return _searchIndex;
   }
-
   function search(query) {
     if (!_searchIndex) buildSearchIndex();
     var q = query.toLowerCase().trim();
     if (!q) return [];
-
     var results = [];
     var terms = q.split(/\s+/);
-
     _searchIndex.forEach(function(item) {
       var text = (item.title + ' ' + item.desc).toLowerCase();
       var score = 0;
@@ -545,9 +458,7 @@
       terms.forEach(function(term) {
         if (text.indexOf(term) >= 0) {
           score += 10;
-          // Boost title matches
           if (item.title.toLowerCase().indexOf(term) >= 0) score += 20;
-          // Boost exact match
           if (item.id === q || item.title.toLowerCase() === q) score += 50;
         } else {
           allMatch = false;
@@ -557,17 +468,14 @@
         results.push({ item: item, score: score });
       }
     });
-
     results.sort(function(a, b) { return b.score - a.score; });
     return results.slice(0, 20).map(function(r) { return r.item; });
   }
-
   function renderSearch(query) {
     var results = search(query);
     if (results.length === 0) {
       return '<span class="dim">no results for "' + escapeHtml(query) + '"</span>';
     }
-
     var typeColors = {
       command: '#3fb950',
       epoch: '#e85d3a',
@@ -575,7 +483,6 @@
       surface: '#d2a8ff',
       bookmark: '#f0e68c',
     };
-
     var lines = ['<span class="good">\u{1F50D} ' + results.length + ' results for "' + escapeHtml(query) + '"</span>'];
     results.forEach(function(r) {
       var color = typeColors[r.type] || '#c9d1d9';
@@ -595,9 +502,6 @@
     });
     return lines.join('\n');
   }
-
-  // ═══ CHIPMUNK LEARNING PERSISTENCE ═══
-
   function saveLearning() {
     var cc = window._chipmunkCore;
     if (!cc || !cc.learning) return;
@@ -614,13 +518,11 @@
       observations: learn.observations || 0,
     });
   }
-
   function restoreLearning() {
     var cc = window._chipmunkCore;
     if (!cc || !cc.learning) return false;
     var saved = readJSON(LEARNING_KEY, null);
     if (!saved) return false;
-
     cc.learning.selfRatio = saved.selfRatio || 0;
     cc.learning.nonSelfRatio = saved.nonSelfRatio || 0;
     cc.learning.partialRatio = saved.partialRatio || 0;
@@ -631,27 +533,19 @@
     cc.learning.observations = saved.observations || 0;
     return true;
   }
-
-  // ═══ AUTO-SAVE — periodically persist learning ═══
-
   function startAutoSave() {
     setInterval(function() {
       saveLearning();
     }, 30000); // Every 30 seconds
   }
-
-  // ═══ URL HASH RESTORE ═══
-
   function checkHashRestore() {
     var hash = location.hash;
     if (hash && hash.indexOf('#stash=') === 0) {
       try {
         var data = JSON.parse(atob(hash.substring(7)));
-        // Delay to let systems initialize
         setTimeout(function() {
           if (data.t && window._temporalWindow) {
             window._temporalWindow.activate();
-            // Navigate to epoch
             var epochs = window._temporalWindow.epochs();
             for (var i = 0; i < epochs.length; i++) {
               if (epochs[i].id === data.t) break;
@@ -664,14 +558,9 @@
       } catch(e) {}
     }
   }
-
-  // ═══ SUGGESTION ENGINE — what haven't you tried? ═══
-
   function getSuggestion() {
     var untried = getUntriedCommands();
     if (untried.length === 0) return null;
-
-    // Weighted suggestions — favor more interesting ones
     var interesting = ['deep', 'time', 'bounce', 'canvas', 'cosmos', 'tunnel', 'listen', 'dinosaurs', 'pangaea', 'fish'];
     var pick = interesting.filter(function(c) { return untried.indexOf(c) >= 0; });
     if (pick.length > 0) {
@@ -679,12 +568,9 @@
     }
     return untried[Math.floor(Math.random() * untried.length)];
   }
-
   function renderSuggestion() {
     var cmd = getSuggestion();
     if (!cmd) return '<span class="dim">you\'ve tried everything. remarkable.</span>';
-
-    // Find description
     if (!_searchIndex) buildSearchIndex();
     var desc = '';
     for (var i = 0; i < _searchIndex.length; i++) {
@@ -698,17 +584,12 @@
       (desc ? '\n<span class="dim">' + desc + '</span>' : '') +
       '\n<span style="color:#484f58">' + untried.length + ' commands still unexplored</span>';
   }
-
-  // ═══ HELPERS ═══
-
   function dateStamp() {
     var d = new Date();
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
       '_' + pad2(d.getHours()) + pad2(d.getMinutes());
   }
-
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
-
   function downloadBlob(dataUrl, filename) {
     var a = document.createElement('a');
     a.href = dataUrl;
@@ -717,15 +598,10 @@
     a.click();
     setTimeout(function() { document.body.removeChild(a); }, 100);
   }
-
   function escapeHtml(s) {
     if (!s) return '';
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-
-  // ═══ INIT ═══
-
-  // Restore learning from previous session
   setTimeout(function() {
     var restored = restoreLearning();
     if (restored) {
@@ -733,18 +609,11 @@
     }
     checkHashRestore();
     startAutoSave();
-    // Rebuild search index after systems load
     setTimeout(buildSearchIndex, 5000);
   }, 3000);
-
-  // ═══ PUBLIC API ═══
-
   window._hudStash = {
-    // State
     capture: captureState,
     restore: restoreState,
-
-    // Bookmarks
     bookmark: addBookmark,
     bookmarks: getBookmarks,
     renderBookmarks: renderBookmarks,
@@ -758,32 +627,20 @@
       }
       return { found: false };
     },
-
-    // Notes
     addNote: addNote,
     notes: getNotes,
     renderNotes: renderNotes,
-
-    // Share
     screenshot: shareScreenshot,
     shareLink: shareLink,
     shareEmbed: shareEmbed,
-
-    // Search
     search: search,
     renderSearch: renderSearch,
     rebuildIndex: buildSearchIndex,
-
-    // History
     addHistory: addHistory,
     getHistory: getHistory,
     getUntriedCommands: getUntriedCommands,
-
-    // Suggestions
     suggest: getSuggestion,
     renderSuggestion: renderSuggestion,
-
-    // Learning
     saveLearning: saveLearning,
     restoreLearning: restoreLearning,
   };

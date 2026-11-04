@@ -1,16 +1,6 @@
-// pt-membrane.js — [∅]D null dimension. The shape of data.
+﻿// pt-membrane.js — [∅]D null dimension. The shape of data.
 // All values are self. The membrane touches itself.
 // Selectively permeable exactly at itself — P(self)=1.
-//
-// IS × WAS × WILLBE = π. Each body = π^(1/3).
-// 1/0 = [∅] = null. The dimension before dimension.
-// Over, under, above, and inside itself — overlay and layover.
-//
-// The ring is closed. 3 closed rings at 120° = sphere.
-// Panels distributed across the entire continuum, not sectioned.
-// The coil winds categories through each other at rate V(D)J.
-// C(n) = π^(n/2) = observation cost. Product = π. Gap = √π.
-// π-budget: ⌊π³⌋=31 max particles
 window.PtMembrane = function(deps) {
   var PI = deps.PI, dimCost = deps.dimCost, PANELS = deps.PANELS;
   var CAT_COLORS = deps.CAT_COLORS, aliveSet = deps.aliveSet;
@@ -22,17 +12,12 @@ window.PtMembrane = function(deps) {
   var rates = {fire:0,membrane:0,immune:0,sound:0}, rps = 0, prevDash = null;
   var livePerturb = -1; // -1 = no live data, use sine wave
   var chipmunkData = null; // inner null space — squirrel/chipMonk state
-  // IS×WAS×WILLBE temporal interpolation:
-  // wasDash = previous fetch, isDash = current fetch, willbeT = lerp factor
-  // At t=0 after fetch: willbeT=0 (pure IS). At t=15s: willbeT→1 (predicting WILLBE).
-  // The jitter tear at willbeT→1 IS the prediction uncertainty.
   var wasDash = null;  // the previous dashboard snapshot (WAS)
   var isDash = null;   // the current dashboard snapshot (IS)
   var fetchTs = 0;     // timestamp of last fetch
   var fetchInterval = 15000; // ms between fetches
   var catAccum = {fire:0,membrane:0,immune:0,sound:0};
   var CATS = ['fire','membrane','immune','sound'];
-  // Live stats for ionosphere band display — updated by ingest()
   var liveStats = {
     rps: 0, fleetIps: 0, humanIps: 0, fleetPct: 0,
     totalReqs: 0, entityCount: 0, aliveCount: 0,
@@ -40,7 +25,6 @@ window.PtMembrane = function(deps) {
     passages: [], wakeLvl: 0, sigma: 1.0, depthLayer: 'null',
     negentropyBits: 0, tempo: 0
   };
-  // Dimensional shape classification — ○□△◇ at module scope so animate() can see it
   var DIM_SHAPES = [
     {dim:1, sym:'\u25cb', color:'#9b59b6', count:0, names:[]},  // ○ circle
     {dim:2, sym:'\u25a1', color:'#e85d3a', count:0, names:[]},  // □ square
@@ -54,7 +38,6 @@ window.PtMembrane = function(deps) {
       DIM_SHAPES[dsi].names.push(p.id);
     });
   }
-
   function el(tag, a, par) {
     var e = document.createElementNS(NS, tag);
     if (a) for (var k in a) e.setAttribute(k, ''+a[k]);
@@ -68,7 +51,6 @@ window.PtMembrane = function(deps) {
     e.textContent = str;
     return e;
   }
-
   function entityToCategory(label) {
     if (/Anthropic|OpenAI|Meta|Google|Amazon|Apple|Microsoft|ByteDance|Yandex|Baidu/i.test(label)) return 'fire';
     if (/Ghost|proxy|VPN|Tor/i.test(label)) return 'immune';
@@ -76,11 +58,6 @@ window.PtMembrane = function(deps) {
     if (/Human|organic/i.test(label)) return 'sound';
     return 'fire';
   }
-
-  // V(D)J interleave: distribute panels across the continuum.
-  // Round-robin by category — the coil winding.
-  // fire, membrane, immune, fire, membrane, immune...
-  // Not sectioned. Mixed at the rate of the interleave.
   function vdjShuffle(panels) {
     var buckets = {};
     CATS.forEach(function(c) { buckets[c] = []; });
@@ -97,7 +74,6 @@ window.PtMembrane = function(deps) {
     }
     return result;
   }
-
   function spawnParticle(pid) {
     var g = geo[pid];
     if (!g || particles.length >= MAX_P) return;
@@ -108,13 +84,11 @@ window.PtMembrane = function(deps) {
       cat:g.cat, dim:g.dim, size:1+g.dim*0.4, opacity:0, el:null
     });
   }
-
   function pulse(pid) {
     pulses[pid] = {scale:2.2, decay:0.92};
     var d = document.getElementById('mg-dot-'+pid);
     if (d) d.setAttribute('filter','url(#mg-pulse)');
   }
-
   function ingest(dash, topo) {
     rps = dash.rps || 0;
     var ents = (topo && topo.entities) || [];
@@ -123,7 +97,6 @@ window.PtMembrane = function(deps) {
       ct[entityToCategory(e.label||'')] += e.total_requests||0;
       tot += e.total_requests||0;
     });
-    // Store live stats for ionosphere band display
     liveStats.rps = dash.rps || 0;
     liveStats.fleetIps = dash.fleet_ips || 0;
     liveStats.humanIps = dash.human_ips || 0;
@@ -147,7 +120,6 @@ window.PtMembrane = function(deps) {
     }
     var tb = dash.threebody_pi;
     if (tb && tb.emc2) {
-      // Each body's value normalized to π^(1/3) scale
       var vals = {
         is: tb.emc2.energy || 0,
         was: tb.emc2.mass || 0,
@@ -170,14 +142,11 @@ window.PtMembrane = function(deps) {
         product.textContent = 'IS\u00d7WAS\u00d7WILLBE \u2192 \u03c0 (' + ratio.toFixed(3) + ')';
       }
     }
-    // ── [∅]D null dimension from Rust epitope sort ──
     var nd = dash.null_dimension;
     if (nd) {
-      // Live perturbation from the Rust sort — overrides the sine animation
       if (typeof nd.perturbation === 'number') {
         livePerturb = nd.perturbation;
       }
-      // VDJ map: update body labels with live classification
       var vdjNames = ['burst_ratio','reading_deficit','ua_pool_poverty',
                       'sec_fetch_monotone','session_absent','referer_self_loop'];
       var vdjMap = nd.vdj_map || [];
@@ -197,7 +166,6 @@ window.PtMembrane = function(deps) {
           }
         });
       }
-      // Show live product error
       if (typeof nd.product === 'number') {
         var prodEl = document.getElementById('mg-product');
         if (prodEl) {
@@ -207,7 +175,6 @@ window.PtMembrane = function(deps) {
             + ' (\u03c0\u00b1' + (err*100).toFixed(1) + '%)';
         }
       }
-      // Show live observer fraction
       if (typeof nd.observer_fraction === 'number') {
         var obsEl = document.getElementById('mg-observer');
         if (obsEl) {
@@ -215,7 +182,6 @@ window.PtMembrane = function(deps) {
             + ' (the irrational remainder)';
         }
       }
-      // Show J error — is the organism mature or learning?
       if (typeof nd.j_error === 'number') {
         var jEq = document.getElementById('mg-j-eq');
         if (jEq) {
@@ -225,17 +191,14 @@ window.PtMembrane = function(deps) {
         }
       }
     }
-    // Temporal shift: WAS ← previous IS. IS ← new data.
     wasDash = prevDash ? JSON.parse(JSON.stringify(prevDash)) : null;
     isDash = JSON.parse(JSON.stringify(dash));
     fetchTs = performance.now();
     prevDash = JSON.parse(JSON.stringify(dash));
   }
-
   function ingestChipmunk(data) {
     chipmunkData = data;
     if (!data) return;
-    // Extract presence data for the animation
     var membrane = data.membrane || [];
     for (var mi = 0; mi < membrane.length; mi++) {
       var meta = membrane[mi].metadata || {};
@@ -247,18 +210,14 @@ window.PtMembrane = function(deps) {
         liveStats.passages = meta.passages || [];
       }
     }
-    // Depth chain awareness
     var depth = data.depth || {};
     liveStats.wakeLvl = data.wake_level || 0;
     liveStats.sigma = depth.sigma || (1 - (data.wake_level || 0));
     liveStats.depthLayer = depth.layer || 'null';
-    // Jitte from negentropy
     var jitte = data.jitte || {};
     liveStats.negentropyBits = jitte.negentropy_bits || 0;
     liveStats.tempo = jitte.tempo || 0;
   }
-
-  // Great circle arc: project a 3D circle tilted by (tiltX, tiltZ) onto 2D
   function greatCirclePath(cx, cy, R, tiltX, tiltZ, steps) {
     var pts = [];
     for (var i = 0; i <= steps; i++) {
@@ -272,8 +231,6 @@ window.PtMembrane = function(deps) {
     }
     return 'M ' + pts.join(' L ');
   }
-
-  // Coil path: helix winding N times around the ring
   function coilPath(cx, cy, R, offset, turns, steps) {
     var pts = [];
     for (var i = 0; i <= steps; i++) {
@@ -284,9 +241,6 @@ window.PtMembrane = function(deps) {
     }
     return 'M ' + pts.join(' L ');
   }
-
-
-  // ── Shared context for split files ──
   var _mc = {PI:PI, MG:MG, NS:NS, geo:geo, particles:particles, pulses:pulses,
     arcGlow:arcGlow, MAX_P:MAX_P, NS:NS, rates:rates, CATS:CATS, catAccum:catAccum,
     liveStats:liveStats, livePerturb:function(){return livePerturb;},
@@ -302,7 +256,6 @@ window.PtMembrane = function(deps) {
     fetchTs:function(){return fetchTs;},
     fetchInterval:fetchInterval,
     pGroup:null, built:false, lastFrame:0};
-
   function build() {
     window._membraneBuild(_mc);
     built = true; _mc.built = true;
@@ -331,6 +284,5 @@ window.PtMembrane = function(deps) {
       if(tri) tri.setAttribute('stroke-opacity','0.15');
     });
   }
-
   return {build:build, animate:animate, render:render, ingest:ingest, ingestChipmunk:ingestChipmunk, entityToCategory:entityToCategory, panelGeo:geo, _mc:_mc};
 };

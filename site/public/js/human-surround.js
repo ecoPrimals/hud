@@ -1,16 +1,8 @@
-// human-surround.js — human presence on the membrane surround
+﻿// human-surround.js — human presence on the membrane surround
 // Humans are sorted LEFT↔RIGHT through the membrane wall.
 // Fleet is sorted UP↔DOWN. The membrane is in the center.
-// The squirrel sorts BOTH — fleet AND humans.
-//
-// LEFT = arriving (visitors, observers, readers — shallow, outside)
-// RIGHT = absorbed (coders, investigators, explorers — deep, inside)
-// Epitope transitions = particles crossing the wall
-// Braids = arcs connecting categories through the membrane
-//
 (function() {
   'use strict';
-
   var fl = window._cosmicFlavor;
   var _active = false;
   var _leftStrip = null;
@@ -19,16 +11,8 @@
   var _pollTimer = null;
   var _liveData = null;
   var _braidData = null;
-
-  // ═══ EPITOPE MAPPING — π depth sorted ═══
-  // Each epitope type maps to a π body layer.
-  // Shallow (outside, 1/π³ observer) → Deep (inside, π² celestial)
-  //
-  // π stack: 1/π³ observer → 1/π² negate → 1/π null → 1 awareness → π ghost → π² celestial → π³ geodesic
-  //
   var PI_COLORS = ['#c9d1d9','#e85d3a','#58a6ff','#5ab87a','#8b949e','#d2a8ff','#f0e68c'];
   var PI_NAMES  = ['1/π³ observer','1/π² negate','1/π null','1 awareness','π ghost','π² celestial','π³ geodesic'];
-
   var EPITOPES = {
     visitor:      { depth: 0, piDepth: 0, color: PI_COLORS[0], icon: '👁',  side: 'left',  label: 'visitor',      y: 15, piName: PI_NAMES[0] },
     reader:       { depth: 1, piDepth: 1, color: PI_COLORS[1], icon: '📖', side: 'left',  label: 'reader',       y: 35, piName: PI_NAMES[1] },
@@ -37,13 +21,10 @@
     investigator: { depth: 4, piDepth: 4, color: PI_COLORS[4], icon: '🔍', side: 'right', label: 'investigator', y: 40, piName: PI_NAMES[4] },
     explorer:     { depth: 5, piDepth: 5, color: PI_COLORS[5], icon: '🧭', side: 'right', label: 'explorer',     y: 60, piName: PI_NAMES[5] },
   };
-
-  // ═══ BRAID CATEGORIES ═══
   var CAT_COLORS = {
     INVESTIGATION: '#e85d3a', MEMBRANE: '#3fb950', SCIENCE: '#bc8cff',
     SIGNAL: '#f0883e', IMMUNE: '#f0e68c', TOPOLOGY: '#58a6ff',
   };
-
   function injectStyle() {
     if (_style) return;
     _style = document.createElement('style');
@@ -127,8 +108,6 @@
     ].join('\n');
     document.head.appendChild(_style);
   }
-
-  // ═══ FETCH LIVE DATA ═══
   function fetchHumanData() {
     var cs = window._cosmicSurfaces;
     if (cs) {
@@ -140,7 +119,6 @@
       .then(function(d) { _liveData = d; })
       .catch(function() {});
   }
-
   function fetchBraidData() {
     var cs = window._cosmicSurfaces;
     if (cs) {
@@ -152,45 +130,34 @@
       .then(function(d) { _braidData = d; })
       .catch(function() {});
   }
-
   function getEpitopeCounts() {
     if (!_liveData || !_liveData.epitopes) return {};
     return _liveData.epitopes;
   }
-
   function getEnergy() {
     if (!_liveData || !_liveData.energy) return { energy_in: 0, energy_out: 0, signal_to_noise: 0, total_sessions: 0 };
     return _liveData.energy;
   }
-
-  // ═══ BUILD LEFT STRIP (arriving — shallow — outside) ═══
   function buildLeft() {
     var strip = document.createElement('div');
     strip.className = 'human-strip left-edge';
     strip.id = 'human-left';
-
-    // Label
     var label = document.createElement('span');
     label.className = 'human-strip-label';
     label.style.cssText = 'top:8px;color:#8b949e';
     label.textContent = 'arriving ▸';
     strip.appendChild(label);
-
     var epitopes = getEpitopeCounts();
     var leftTypes = ['visitor', 'reader', 'observer'];
-
     leftTypes.forEach(function(type) {
       var epi = EPITOPES[type];
       var data = epitopes[type] || { count: 0, total_requests: 0 };
-
       var div = document.createElement('div');
       div.className = 'human-epi';
       div.style.cssText = 'left:6px;top:' + epi.y + '%;';
       div.dataset.epitope = type;
-
       var count = data.count || 0;
       var reqs = data.total_requests || 0;
-
       div.innerHTML =
         '<span class="he-icon">' + epi.icon + '</span>' +
         '<span class="he-count" style="color:' + epi.color + '">' + count + '</span>' +
@@ -200,8 +167,6 @@
       div.title = type + ': ' + count + ' humans, ' + reqs + ' requests — ' + epi.piName + ' — outside, arriving';
       strip.appendChild(div);
     });
-
-    // Energy IN indicator
     var energy = getEnergy();
     var bar = document.createElement('div');
     bar.className = 'energy-bar';
@@ -210,45 +175,33 @@
       Math.min(100, (energy.energy_in / Math.max(1, energy.energy_in + energy.energy_out)) * 100) +
       '%;background:linear-gradient(90deg,#3fb950,#58a6ff)"></div>';
     strip.appendChild(bar);
-
-    // Sessions count
     var sess = document.createElement('span');
     sess.className = 'sn-badge';
     sess.style.cssText = 'bottom:12px;left:4px;color:#58a6ff';
     sess.textContent = (energy.total_sessions || 0) + ' sess';
     strip.appendChild(sess);
-
     return strip;
   }
-
-  // ═══ BUILD RIGHT STRIP (absorbed — deep — inside) ═══
   function buildRight() {
     var strip = document.createElement('div');
     strip.className = 'human-strip right-edge';
     strip.id = 'human-right';
-
-    // Label
     var label = document.createElement('span');
     label.className = 'human-strip-label';
     label.style.cssText = 'top:8px;color:#3fb950';
     label.textContent = '◂ absorbed';
     strip.appendChild(label);
-
     var epitopes = getEpitopeCounts();
     var rightTypes = ['coder', 'investigator', 'explorer'];
-
     rightTypes.forEach(function(type) {
       var epi = EPITOPES[type];
       var data = epitopes[type] || { count: 0, total_requests: 0 };
-
       var div = document.createElement('div');
       div.className = 'human-epi';
       div.style.cssText = 'right:6px;top:' + epi.y + '%;';
       div.dataset.epitope = type;
-
       var count = data.count || 0;
       var reqs = data.total_requests || 0;
-
       div.innerHTML =
         '<span class="he-icon">' + epi.icon + '</span>' +
         '<span class="he-count" style="color:' + epi.color + '">' + count + '</span>' +
@@ -258,8 +211,6 @@
       div.title = type + ': ' + count + ' humans, ' + reqs + ' requests — ' + epi.piName + ' — inside, absorbed';
       strip.appendChild(div);
     });
-
-    // Energy OUT indicator
     var energy = getEnergy();
     var bar = document.createElement('div');
     bar.className = 'energy-bar';
@@ -268,22 +219,15 @@
       Math.min(100, (energy.energy_out / Math.max(1, energy.energy_in + energy.energy_out)) * 100) +
       '%;background:linear-gradient(90deg,#f0883e,#e85d3a)"></div>';
     strip.appendChild(bar);
-
-    // S:N ratio
     var sn = document.createElement('span');
     sn.className = 'sn-badge';
     sn.style.cssText = 'bottom:12px;right:4px;color:#3fb950';
     sn.textContent = 'S:N ' + Math.round(energy.signal_to_noise || 0);
     strip.appendChild(sn);
-
     return strip;
   }
-
-  // ═══ EPITOPE TRANSITION PARTICLES ═══
   function spawnTransitions() {
     if (!_liveData) return;
-
-    // Known transitions from braid data
     var transitions = [
       { from: 'visitor',      to: 'observer',     strength: 7 },
       { from: 'reader',       to: 'coder',        strength: 11 },
@@ -292,30 +236,23 @@
       { from: 'coder',        to: 'explorer',      strength: 7 },
       { from: 'investigator', to: 'explorer',      strength: 5 },
     ];
-
     transitions.forEach(function(tr, i) {
       var fromEpi = EPITOPES[tr.from];
       var toEpi = EPITOPES[tr.to];
       if (!fromEpi || !toEpi) return;
-
       var fromSide = fromEpi.side;
       var toSide = toEpi.side;
-
-      // Only animate cross-membrane transitions (left→right)
       if (fromSide === 'left' && toSide === 'right') {
         spawnCrossParticle(fromEpi, toEpi, tr.strength, i);
       }
     });
   }
-
   function spawnCrossParticle(fromEpi, toEpi, strength, idx) {
     var particle = document.createElement('div');
     particle.className = 'epi-transition';
     var blendColor = fl ? fl.flavorColor(0.3 + (toEpi.depth / 5) * 0.5) : toEpi.color;
-
     var startY = 56 + (window.innerHeight - 128) * (fromEpi.y / 100);
     var vw = window.innerWidth;
-
     particle.style.cssText =
       'left:44px;top:' + startY + 'px;' +
       'background:' + blendColor + ';' +
@@ -324,26 +261,18 @@
       'animation-duration:' + (5 + Math.random() * 3) + 's;' +
       'width:' + Math.min(6, 2 + strength / 4) + 'px;' +
       'height:' + Math.min(6, 2 + strength / 4) + 'px;';
-
     document.body.appendChild(particle);
-
     setTimeout(function() {
       if (particle.parentNode) particle.parentNode.removeChild(particle);
     }, 8000);
   }
-
-  // ═══ BRAID ARCS ═══
   function spawnBraidArcs() {
-    // Remove old arcs
     var old = document.querySelectorAll('.braid-arc-h');
     for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
-
     if (!_braidData || !_braidData.braids) return;
-
     _braidData.braids.forEach(function(braid) {
       var fromColor = CAT_COLORS[braid.from] || '#8b949e';
       var strength = braid.strength || 1;
-
       var arc = document.createElement('div');
       arc.className = 'braid-arc-h';
       var size = 30 + strength * 4;
@@ -357,27 +286,22 @@
       document.body.appendChild(arc);
     });
   }
-
   function formatReqs(n) {
     if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
     if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
     return '' + n;
   }
-
-  // ═══ ACTIVATE / DEACTIVATE ═══
   function activate() {
     if (_active) return;
     _active = true;
     injectStyle();
     fetchHumanData();
     fetchBraidData();
-
     setTimeout(function() {
       _leftStrip = buildLeft();
       _rightStrip = buildRight();
       document.body.appendChild(_leftStrip);
       document.body.appendChild(_rightStrip);
-
       requestAnimationFrame(function() {
         _leftStrip.style.opacity = '0';
         _rightStrip.style.opacity = '0';
@@ -388,15 +312,11 @@
           _rightStrip.style.opacity = '1';
         });
       });
-
       spawnTransitions();
       spawnBraidArcs();
-
-      // Refresh every 15s
       _pollTimer = setInterval(refresh, 15000);
     }, 500);
   }
-
   function deactivate() {
     if (!_active) return;
     _active = false;
@@ -404,32 +324,24 @@
     if (_rightStrip && _rightStrip.parentNode) _rightStrip.parentNode.removeChild(_rightStrip);
     _leftStrip = null;
     _rightStrip = null;
-
-    // Clean up particles + arcs
     var particles = document.querySelectorAll('.epi-transition');
     for (var i = 0; i < particles.length; i++) particles[i].parentNode.removeChild(particles[i]);
     var arcs = document.querySelectorAll('.braid-arc-h');
     for (var i = 0; i < arcs.length; i++) arcs[i].parentNode.removeChild(arcs[i]);
-
     if (_pollTimer) { clearInterval(_pollTimer); _pollTimer = null; }
   }
-
   function breathe(phase) {
     if (!_active || !_leftStrip || !_rightStrip) return;
     var breath = 0.85 + Math.sin((phase || 0) * 0.476 * Math.PI * 2) * 0.15;
     _leftStrip.style.opacity = breath.toFixed(3);
     _rightStrip.style.opacity = breath.toFixed(3);
   }
-
   function refresh() {
     fetchHumanData();
     fetchBraidData();
     if (!_leftStrip || !_rightStrip) return;
-
-    // Update counts in-place
     var epitopes = getEpitopeCounts();
     var energy = getEnergy();
-
     var allNodes = document.querySelectorAll('.human-epi');
     for (var i = 0; i < allNodes.length; i++) {
       var node = allNodes[i];
@@ -440,37 +352,27 @@
       if (countEl) countEl.textContent = epitopes[type].count || 0;
       if (reqsEl) reqsEl.textContent = formatReqs(epitopes[type].total_requests || 0);
     }
-
-    // Update S:N
     var snBadge = document.querySelector('#human-right .sn-badge');
     if (snBadge) snBadge.textContent = 'S:N ' + Math.round(energy.signal_to_noise || 0);
     var sessBadge = document.querySelector('#human-left .sn-badge');
     if (sessBadge) sessBadge.textContent = (energy.total_sessions || 0) + ' sess';
-
-    // Spawn new transition particles
     spawnTransitions();
   }
-
   function toggle() {
     if (_active) deactivate(); else activate();
     return _active;
   }
-
-  // ═══ HUMAN VIEW — text readout ═══
   function humanView() {
     fetchHumanData();
     fetchBraidData();
-
     var epitopes = getEpitopeCounts();
     var energy = getEnergy();
     var lines = [];
-
     lines.push('╔═══════════════════════════════════════════════╗');
     lines.push('║     HUMAN PRESENCE · π DEPTH SORT             ║');
     lines.push('╠═══════════════════════════════════════════════╣');
     lines.push('║  π body: 1/π³ → 1/π² → 1/π → 1 → π → π² → π³');
     lines.push('║                                               ║');
-
     lines.push('║  ◂ ARRIVING (outside · low π)                 ║');
     ['visitor', 'reader', 'observer'].forEach(function(type) {
       var epi = EPITOPES[type];
@@ -479,11 +381,9 @@
       for (var j = 0; j < Math.min(16, data.count || 0); j++) bar += '█';
       lines.push('║  ' + epi.icon + ' ' + padR(type, 12) + padL('' + (data.count || 0), 4) + ' ' + bar + '  ' + epi.piName);
     });
-
     lines.push('║                                               ║');
     lines.push('║  ═══ 1 awareness ═══ MEMBRANE WALL ═══════    ║');
     lines.push('║                                               ║');
-
     lines.push('║  ABSORBED (inside · high π) ▸                 ║');
     ['coder', 'investigator', 'explorer'].forEach(function(type) {
       var epi = EPITOPES[type];
@@ -492,28 +392,22 @@
       for (var j = 0; j < Math.min(16, data.count || 0); j++) bar += '█';
       lines.push('║  ' + epi.icon + ' ' + padR(type, 12) + padL('' + (data.count || 0), 4) + ' ' + bar + '  ' + epi.piName);
     });
-
     lines.push('║                                               ║');
     lines.push('║  ENERGY (π sort ratio: 1.000 target: 1/π)     ║');
     lines.push('║  IN:  ' + padL('' + (energy.energy_in || 0), 4) + '  OUT: ' + padL('' + (energy.energy_out || 0), 4) + '  S:N: ' + Math.round(energy.signal_to_noise || 0));
     lines.push('║  sessions: ' + (energy.total_sessions || 0) + '  dwell: ' + Math.round(energy.dwell_median_min || 0) + 'min');
     lines.push('║  exploration: ' + (energy.exploration_rate || 0) + '%  breadth: ' + (energy.avg_breadth || 0));
     lines.push('╚═══════════════════════════════════════════════╝');
-
     return lines.join('\n');
   }
-
   function padR(s, n) { while (s.length < n) s += ' '; return s; }
   function padL(s, n) { while (s.length < n) s = ' ' + s; return s; }
-
-  // Auto-activate with fleet surround
   var _initTimer = setInterval(function() {
     if (window._fleetSurround && window._fleetSurround.isActive()) {
       activate();
       clearInterval(_initTimer);
     }
   }, 3500);
-
   window._humanSurround = {
     activate: activate,
     deactivate: deactivate,

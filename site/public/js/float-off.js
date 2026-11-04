@@ -1,11 +1,4 @@
-/* float-off.js — paying attention, falling asleep, you drift.
- *
- * Inactivity on a still-open HUD is not absence. It is dormancy.
- * The local sun sets. The glass goes dark. You float —
- * lat/long, through history — and see sun and moon from those angles.
- * Move, and dawn comes back. No lecture. Just physics.
- */
-(function () {
+﻿(function () {
   var PI = Math.PI, TAU = PI * 2;
   var HOME = { lat: 42.3314, lon: -83.0458, name: 'detroit' };
   var canvas, ctx, W = 0, H = 0, raf = 0;
@@ -28,7 +21,6 @@
     { y: 541000000, name: 'cambrian' },
     { y: 4500000000, name: 'earth' }
   ];
-
   function init() {
     if (canvas) return;
     canvas = document.createElement('canvas');
@@ -48,14 +40,11 @@
     });
     loop();
   }
-
   function poke() { lastAct = performance.now(); }
-
   function resize() {
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
   }
-
   function solar(latD, lonD, dayOfYear, utcHours) {
     var lat = latD * PI / 180;
     var decl = 0.4093 * Math.sin(TAU * (dayOfYear - 81) / 365);
@@ -68,7 +57,6 @@
     if (!isFinite(az)) az = 0;
     return { el: el, az: az, decl: decl };
   }
-
   function lunar(age, sun) {
     age = age - Math.floor(age);
     var el = sun.el * -0.85 + (age - 0.5) * 0.4;
@@ -77,7 +65,6 @@
     if (!isFinite(az)) az = PI;
     return { el: el, az: az, age: age };
   }
-
   function epochName(years) {
     var name = EPOCHS[0].name;
     for (var i = 0; i < EPOCHS.length; i++) {
@@ -85,7 +72,6 @@
     }
     return name;
   }
-
   function skyColor(el) {
     var deg = el * 180 / PI;
     if (deg > 12) return [8, 14, 28, 0.0];
@@ -99,21 +85,17 @@
     }
     return [2, 4, 14, 0.82];
   }
-
   function project(az, el) {
     var x = W / 2 + Math.sin(az) * (W * 0.38) * Math.cos(el);
     var y = H * 0.42 - Math.sin(el) * H * 0.46;
     return { x: x, y: y };
   }
-
-  // COLLAPSED: loop → should use GAIA_RENDER_LOOP.register()
   function loop() {
     var now = performance.now();
     var hidden = document.visibilityState === 'hidden';
     var quiet = hidden ? 0 : (now - lastAct) / 1000;
     var target = quiet < 16 ? 0 : Math.min(1, (quiet - 16) / 70);
     depth += (target - depth) * (target > depth ? 0.018 : 0.06);
-
     if (depth > 0.04) {
       lon = HOME.lon - depth * 86 * (0.7 + 0.3 * Math.sin(now / 18000));
       lat = HOME.lat + Math.sin(now / 14000) * depth * 28;
@@ -124,7 +106,6 @@
       lat += (HOME.lat - lat) * 0.08;
       histYears *= 0.92;
     }
-
     var driftHours = depth * 8;
     var nowDate = new Date();
     var utcHours = nowDate.getUTCHours() + nowDate.getUTCMinutes() / 60 + nowDate.getUTCSeconds() / 3600 - driftHours;
@@ -136,9 +117,7 @@
     var moon = lunar(moonAge, sun);
     lastSunEl = sun.el;
     var localEl = 0.42 - depth * 1.25;
-
     draw(sun, moon, localEl, now);
-
     var host = document.getElementById('membrane-focal-svg');
     if (host) {
       var dim = 1 - depth * 0.45 + Math.sin(now / 1100) * depth * 0.04;
@@ -152,16 +131,13 @@
     document.body.classList.toggle('float-off', depth > 0.12);
     document.body.classList.toggle('hud-night', depth > 0.2);
     document.body.style.setProperty('--hud-dusk', depth.toFixed(3));
-
     if (depth > 0.28 && !spoke) {
       spoke = true;
       say('the local sun just set. you are still looking. you are floating.');
     }
     if (depth < 0.08) spoke = false;
-
     raf = requestAnimationFrame(loop);
   }
-
   function draw(sun, moon, localEl, now) {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
@@ -169,7 +145,6 @@
     var c = skyColor(localEl);
     ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (c[3] * Math.min(1, depth * 1.4)) + ')';
     ctx.fillRect(0, 0, W, H);
-
     if (localEl < 0.12) {
       var n = Math.floor(depth * 110);
       ctx.fillStyle = '#c9d1d9';
@@ -180,7 +155,6 @@
         ctx.fillRect(sx, sy, 1, 1);
       }
     }
-
     var sp = project(sun.az, sun.el);
     sp.y = Math.min(H * 0.72, Math.max(H * 0.1, sp.y));
     var r = 14 + Math.max(0, sun.el) * 12;
@@ -202,7 +176,6 @@
     ctx.beginPath();
     ctx.arc(sp.x, sp.y, Math.max(8, r), 0, TAU);
     ctx.fill();
-
     var mp = project(moon.az, moon.el);
     mp.y = Math.min(H * 0.78, Math.max(H * 0.08, mp.y));
     if (depth > 0.12) {
@@ -217,7 +190,6 @@
       ctx.arc(mp.x + (moon.age - 0.5) * 14, mp.y, 8, 0, TAU);
       ctx.fill();
     }
-
     ctx.globalAlpha = 0.78 * Math.min(1, depth * 1.6);
     ctx.fillStyle = '#c9d1d9';
     ctx.font = '12px monospace';
@@ -233,14 +205,12 @@
     );
     ctx.globalAlpha = 1;
   }
-
   function say(msg) {
     try {
       var add = (window._chipmunkCore && window._chipmunkCore.addEntry) || window.addEntry;
       if (add) add('chipmunk', '<span class="dim">' + msg + '</span>');
     } catch (e) {}
   }
-
   function status() {
     return {
       depth: +depth.toFixed(3),
@@ -253,7 +223,6 @@
       note: 'the star does not change color. atmosphere is the perception point. you float.'
     };
   }
-
   window._floatOff = {
     poke: poke,
     status: status,
@@ -267,7 +236,6 @@
       return status();
     }
   };
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

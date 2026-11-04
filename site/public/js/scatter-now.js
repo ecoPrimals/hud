@@ -1,14 +1,4 @@
-/* scatter-now.js — the sun is not changing color.
- *
- * that color is a perception point: Earth's atmosphere, now.
- * Rayleigh / Mie backscatter. stars and black holes are WAS.
- * backscatter is the return. read it to NOW.
- *
- * toggle like white / null / black invert:
- *   fade  — color + sound fade together. deform WAS → IS. no trace.
- *   trace — follow the ray into WAS (leave for later if you don't).
- */
-(function () {
+﻿(function () {
   var PI = Math.PI, TAU = PI * 2;
   var canvas, ctx, W = 0, H = 0, raf = 0, t = 0;
   var STAR = '#fff4c4';
@@ -22,7 +12,6 @@
   };
   var was = [];            /* shelf: leave for later */
   var baseVol = 0.12;
-
   function sunEl() {
     try {
       var s = window._floatOff && window._floatOff.status && window._floatOff.status();
@@ -32,7 +21,6 @@
     var h = d.getHours() + d.getMinutes() / 60;
     return Math.sin((h - 6) / 12 * PI) * 0.9;
   }
-
   /* Rayleigh: optical depth grows as the sun nears the horizon. the STAR stays white. */
   function airNow(el) {
     var s = Math.max(0.04, Math.sin(Math.max(-0.15, el)));
@@ -45,7 +33,6 @@
     var green = Math.min(255, 10 + air * 40 + high * 20);
     return [red, green, blue];
   }
-
   function init() {
     if (canvas) return;
     canvas = document.createElement('canvas');
@@ -74,7 +61,6 @@
       '#membrane-focal-svg{transition:filter 0.8s ease}';
     document.head.appendChild(s);
   }
-
   function applyFade() {
     var sat = state.mode === 'fade' ? (0.15 + state.fade * 0.85) : 1;
     var host = document.getElementById('membrane-focal-svg');
@@ -95,8 +81,6 @@
       }
     } catch (e) {}
   }
-
-  // COLLAPSED: loop → should use GAIA_RENDER_LOOP.register()
   function loop() {
     t = performance.now() / 1000;
     state.el = sunEl();
@@ -109,7 +93,6 @@
     draw();
     raf = requestAnimationFrame(loop);
   }
-
   function draw() {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
@@ -118,7 +101,6 @@
     if (state.mode === 'fade') a *= state.fade;
     if (state.polarity === 'white') a *= 0.45;
     if (state.polarity === 'black') a *= 1.35;
-
     /* atmosphere NOW — not the sun */
     var g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (a * 0.85) + ')');
@@ -126,13 +108,6 @@
     g.addColorStop(1, 'rgba(2,4,12,0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
-
-    /* NO star drawn here — float-off owns the orbital sun.
-     * there is ONE star. we orbit it with gravity + solar cycle.
-     * this layer is ONLY the atmosphere: Rayleigh backscatter.
-     * equatorial tilt, ecliptic, celestial equator — all in the orbit.
-     * here we see what the air does to the light. */
-
     /* WAS dots: stars / holes left for later */
     was.forEach(function (w, i) {
       ctx.globalAlpha = 0.35 + 0.25 * Math.sin(t * 1.2 + i);
@@ -146,7 +121,6 @@
         ctx.stroke();
       }
     });
-
     ctx.globalAlpha = 0.55;
     ctx.fillStyle = '#8b949e';
     ctx.font = '9px "Courier New",monospace';
@@ -157,7 +131,6 @@
     );
     ctx.globalAlpha = 1;
   }
-
   function setMode(name) {
     if (name === 'fade' || name === 'trace') state.mode = name;
     if (state.mode === 'trace' && window._edgeTriad && window._edgeTriad.show) {
@@ -203,7 +176,6 @@
     applyFade();
     return status();
   }
-
   function status() {
     var rgb = skyRGB(state.el, state.air);
     return {
@@ -218,7 +190,6 @@
       note: 'the sun does not change color. atmosphere is the perception point. backscatter → NOW.'
     };
   }
-
   window._scatterNow = {
     mode: setMode,
     polarity: setPolarity,
@@ -227,7 +198,6 @@
     status: status,
     keys: { polarity: POLARITY, mode: ['fade', 'trace'] }
   };
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

@@ -1,19 +1,8 @@
-/**
- * berry-help.js — "Can't see what you see" button
- * 
- * A help toggle that lives on every page. When a visitor is lost,
- * stuck, or can't understand what they're looking at, they press it.
- * Berry appears, diagnoses the context, and heals the membrane in place.
- * No redirect. No form. No support ticket. Just Berry fixing it live.
- */
-(function() {
+﻿(function() {
   'use strict';
-
   // Don't double-init
   if (window._berryHelp) return;
   window._berryHelp = true;
-
-  // --- Berry's contextual knowledge ---
   var PAGE_HELP = {
     '/': {
       greeting: "you're on the HUD — the main observation surface. everything lives here.",
@@ -73,8 +62,6 @@
       ]
     }
   };
-
-  // Generic help for unknown pages
   var GENERIC_HELP = {
     greeting: "Berry's here. you pressed the button — what can't you see?",
     tips: [
@@ -85,8 +72,6 @@
       "/nightbox.html lets you leave a message"
     ]
   };
-
-  // Troubleshooting by symptom
   var SYMPTOMS = [
     { label: "nothing loads / blank screen", fix: "the membrane uses modern JS. try Chrome, Firefox, or Edge. Safari works but some visualizations need WebGL." },
     { label: "text is too small / can't read", fix: "try Ctrl/Cmd + to zoom. the HUD uses monospace font at 12-14px. it's designed for screens, not phones (but the PWA helps on mobile)." },
@@ -96,19 +81,14 @@
     { label: "I want to use this code", fix: "it's AGPL-3.0. take it. build. if you serve it, share your source too. github.com/ecoPrimals and github.com/ecoPrimal." },
     { label: "I want to talk to a human", fix: "eco.primal@pm.me — Kevin reads it. or leave a nightbox message. or clone the repo and open an issue." }
   ];
-
-  // --- Build the UI ---
   function createBerryButton() {
-    // The button
     var btn = document.createElement('button');
     btn.id = 'berry-help-btn';
     btn.innerHTML = '🐿️';
     btn.title = "can't see what you see? Berry helps.";
     btn.setAttribute('aria-label', "Help — can't see what you see");
-    // Detect scrollbar width for alignment
     var scrollbarW = window.innerWidth - document.documentElement.clientWidth;
     var edgeOffset = Math.max(4, scrollbarW + 2) + 'px';
-
     Object.assign(btn.style, {
       position: 'fixed',
       bottom: '12px',
@@ -128,7 +108,6 @@
       transition: 'transform 0.2s ease, opacity 0.2s ease',
       boxShadow: 'none'
     });
-
     btn.addEventListener('mouseenter', function() {
       btn.style.borderColor = 'rgba(210,153,34,0.6)';
       btn.style.transform = 'scale(1.08)';
@@ -137,17 +116,14 @@
       btn.style.borderColor = 'rgba(210,153,34,0.3)';
       btn.style.transform = 'scale(1)';
     });
-
     btn.addEventListener('click', togglePanel);
     document.body.appendChild(btn);
   }
-
   function createPanel() {
     var panel = document.createElement('div');
     panel.id = 'berry-help-panel';
     var scrollbarW = window.innerWidth - document.documentElement.clientWidth;
     var edgeOffset = Math.max(4, scrollbarW + 2) + 'px';
-
     Object.assign(panel.style, {
       position: 'fixed',
       bottom: '58px',
@@ -171,16 +147,12 @@
       boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
       transition: 'opacity 0.2s ease'
     });
-
     var path = location.pathname.replace(/\/+$/, '') || '/';
     var help = PAGE_HELP[path] || GENERIC_HELP;
-
     var html = '<div style="padding:16px 16px 8px;border-bottom:1px solid #21262d">';
     html += '<div style="color:#d29922;font-size:11px;margin-bottom:6px">🐿️ Berry:</div>';
     html += '<div style="color:#e6edf3;line-height:1.6">' + help.greeting + '</div>';
     html += '</div>';
-
-    // Context tips
     html += '<div style="padding:12px 16px;border-bottom:1px solid #21262d">';
     html += '<div style="color:#8b949e;font-size:10px;margin-bottom:6px">on this page:</div>';
     for (var i = 0; i < help.tips.length; i++) {
@@ -189,8 +161,6 @@
       html += help.tips[i] + '</div>';
     }
     html += '</div>';
-
-    // Symptom buttons
     html += '<div style="padding:12px 16px;border-bottom:1px solid #21262d">';
     html += '<div style="color:#8b949e;font-size:10px;margin-bottom:8px">what\'s wrong?</div>';
     for (var j = 0; j < SYMPTOMS.length; j++) {
@@ -201,24 +171,17 @@
       html += SYMPTOMS[j].label + '</button>';
     }
     html += '</div>';
-
-    // Fix area (hidden until symptom clicked)
     html += '<div id="berry-fix" style="display:none;padding:12px 16px;background:rgba(63,185,80,0.06);';
     html += 'border-top:1px solid rgba(63,185,80,0.2)">';
     html += '<div style="color:#3fb950;font-size:10px;margin-bottom:6px">🐿️ Berry says:</div>';
     html += '<div id="berry-fix-text" style="color:#e6edf3;line-height:1.6"></div>';
     html += '</div>';
-
-    // Nightbox fallback
     html += '<div style="padding:12px 16px;text-align:center">';
     html += '<a href="/nightbox.html" style="color:#d29922;font-size:11px;text-decoration:none">';
     html += '📮 still stuck? leave a message in the nightbox</a>';
     html += '</div>';
-
     panel.innerHTML = html;
     document.body.appendChild(panel);
-
-    // Wire up symptom buttons
     var btns = panel.querySelectorAll('.berry-symptom');
     for (var k = 0; k < btns.length; k++) {
       btns[k].addEventListener('mouseenter', function() {
@@ -235,8 +198,6 @@
         var fixText = document.getElementById('berry-fix-text');
         fixArea.style.display = 'block';
         fixText.textContent = SYMPTOMS[idx].fix;
-
-        // Log to localStorage for the organism to learn
         try {
           var log = JSON.parse(localStorage.getItem('berry-help-log') || '[]');
           log.push({
@@ -247,26 +208,19 @@
           if (log.length > 50) log = log.slice(-50);
           localStorage.setItem('berry-help-log', JSON.stringify(log));
         } catch(e) {}
-
-        // Smooth scroll to fix
         fixArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     }
-
     return panel;
   }
-
   var panelEl = null;
-
   function togglePanel() {
     if (!panelEl) {
       panelEl = createPanel();
     }
     var showing = panelEl.style.display !== 'none';
     var btn = document.getElementById('berry-help-btn');
-
     if (!showing) {
-      // Open: show, then animate in
       panelEl.style.display = 'block';
       panelEl.offsetHeight; // force reflow
       panelEl.style.transform = 'translateY(0)';
@@ -275,7 +229,6 @@
       btn.style.background = 'rgba(210,153,34,0.15)';
       btn.style.borderColor = '#d29922';
     } else {
-      // Close: animate out, then hide
       panelEl.style.transform = 'translateY(8px)';
       panelEl.style.opacity = '0';
       setTimeout(function() { panelEl.style.display = 'none'; }, 200);
@@ -284,15 +237,11 @@
       btn.style.borderColor = 'rgba(210,153,34,0.3)';
     }
   }
-
-  // Escape key closes
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && panelEl && panelEl.style.display !== 'none') {
       togglePanel();
     }
   });
-
-  // Init on DOM ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', createBerryButton);
   } else {

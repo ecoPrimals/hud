@@ -1,18 +1,6 @@
-/* pi-digits.js — 3 sigfigs for DISPLAY, not calcs.
- *
- * π off to the digits. mantissa bounded from 1 down toward 0 (floor 1/π).
- * the center of the 3 is the focus.
- * million / 1,000,000 still available as human scale, as needed.
- * stick with π and reality.
- *
- * the 3 digits are a touchpoint: a normal computer reingests
- *   parse("537π8") → 0.537 × π^8
- * back into binary. calcs keep the raw float.
- */
-(function () {
+﻿(function () {
   var PI = Math.PI;
   var LNPI = Math.log(PI);
-
   function humansOf(h) {
     if (!h) return 0;
     if (typeof h.human_ips === 'number' && h.human_ips > 0) return h.human_ips;
@@ -20,7 +8,6 @@
     var e = h.energy || {};
     return e.total_sessions || 0;
   }
-
   function siOf(x) {
     var a = Math.abs(x);
     var comma = a >= 1000
@@ -31,7 +18,6 @@
     if (a >= 1e3) return { word: 'thousand', comma: comma, scaled: x / 1e3 };
     return { word: '', comma: comma, scaled: x };
   }
-
   function of(x) {
     var raw = Number(x);
     if (!isFinite(raw) || raw === 0) {
@@ -52,7 +38,6 @@
     var focus = parseInt(digits.charAt(1), 10);
     return pack(raw, digits, focus, k, m, sign);
   }
-
   function pack(raw, digits, focus, k, m, sign) {
     var si = siOf(raw);
     var token = (sign < 0 ? '-' : '') + digits + '\u03c0' + k;
@@ -74,7 +59,6 @@
       note: '3 sigfigs display. calcs keep raw. token reingests to binary.'
     };
   }
-
   function parse(token) {
     if (typeof token === 'number') return of(token);
     var s = String(token || '').trim();
@@ -86,14 +70,12 @@
     var approx = sign * (milli / 1000) * Math.pow(PI, k);
     return { approx: approx, digits: m[2], k: k, sign: sign, token: s };
   }
-
   function text(p) {
     if (typeof p === 'number') p = of(p);
     if (!p) return '000π0';
     var mag = p.si ? (' · ' + p.comma + (p.si ? ' ' + p.si : '')) : (p.comma && p.comma !== p.digits ? ' · ' + p.comma : '');
     return p.d0 + '\u00b7' + p.d1 + '\u00b7' + p.d2 + ' \u03c0' + p.k + mag;
   }
-
   function html(p) {
     if (typeof p === 'number') p = of(p);
     if (!p) return '';
@@ -108,7 +90,6 @@
       mag +
       '</span>';
   }
-
   function injectCss() {
     if (document.getElementById('pi-digits-css')) return;
     var s = document.createElement('style');
@@ -125,19 +106,16 @@
       'padding:2px 8px;line-height:1.2;font-size:10px}';
     document.head.appendChild(s);
   }
-
   function paint(el, x) {
     if (!el) return;
     el.innerHTML = html(of(x));
   }
-
   function liveHumans() {
     var h = (window._chipmunkCore && window._chipmunkCore.cache && window._chipmunkCore.cache.human)
       || (window._piBus && window._piBus.get && window._piBus.get('/human.json'))
       || null;
     return humansOf(h);
   }
-
   function updateHud() {
     var n = liveHumans();
     var el = document.getElementById('pi-digits-hud');
@@ -151,7 +129,6 @@
     var sb = document.getElementById('sb-humans');
     if (sb) sb.innerHTML = html(p);
   }
-
   function init() {
     injectCss();
     updateHud();
@@ -160,7 +137,6 @@
     }
     setInterval(updateHud, 12000);
   }
-
   window._piDigits = {
     of: of,
     parse: parse,
@@ -172,7 +148,6 @@
     si: siOf,
     update: updateHud
   };
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

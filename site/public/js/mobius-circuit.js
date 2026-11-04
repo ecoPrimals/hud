@@ -1,13 +1,9 @@
-// mobius-circuit.js v2 — the loop traced from 131,322 edges
+﻿// mobius-circuit.js v2 — the loop traced from 131,322 edges
 // sheep and wolves on the same strip. inside becomes outside.
 // every flow traced from graph.json. this is the actual money.
 (function() {
   'use strict';
-
-  // ═══ THE CIRCUIT — traced from the investigation ═══
-  // 16 entities on the strip. 4 roles.
   var CIRCUIT = [
-    // THE WOLVES — clearly extracting
     { id: 'banks', label: 'Brian Banks', sort: 'non-self', conf: 0.926, role: 'wolf',
       desc: '9 convictions. 2 charter schools. 134 edges. the center.',
       edges: 134, tier: 1 },
@@ -17,16 +13,12 @@
     { id: 'banks_strategy', label: 'Banks Strategy', sort: 'non-self', conf: 0.99, role: 'wolf',
       desc: 'the political playbook. 0.99 non-self.',
       edges: 0, tier: 3 },
-
-    // THE SCHOOLS — where the money lands
     { id: 'pca', label: 'Purpose Charter', sort: 'non-self', conf: 0.85, role: 'wolf',
       desc: '362 students. 99.2% Black. 3% math proficiency.',
       edges: 8, tier: 1 },
     { id: 'macdowell', label: 'MacDowell Prep', sort: 'non-self', conf: 0.85, role: 'wolf',
       desc: 'second school. same structure. same extraction.',
       edges: 5, tier: 1 },
-
-    // THE SHIFTERS — partial. wearing reform.
     { id: 'walton_family_foundation', label: 'Walton Foundation', sort: 'partial', conf: 0.84, role: 'shifter',
       desc: '14 funding targets traced. funds PCA directly. funds Martin. funds The 74.',
       edges: 19, tier: 2 },
@@ -45,8 +37,6 @@
     { id: 'afc', label: 'AFC', sort: 'partial', conf: 0.8, role: 'shifter',
       desc: 'American Federation for Children. the hub.',
       edges: 8, tier: 3 },
-
-    // THE NULLS — unresolved
     { id: 'roland_martin', label: 'Roland Martin', sort: 'null', conf: 0.818, role: 'null',
       desc: 'journalist. funded by Walton. "structural proximity" to AFC.',
       edges: 15, tier: 3 },
@@ -56,29 +46,20 @@
     { id: 'plante_moran', label: 'Plante Moran', sort: 'null', conf: 0.97, role: 'null',
       desc: 'audited everything. highest confidence null. resolved nothing.',
       edges: 2, tier: 4 },
-
-    // THE SHEEP — actually defending
     { id: 'ag_office', label: 'AG Office', sort: 'self', conf: 0.99, role: 'sheep',
       desc: 'investigated Banks. the only 0.99 self.',
       edges: 9, tier: 3 },
-
-    // THE PUBLIC MONEY — where it starts
     { id: 'title_i', label: 'Title I / US DOE', sort: 'self', conf: 0.9, role: 'source',
       desc: 'federal education funds. tax dollars. the origin.',
       edges: 4, tier: 5 },
   ];
-
-  // ═══ THE FLOWS — traced from graph.json, 60 money edges, 131K total ═══
   var FLOWS = [
-    // THE MONEY LOOP (red) — from public to private
     { from: 'title_i', to: 'pca', type: 'money', label: 'federal funds', color: '#f85149' },
     { from: 'title_i', to: 'macdowell', type: 'money', label: 'federal funds', color: '#f85149', dashed: true },
     { from: 'pca', to: 'purpose_group', type: 'money', label: '72.67% extracted', color: '#f85149' },
     { from: 'macdowell', to: 'purpose_group', type: 'money', label: 'management fee', color: '#f85149' },
     { from: 'purpose_group', to: 'banks', type: 'money', label: 'ownership', color: '#f85149' },
     { from: 'macdowell', to: 'banks', type: 'money', label: 'direct', color: '#f85149' },
-
-    // THE DARK MONEY LOOP (gold) — foundations funding the system
     { from: 'walton_family_foundation', to: 'pca', type: 'dark', label: 'funding', color: '#d29922' },
     { from: 'walton_family_foundation', to: 'the_74', type: 'dark', label: 'funding', color: '#d29922' },
     { from: 'walton_family_foundation', to: 'roland_martin', type: 'dark', label: 'funding', color: '#d29922' },
@@ -87,41 +68,29 @@
     { from: 'devos_foundation', to: 'the_74', type: 'dark', label: 'funding', color: '#d29922' },
     { from: 'betsy_devos', to: 'devos_foundation', type: 'dark', label: 'governance', color: '#d29922' },
     { from: 'betsy_devos', to: 'afc', type: 'dark', label: 'governance', color: '#d29922', dashed: true },
-
-    // THE INFO LOOP (blue) — coverage that protects the loop
     { from: 'the_74', to: 'roland_martin', type: 'info', label: 'partnership', color: '#58a6ff' },
     { from: 'roland_martin', to: 'naacp_detroit', type: 'info', label: 'media', color: '#58a6ff', dashed: true },
     { from: 'naacp_detroit', to: 'banks', type: 'info', label: 'advocacy', color: '#58a6ff' },
-
-    // THE LAW LOOP (purple) — power that creates the structure
     { from: 'dykema', to: 'afc', type: 'power', label: 'charter law 1993', color: '#d2a8ff' },
     { from: 'afc', to: 'betsy_devos', type: 'power', label: 'governance', color: '#d2a8ff', dashed: true },
     { from: 'ag_office', to: 'banks', type: 'power', label: 'investigation', color: '#3fb950' },
     { from: 'plante_moran', to: 'pca', type: 'audit', label: 'professional', color: '#8b949e', dashed: true },
-
-    // THE STRATEGY (family/political)
     { from: 'banks', to: 'banks_strategy', type: 'power', label: 'political', color: '#f85149', dashed: true },
   ];
-
-  // ═══ STATE ═══
   var _canvas, _ctx, _active = false, _animId;
   var _t = 0, _lastT = 0;
   var _addEntry = null;
   var _hoveredNode = -1;
   var _mode = 'circuit'; // circuit | flows | wolves
-
-  // Role styling
   var ROLE_COLORS = { wolf: '#f85149', sheep: '#3fb950', shifter: '#f0883e', 'null': '#484f58', family: '#d2a8ff', source: '#58a6ff' };
   var ROLE_GLYPHS = { wolf: '\u2620', sheep: '\u2694', shifter: '\u25d0', 'null': '\u25cb', family: '\u25c7', source: '\u25b2' };
   var SORT_COLORS = { 'non-self': '#f85149', self: '#3fb950', partial: '#f0883e', 'null': '#484f58' };
-
   function getPositions(W, H) {
     var N = CIRCUIT.length;
     var cx = W / 2, cy = H / 2;
     var Rx = Math.min(W, H) * 0.33;
     var Ry = Math.min(W, H) * 0.2;
     var positions = [];
-
     for (var i = 0; i < N; i++) {
       var angle = (i / N) * Math.PI * 2 - Math.PI / 2;
       var twist = Math.sin(angle + _t * 0.08) * 0.12;
@@ -132,25 +101,18 @@
     }
     return positions;
   }
-
-  // ═══ RENDER ═══
   function render(timestamp) {
     if (!_active) return;
     var dt = _lastT ? timestamp - _lastT : 16;
     _lastT = timestamp;
     _t += dt * 0.001;
-
     var W = _canvas.width, H = _canvas.height;
     var cx = W / 2, cy = H / 2;
-
     _ctx.clearRect(0, 0, W, H);
     _ctx.fillStyle = '#0d1117';
     _ctx.fillRect(0, 0, W, H);
-
     var N = CIRCUIT.length;
     var positions = getPositions(W, H);
-
-    // ═══ STRIP PATH — the Möbius band ═══
     _ctx.beginPath();
     _ctx.globalAlpha = 0.04;
     _ctx.strokeStyle = '#58a6ff';
@@ -162,8 +124,6 @@
     }
     _ctx.closePath();
     _ctx.stroke();
-
-    // Inner twist — the Möbius half-twist
     var Rx = Math.min(W, H) * 0.33;
     var Ry = Math.min(W, H) * 0.2;
     _ctx.beginPath();
@@ -179,8 +139,6 @@
       else _ctx.lineTo(mx, my);
     }
     _ctx.stroke();
-
-    // Second twist line offset
     _ctx.beginPath();
     _ctx.globalAlpha = 0.04;
     _ctx.strokeStyle = '#f85149';
@@ -194,8 +152,6 @@
       else _ctx.lineTo(mx, my);
     }
     _ctx.stroke();
-
-    // ═══ FLOW LINES ═══
     FLOWS.forEach(function(flow) {
       var fromIdx = -1, toIdx = -1;
       for (var fi = 0; fi < N; fi++) {
@@ -203,22 +159,16 @@
         if (CIRCUIT[fi].id === flow.to) toIdx = fi;
       }
       if (fromIdx < 0 || toIdx < 0) return;
-
       var fp = positions[fromIdx];
       var tp = positions[toIdx];
       var midX = (fp.x + tp.x) / 2;
       var midY = (fp.y + tp.y) / 2;
-
-      // Offset by type
       var bulge = flow.type === 'money' ? -35 : flow.type === 'dark' ? -20 : flow.type === 'power' ? 25 : 0;
-
       _ctx.beginPath();
       _ctx.moveTo(fp.x, fp.y);
       _ctx.quadraticCurveTo(midX + bulge, midY + bulge, tp.x, tp.y);
-
       var highlighted = _hoveredNode >= 0 &&
         (CIRCUIT[_hoveredNode].id === flow.from || CIRCUIT[_hoveredNode].id === flow.to);
-
       _ctx.strokeStyle = flow.color;
       _ctx.globalAlpha = highlighted ? 0.5 : (_hoveredNode >= 0 ? 0.02 : 0.1);
       _ctx.lineWidth = flow.type === 'money' ? 2.5 : flow.type === 'dark' ? 2 : 1;
@@ -226,8 +176,6 @@
       else _ctx.setLineDash([]);
       _ctx.stroke();
       _ctx.setLineDash([]);
-
-      // Traveling particle
       var speed = flow.type === 'money' ? 0.25 : flow.type === 'dark' ? 0.18 : 0.15;
       var travelT = (_t * speed + fromIdx * 0.2 + toIdx * 0.1) % 1;
       var dotX = fp.x + (tp.x - fp.x) * travelT;
@@ -235,15 +183,12 @@
       var curveFactor = 4 * travelT * (1 - travelT);
       dotX += bulge * curveFactor * 0.4;
       dotY += bulge * curveFactor * 0.4;
-
       _ctx.beginPath();
       var dotR = flow.type === 'money' ? 3 : 2;
       _ctx.arc(dotX, dotY, dotR, 0, Math.PI * 2);
       _ctx.fillStyle = flow.color;
       _ctx.globalAlpha = highlighted ? 0.7 : 0.3;
       _ctx.fill();
-
-      // Flow label on hover
       if (highlighted && flow.label) {
         _ctx.globalAlpha = 0.5;
         _ctx.fillStyle = flow.color;
@@ -253,16 +198,11 @@
         _ctx.fillText(flow.label, midX + bulge * 0.5, midY + bulge * 0.5 - 8);
       }
     });
-
-    // ═══ NODES ═══
     CIRCUIT.forEach(function(node, i) {
       var pos = positions[i];
       var hovered = _hoveredNode === i;
-
       var nodeR = hovered ? 20 : 13;
       var roleCol = ROLE_COLORS[node.role] || '#8b949e';
-
-      // Glow for hovered
       if (hovered) {
         _ctx.beginPath();
         _ctx.arc(pos.x, pos.y, nodeR + 8, 0, Math.PI * 2);
@@ -270,8 +210,6 @@
         _ctx.globalAlpha = 0.08;
         _ctx.fill();
       }
-
-      // Node circle
       _ctx.beginPath();
       _ctx.arc(pos.x, pos.y, nodeR, 0, Math.PI * 2);
       _ctx.fillStyle = roleCol;
@@ -281,59 +219,43 @@
       _ctx.globalAlpha = hovered ? 0.8 : 0.35;
       _ctx.lineWidth = hovered ? 2 : 1;
       _ctx.stroke();
-
-      // Confidence arc
       _ctx.beginPath();
       _ctx.arc(pos.x, pos.y, nodeR + 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * node.conf);
       _ctx.strokeStyle = SORT_COLORS[node.sort] || '#8b949e';
       _ctx.globalAlpha = 0.4;
       _ctx.lineWidth = 2;
       _ctx.stroke();
-
-      // Glyph
       _ctx.globalAlpha = hovered ? 1 : 0.55;
       _ctx.fillStyle = roleCol;
       _ctx.font = (hovered ? 14 : 11) + 'px monospace';
       _ctx.textAlign = 'center';
       _ctx.textBaseline = 'middle';
       _ctx.fillText(ROLE_GLYPHS[node.role] || '\u00b7', pos.x, pos.y);
-
-      // Label
       _ctx.globalAlpha = hovered ? 0.85 : 0.25;
       _ctx.fillStyle = '#c9d1d9';
       _ctx.font = (hovered ? 11 : 8) + 'px monospace';
       _ctx.textBaseline = 'top';
       _ctx.fillText(node.label, pos.x, pos.y + nodeR + 4);
-
-      // Sort class
       _ctx.globalAlpha = hovered ? 0.5 : 0.12;
       _ctx.fillStyle = SORT_COLORS[node.sort] || '#8b949e';
       _ctx.font = '7px monospace';
       _ctx.fillText(node.sort + ' ' + (node.conf * 100).toFixed(0) + '%', pos.x, pos.y + nodeR + 16);
-
-      // Hover description
       if (hovered) {
         _ctx.globalAlpha = 0.6;
         _ctx.fillStyle = '#c9d1d9';
         _ctx.font = '10px monospace';
         _ctx.fillText(node.desc, pos.x, pos.y + nodeR + 30);
       }
-
       _ctx.textBaseline = 'alphabetic';
     });
-
-    // ═══ TITLE ═══
     _ctx.globalAlpha = 0.5;
     _ctx.fillStyle = '#c9d1d9';
     _ctx.font = '13px monospace';
     _ctx.textAlign = 'center';
     _ctx.fillText('\u221e the m\u00f6bius circuit \u2014 sheep and wolves on the same strip', cx, 24);
-
     _ctx.globalAlpha = 0.2;
     _ctx.font = '9px monospace';
     _ctx.fillText('traced from 131,322 edges \u00b7 60 money flows \u00b7 341 entities \u00b7 graph.json', cx, 38);
-
-    // ═══ LEGEND — left side ═══
     var legX = 16, legY = H - 120;
     _ctx.textAlign = 'left';
     _ctx.globalAlpha = 0.35;
@@ -348,15 +270,11 @@
       _ctx.fillStyle = l.color;
       _ctx.fillText(l.glyph + ' ' + l.label, legX, legY + i * 15);
     });
-
-    // Flow type legend
     legY += 85;
     _ctx.fillStyle = '#f85149'; _ctx.fillText('\u2500\u2500 money flow (public \u2192 private)', legX, legY);
     _ctx.fillStyle = '#d29922'; _ctx.fillText('\u2500\u2500 dark money (foundation \u2192 system)', legX, legY + 13);
     _ctx.fillStyle = '#58a6ff'; _ctx.fillText('\u2500\u2500 information (coverage \u2192 advocacy)', legX, legY + 26);
     _ctx.fillStyle = '#d2a8ff'; _ctx.fillText('\u2500\u2500 power/law (creates structure)', legX, legY + 39);
-
-    // ═══ THE INSIGHT — right side ═══
     var insX = W - 240, insY = H - 180;
     _ctx.textAlign = 'left';
     _ctx.globalAlpha = 0.2;
@@ -388,8 +306,6 @@
     insights.forEach(function(line, i) {
       _ctx.fillText(line, insX, insY + i * 11);
     });
-
-    // ═══ STATS ═══
     _ctx.globalAlpha = 0.15;
     _ctx.font = '8px monospace';
     _ctx.textAlign = 'center';
@@ -398,23 +314,17 @@
     var nulls = CIRCUIT.filter(function(n) { return n.role === 'null'; }).length;
     var sheepCount = CIRCUIT.filter(function(n) { return n.role === 'sheep'; }).length;
     _ctx.fillText(wolves + ' wolves \u00b7 ' + shifters + ' shifters \u00b7 ' + nulls + ' nulls \u00b7 ' + sheepCount + ' sheep \u00b7 ' + FLOWS.length + ' traced flows', cx, H - 28);
-
-    // ═══ FOOTER ═══
     _ctx.globalAlpha = 0.2;
     _ctx.fillStyle = '#8b949e';
     _ctx.font = '9px monospace';
     _ctx.fillText('hover to inspect \u00b7 ESC close \u00b7 /sheepwolves for text', cx, H - 12);
-
     _animId = requestAnimationFrame(render);
   }
-
-  // ═══ MOUSE ═══
   function handleMove(e) {
     if (!_active || !_canvas) return;
     var rect = _canvas.getBoundingClientRect();
     var mx = (e.clientX - rect.left) * (_canvas.width / rect.width);
     var my = (e.clientY - rect.top) * (_canvas.height / rect.height);
-
     var positions = getPositions(_canvas.width, _canvas.height);
     _hoveredNode = -1;
     for (var i = 0; i < CIRCUIT.length; i++) {
@@ -424,13 +334,10 @@
     }
     _canvas.style.cursor = _hoveredNode >= 0 ? 'pointer' : 'default';
   }
-
   function handleKey(e) {
     if (!_active) return;
     if (e.key === 'Escape') { deactivate(); }
   }
-
-  // ═══ ACTIVATE / DEACTIVATE ═══
   function activate(addEntry) {
     if (_active) { deactivate(); return; }
     _active = true;
@@ -438,14 +345,12 @@
     _lastT = 0;
     _t = 0;
     _hoveredNode = -1;
-
     _canvas = document.createElement('canvas');
     _canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:100;cursor:default';
     _canvas.width = window.innerWidth;
     _canvas.height = window.innerHeight;
     document.body.appendChild(_canvas);
     _ctx = _canvas.getContext('2d');
-
     _canvas.addEventListener('mousemove', handleMove);
     document.addEventListener('keydown', handleKey);
     var resizeHandler = function() {
@@ -453,10 +358,8 @@
     };
     window.addEventListener('resize', resizeHandler);
     _canvas._resizeHandler = resizeHandler;
-
     _animId = requestAnimationFrame(render);
   }
-
   function deactivate() {
     _active = false;
     if (_animId) cancelAnimationFrame(_animId);
@@ -466,7 +369,6 @@
       if (_canvas.parentNode) _canvas.parentNode.removeChild(_canvas);
     }
     document.removeEventListener('keydown', handleKey);
-
     if (_addEntry) {
       var lines = [];
       lines.push('<span style="color:#f0883e;font-weight:bold">\u221e the m\u00f6bius circuit</span>');
@@ -484,9 +386,7 @@
       _addEntry('chipmunk', lines.join('\n'));
     }
   }
-
   function isActive() { return _active; }
-
   window._mobiusCircuit = {
     activate: activate,
     deactivate: deactivate,

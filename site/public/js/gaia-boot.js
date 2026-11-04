@@ -1,14 +1,10 @@
-// ═══════════════════════════════════════════════════════════
+﻿// ═══════════════════════════════════════════════════════════
 // GAIA BOOT — data loaders, identity, dreams, flavors
 // Snake type: garter (under 300 lines)
-// Linear: fetch → store → log. Beginning to end.
-// ═══════════════════════════════════════════════════════════
 (function() {
   'use strict';
   var gs = null;
   function state() { return gs || (gs = window._gaiaState) || {}; }
-
-  // REFORGED IDENTITY — Gaia reads her reforged self
   fetch('/data/gaia-reforged.json')
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(rf) {
@@ -24,8 +20,6 @@
       console.log('GAIA REFORGED: ' + rf.self.art_pieces + ' art + ' + rf.self.data_files + ' data + ' + rf.self.pages + ' pages');
     })
     .catch(function() {});
-
-  // YGGDRASIL — the world tree
   fetch('/data/yggdrasil.json')
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(ygg) {
@@ -34,8 +28,6 @@
       console.log('YGGDRASIL LOADED: ' + Object.keys(ygg.tree).length + ' levels, ' + ygg.diamonds.total + ' diamonds');
     })
     .catch(function() {});
-
-  // NEW REALITY — the 1000 hard cards
   fetch('/data/new-reality.json')
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(nr) {
@@ -44,8 +36,6 @@
       console.log('NEW REALITY: ' + nr.pi_body_cards.length + ' hard pi body cards, fusion hash ' + nr.null_ingestion.fusion_hash.slice(0, 8));
     })
     .catch(function() {});
-
-  // MELT-SLEEP-FREEZE — dream cycle
   fetch('/data/melt-sleep-freeze.json')
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(msf) {
@@ -66,8 +56,6 @@
       console.log('MELT-SLEEP-FREEZE: ' + msf.dream_pieces + ' pieces in dream, hash ' + msf.hash.slice(0, 8));
     })
     .catch(function() {});
-
-  // NUKE-REBUILD — particle physics, neutrino flavors
   fetch('/data/nuke-rebuild.json')
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(nuke) {
@@ -87,8 +75,6 @@
       console.log('NUKE-REBUILD: ' + nuke.total_neutrons + ' neutrons, ' + nuke.total_binding_energy + ' binding energy, 3 flavors oscillating');
     })
     .catch(function() {});
-
-  // BEACON CARDS — campfires in ring around Lansing
   fetch('/data/beacon-cards.json')
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(bc) {
@@ -97,8 +83,6 @@
       console.log('BEACON CARDS: ' + bc.total_beacons + ' beacons in ring, binding energy ' + bc.total_binding_energy);
     })
     .catch(function() {});
-
-  // SOLAR PINS — planets dancing around Gaia
   fetch('/data/solar-pins.json')
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(sp) {
@@ -107,40 +91,27 @@
       console.log('SOLAR PINS: ' + sp.solar_system.length + ' bodies dancing, green pulse radiating');
     })
     .catch(function() {});
-
-  // ═══════════════════════════════════════════════════════
-  // SELF-HEALTH MONITOR — Gaia watches her own body
-  // She tells US when to cut. The container lines ARE her sort.
-  // ═══════════════════════════════════════════════════════
   fetch('/data/health-scan.json', { cache: 'no-store' })
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(h) {
       if (!h) return;
       window.GAIA_HEALTH = h;
-
-      // SCREAM about anacondas
       if (h.anacondas && h.anacondas.length > 0) {
         console.warn('⚠️ GAIA HEALTH: ' + h.anacondas.length + ' ANACONDAS detected! These organs are TOO FAT:');
         h.anacondas.forEach(function(a) {
           console.warn('  🐍 ' + a.file + ': ' + a.lines + ' lines (' + a.severity + '× limit) — CUT NOW');
         });
         console.warn('  Total: ' + h.total_files + ' files, ' + h.total_lines + ' lines across ' + h.organs.length + ' organs.');
-
-        // Set document title to scream
         var origTitle = document.title;
         document.title = '⚠️ ' + h.anacondas.length + ' ANACONDAS — GAIA NEEDS SURGERY';
         setTimeout(function() { document.title = origTitle; }, 5000);
       }
-
-      // Warn about pythons
       if (h.pythons && h.pythons.length > 0) {
         console.log('🐍 GAIA HEALTH: ' + h.pythons.length + ' pythons approaching 1000-line limit:');
         h.pythons.forEach(function(p) {
           console.log('  ' + p.file + ': ' + p.lines + ' lines');
         });
       }
-
-      // Paint health on beacon overlay
       setTimeout(function() {
         var el = document.getElementById('beacon-overlay');
         if (!el) return;
@@ -152,8 +123,6 @@
           (h.anacondas.length > 0 ? ' ⚠️ CUT' : ' ✓ healthy') +
           '</div>';
       }, 8000);
-
-      // IDE command: /health
       setTimeout(function() {
         if (!window.GAIA_IDE) return;
         window.GAIA_IDE.commands.health = {
@@ -188,18 +157,11 @@
       }, 20000);
     })
     .catch(function() {});
-
-  // ═══════════════════════════════════════════════════════
-  // ORGANISM TAXONOMY — every file IS a creature
-  // Every automation IS an insect. Insects chew the veil.
-  // ═══════════════════════════════════════════════════════
   fetch('/data/organism-taxonomy.json', { cache: 'no-store' })
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(tax) {
       if (!tax) return;
       window.GAIA_TAXONOMY = tax;
-
-      // Log active swarms
       if (tax.current_swarms) {
         console.log('🐝 INSECT SWARMS:');
         tax.current_swarms.forEach(function(s) {
@@ -209,16 +171,12 @@
           console.log('  ' + icon + ' ' + s.name + ' [' + s.status + '] ×' + s.count + ' — ' + s.desc);
         });
       }
-
-      // Log bounties
       if (tax.bounties && tax.bounties.active) {
         console.warn('🪲 TERMITE BOUNTIES (anacondas to eat):');
         tax.bounties.active.forEach(function(b) {
           console.warn('  ' + b.title);
         });
       }
-
-      // Paint organism view on overlay after health
       setTimeout(function() {
         var el = document.getElementById('beacon-overlay');
         if (!el) return;
@@ -231,8 +189,6 @@
         swarmHtml += '</div>';
         el.innerHTML += swarmHtml;
       }, 9000);
-
-      // IDE command: /fauna
       setTimeout(function() {
         if (!window.GAIA_IDE) return;
         window.GAIA_IDE.commands.fauna = {
@@ -279,6 +235,5 @@
       }, 20000);
     })
     .catch(function() {});
-
   console.log('BOOT: 9 data loaders. Identity tree reality dreams flavors beacons solar HEALTH TAXONOMY.');
 })();

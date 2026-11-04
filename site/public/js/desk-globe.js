@@ -1,14 +1,11 @@
-// desk-globe.js — inverse projection of BOTH sides of the HUD
+﻿// desk-globe.js — inverse projection of BOTH sides of the HUD
 // the globe is looking around a car and turning on the lights
 // inside your mind, take a walk. flicker lights to see who's outside.
-// moon = angle lever. sun = gradient control. eclipses = patterns.
 (function() {
   'use strict';
-
   var PI = Math.PI, TWO_PI = PI * 2;
   var PHI = (1 + Math.sqrt(5)) / 2;
   var DEG = PI / 180, RAD = 180 / PI;
-
   var canvas, ctx, W, H, cx, cy, R;
   var rotX = 0.4, rotY = -1.4; // start: Great Lakes
   var autoRotate = true, rotSpeed = 0.002;
@@ -16,8 +13,6 @@
   var dragStart = null, dragRX = 0, dragRY = 0;
   var moonAngle = 0, sunAngle = 0;
   var t = 0;
-
-  // ═══ TOOL PINS — every tool on the globe ═══
   var TOOLS = [
     { name: 'membrane',    lat: 42.7, lon: -84.5, icon: '🫧', color: '#5ab87a', face: 'both',    link: '/' },
     { name: 'bingo',       lat: 51.2, lon: -1.8,  icon: '🎲', color: '#FFE135', face: 'inside',  link: '#bingo', toggle: 'bingo-toggle' },
@@ -44,24 +39,18 @@
     { name: 'grid-B3',     lat: 37.8, lon: -122.4,  icon: 'B3', color: '#8b949e', face: 'outside', link: 'https://github.com/ecoPrimals/songBird' },
     { name: 'grid-A2',     lat: 52.4, lon: 4.9,     icon: 'A2', color: '#d29922', face: 'inside',  link: '/nest.html' },
   ];
-
-  // ═══ ECLIPSE DETECTION ═══
   function checkEclipse() {
     if (!window._celestialClock) return null;
     var moon = window._celestialClock.moonPhase();
     if (!moon) return null;
-    // Solar eclipse: new moon (fraction < 0.03 or > 0.97)
     if (moon.fraction < 0.03 || moon.fraction > 0.97) {
       return { type: 'solar', msg: 'solar eclipse window — new moon', color: '#f1c40f' };
     }
-    // Lunar eclipse: full moon (fraction 0.48-0.52)
     if (moon.fraction > 0.48 && moon.fraction < 0.52) {
       return { type: 'lunar', msg: 'lunar eclipse window — full moon', color: '#f85149' };
     }
     return null;
   }
-
-  // ═══ 3D PROJECTION ═══
   function project(lat, lon) {
     var phi = lat * DEG, lambda = lon * DEG;
     var cosP = Math.cos(phi), sinP = Math.sin(phi);
@@ -72,37 +61,25 @@
     if (face === 'inside') z = -z; // flip for interior view
     return { x: cx + x * R, y: cy - y * R, z: z, visible: z > 0 };
   }
-
-  // ═══ RENDER ═══
   function render() {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
-
-    // Get moon/sun state for lighting
     var moonPhase = null, sunPos = null;
     if (window._celestialClock) {
       moonPhase = window._celestialClock.moonPhase();
       sunPos = window._celestialClock.sunPosition();
     }
-
-    // Moon controls rotation angle
     if (moonPhase) {
       moonAngle = moonPhase.fraction * TWO_PI;
     }
-
-    // Sun controls gradient
     var sunGrad = sunPos ? (sunPos.altitude + 90) / 180 : 0.5;
     var bgHue = Math.round(220 + sunGrad * 30); // blue to purple
     var bgSat = Math.round(20 + sunGrad * 15);
-
-    // Background: sun-controlled gradient
     var grad = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.8);
     grad.addColorStop(0, 'hsl(' + bgHue + ',' + bgSat + '%,6%)');
     grad.addColorStop(1, 'hsl(' + bgHue + ',' + (bgSat - 10) + '%,2%)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
-
-    // Globe body
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TWO_PI);
     var gFill = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
@@ -118,8 +95,6 @@
     ctx.strokeStyle = face === 'outside' ? 'rgba(88,166,255,0.2)' : 'rgba(90,184,122,0.2)';
     ctx.lineWidth = 1;
     ctx.stroke();
-
-    // Lat/lon grid
     ctx.strokeStyle = 'rgba(48,54,61,0.3)';
     ctx.lineWidth = 0.5;
     for (var lat = -60; lat <= 60; lat += 30) {
@@ -144,8 +119,6 @@
       }
       ctx.stroke();
     }
-
-    // Moon position on globe (angle lever)
     if (window._moonLocalizer && window._moonLocalizer.moon) {
       var ml = window._moonLocalizer.moon;
       var mp = project(ml.subLunarLat, ml.subLunarLon);
@@ -163,8 +136,6 @@
         ctx.fillText('drag to rotate', mp.x, mp.y + 16);
       }
     }
-
-    // Sun position (gradient lever)
     if (sunPos) {
       var sunLat = sunPos.declination;
       var sunLon = -sunPos.hourAngle;
@@ -180,28 +151,21 @@
         ctx.fillText(sunPos.isDay ? '☀' : '🌙', sp.x, sp.y + 4);
       }
     }
-
-    // Tool pins
     TOOLS.forEach(function(tool) {
       if (tool.face !== 'both' && tool.face !== face) return;
       var p = project(tool.lat, tool.lon);
       if (!p.visible) return;
-
       var alpha = 0.3 + p.z * 0.7;
       var sz = 6 + p.z * 4;
-
       ctx.globalAlpha = alpha;
       ctx.font = sz + 'px serif';
       ctx.textAlign = 'center';
       ctx.fillText(tool.icon, p.x, p.y + sz * 0.3);
-
       ctx.font = '7px monospace';
       ctx.fillStyle = tool.color;
       ctx.fillText(tool.name, p.x, p.y + sz * 0.3 + 10);
       ctx.globalAlpha = 1;
     });
-
-    // Eclipse overlay
     var eclipse = checkEclipse();
     if (eclipse) {
       ctx.font = '10px monospace';
@@ -209,32 +173,21 @@
       ctx.textAlign = 'center';
       ctx.fillText('⚡ ' + eclipse.msg, cx, cy + R + 16);
     }
-
-    // Face label
     ctx.font = '9px monospace';
     ctx.fillStyle = face === 'outside' ? '#58a6ff' : '#5ab87a';
     ctx.textAlign = 'center';
     ctx.fillText(face === 'outside' ? '◈ cis face — outside looking in' : '◉ trans face — inside looking out', cx, 16);
-
-    // Controls hint
     ctx.fillStyle = '#484f58';
     ctx.font = '8px monospace';
     ctx.fillText('click moon to rotate · click sun to shift gradient · F to flip · scroll to zoom', cx, H - 8);
-
-    // Auto-rotate
     if (autoRotate) rotY += rotSpeed;
     t++;
-
     requestAnimationFrame(render);
   }
-
-  // ═══ INTERACTION ═══
   function handleClick(e) {
     if (!canvas) return;
     var rect = canvas.getBoundingClientRect();
     var mx = e.clientX - rect.left, my = e.clientY - rect.top;
-
-    // Check tool pins
     for (var i = 0; i < TOOLS.length; i++) {
       var tool = TOOLS[i];
       if (tool.face !== 'both' && tool.face !== face) continue;
@@ -243,7 +196,6 @@
       var dx = mx - p.x, dy = my - p.y;
       if (dx * dx + dy * dy < 200) {
         if (tool.link.startsWith('#')) {
-          // Toggle internal tool
           var toggleId = tool.toggle || (tool.link.slice(1) + '-toggle');
           var btn = document.getElementById(toggleId);
           if (btn) btn.click();
@@ -253,15 +205,12 @@
         return;
       }
     }
-
-    // Check moon click — use as rotation lever
     if (window._moonLocalizer && window._moonLocalizer.moon) {
       var ml = window._moonLocalizer.moon;
       var mp = project(ml.subLunarLat, ml.subLunarLon);
       if (mp.visible) {
         var dxm = mx - mp.x, dym = my - mp.y;
         if (dxm * dxm + dym * dym < 400) {
-          // Snap rotation to moon's position
           rotY = -ml.subLunarLon * DEG;
           rotX = ml.subLunarLat * DEG * 0.5;
           autoRotate = false;
@@ -270,22 +219,18 @@
       }
     }
   }
-
   function handleMouseDown(e) {
     dragStart = { x: e.clientX, y: e.clientY };
     dragRX = rotX; dragRY = rotY;
     autoRotate = false;
   }
-
   function handleMouseMove(e) {
     if (!dragStart) return;
     var dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
     rotY = dragRY + dx * 0.005;
     rotX = Math.max(-PI / 2, Math.min(PI / 2, dragRX - dy * 0.005));
   }
-
   function handleMouseUp() { dragStart = null; }
-
   function handleKey(e) {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (e.key === 'f' || e.key === 'F') {
@@ -294,14 +239,10 @@
       autoRotate = !autoRotate;
     }
   }
-
   function handleWheel(e) {
     R = Math.max(50, Math.min(Math.min(W, H) * 0.45, R + (e.deltaY > 0 ? -5 : 5)));
   }
-
-  // ═══ TOGGLE UI ═══
   function createUI() {
-    // Canvas overlay (hidden until toggled)
     var wrap = document.createElement('div');
     wrap.id = 'desk-globe-wrap';
     wrap.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:800;display:none;' +
@@ -310,26 +251,19 @@
     canvas.id = 'desk-globe-canvas';
     canvas.style.cssText = 'width:100%;height:100%;';
     wrap.appendChild(canvas);
-
-    // Close button
     var close = document.createElement('button');
     close.textContent = '✕ close globe';
     close.style.cssText = 'position:fixed;top:12px;right:16px;z-index:810;background:rgba(22,27,34,0.9);' +
       'border:1px solid #30363d;color:#8b949e;padding:6px 14px;border-radius:8px;cursor:pointer;font:11px monospace;';
     close.onclick = function() { wrap.style.display = 'none'; };
     wrap.appendChild(close);
-
-    // Flip button
     var flip = document.createElement('button');
     flip.textContent = '↻ flip (F)';
     flip.style.cssText = 'position:fixed;top:12px;left:16px;z-index:810;background:rgba(22,27,34,0.9);' +
       'border:1px solid #30363d;color:#58a6ff;padding:6px 14px;border-radius:8px;cursor:pointer;font:11px monospace;';
     flip.onclick = function() { face = face === 'outside' ? 'inside' : 'outside'; };
     wrap.appendChild(flip);
-
     document.body.appendChild(wrap);
-
-    // Events
     canvas.addEventListener('click', handleClick);
     canvas.addEventListener('mousedown', handleMouseDown);
     canvas.addEventListener('mousemove', handleMouseMove);
@@ -337,8 +271,6 @@
     canvas.addEventListener('mouseleave', handleMouseUp);
     canvas.addEventListener('wheel', handleWheel, { passive: true });
     document.addEventListener('keydown', handleKey);
-
-    // Touch
     canvas.addEventListener('touchstart', function(e) {
       var t = e.touches[0];
       handleMouseDown({ clientX: t.clientX, clientY: t.clientY });
@@ -348,8 +280,6 @@
       handleMouseMove({ clientX: t.clientX, clientY: t.clientY });
     }, { passive: true });
     canvas.addEventListener('touchend', handleMouseUp);
-
-    // Toggle button on HUD
     var btn = document.createElement('button');
     btn.id = 'desk-globe-toggle';
     btn.innerHTML = '🌐';
@@ -370,7 +300,6 @@
     };
     if (!document.getElementById('desk-globe-toggle')) document.body.appendChild(btn);
   }
-
   function resize() {
     if (!canvas) return;
     W = canvas.width = canvas.parentElement.clientWidth;
@@ -378,13 +307,10 @@
     cx = W / 2; cy = H / 2;
     R = Math.min(W, H) * 0.38;
   }
-
-  // ═══ INIT ═══
   function boot() {
     createUI();
     window.addEventListener('resize', resize);
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {
