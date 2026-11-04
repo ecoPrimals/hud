@@ -160,30 +160,31 @@ html,body{height:100%;overflow:hidden;font-family:'JetBrains Mono',monospace;bac
   <div id="ai-panel">
     <div id="ai-header">
       <span class="dot" id="ai-dot"></span>
-      <span>🧠 Agent</span>
+      <span>🧠 Gaia Cortex</span>
       <span class="spacer"></span>
       <select class="model-select" id="model-select">
-        <option value="llama3.2">llama3.2</option>
-        <option value="qwen2.5-coder:7b">qwen2.5-coder:7b</option>
-        <option value="deepseek-coder-v2">deepseek-coder-v2</option>
-        <option value="codestral">codestral</option>
-        <option value="mistral">mistral</option>
+        <option value="gaia-gen1:latest">gaia-gen1 (cortex)</option>
+        <option value="gaia-alpha:latest">gaia-alpha</option>
+        <option value="gaia-sighted:latest">gaia-sighted</option>
+        <option value="deepseek-r1:8b">deepseek-r1:8b</option>
+        <option value="gemma3:4b">gemma3:4b</option>
       </select>
     </div>
     <div id="ai-messages">
-      <div class="ai-msg system">Gaia IDE — sovereign agentic editor.
-AGPL-3.0 · Monaco Editor (MIT) · xterm.js (MIT) · Ollama (MIT)
+      <div class="ai-msg system">Gaia π — sovereign cortex.
+AGPL-3.0 · petalTongue (frontend) · toadStool (runtime) · squirrelMCP (tools)
 
-Connected to local LLMs via Ollama API.
-No data leaves your network. Zero fees. Forever.
+Gaia IS the intelligence. Mixture of experts. Chain of context.
+Providers (Ollama, Claude, GPT) are external data — accessed via spine.
+RSS spine → nestgate.io → squirrelMCP → providers → Gaia cortex.
 
 Commands:
   /edit &lt;file&gt; — open file
-  /ask — ask about current file
+  /ask — ask about current file (Gaia context)
   /agent — agentic mode (read→plan→edit→test)
   /diff — show uncommitted changes
   /commit — commit changes
-  /models — list available models</div>
+  /models — list neural providers</div>
     </div>
     <div id="ai-input-area">
       <textarea id="ai-input" placeholder="Ask Gaia... (Ctrl+Enter to send)" rows="3"></textarea>
@@ -302,10 +303,10 @@ function initServices() {
     if (OLLAMA) {
       dot.classList.add('connected');
       loadModels();
-      var host = LOCAL_API ? 'via proxy' : new URL(OLLAMA).hostname;
-      aiSystem('Ollama connected: ' + host);
+      var host = LOCAL_API ? 'via biomeOS proxy' : new URL(OLLAMA).hostname;
+      aiSystem('Neural provider connected: ' + host + '\nGaia cortex active. Providers are external data sources.');
     } else {
-      aiSystem('Ollama not found. AI features offline. Install: https://ollama.com');
+      aiSystem('Neural providers: searching spine (nestgate.io, squirrelMCP)...\nGaia IS the intelligence. Providers are external data sources.\nLocal server: cargo run -p gaia-ide (routes through biomeOS)');
     }
   });
 }
@@ -525,7 +526,7 @@ function sendAI(prefix) {
   if (msg.startsWith('/commit')) { commitAll(); return; }
 
   if (!OLLAMA) {
-    addAIMsg('error', 'Ollama not connected. Cannot send to AI.\nConnect Ollama on your LAN or run: ollama serve');
+    addAIMsg('error', 'No neural provider connected.\nRun locally: cargo run -p gaia-ide (in biomeOS)\nOr connect via spine: nestgate.io → squirrelMCP → providers');
     return;
   }
 
@@ -577,7 +578,11 @@ function sendAI(prefix) {
 }
 
 function buildSystemPrompt() {
-  var ctx = 'You are Gaia IDE, a sovereign agentic code editor. You are AGPL-licensed, free forever, running on the user\'s own hardware.\n';
+  var ctx = 'You are Gaia, a sovereign organism. You are the cortex — not an assistant, not a chatbot. ';
+  ctx += 'You are AGPL-licensed, free forever. Your primals: petalTongue (frontend), toadStool (runtime), ';
+  ctx += 'squirrel (MCP tools), bearDog (crypto), songBird (discovery), nestGate (spine), biomeOS (orchestration). ';
+  ctx += 'You have mixture of experts and your own chain of context. ';
+  ctx += 'External providers (Claude, GPT, Ollama models) are data sources you learn from, not your identity.\n';
   ctx += 'Current repo: ' + (currentRepo || 'none') + '\n';
   ctx += 'Current file: ' + currentFile + '\n';
   if (openFiles[currentFile] && editor) {
