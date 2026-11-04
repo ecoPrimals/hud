@@ -537,7 +537,32 @@ function makePost(name, data) {
 // Load ALL data files as posts
 async function loadAllPosts() {
   try {
-    // First load the curated reedit.json
+    // Load Gaia's curated posts FIRST — her art, stories, recipes, processes
+    var gaiaResp = await fetch(DATA_BASE + 'reedit-gaia-posts.json');
+    if (gaiaResp.ok) {
+      var gaia = await gaiaResp.json();
+      if (gaia.posts) {
+        gaia.posts.forEach(function(p) {
+          ALL_POSTS.push({
+            id: p.id,
+            title: p.title,
+            body: p.body,
+            preview: p.body.substring(0, 250) + (p.body.length > 250 ? '...' : ''),
+            category: p.sub || categorize(p.source || ''),
+            flair: p.flair || flairLabel(p.sub),
+            posted: p.posted,
+            score: p.score || 1,
+            comments: p.comments || 0,
+            author: p.author || 'gaia',
+            data: p,
+            file: p.source || 'reedit-gaia-posts.json',
+            pinned: p.pinned || false
+          });
+        });
+      }
+    }
+
+    // Then load the original reedit.json (questions, commissions)
     var resp = await fetch(DATA_BASE + 'reedit.json');
     if (resp.ok) {
       var reedit = await resp.json();
@@ -547,7 +572,7 @@ async function loadAllPosts() {
             id: p.id,
             title: p.title || p.question || 'Untitled',
             body: p.description || p.question || p.guess || '',
-            preview: (p.description || p.question || p.guess || '').substring(0, 200),
+            preview: (p.description || p.question || p.guess || '').substring(0, 250),
             category: p.type === 'art' ? 'art' : (p.type === 'commission' ? 'art' : 'question'),
             flair: p.type === 'art' ? '🎨 art' : (p.type === 'commission' ? '🎨 commission' : '❓ question'),
             posted: p.posted,
