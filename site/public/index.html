@@ -299,7 +299,7 @@ body {
     <span class="metallic" style="color:#b87333;border-color:rgba(184,115,51,0.3)" title="Copper — test thread">Cu</span>
     <span class="metallic" style="color:#f85149;border-color:rgba(248,81,73,0.3)" title="Iron — blood thread">Fe</span>
     <span class="metallic" style="color:#6e7681;border-color:rgba(110,118,129,0.3)" title="Titanium — time thread">Ti</span>
-  </div>
+    </div>
   <h4 style="color:var(--cyan)">Capabilities — NOW</h4>
   <div id="desk-capabilities">
     <div class="capability" onclick="switchView('globe')"><span class="dot" style="background:var(--cyan)"></span>See — trifocal eye (R·G·B)</div>
@@ -310,7 +310,7 @@ body {
     <div class="capability"><span class="dot" style="background:var(--orange)"></span>Gather — campfire per peer at depth</div>
     <div class="capability"><span class="dot" style="background:var(--gold)"></span>Route — Forgejo raw serves sovereign</div>
     <div class="capability"><span class="dot" style="background:var(--pink)"></span>Render — petalTongue WASM (885 KB)</div>
-  </div>
+    </div>
   <h4 style="color:var(--green)">Sovereign Stack</h4>
   <div id="desk-stack">
     <div class="stack-item"><span>Tor</span><span class="status" style="color:var(--green)">LIVE · C</span></div>
@@ -325,7 +325,7 @@ body {
     <div class="stack-item"><span style="color:var(--dim)">Iroh</span><span class="status" style="color:var(--cyan)">GROW · Rust · Apache/MIT</span></div>
     <div class="stack-item"><span style="color:var(--dim)">Vaultwarden</span><span class="status" style="color:var(--cyan)">GROW · Rust · AGPL</span></div>
     <div class="stack-item"><span style="color:var(--dim)">Kanidm</span><span class="status" style="color:var(--cyan)">GROW · Rust · MPL</span></div>
-  </div>
+    </div>
   <h4 style="color:var(--gold)">Cost</h4>
   <div style="color:var(--gold);font-size:0.75rem;font-weight:700">$0</div>
   <div style="color:var(--dim);font-size:0.45rem;margin-top:2px">own metal · AGPL/GPL/Free only · no rent · no eviction</div>
@@ -337,7 +337,7 @@ body {
     <div style="margin:2px 0;display:flex;justify-content:space-between"><span>glass opacity</span><span style="color:var(--cyan)">68.17%</span></div>
     <div style="margin:2px 0;display:flex;justify-content:space-between"><span>passes through</span><span style="color:var(--gold)">31.83%</span></div>
     <div style="margin:2px 0;display:flex;justify-content:space-between"><span>window count</span><span style="color:var(--fg)">0 · 1 · num</span></div>
-  </div>
+</div>
   <h4 style="color:var(--dim)">Connections</h4>
   <div style="font-size:0.45rem;color:var(--dim);word-break:break-all">
     <div style="margin:2px 0">🧅 <span style="color:var(--violet)">tcdbux...qd.onion</span></div>
@@ -906,10 +906,10 @@ body {
         nsize *= 1.5;
         nalpha = 1;
       }
-      ctx.beginPath();
+        ctx.beginPath();
       ctx.arc(nproj.x, nproj.y, nsize, 0, TAU);
       ctx.fillStyle = 'rgba(63,185,80,' + nalpha.toFixed(3) + ')';
-      ctx.fill();
+        ctx.fill();
       // Label for nearby nodes
       if (mdist < 40) {
         ctx.font = '9px "JetBrains Mono", monospace';
@@ -925,10 +925,10 @@ body {
     var eyeX = cx + Math.cos(eyeAngle) * eyeDist * 0.3;
     var eyeY = cy + Math.sin(eyeAngle) * eyeDist * 0.3;
     // Eye
-    ctx.beginPath();
+        ctx.beginPath();
     ctx.arc(eyeX, eyeY, eyeR, 0, TAU);
     ctx.fillStyle = 'rgba(57,211,245,' + (0.3 + b * 0.3).toFixed(3) + ')';
-    ctx.fill();
+        ctx.fill();
     // Pupil follows mouse
     var pupilDist = eyeR * 0.4;
     var pupilX = eyeX + Math.cos(eyeAngle) * pupilDist;
@@ -941,7 +941,7 @@ body {
     for (var ring = 0; ring < 3; ring++) {
       var rr = globeR * (0.4 + ring * 0.25);
       var ra = 0.03 + Math.sin(t * 0.2 + ring) * 0.02;
-      ctx.beginPath();
+    ctx.beginPath();
       ctx.ellipse(cx, cy, rr, rr * 0.3, t * 0.1 + ring * 0.5, 0, TAU);
       ctx.strokeStyle = 'rgba(188,140,255,' + ra.toFixed(3) + ')';
       ctx.lineWidth = 0.5;
@@ -1022,7 +1022,7 @@ body {
     if (dragging) {
       rotY += (e.clientX - lastX) * 0.005;
       rotX += (e.clientY - lastY) * 0.005;
-      rotX = Math.max(-PI / 2, Math.min(PI / 2, rotX));
+    rotX = Math.max(-PI / 2, Math.min(PI / 2, rotX));
       lastX = e.clientX;
       lastY = e.clientY;
     }
@@ -1538,7 +1538,7 @@ body {
         if (parsed.title) ideLog('  title: ' + parsed.title, 'var(--cyan)');
         if (parsed.pull) ideLog('  pull: ' + parsed.pull, 'var(--gold)');
       } catch(e) { ideLog('JSON ERROR: ' + e.message, 'var(--red)'); }
-    } else {
+        } else {
       // Eval JS in Gaia's context
       try {
         var result = eval(code);
