@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -20,14 +20,11 @@
   --win-highlight: #0000aa;
   --win-btn-face: #c0c0c0;
 }
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
 @font-face {
   font-family: 'W95FA';
   src: local('MS Sans Serif'), local('Tahoma'), local('Arial');
 }
-
 body {
   font-family: 'Tahoma', 'MS Sans Serif', 'Arial', sans-serif;
   font-size: 11px;
@@ -38,7 +35,6 @@ body {
   cursor: default;
   user-select: none;
 }
-
 /* === DESKTOP AREA === */
 #desktop {
   position: fixed;
@@ -51,7 +47,6 @@ body {
   align-content: flex-start;
   gap: 4px;
 }
-
 /* === DESKTOP ICONS === */
 .desk-icon {
   display: flex;
@@ -84,7 +79,6 @@ body {
   line-height: 1.2;
 }
 .desk-icon.selected .ico-label { text-shadow: none; }
-
 /* === WINDOWS === */
 .win98-window {
   position: absolute;
@@ -101,7 +95,6 @@ body {
   top: 0 !important; left: 0 !important;
   width: 100% !important; height: calc(100vh - 28px) !important;
 }
-
 /* TITLE BAR */
 .win-titlebar {
   background: linear-gradient(90deg, var(--win-title), #1084d0);
@@ -138,7 +131,6 @@ body {
 .win-btn:active {
   border-color: var(--win-darkest) var(--win-light) var(--win-light) var(--win-darkest);
 }
-
 /* MENU BAR */
 .win-menubar {
   background: var(--win-silver);
@@ -153,7 +145,6 @@ body {
   cursor: pointer;
 }
 .win-menu-item:hover { background: var(--win-highlight); color: white; }
-
 /* WINDOW BODY */
 .win-body {
   flex: 1;
@@ -173,7 +164,6 @@ body {
   white-space: pre-wrap;
   word-break: break-all;
 }
-
 /* STATUS BAR */
 .win-statusbar {
   background: var(--win-silver);
@@ -191,7 +181,6 @@ body {
   padding: 0 6px;
   flex: 1;
 }
-
 /* === TASKBAR === */
 #taskbar {
   position: fixed;
@@ -205,7 +194,6 @@ body {
   gap: 2px;
   z-index: 9999;
 }
-
 /* START BUTTON */
 #start-btn {
   height: 22px;
@@ -225,14 +213,12 @@ body {
   border-color: var(--win-darkest) var(--win-light) var(--win-light) var(--win-darkest);
 }
 #start-btn .start-flag { font-size: 14px; }
-
 .taskbar-sep {
   width: 2px; height: 20px;
   border-left: 1px solid var(--win-dark);
   border-right: 1px solid var(--win-light);
   margin: 0 2px;
 }
-
 /* TASK BUTTONS */
 #task-buttons {
   flex: 1;
@@ -264,7 +250,6 @@ body {
   font-weight: 700;
 }
 .task-btn .tb-ico { font-size: 12px; }
-
 /* SYSTEM TRAY */
 #systray {
   display: flex;
@@ -277,7 +262,6 @@ body {
   font-size: 10px;
 }
 #systray .tray-icon { font-size: 12px; cursor: pointer; }
-
 /* === START MENU === */
 #start-menu {
   display: none;
@@ -291,7 +275,6 @@ body {
   z-index: 10000;
 }
 #start-menu.open { display: block; }
-
 .start-sidebar {
   position: absolute;
   left: 0; top: 0; bottom: 0;
@@ -309,7 +292,6 @@ body {
   font-size: 14px;
   letter-spacing: 2px;
 }
-
 .start-items {
   margin-left: 22px;
   padding: 2px 0;
@@ -325,7 +307,6 @@ body {
 .start-item:hover { background: var(--win-highlight); color: white; }
 .start-item .si-ico { font-size: 18px; width: 24px; text-align: center; }
 .start-sep { border-top: 1px solid var(--win-dark); border-bottom: 1px solid var(--win-light); margin: 2px 22px 2px 26px; }
-
 /* === SCROLLBARS === */
 .win-body::-webkit-scrollbar { width: 16px; }
 .win-body::-webkit-scrollbar-track { background: var(--win-silver); border: 1px solid var(--win-dark); }
@@ -334,7 +315,6 @@ body {
   border: 2px solid;
   border-color: var(--win-light) var(--win-darkest) var(--win-darkest) var(--win-light);
 }
-
 /* === BOOT SCREEN === */
 #boot-screen {
   position: fixed;
@@ -349,7 +329,6 @@ body {
   overflow: hidden;
 }
 #boot-screen.done { display: none; }
-
 /* Explorer list view */
 .explorer-list { width: 100%; border-collapse: collapse; }
 .explorer-list th {
@@ -372,13 +351,10 @@ body {
 </style>
 </head>
 <body>
-
 <!-- BOOT SCREEN -->
 <div id="boot-screen"></div>
-
 <!-- DESKTOP -->
 <div id="desktop"></div>
-
 <!-- START MENU -->
 <div id="start-menu">
   <div class="start-sidebar"><span>nestGate</span></div>
@@ -396,7 +372,6 @@ body {
     <div class="start-item" onclick="toggleStartMenu()"><span class="si-ico">??</span> Shut Down...</div>
   </div>
 </div>
-
 <!-- TASKBAR -->
 <div id="taskbar">
   <button id="start-btn" onclick="toggleStartMenu()">
@@ -411,12 +386,7 @@ body {
     <span id="clock">12:00 AM</span>
   </div>
 </div>
-
 <script>
-// ================================================================
-// nestGate DESKTOP ? Windows 98 computer running the organism
-// ================================================================
-
 const SPRINGS = [
   { id: 'ludoSpring', ico: '??', label: 'ludoSpring', loc: 'MSU Campus, MI', lat: 42.73, lon: -84.48, desc: 'The Playground ? Science of Play. 982 tests. Fitts, Hick, Flow.' },
   { id: 'hotSpring', ico: '??', label: 'hotSpring', loc: 'Yellowstone, WY', lat: 44.46, lon: -110.83, desc: 'The Furnace ? Grand Prismatic Spring. Thermus aquaticus. Taq polymerase.' },
@@ -437,7 +407,6 @@ const SPRINGS = [
   { id: 'skunkBat', ico: '??', label: 'skunkBat', loc: 'Carlsbad, NM', lat: 32.14, lon: -104.56, desc: 'The Shadow ? 400K bats. Network defense at dusk.' },
   { id: 'bearDog', ico: '??', label: 'bearDog', loc: 'Kenai Fjords, AK', lat: 60.97, lon: -149.09, desc: 'The Guard ? Crypto/TLS. Fjords = encryption channels.' },
 ];
-
 const DESK_ICONS = [
   { id: 'my-computer', ico: '???', label: 'My Computer' },
   { id: 'springs-explorer', ico: '??', label: 'Springs Explorer' },
@@ -448,12 +417,9 @@ const DESK_ICONS = [
   { id: 'body-map', ico: '??', label: 'Body Map', href: '/' },
   { id: 'recycle', ico: '???', label: 'Recycle Bin' },
 ];
-
 let windows = [];
 let zCounter = 100;
 let bootDone = false;
-
-// ---- BOOT SEQUENCE ----
 async function boot() {
   const el = document.getElementById('boot-screen');
   const lines = [
@@ -479,7 +445,6 @@ async function boot() {
     '',
     'Starting Windows...',
   ];
-
   for (const line of lines) {
     el.textContent += line + '\n';
     await sleep(80 + Math.random() * 60);
@@ -492,10 +457,7 @@ async function boot() {
   startClock();
   fetchLiveData();
 }
-
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-
-// ---- RENDER DESKTOP ICONS ----
 function renderDesktop() {
   const desk = document.getElementById('desktop');
   desk.innerHTML = '';
@@ -520,12 +482,9 @@ function renderDesktop() {
     desk.appendChild(el);
   });
 }
-
-// ---- WINDOW SYSTEM ----
 function openWindow(type, data, title) {
   const existing = windows.find(w => w.id === type && !data);
   if (existing) { focusWindow(existing.el); return; }
-
   const winId = type + '-' + Date.now();
   const wEl = document.createElement('div');
   wEl.className = 'win98-window';
@@ -534,13 +493,11 @@ function openWindow(type, data, title) {
   wEl.style.width = '560px';
   wEl.style.height = '400px';
   wEl.style.zIndex = ++zCounter;
-
   let winTitle = title || 'Window';
   let winIco = '??';
   let bodyHTML = '';
   let menubar = '<div class="win-menubar"><span class="win-menu-item">File</span><span class="win-menu-item">Edit</span><span class="win-menu-item">View</span><span class="win-menu-item">Help</span></div>';
   let statusText = 'Ready';
-
   switch (type) {
     case 'my-computer':
       winTitle = 'My Computer';
@@ -548,28 +505,24 @@ function openWindow(type, data, title) {
       statusText = '18 spring(s), 50+ data file(s)';
       bodyHTML = buildMyComputer();
       break;
-
     case 'springs-explorer':
       winTitle = 'Springs Explorer ? North America';
       winIco = '??';
       statusText = '18 springs across 12 states';
       bodyHTML = buildSpringsExplorer();
       break;
-
     case 'archive':
       winTitle = 'Archive Terminal (TR-49)';
       winIco = '??';
       bodyHTML = buildArchive();
       menubar = '';
       break;
-
     case 'spring-detail':
       winTitle = data.label + ' ? ' + data.loc;
       winIco = data.ico;
       statusText = `${data.lat}�N, ${Math.abs(data.lon)}�W`;
       bodyHTML = buildSpringDetail(data);
       break;
-
     case 'cmd':
       winTitle = 'C:\\WINDOWS\\system32\\cmd.exe';
       winIco = '?';
@@ -577,32 +530,27 @@ function openWindow(type, data, title) {
       menubar = '';
       wEl.style.width = '640px';
       break;
-
     case 'notepad':
       winTitle = (title || 'Untitled') + ' - Notepad';
       winIco = '??';
       bodyHTML = buildNotepad(data || '');
       break;
-
     case 'control-panel':
       winTitle = 'Control Panel';
       winIco = '??';
       bodyHTML = buildControlPanel();
       statusText = '18 beacons | selectivity 1/?';
       break;
-
     case 'recycle':
       winTitle = 'Recycle Bin';
       winIco = '???';
       bodyHTML = '<div style="padding:20px;text-align:center;color:#808080;font-size:12px;">The Recycle Bin is empty.<br><br>Fungi always win.<br>Nothing is truly waste.</div>';
       statusText = '0 object(s) ? everything composted';
       break;
-
     default:
       winTitle = type;
       bodyHTML = '<div style="padding:12px">Loading...</div>';
   }
-
   wEl.innerHTML = `
     <div class="win-titlebar" onmousedown="startDrag(event,'${winId}')">
       <span class="win-ico">${winIco}</span>
@@ -615,7 +563,6 @@ function openWindow(type, data, title) {
     <div class="win-body">${bodyHTML}</div>
     <div class="win-statusbar"><span class="win-status-section">${statusText}</span></div>
   `;
-
   wEl.onmousedown = () => focusWindow(wEl);
   document.getElementById('desktop').appendChild(wEl);
   const win = { id: type, winId, el: wEl, title: winTitle, ico: winIco, minimized: false };
@@ -623,7 +570,6 @@ function openWindow(type, data, title) {
   updateTaskbar();
   focusWindow(wEl);
 }
-
 function closeWindow(winId) {
   const idx = windows.findIndex(w => w.winId === winId);
   if (idx === -1) return;
@@ -631,7 +577,6 @@ function closeWindow(winId) {
   windows.splice(idx, 1);
   updateTaskbar();
 }
-
 function minimizeWindow(winId) {
   const win = windows.find(w => w.winId === winId);
   if (!win) return;
@@ -639,13 +584,11 @@ function minimizeWindow(winId) {
   win.el.style.display = 'none';
   updateTaskbar();
 }
-
 function maximizeWindow(winId) {
   const win = windows.find(w => w.winId === winId);
   if (!win) return;
   win.el.classList.toggle('maximized');
 }
-
 function focusWindow(el) {
   el.style.zIndex = ++zCounter;
   document.querySelectorAll('.win-titlebar').forEach(tb => tb.classList.add('inactive'));
@@ -657,8 +600,6 @@ function focusWindow(el) {
   }
   updateTaskbar();
 }
-
-// ---- DRAG WINDOWS ----
 let dragState = null;
 function startDrag(e, winId) {
   const win = windows.find(w => w.winId === winId);
@@ -676,8 +617,6 @@ document.addEventListener('mousemove', e => {
   dragState.el.style.top = (e.clientY - dragState.startY) + 'px';
 });
 document.addEventListener('mouseup', () => { dragState = null; });
-
-// ---- TASKBAR ----
 function updateTaskbar() {
   const cont = document.getElementById('task-buttons');
   cont.innerHTML = '';
@@ -695,8 +634,6 @@ function updateTaskbar() {
     cont.appendChild(btn);
   });
 }
-
-// ---- START MENU ----
 function toggleStartMenu() {
   document.getElementById('start-menu').classList.toggle('open');
   document.getElementById('start-btn').classList.toggle('pressed');
@@ -712,8 +649,6 @@ document.getElementById('desktop').addEventListener('click', e => {
     document.querySelectorAll('.desk-icon').forEach(d => d.classList.remove('selected'));
   }
 });
-
-// ---- CLOCK ----
 function startClock() {
   setInterval(() => {
     const now = new Date();
@@ -722,9 +657,6 @@ function startClock() {
   const now = new Date();
   document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
 }
-
-// ---- WINDOW CONTENT BUILDERS ----
-
 function buildMyComputer() {
   let rows = '';
   rows += `<tr ondblclick="openWindow('springs-explorer')"><td>?? Springs Explorer</td><td>Folder</td><td>18 springs</td></tr>`;
@@ -737,7 +669,6 @@ function buildMyComputer() {
   });
   return `<table class="explorer-list"><tr><th>Name</th><th>Type</th><th>Location</th></tr>${rows}</table>`;
 }
-
 function buildSpringsExplorer() {
   const W = 520, H = 300;
   let dots = '';
@@ -759,7 +690,6 @@ function buildSpringsExplorer() {
     Double-click a spring to see details.
   </div>`;
 }
-
 function buildSpringDetail(s) {
   return `<div style="padding:8px">
     <div style="font-size:24px;margin-bottom:4px">${s.ico}</div>
@@ -774,7 +704,6 @@ function buildSpringDetail(s) {
     <div style="font-size:10px;color:#808080">${s.desc}</div>
   </div>`;
 }
-
 function buildArchive() {
   return `<div style="background:#1a1200;color:#c8a832;font-family:'Lucida Console','Courier New',monospace;padding:12px;min-height:100%;font-size:13px">
     <div style="text-align:center;margin-bottom:16px;color:#e8c840">
@@ -797,13 +726,11 @@ function buildArchive() {
     </div>
   </div>`;
 }
-
 function archiveCommand(cmd) {
   const input = document.getElementById('archive-input');
   const output = document.getElementById('archive-output');
   input.value = '';
   const c = cmd.trim().toUpperCase();
-
   let result = '';
   if (c === 'HELP') {
     result = `COMMANDS:
@@ -839,11 +766,9 @@ function archiveCommand(cmd) {
       result = `Unknown code: ${c}. Type HELP for commands.`;
     }
   }
-
   output.innerHTML += `<div style="margin-bottom:8px"><span style="color:#806020">? ${cmd}</span>\n${result}</div>`;
   output.scrollTop = output.scrollHeight;
 }
-
 function buildCmd() {
   return `<div style="background:#000;color:#c0c0c0;font-family:'Lucida Console','Courier New',monospace;padding:8px;min-height:100%;font-size:12px">
     <div>nestGate Operating System [Version 2.14.0]</div>
@@ -858,13 +783,11 @@ function buildCmd() {
     </div>
   </div>`;
 }
-
 function cmdCommand(cmd) {
   const input = document.getElementById('cmd-input');
   const output = document.getElementById('cmd-output');
   input.value = '';
   const c = cmd.trim().toLowerCase();
-
   let result = '';
   if (c === 'dir' || c === 'ls') {
     result = ` Volume in drive C is NESTGATE
@@ -894,29 +817,23 @@ function cmdCommand(cmd) {
   } else if (c) {
     result = `'${cmd}' is not recognized as an internal or external command,\noperable program or batch file.`;
   }
-
   output.innerHTML += `<div style="margin-bottom:4px"><span style="color:#808080">C:\\SPRINGS&gt;</span> ${cmd}\n${result}</div>`;
   output.scrollTop = output.scrollHeight;
 }
-
 function buildNotepad(text) {
   const content = text || `Welcome to nestGate Desktop v2.14
 ===================================
-
 This computer is the organism looking at itself.
 The desk is the surface. The springs are the programs.
 The archive is the memory. The command prompt is the voice.
-
 You are sitting in front of a machine.
 The machine contains everything.
 You just have to find the right codes.
-
 ? nestGate, MSU Campus, Michigan
    42.70�N, 84.48�W
    Wave 214`;
   return `<textarea style="width:100%;height:100%;border:none;resize:none;font-family:'Lucida Console',monospace;font-size:12px;padding:4px;outline:none" spellcheck="false">${content}</textarea>`;
 }
-
 function buildControlPanel() {
   const items = [
     { ico: '??', name: 'Network (18 springs)', desc: 'Configure spring connections' },
@@ -937,8 +854,6 @@ function buildControlPanel() {
     </div>`).join('')}
   </div>`;
 }
-
-// ---- FETCH LIVE DATA ----
 async function fetchLiveData() {
   try {
     const res = await fetch('/now.json', { cache: 'no-store' });
@@ -949,10 +864,7 @@ async function fetchLiveData() {
   } catch {}
   setTimeout(fetchLiveData, 30000);
 }
-
-// ---- BOOT ----
 boot();
-
 </script>
 </body>
 </html>
