@@ -208,7 +208,7 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
   <button type="button" data-go="world">world</button>
   <button type="button" data-go="michigan">Michigan</button>
   <button type="button" data-go="lansing">Lansing</button>
-  <button type="button" data-go="detroit">Detroit</button>
+  <button type="button" data-go="detroit" title="the Detroit record, laid over this ground. Each layer opens on detroit.primals.eco.">Detroit</button>
   <button type="button" data-go="wayne">Wayne County</button>
   <button type="button" data-go="ireland">Ireland</button>
   <button type="button" data-go="library">the Library</button>
@@ -249,6 +249,9 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
   var KIND = {law: '#ff5c6c', state: '#ffd93d', court: '#ff9f43', school: '#f78fb3', money: '#2ecc71', media: '#c56cf0', library: '#f5f6fa', place: '#48dbfb', maker: '#badc58', lab: '#54a0ff', civic: '#e0a36b', mark: '#d4af37'};
   var KIND_SAY = {law: 'law', state: 'state office', court: 'court', school: 'school', money: 'money', media: 'media', library: 'the library', place: 'a shelf of the library', maker: 'maker', lab: 'laboratory', civic: 'city or county office', mark: 'a mark to measure from'};
   var GO = {world: [38, -88, 1], michigan: [44.2, -85.4, 6.5], lansing: [42.7325, -84.5585, 2600], detroit: [42.375, -83.07, 420], wayne: [42.27, -83.24, 150], ireland: [53.2, -8.3, 10], library: [38.8887, -77.0047, 60]};
+  var DETROIT = {canfield:1, macdowell:1, dpscd:1, court3:1, court36:1, jtc:1, wsulaw:1, marygrove:1, martin:1, wresa:1, plante:1, 'shelf-detroit':1, wayne:1, caymc:1, murphy:1, edmi:1, fbi:1, dpd:1, adb:1};
+  var RECORD_GAP = {'/analysis/antithesis-what-if-we-are-the-pattern/':1,'/analysis/cross-subgraph-patterns/':1,'/analysis/enforcement-ecosystem/':1,'/analysis/signal-permeability/':1,'/analysis/stepping-to-the-side/':1,'/analysis/the-auditor-who-forgot-to-audit/':1,'/analysis/the-cavalry-that-charged-the-wrong-way/':1,'/analysis/the-circuit-board-resume/':1,'/analysis/the-defense-attorney/':1,'/analysis/the-department-that-didnt/':1,'/analysis/the-microphone/':1,'/analysis/the-nulls-that-point/':1,'/analysis/the-ones-who-showed-up/':1,'/analysis/the-other-ninety-nine/':1,'/analysis/the-two-judges/':1,'/analysis/they-banked-on-banks/':1,'/analysis/three-percent/':1,'/braid/jtc/':1,'/evidence/the-money-flows-through-nulls/':1,'/evidence/totality-from-center-to-edge/':1,'/investigate/oversight-guide/':1};
+  var recordOn = false;
   var GOLD = '#d4af37';
   var CORE_OUT = 3480 / KM, CORE_IN = 1221 / KM;      // where the outer and the inner core begin, in earth radii
   var TOWNS = [['Lansing', 42.7325, -84.5555], ['Detroit', 42.3314, -83.0458], ['Grand Rapids', 42.9634, -85.6681], ['Ann Arbor', 42.2808, -83.7430],
@@ -608,17 +611,20 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
     var taken = [], lift = face ? 9 : 17;
     marks.forEach(function (m) {
       var p = m.pins[0], colour = KIND[p.kind] || '#c8d6e5', on = m.pins.some(function (q) { return chosen.indexOf(q) >= 0; }), many = m.pins.length > 1;
+      var ofRecord = m.pins.some(function (q) { return DETROIT[q.id]; });
       var r = face ? (many ? 4.5 : 3) : many ? 8 : p.kind === 'library' || p.kind === 'place' ? 6.5 : 5;
-      ctx.strokeStyle = colour; ctx.lineWidth = 1; ctx.globalAlpha = 0.8;
+      ctx.strokeStyle = colour; ctx.lineWidth = 1; ctx.globalAlpha = recordOn && !ofRecord ? 0.15 : 0.8;
       ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x, m.y - lift + r); ctx.stroke();
       ctx.beginPath(); ctx.arc(m.x, m.y, 1.6, 0, 7); ctx.fillStyle = colour; ctx.fill(); ctx.globalAlpha = 1;
       ctx.beginPath(); ctx.arc(m.x, m.y - lift, r, 0, 7); ctx.fillStyle = many ? '#06080b' : colour; ctx.fill(); ctx.lineWidth = many ? 1.8 : 1; ctx.stroke();
       if (on) { ctx.beginPath(); ctx.arc(m.x, m.y - lift, r + 4, 0, 7); ctx.strokeStyle = '#f5f6fa'; ctx.lineWidth = 1.4; ctx.stroke(); }
       if (many && !face) { ctx.font = "bold 10px 'Courier New',monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = colour; ctx.fillText(String(m.pins.length), m.x, m.y - lift + 0.5); }
+      ctx.globalAlpha = 1;
       m.hx = m.x; m.hy = m.y - lift; m.r = r;
     });
     if (face) return;                                                // on the HUD's face the pins stand without their names; pointing at one says it
     marks.slice().sort(function (a, b) { return picked(b) - picked(a); }).forEach(function (m) {
+      if (recordOn && !m.pins.some(function (q) { return DETROIT[q.id]; })) return;
       var p = m.pins.filter(function (q) { return chosen.indexOf(q) >= 0; })[0] || m.pins[0], text = short(p.name) + (m.pins.length > 1 ? '  +' + (m.pins.length - 1) : '');
       ctx.font = "11px 'Courier New',monospace"; var w = ctx.measureText(text).width;
       var left = m.hx + m.r + 5, box = [left - 2, m.hy - 8, left + w + 2, m.hy + 8];
@@ -816,7 +822,7 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
   // ---------------------------------------------------------------- the panel
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function address() {                                                // what the address carries: the moment or the pin, else the view; and the time, if it is not now
-    var a = here ? 'm=' + here.id : chosen.length === 1 ? 'pin=' + chosen[0].id : tri && T ? 'tri' : dial ? 'go=clock' : '';
+    var a = here ? 'm=' + here.id : chosen.length === 1 ? 'pin=' + chosen[0].id : tri && T ? 'tri' : dial ? 'go=clock' : recordOn ? 'go=detroit' : '';
     if (ahead && !fast && !here) a += (a ? '&' : '') + 't=' + sky.mark(now());
     return a ? '#' + a : '';
   }
@@ -853,8 +859,9 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
       if (you) panel.appendChild(skyBox(you));
       if (tri && T) { fillTriangle(); return; }
       if (graphOn) { fillGraph(); return; }
-      var idx = el('div', 'idx');
-      pins.slice().sort(function (a, b) { return b.n - a.n; }).forEach(function (p) {
+      var idx = el('div', 'idx'), listed = recordOn ? pins.filter(function (p) { return DETROIT[p.id]; }) : pins;
+      if (recordOn) panel.appendChild(el('p', 'lead', 'The Detroit layers, on this ground. A page that lives on the record opens at detroit.primals.eco.'));
+      listed.slice().sort(function (a, b) { return b.n - a.n; }).forEach(function (p) {
         var b = el('button'), d = el('span', 'dot'); b.type = 'button'; d.style.background = KIND[p.kind] || '#c8d6e5';
         b.appendChild(d); b.appendChild(el('span', null, short(p.name))); b.appendChild(el('span', 'n', String(p.n)));
         b.title = p.name + ' — ' + p.where; b.addEventListener('click', function () { show(p); }); idx.appendChild(b);
@@ -882,7 +889,7 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
       box.appendChild(el('p', 'count', p.kind === 'place' || p.kind === 'library' ? p.n.toLocaleString() + ' works shelved here' : p.stands ? p.n + ' published pages name ' + p.stands + ' or the place — start with these' : p.n ? 'named on ' + p.n + ' published pages — start with these' : 'no published page names it yet'));
       var ul = el('ul');
       p.links.forEach(function (l) {
-        var li = el('li'), a = el('a', null, l[0]); a.href = l[1]; a.target = '_blank'; a.rel = 'noopener';
+        var li = el('li'), a = el('a', null, l[0]); a.href = DETROIT[p.id] ? recordHref(l[1]) : l[1]; a.target = '_blank'; a.rel = 'noopener';
         li.appendChild(a); if (l[2] === 'card' || l[2] === 'soul' || l[2] === 'heart') li.appendChild(el('span', 'tag', l[2] === 'card' ? 'its own page' : l[2]));
         else if (l[2] === 'outside') li.appendChild(el('span', 'tag', 'not ours — the place’s own record'));
         ul.appendChild(li);
@@ -1048,6 +1055,18 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
     if (tri) { chosen = []; if (graphOn) { graphOn = false; kGraph.setAttribute('aria-pressed', 'false'); } if (!stay) frame(true); }
     choose(chosen);
   }
+  function recordHref(url) {
+    var m = /^https:\/\/amicuscontra\.github\.io\/tuebor(\/.*)$/.exec(url);
+    if (!m || RECORD_GAP[m[1]]) return url;
+    return 'https://detroit.primals.eco' + m[1];
+  }
+  function setRecord(on) {
+    recordOn = !!on;
+    var b = document.querySelector('[data-go="detroit"]');
+    if (b) b.setAttribute('aria-pressed', recordOn ? 'true' : 'false');
+    if (recordOn) goTo(GO.detroit[0], GO.detroit[1], GO.detroit[2]);
+    fill(); dirty = true;
+  }
   function show(p) {
     choose([p]);
     var near = pins.reduce(function (m, q) { return q === p ? m : Math.min(m, apart(p, q)); }, 180);
@@ -1061,13 +1080,18 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
       else if ((m = /^m=([\w-]+)$/.exec(part))) did = moment(m[1]) || did;
       else if ((m = /^pin=([\w-]+)/.exec(part)) && (p = pinOf(m[1]))) { show(p); did = true; }
       else if (/^tri\b/.test(part) && T) { if (!tri) setTri(true); did = true; }
-      else if ((m = /^go=(\w+)/.exec(part)) && GO.hasOwnProperty(m[1])) { if (m[1] === 'clock') setDial(true); else goTo(GO[m[1]][0], GO[m[1]][1], GO[m[1]][2]); did = true; }
+      else if ((m = /^go=(\w+)/.exec(part)) && GO.hasOwnProperty(m[1])) { if (m[1] === 'clock') setDial(true); else if (m[1] === 'detroit') setRecord(true); else goTo(GO[m[1]][0], GO[m[1]][1], GO[m[1]][2]); did = true; }
     });
     return did;
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
-    b.addEventListener('click', function () { var g = GO[b.getAttribute('data-go')]; goTo(g[0], g[1], g[2]); });
+    b.addEventListener('click', function () {
+      var name = b.getAttribute('data-go');
+      if (name === 'detroit') { setRecord(true); return; }
+      if (recordOn) setRecord(false);
+      var g = GO[name]; goTo(g[0], g[1], g[2]);
+    });
   });
   kClock.addEventListener('click', function () { setDial(!dial); });
   kGraph.addEventListener('click', function () { setGraph(!graphOn); });
