@@ -2533,7 +2533,7 @@ main.gaia-shell.internal-mode #neutron-label{display: block;}
         <button class="ring-btn" onclick="if(window._youAreHere)window._youAreHere.show()"
           style="width:auto;border-radius:24px;padding:8px 16px;border-color:rgba(255,255,255,0.3)"><span
             class="icon">◉</span><span class="lbl">you are here</span></button>
-        <button class="ring-btn" onclick="if(window._edgeTriad)window._edgeTriad.shiftGeom();openInvestigation()"
+        <button class="ring-btn" title="up and down, in and out, close into a triad: an individual layer, the amalgam, and the redox" onclick="if(window._edgeTriad)window._edgeTriad.shiftGeom();openInvestigation()"
           style="width:auto;border-radius:24px;padding:8px 16px;border-color:rgba(88,166,255,0.45)"><span
             class="icon">△</span><span class="lbl">triad</span></button>
         <button class="ring-btn" data-dim="3d"
@@ -3319,7 +3319,7 @@ body { padding-bottom: 76px !important; }
     #hud-null-orbit, #hud-focal > #membrane-focal-svg > svg { animation: none !important; }
   }
 
-  /* THE REGIME (2026-11-25). /static/regime.js reads the display the way the tuebor desk does - by its width and the
+  /* THE REGIME (2026-11-25). /static/regime.js reads the display the way the IDE does - by its width and the
      slope of its diagonal - and names it on <html>: watch, single, square, compact or split. The desk is the flat-plane
      anchor; this is what each of its regimes means on a display that has a centre.
      The centre never moves: the black spot stays on the middle of the display and the page scrolls up and down over
@@ -3360,7 +3360,7 @@ body { padding-bottom: 76px !important; }
 
 <div id="hud-one" role="navigation" aria-label="HUD viewpoints">
   <span class="hud-name">HUD<small>one display · many viewpoints</small></span>
-  <span id="hud-regime" data-regime-say title="how this display is read: its shape (width over height), the slope of its diagonal, the layout that follows from them, and its size. The same reading the tuebor desk makes."></span>
+  <span id="hud-regime" data-regime-say title="how this display is read: its shape (width over height), the slope of its diagonal, the layout that follows from them, and its size. The same reading the IDE makes."></span>
   <button id="hud-utc" type="button" title="the HUD’s clock is UTC: the line of the shadow on the globe at the centre">UTC</button>
   <button id="hud-place" type="button">from home</button>
   <a id="hud-entrance" href="./water" title="the watering hole is the entrance - the HUD is where it leads">≈ water · the entrance</a>
@@ -3374,13 +3374,13 @@ body { padding-bottom: 76px !important; }
 </aside>
 <div id="hud-null-orbit" aria-hidden="true"></div>
 <span id="hud-null" title="the chipmunk. the null body. the display turns around him." role="img" aria-label="the chipmunk, the null body">🐿️</span>
-<div id="investigation" style="display:none;position:fixed;z-index:8;top:50%;left:50%;transform:translate(-50%,-50%);width:min(460px,92vw);background:rgba(10,10,14,0.96);border:1px solid #e85d3a;border-radius:16px;padding:18px 20px;color:#c9d1d9;font:12px/1.55 ui-monospace,monospace">
+<div id="investigation" style="display:none;position:fixed;z-index:8;top:50%;left:50%;transform:translate(-50%,-50%);width:min(520px,92vw);background:rgba(10,10,14,0.96);border:1px solid #e85d3a;border-radius:16px;padding:18px 20px;color:#c9d1d9;font:12px/1.55 ui-monospace,monospace">
   <div style="color:#e85d3a;letter-spacing:.14em">A TRIAD</div>
-  <div style="margin-top:8px">concepts arrive as three. tuebor is the substrate, and the IDE of the investigation. detroit and the public record sit on it.</div>
-  <div style="margin-top:12px"><a href="./ide.html" style="color:#e85d3a">tuebor</a> <span style="color:#6e7681">the desk. the ground the other two stand on.</span></div>
-  <div style="margin-top:6px"><a href="./static/atlas.html#go=detroit" style="color:#58a6ff">detroit</a> <span style="color:#6e7681">the place, laid on that ground.</span></div>
-  <div style="margin-top:6px"><a href="https://publicrecord.primals.eco/" style="color:#d4a574">the public record</a> <span style="color:#6e7681">the pages, on that same ground.</span></div>
-  <div style="margin-top:12px;color:#6e7681">the site of the substrate is <a href="https://tuebor.primals.eco/" style="color:#e85d3a">tuebor.primals.eco</a></div>
+  <div style="margin-top:8px">a concept is an individual layer, the amalgam of its layers, and the redox between them. the fold is up and down, in and out. the four close into the three.</div>
+  <div style="margin-top:12px"><a href="./ide.html" style="color:#e85d3a">the IDE</a> <span style="color:#6e7681">the desk.</span></div>
+  <div style="margin-top:6px"><a href="./record" style="color:#f1c40f">clutch</a> <span style="color:#6e7681">the coupling. it engages the desk to the graph.</span></div>
+  <div style="margin-top:6px"><a href="./yggdrasil.html" style="color:#58a6ff">the graph</a> <span style="color:#6e7681">the engine that solves.</span></div>
+  <div style="margin-top:12px;color:#6e7681">tuebor is the peptidoglycan of the record. the wall of <a href="./static/atlas.html#go=detroit" style="color:#58a6ff">detroit</a> and <a href="https://publicrecord.primals.eco/" style="color:#d4a574">the public record</a>, not a thing beside them. the wall is <a href="https://tuebor.primals.eco/" style="color:#e85d3a">tuebor.primals.eco</a></div>
   <div style="margin-top:12px">
     <button type="button" onclick="document.getElementById('investigation').style.display='none'" style="background:#161b22;color:#c9d1d9;border:1px solid #30363d;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit">close</button>
   </div>
