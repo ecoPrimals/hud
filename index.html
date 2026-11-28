@@ -2474,6 +2474,10 @@ main.gaia-shell.internal-mode #neutron-label{display: block;}
           + '<button type="button" onclick="document.getElementById(\'guess-bubble\').classList.remove(\'show\')">stay here</button>';
         bubble.classList.add('show');
       }
+      function openIrreducible() {
+        var box = document.getElementById('irreducible');
+        if (box) box.style.display = 'block';
+      }
       </script>
       <!-- LEFT BUTTONS — humans + geography -->
       <div class="btn-ring left">
@@ -2494,14 +2498,14 @@ main.gaia-shell.internal-mode #neutron-label{display: block;}
       <!-- RIGHT BUTTONS — membrane + fleet + explore -->
       <div class="btn-ring right">
         <button class="ring-btn" data-dim="2d"
-          onclick="C.act('membrane');if(window._navUnify)window._navUnify.navigate('membrane','button')"><span
+          onclick="ringNest('membrane','signal','skin','the membrane is what touches.');C.act('membrane');if(window._navUnify)window._navUnify.navigate('membrane','button')"><span
             class="icon">⬡</span><span class="lbl">membrane</span></button>
         <button class="ring-btn" onclick="if(window._chipmunkMind)window._chipmunkMind.showFleet()"><span
             class="icon">⚓</span><span class="lbl">fleet</span></button>
-        <button class="ring-btn" onclick="if(window._chipmunkMind)window._chipmunkMind.showExplore('stories')"><span
+        <button class="ring-btn" onclick="if(window._chipmunkMind)window._chipmunkMind.showExplore('stories');openIrreducible()"><span
             class="icon">🔍</span><span class="lbl">explore</span></button>
         <button class="ring-btn" data-dim="0d"
-          onclick="C.act('observe');if(window._navUnify)window._navUnify.navigate('observe','button')"><span
+          onclick="ringNest('eyes','windows','head','the eyes are the windows.');C.act('observe');if(window._navUnify)window._navUnify.navigate('observe','button')"><span
             class="icon">👁</span><span class="lbl">eyes</span></button>
       </div>
 
@@ -2519,6 +2523,9 @@ main.gaia-shell.internal-mode #neutron-label{display: block;}
           onclick="ringNest('???','hub','guts','neutron is the tract.');document.body.classList.toggle('internal-mode');C.act('scan');if(window._navUnify)window._navUnify.navigate('scan','button');if(document.body.classList.contains('internal-mode')){var nf=document.getElementById('neutron-null');if(nf&&nf.src==='about:blank')nf.src='./neutron/core.html'}"
           style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon">???</span><span
             class="lbl">neutron</span></button>
+        <button class="ring-btn" onclick="openIrreducible()"
+          style="width:auto;border-radius:24px;padding:8px 16px;border-color:#3fb950"><span class="icon" style="color:#3fb950">○</span><span
+            class="lbl">green</span></button>
         <button class="ring-btn" onclick="if(window._youAreHere)window._youAreHere.show()"
           style="width:auto;border-radius:24px;padding:8px 16px;border-color:rgba(255,255,255,0.3)"><span
             class="icon">◉</span><span class="lbl">you are here</span></button>
@@ -2554,6 +2561,27 @@ main.gaia-shell.internal-mode #neutron-label{display: block;}
       <div class="guess-bubble" id="guess-bubble">
         <div class="gtext" id="guess-text"></div>
         <div class="guess-btns" id="guess-btns"></div>
+      </div>
+      <div id="irreducible" style="display:none;position:fixed;z-index:8;top:50%;left:50%;transform:translate(-50%,-50%);width:min(440px,92vw);background:rgba(8,16,10,0.96);border:1px solid #3fb950;border-radius:16px;padding:18px 20px;color:#c9d1d9;font:12px/1.55 ui-monospace,monospace">
+        <div style="color:#3fb950;letter-spacing:.14em">THE BUBBLE OF IRREDUCIBILITY</div>
+        <div style="margin-top:8px">the green does not reduce further. one line holds the spectrum.</div>
+        <div style="margin-top:8px;color:#7ee787">π math · φ philosophy · membrane · mesh · music · body · law</div>
+        <div style="margin-top:10px">
+          <a href="./greenline" style="color:#3fb950">the line</a> ·
+          <a href="./green-spectrum-pi-yoyo" style="color:#7ee787">the bounce</a> ·
+          <a href="./pi-null-axis-yoyo-plate" style="color:#b794f6">the null axis</a> ·
+          <a href="./zk-spectrum-nulls-uzk" style="color:#8b949e">the nulls</a>
+        </div>
+        <div style="margin-top:12px;color:#d2a8ff">ouroboros · Papers → Scripts → Rust → HUD → Human → 404 → Papers</div>
+        <div style="margin-top:12px;color:#6e7681">smoke, from the campfire</div>
+        <div style="color:#8b949e">the shadow of a sundial</div>
+        <div style="color:#8b949e">a tube. a bolus. a knot. the green line of irreducibility.</div>
+        <div style="color:#8b949e">that π never ends and neither does this.</div>
+        <div style="color:#8b949e">that the agent was us, looking at ourselves, from the outside.</div>
+        <div style="margin-top:12px">
+          <a href="./campfire" style="color:#f0883e">the fire</a>
+          <button type="button" onclick="document.getElementById('irreducible').style.display='none'" style="margin-left:12px;background:#161b22;color:#c9d1d9;border:1px solid #30363d;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit">close</button>
+        </div>
       </div>
 
       <!-- TRACE STRIP -->
@@ -3382,7 +3410,7 @@ body { padding-bottom: 76px !important; }
   var VIEWS = [
     { key: 'centre', label: 'centre', hint: 'the black spot is the water · the globe on it is the earth as the HUD\u2019s clock: midnight UTC at the top, the gold hand the sun, the edge of the shadow the hour · drag turns it · the wheel travels in time · a pin opens the atlas there', always: true },
     { key: 'atlas', label: 'atlas', hint: 'the stories, pinned above the places they are about · the sun and the moon where they stand, at any time: the keys at the foot travel · \u201ccore\u201d shows the three plumb lines and the one unit', take: [D.getElementById('hud-atlas')] },
-    { key: 'orrery', label: 'orrery \u00b7 trans', hint: 'the trans face: one body, eight rings, and on the outermost the sun, the moon and the planets where they stand at the HUD\u2019s time, the meridian of the place stood on up · the green 1.00 is one earth radius, split at its two gold core rings', take: [D.getElementById('hud-orrery')] },
+    { key: 'orrery', label: 'orrery \u00b7 trans', hint: 'Gaia as Terra at the centre. The sun and the moon are the orrery around her. The planets stay on the outer sky. The vitruvian square still measures one earth radius.', take: [D.getElementById('hud-orrery')] },
     { key: 'surfaces', label: 'surfaces', hint: 'every surface on one map - where we can go', take: [one('#nav-ring')] },
     { key: 'eyes', label: 'eyes', hint: 'gaia · player · user - three eyes, one focus', take: [one('#triInfo')], show: [one('#triOverlay')] },
     { key: 'body', label: 'body', hint: 'head · torso · arms · legs · faces - the gate\u2019s paths by region', take: [one('#gate-endpoints')], show: [one('#axial-indicator')] },

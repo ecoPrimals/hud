@@ -401,25 +401,22 @@ main.gaia-shell .hud-mini.touch{position:fixed;left:0;top:0;width:100vw;height:1
            other), and the sky - sun, moon, planets - stands on the outermost ring where it really is right now, with the
            meridian up. Rings, organs, sky and the lines between them are drawn by the script at the foot of the page. -->
       <div class="stage" id="stage">
-        <svg class="sphere" id="sphere" viewBox="0 0 1000 1000" role="group" aria-label="Gaia's body as a corona: the figure at the centre, eight layers as rings round it, the organs on their rings, and the sun, moon and planets on the outermost ring">
+        <svg class="sphere" id="sphere" viewBox="0 0 1000 1000" role="group" aria-label="Gaia as the Earth, the vitruvian circle and square as her measure, eight layers as rings, and the sun and the moon as the orrery around her">
           <g id="sp-halves"></g>
           <g id="sp-rings"></g>
           <g id="sp-tri"></g>
-          <!-- the body at the centre: the figure in its circle and its square. It is the fixed point - it stays when the face inverts. -->
+          <!-- the body at the centre: Gaia as Terra. The circle is one earth radius. The square is the vitruvian measure. Both stay when the face inverts. -->
           <g transform="translate(500 500) scale(.5) translate(-200 -205)">
-            <circle cx="200" cy="205" r="180" fill="#0a0a0a" stroke="#5aad72" stroke-opacity=".6" stroke-width="2.4"/>
-            <ellipse cx="200" cy="205" rx="180" ry="56" fill="none" stroke="#5aad72" stroke-opacity=".16" stroke-width="2"/>
-            <ellipse cx="200" cy="205" rx="56" ry="180" fill="none" stroke="#5aad72" stroke-opacity=".16" stroke-width="2"/>
+            <circle cx="200" cy="205" r="180" fill="#143a66" stroke="#5aad72" stroke-opacity=".75" stroke-width="2.4"/>
+            <ellipse cx="158" cy="188" rx="52" ry="30" fill="#2f7d46" transform="rotate(-24 158 188)"/>
+            <ellipse cx="236" cy="214" rx="40" ry="24" fill="#3d9a55" transform="rotate(18 236 214)"/>
+            <ellipse cx="176" cy="248" rx="28" ry="16" fill="#2a6b3c" transform="rotate(-8 176 248)"/>
+            <ellipse cx="248" cy="168" rx="18" ry="12" fill="#4caf6a"/>
+            <circle cx="200" cy="205" r="176" fill="none" stroke="#9fd6ff" stroke-opacity=".28" stroke-width="6"/>
+            <ellipse cx="200" cy="205" rx="180" ry="56" fill="none" stroke="#5aad72" stroke-opacity=".2" stroke-width="2"/>
+            <ellipse cx="200" cy="205" rx="56" ry="180" fill="none" stroke="#5aad72" stroke-opacity=".2" stroke-width="2"/>
             <rect x="52" y="89" width="296" height="296" fill="none" stroke="#d4a574" stroke-opacity=".3" stroke-width="2"/>
-            <g fill="none" stroke="#c8d6e5" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" stroke-opacity=".55">
-              <circle cx="200" cy="107.5" r="18.5"/>
-              <path d="M200,126 V237 M163,142 H237 M163,142 L182,237 H218 L237,142 M163,142 H52 M237,142 H348 M186,237 V385 M214,237 V385"/>
-            </g>
-            <g fill="none" stroke="#c8d6e5" stroke-linecap="round" stroke-width="2.4" stroke-opacity=".25">
-              <path d="M163,142 L62,89 M237,142 L338,89 M186,237 L115,364 M214,237 L285,364"/>
-            </g>
-            <!-- ribs: 3·4·5·6·[8]·6·5·4·3 -->
-            <path d="M187.5,150 H212.5 M185,156 H215 M182.5,162 H217.5 M180,168 H220 M175,174 H225 M180,180 H220 M182.5,186 H217.5 M185,192 H215 M187.5,198 H212.5" fill="none" stroke="#ffd93d" stroke-opacity=".3" stroke-width="1.6"/>
+            <text x="200" y="214" text-anchor="middle" fill="#e8f6ee" font-size="22" font-family="ui-monospace,monospace" opacity=".8">terra</text>
             <!-- THE CORE (2026-11-25). The figure's circle is the ground it stands on, and its radius is the one unit
                  everything is measured in: 1.00 = one earth radius = 6,371 km. Inside it, to scale, the two gold
                  rings are where the outer core (0.55) and the inner core (0.19) begin. The green line is that one
@@ -452,7 +449,7 @@ main.gaia-shell .hud-mini.touch{position:fixed;left:0;top:0;width:100vw;height:1
         </svg>
         <div class="discs" id="discs"></div>
       </div>
-      <p class="sphere-say" id="sphere-say">one body · eight layers · one corona</p>
+      <p class="sphere-say" id="sphere-say">terra at the centre · sun and moon the orrery</p>
       <div class="stage-keys">
         <button type="button" id="key-all" title="wake every HUD in its place on the corona">all</button>
         <button type="button" id="key-none" title="let every HUD sleep">none</button>
@@ -948,10 +945,20 @@ setInterval(rotatePainting, 20000);
       var p = onSky(t, rs - 5, sky), q = onSky(t, rs + 5, sky);
       gSky.appendChild(svg('line', {'class': 'tick', x1: p[0], y1: p[1], x2: q[0], y2: q[1]}));
     }
-    var S = onSky(sky.sun, rs, sky), M = onSky(sky.moon, rs, sky);
+    var orMoon = 108, orSun = 120;
+    gSky.appendChild(svg('circle', {cx: C, cy: C, r: orMoon, fill: 'none', stroke: '#c8d6e5', 'stroke-opacity': '.35', 'stroke-dasharray': '3 5'}));
+    gSky.appendChild(svg('circle', {cx: C, cy: C, r: orSun, fill: 'none', stroke: '#ffd93d', 'stroke-opacity': '.4', 'stroke-dasharray': '3 5'}));
+    var S = onSky(sky.sun, orSun, sky), M = onSky(sky.moon, orMoon, sky);
     gSky.appendChild(svg('path', {'class': 'syz', d: 'M' + C + ',' + C + ' L' + S[0] + ',' + S[1] + ' L' + M[0] + ',' + M[1] + ' Z'}));
+    [['sun', S, 12, '#ffd93d', '1'], ['moon', M, 8, '#c8d6e5', (0.35 + 0.65 * sky.lit).toFixed(2)]].forEach(function(w){
+      var g = svg('g', {'class': 'wander'});
+      g.appendChild(svg('circle', {cx: w[1][0], cy: w[1][1], r: w[2], fill: w[3], 'fill-opacity': w[4]}));
+      g.appendChild(svg('text', {'class': 'halo', x: w[1][0] + 14, y: w[1][1] + 4, 'text-anchor': 'start'}, w[0]));
+      g.appendChild(svg('title', {}, w[0] + ' · the orrery around terra'));
+      gSky.appendChild(g);
+    });
     var last = null, stack = 0;
-    WANDER.map(function(w){ return {name: w[0], size: w[1], colour: w[2], lon: sky[w[0]]}; })
+    WANDER.filter(function(w){ return w[0] !== 'sun' && w[0] !== 'moon'; }).map(function(w){ return {name: w[0], size: w[1], colour: w[2], lon: sky[w[0]]}; })
       .sort(function(a, b){ return a.lon - b.lon; })
       .forEach(function(w){
         var p = onSky(w.lon, rs, sky), g = svg('g', {'class': 'wander'});
@@ -963,7 +970,7 @@ setInterval(rotatePainting, 20000);
           (w.name === 'moon' ? ' \u00b7 ' + moonName(sky.elong) + ', ' + Math.round(sky.lit * 100) + '% lit' : '')));
         gSky.appendChild(g);
       });
-    rest = (awake.length ? awake.length + ' awake \u00b7 ' : 'one body \u00b7 eight layers \u00b7 ') +
+    rest = (awake.length ? awake.length + ' awake \u00b7 ' : 'terra \u00b7 the orrery \u00b7 ') +
       'sun ' + Math.round(sky.sun) + '\u00b0 \u00b7 moon ' + moonName(sky.elong) + ' ' + Math.round(sky.lit * 100) + '% \u00b7 ' +
       (place ? 'the meridian over ' + String(place.name).split(' \u2014 ')[0] + ' up' : anchorLon == null ? 'Greenwich meridian up' : 'the meridian over the anchor up') +
       (ahead ? ' \u00b7 ' + S0.stamp(ms, true) : '') + (klein ? ' \u00b7 inverted' : '') + ' \u00b7 rings not to scale';
