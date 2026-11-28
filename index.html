@@ -2462,6 +2462,19 @@ main.gaia-shell.internal-mode #neutron-label{display: block;}
         </div>
       </div>
 
+      <script>
+      function ringNest(mark, organ, layer, words) {
+        var bubble = document.getElementById('guess-bubble');
+        var text = document.getElementById('guess-text');
+        var btns = document.getElementById('guess-btns');
+        if (!bubble || !text || !btns) return;
+        var href = 'https://nestgate.io/#huds=' + organ + '!';
+        text.innerHTML = '<span class="good">' + mark + '</span> rings the ' + layer + ' on the body.<br>' + words;
+        btns.innerHTML = '<button type="button" onclick="location.href=\'' + href + '\'">open the body</button>'
+          + '<button type="button" onclick="document.getElementById(\'guess-bubble\').classList.remove(\'show\')">stay here</button>';
+        bubble.classList.add('show');
+      }
+      </script>
       <!-- LEFT BUTTONS — humans + geography -->
       <div class="btn-ring left">
         <button class="ring-btn" data-dim="1d"
@@ -2495,16 +2508,16 @@ main.gaia-shell.internal-mode #neutron-label{display: block;}
       <!-- BOTTOM BUTTONS -->
       <div class="btn-ring bottom">
         <button class="ring-btn" data-dim="1d"
-          onclick="C.act('speed');if(window._navUnify)window._navUnify.navigate('speed','button')"
+          onclick="ringNest('?','polaris','heart','speed is the pulse.');C.act('speed');if(window._navUnify)window._navUnify.navigate('speed','button')"
           style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon">?</span><span
             class="lbl">speed</span></button>
         <button class="ring-btn" data-dim="2d"
-          onclick="C.act('sort');if(window._navUnify)window._navUnify.navigate('sort','button')"
-          style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon">?</span><span
+          onclick="ringNest('??','klein','brain','sort is the fold.');C.act('sort');if(window._navUnify)window._navUnify.navigate('sort','button')"
+          style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon">??</span><span
             class="lbl">sort</span></button>
         <button class="ring-btn" data-dim="3d"
-          onclick="document.body.classList.toggle('internal-mode');C.act('scan');if(window._navUnify)window._navUnify.navigate('scan','button');if(document.body.classList.contains('internal-mode')){var nf=document.getElementById('neutron-null');if(nf&&nf.src==='about:blank')nf.src='./neutron/core.html'}"
-          style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon">?</span><span
+          onclick="ringNest('???','hub','guts','neutron is the tract.');document.body.classList.toggle('internal-mode');C.act('scan');if(window._navUnify)window._navUnify.navigate('scan','button');if(document.body.classList.contains('internal-mode')){var nf=document.getElementById('neutron-null');if(nf&&nf.src==='about:blank')nf.src='./neutron/core.html'}"
+          style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon">???</span><span
             class="lbl">neutron</span></button>
         <button class="ring-btn" onclick="if(window._youAreHere)window._youAreHere.show()"
           style="width:auto;border-radius:24px;padding:8px 16px;border-color:rgba(255,255,255,0.3)"><span
