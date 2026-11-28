@@ -3133,7 +3133,16 @@ body { padding-bottom: 76px !important; }
   #hud-tabs button:hover { color: #c9d1d9; }
   #hud-tabs button[aria-selected="true"] { color: #e6edf3; border-color: rgba(88, 166, 255, .55); background: rgba(88, 166, 255, .10); }
   #hud-hint { flex-basis: 100%; color: #6e7681; font-size: 11px; min-height: 1.4em; }
+  :root { --phi-major: 61.8%; --phi-minor: 38.2%; --hud-bar: 88px; }
   #hud-stage { max-width: 1100px; margin: 0 auto; padding: 0; }
+  /* φ window, the same split as the body: the view is the major cartesian pane, Terra is the minor polar pane.
+     The orrery view is the body itself, so the minor pane stays shut there. */
+  body:not([data-hud-view="orrery"]) #hud-stage { width: var(--phi-major); max-width: none; margin: 0; box-sizing: border-box; padding-right: 8px; }
+  html.framed #hud-stage { width: auto; max-width: 1100px; margin: 0 auto; padding-right: 0; }
+  #hud-terra { position: fixed; top: var(--hud-bar); right: 0; width: var(--phi-minor); height: calc(100vh - var(--hud-bar)); z-index: 6; background: #06080b; border-left: 1px solid rgba(90, 173, 114, .45); }
+  #hud-terra[hidden] { display: none; }
+  #hud-terra iframe { display: block; width: 100%; height: calc(100% - 22px); border: 0; background: #06080b; }
+  #hud-terra p { margin: 0; height: 22px; padding: 4px 8px; box-sizing: border-box; color: #8a857e; font: 10px/14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border-bottom: 1px solid #1e2228; }
   #hud-stage > * {
     position: static !important; transform: none !important; max-width: none !important; z-index: auto !important;
     margin: 6px 0 0 !important; animation: hud-in .5s ease both;
@@ -3337,6 +3346,10 @@ body { padding-bottom: 76px !important; }
   <div id="hud-hint" aria-live="polite"></div>
 </div>
 <div id="hud-stage"></div>
+<aside id="hud-terra" class="hud-frame" hidden aria-label="Terra, the polar pane beside this view">
+  <p>φ window · 61.8 cartesian · this view · 38.2 polar · the body</p>
+  <iframe title="Terra, the polar pane" data-src="./nestgate"></iframe>
+</aside>
 <div id="hud-centre" aria-label="the centre: the black spot is the water">
   <a class="spot" href="./water" title="the black spot is the water - step through" aria-label="water, the entrance"></a>
   <iframe id="hud-face" title="The earth as the HUD’s clock: seen from above the north pole, midnight UTC at the top, the gold hand the sun, the edge of the night square to it. The pins are the atlas’s." data-src="./static/atlas.html?face" allowtransparency="true"></iframe>
@@ -3393,6 +3406,7 @@ body { padding-bottom: 76px !important; }
   // On the HUD's own names every path folds back to the HUD, so links that leave it must name the other face.
   var host = location.hostname;
   var folded = /^hud\./.test(host) || host === 'in.nestgate.io';
+  if (window !== window.top) D.documentElement.classList.add('framed');
   function out(path) { return folded ? '//primals.eco' + path : path; }
   D.getElementById('hud-entrance').href = folded ? '//water.primals.eco/' : '/water';
   var centre = D.getElementById('hud-centre');
@@ -3422,7 +3436,7 @@ body { padding-bottom: 76px !important; }
   ];
   var more = { key: 'more', label: 'more', hint: 'layers that arrived on their own - held here instead of on top of everything', els: [] };
   var focal = D.getElementById('hud-focal');
-  var known = [bar, stage, centre, focal];
+  var known = [bar, stage, centre, focal, D.getElementById('hud-terra')];
   // the two framed pages. On the HUD's own names every page path folds back to the HUD, so the orrery is asked of the other face there.
   all('.hud-frame').forEach(function (sec) {
     var f = sec.querySelector('iframe'), src = f.getAttribute('data-src');
@@ -3492,6 +3506,12 @@ body { padding-bottom: 76px !important; }
     });
     hint.textContent = byKey[key].hint;
     D.body.setAttribute('data-hud-view', key);
+    var bar = D.getElementById('hud-one');
+    if (bar) D.documentElement.style.setProperty('--hud-bar', bar.offsetHeight + 'px');
+    var terra = D.getElementById('hud-terra'), tf = terra && terra.querySelector('iframe');
+    var framed = window !== window.top;
+    if (terra) terra.hidden = key === 'orrery' || framed;
+    if (tf && !framed && key !== 'orrery' && !tf.getAttribute('src')) tf.setAttribute('src', tf.getAttribute('data-src'));
     try { D.dispatchEvent(new CustomEvent('hud-one-view', { detail: key })); } catch (e) {}
     if (!quiet) { try { history.replaceState(null, '', '#' + key); localStorage.setItem('hud_view_c', key); } catch (e) {} }
   }
