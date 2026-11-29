@@ -1729,8 +1729,9 @@
       .catch(function () {});
 
     // Load live OSINT investigation-gis.json (12,817 nodes / 113,552 edges) + shadowcast-reality.json
-    fetch('/api/geo-beacons')
-      .then(function (r) { return r.ok ? r.json() : null; })
+    var geoUrl = /^hud\./i.test(W.location.hostname || '') ? 'https://primals.eco/chiasm?beacons=1' : '/chiasm?beacons=1';
+    fetch(geoUrl, { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : fetch('/api/geo-beacons').then(function (r2) { return r2.ok ? r2.json() : null; }); })
       .then(function (j) {
         if (!j || !j.ok) return;
         var inv = j.investigation_gis || {};

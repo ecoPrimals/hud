@@ -1,15 +1,12 @@
 /**
- * stereo-chiasm.js — Binocular Optic Chiasm & Stereo Focus Lock
+ * stereo-chiasm.js — Trinocular Optic Chiasm: Blinking Left & Right Eyes + Always-Open 3rd Eye in the HUD
  *
- *   LEFT EYE  = Mobile  (CIS · near · polar · gyro/touch · 8 NestGate rings · ? ?? ??? O thumb hooks)
- *   RIGHT EYE = Browser (TRANS · far · cartesian · stage · HUD viewpoints)
- *   FOCUS     = THE HUD (Optic Chiasm convergence — stops floating & locks the HUD!)
+ *   LEFT EYE  = Mobile / grapheneGate (CIS · near · polar · gyro/touch · BLINKS & WINKS)
+ *   RIGHT EYE = Browser / π-Body      (TRANS · far · cartesian · stage · BLINKS & WINKS)
+ *   3RD EYE   = THE HUD ITSELF        (PINEAL / NOSE-TIP / NULL 0.00 · ALWAYS OPEN — NEVER BLINKS!)
  *
- * Why the HUD previously floated & stayed unlocked:
- *   1. float-off.js & pbody-orient.js drifted <body> into .float-off / data-body-state="floating" with no stereo anchor.
- *   2. #hud-terra (38.2% right polar iframe) floated over #hud-centre (pinned at 50vw instead of 30.9vw).
- *   3. #triOverlay / #triInfo ("eyes") ran synthetic Math.sin/cos ellipses disconnected from real mobile/browser eyes.
- *   4. #optic-chiasm was static links instead of a live binocular relay locking Left Eye (mobile) + Right Eye (browser).
+ * Left and Right eyes blink (natural autonomic eyelid rhythm + manual L/R wink + L⇄R Stereo Blink Comparator),
+ * so whichever lateral eye blinks or winks, IT IS ALWAYS THE 3RD EYE AWAKE IN THE HUD!
  */
 (function () {
   'use strict';
@@ -79,11 +76,22 @@
     beta: 45,
     gamma: 0,
     hasGyro: false,
-    locked: false,
-    vergence: 0,
+    thirdEyeOpen: true,   // THE HUD IS ALWAYS THE 3RD EYE — never sleeps, never blinks!
+    locked: true,         // Always anchored at Null 0.00 by the 3rd Eye in the HUD
+    trinocular: false,    // True when Left + Right + 3rd Eye are all open (3/3)
+    eyesOpenCount: 2,     // 1..3 (3rd Eye = 1 + Left + Right)
+    winkLeft: false,      // Manual / comparator wink on Left Eye
+    winkRight: false,     // Manual / comparator wink on Right Eye
+    autoBlinkL: false,    // Brief 140ms autonomic eyelid shutter (Left)
+    autoBlinkR: false,    // Brief 140ms autonomic eyelid shutter (Right)
+    comparator: false,    // Alternating L ⇄ R Stereo Blink Comparator mode (period = π/2 s)
+    comparatorPhase: 'left',
+    vergence: 61.8,
     disparity: 0.3,
+    leftPaired: false,
+    rightPaired: true,
     leftOpen: false,
-    rightOpen: false,
+    rightOpen: true,
     leftPeer: null,
     rightPeer: null,
     focus: { x: 0.5, y: 0.5, view: 'centre', organ: 'chipmunk', layer: 'skin', klein: false, hook: null, hook_seq: 0 },
@@ -307,7 +315,32 @@
     if (W.BroadcastChannel) bc = new BroadcastChannel('gaia-stereo-chiasm');
   } catch (e) {}
 
-  // ── 2. Styles: Fix #hud-terra Collision, Float-Off Lock, Chiasm Bar & Reticle ──
+  // ── SVG Eyelid & Unblinking 3rd-Eye Helpers ──────────────────────────────
+  function lateralEyeSvg(side, cls) {
+    var stroke = side === 'left' ? '#d2a8ff' : '#79c0ff';
+    var iris = side === 'left' ? '#a371f7' : '#58a6ff';
+    return '<svg class="sc-mini-eye ' + (cls || '') + '" width="18" height="12" viewBox="0 0 20 14" aria-hidden="true">'
+      + '<g class="sc-svg-lid sc-lid-' + side + '">'
+      + '<path d="M1.5 7 Q10 1 18.5 7 Q10 13 1.5 7 Z" fill="rgba(8,11,18,.9)" stroke="' + stroke + '" stroke-width="1.4"/>'
+      + '<circle cx="10" cy="7" r="3.1" fill="' + iris + '"/>'
+      + '<circle cx="10" cy="7" r="1.3" fill="#05070c"/>'
+      + '</g>'
+      + '<line class="sc-closed-arc sc-arc-' + side + '" x1="3" y1="7.5" x2="17" y2="7.5" stroke="' + stroke + '" stroke-width="1.5" stroke-linecap="round"/>'
+      + '</svg>';
+  }
+
+  function thirdEyeSvg(size) {
+    var w = size || 20, h = Math.round(w * 0.72);
+    return '<svg class="sc-third-eye-svg" width="' + w + '" height="' + h + '" viewBox="0 0 24 18" aria-hidden="true">'
+      + '<line x1="12" y1="0.5" x2="12" y2="2.8" stroke="#fde68a" stroke-width="1.2" stroke-linecap="round"/>'
+      + '<line x1="12" y1="15.2" x2="12" y2="17.5" stroke="#fde68a" stroke-width="1.2" stroke-linecap="round"/>'
+      + '<path d="M1.8 9 Q12 1.4 22.2 9 Q12 16.6 1.8 9 Z" fill="rgba(28,16,46,.95)" stroke="#facc15" stroke-width="1.6"/>'
+      + '<circle cx="12" cy="9" r="4.1" fill="#c084fc"/>'
+      + '<circle cx="12" cy="9" r="1.8" fill="#fef08a"/>'
+      + '</svg>';
+  }
+
+  // ── 2. Styles: Fix #hud-terra Collision, 3rd-Eye Anchor, Blinking Eyelids & Reticle ──
   function injectStyles() {
     if (D.getElementById('gaia-stereo-chiasm-css')) return;
     var st = D.createElement('style');
@@ -319,83 +352,96 @@
       'body.has-polar-pane:not([data-hud-view="orrery"]) #hud-null-orbit {',
       '  left: calc(var(--phi-major, 61.8%) * 0.5) !important;',
       '}',
-      /* When Binocular Stereo is LOCKED (Mobile = Left Eye holds the polar body, Browser = Right Eye holds the full HUD focus): */
-      'body[data-stereo="locked"][data-eye-role="right"]:not(.keep-terra-pane) #hud-terra { display: none !important; }',
-      'body[data-stereo="locked"][data-eye-role="right"]:not(.keep-terra-pane) #hud-stage {',
+      /* When Trinocular Stereo is active (Mobile = Left Eye holds polar body, Browser = Right Eye, HUD = 3rd Eye): */
+      'body[data-trinocular="1"][data-eye-role="right"]:not(.keep-terra-pane) #hud-terra { display: none !important; }',
+      'body[data-trinocular="1"][data-eye-role="right"]:not(.keep-terra-pane) #hud-stage {',
       '  width: 100% !important; max-width: min(1280px, 96vw) !important; margin: 0 auto !important; padding-right: 0 !important;',
       '}',
-      'body[data-stereo="locked"] {',
-      '  --hud-dusk: 0 !important;',
-      '}',
-      'body[data-stereo="locked"] #float-off { opacity: 0 !important; transition: opacity .35s ease; }',
+      /* THE HUD IS ALWAYS THE 3RD EYE: never float unlocked or dusk-fade away! */
+      'body[data-third-eye="open"] { --hud-dusk: 0 !important; }',
+      'body[data-third-eye="open"] #float-off { opacity: 0 !important; transition: opacity .35s ease; pointer-events: none !important; }',
       'nav.gaia-nav[data-helix-own] { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }',
-      /* Plumb Null-Polar Axis Lock: never let helix-twist tilt the Nav, HUD Bar, Tube Cross-Body, Corona, or Chiasm SVG off-kilter! */
+      /* Plumb Null-Polar Axis Lock */
       'nav.gaia-nav, #hud-one, #tube-cross-svg, #ng-corona-svg, #triOverlay svg, svg[data-polar-locked="1"] { transform: none !important; rotate: 0deg !important; }',
-      'body[data-stereo="locked"] #hud-one {',
-      '  border-color: rgba(90, 184, 122, .55) !important;',
-      '  box-shadow: 0 0 0 1px rgba(90, 184, 122, .22), 0 8px 28px rgba(0, 0, 0, .55) !important;',
+      'body[data-third-eye="open"] #hud-one {',
+      '  border-color: rgba(250, 204, 21, .42) !important;',
+      '  box-shadow: 0 0 0 1px rgba(192, 132, 252, .18), 0 8px 28px rgba(0, 0, 0, .55) !important;',
       '}',
-      /* Status badge inside #hud-one */
+      'body[data-trinocular="1"] #hud-one {',
+      '  border-color: rgba(90, 184, 122, .62) !important;',
+      '  box-shadow: 0 0 0 1px rgba(250, 204, 21, .28), 0 8px 28px rgba(0, 0, 0, .55) !important;',
+      '}',
+      /* Crisp biological SVG eyelid shutter (Left & Right blink; 3rd Eye NEVER blinks!) */
+      '.sc-mini-eye, .sc-third-eye-svg { vertical-align: -2px; flex-shrink: 0; overflow: visible; }',
+      '.sc-svg-lid { transform-box: fill-box; transform-origin: center; transition: transform 95ms cubic-bezier(.4, 0, .2, 1), opacity 95ms ease; }',
+      '.sc-closed-arc { opacity: 0; transition: opacity 85ms ease; }',
+      '.is-blinked-l .sc-lid-left, .sc-eye-chip.left.blinked .sc-lid-left { transform: scaleY(0.08); opacity: .25; }',
+      '.is-blinked-l .sc-arc-left, .sc-eye-chip.left.blinked .sc-arc-left { opacity: 1; }',
+      '.is-blinked-r .sc-lid-right, .sc-eye-chip.right.blinked .sc-lid-right { transform: scaleY(0.08); opacity: .25; }',
+      '.is-blinked-r .sc-arc-right, .sc-eye-chip.right.blinked .sc-arc-right { opacity: 1; }',
+      '.sc-third-eye-svg { filter: drop-shadow(0 0 6px rgba(250, 204, 21, .55)); }',
+      /* Status triad badge inside #hud-one */
       '#stereo-hud-pill {',
       '  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;',
       '  font: 600 10px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; cursor: pointer;',
-      '  border: 1px solid rgba(210, 153, 34, .45); background: rgba(210, 153, 34, .10); color: #f2cc60;',
-      '  white-space: nowrap; transition: all .25s ease;',
+      '  border: 1px solid rgba(250, 204, 21, .52); background: linear-gradient(90deg, rgba(163,113,247,.14), rgba(250,204,21,.14), rgba(88,166,255,.14));',
+      '  color: #fde68a; white-space: nowrap; transition: all .22s ease; box-shadow: 0 0 14px rgba(192, 132, 252, .18);',
       '}',
-      '#stereo-hud-pill.locked {',
-      '  border-color: rgba(63, 185, 80, .65); background: rgba(63, 185, 80, .14); color: #7ee787;',
-      '  box-shadow: 0 0 14px rgba(63, 185, 80, .22);',
+      '#stereo-hud-pill.trinocular {',
+      '  border-color: rgba(74, 222, 128, .72); color: #bbf7d0;',
+      '  box-shadow: 0 0 16px rgba(74, 222, 128, .25);',
       '}',
       /* Upgraded #optic-chiasm bar */
       '#optic-chiasm.stereo-chiasm-bar {',
       '  position: fixed !important; bottom: 8px !important; left: 50% !important; transform: translateX(-50%) !important;',
-      '  z-index: 1002 !important; display: flex !important; flex-wrap: nowrap; align-items: center; gap: 8px !important;',
-      '  padding: 5px 12px !important; border-radius: 999px !important; background: rgba(8, 11, 16, .94) !important;',
-      '  border: 1px solid rgba(139, 148, 158, .28) !important; backdrop-filter: blur(10px);',
-      '  font: 11px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; max-width: calc(100vw - 12px);',
+      '  z-index: 1002 !important; display: flex !important; flex-wrap: nowrap; align-items: center; gap: 6px !important;',
+      '  padding: 5px 11px !important; border-radius: 999px !important; background: rgba(8, 11, 16, .95) !important;',
+      '  border: 1px solid rgba(250, 204, 21, .38) !important; backdrop-filter: blur(10px);',
+      '  font: 10.5px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; max-width: calc(100vw - 10px);',
+      '  box-shadow: 0 0 22px rgba(192, 132, 252, .16), 0 4px 18px rgba(0,0,0,.68) !important;',
       '}',
-      '#optic-chiasm.stereo-chiasm-bar.locked {',
-      '  border-color: rgba(63, 185, 80, .58) !important;',
-      '  box-shadow: 0 0 22px rgba(63, 185, 80, .20), 0 4px 18px rgba(0,0,0,.65) !important;',
+      '#optic-chiasm.stereo-chiasm-bar.trinocular {',
+      '  border-color: rgba(74, 222, 128, .65) !important;',
+      '  box-shadow: 0 0 24px rgba(74, 222, 128, .22), 0 4px 18px rgba(0,0,0,.68) !important;',
       '}',
       '.sc-eye-chip {',
       '  display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;',
-      '  border: 1px solid rgba(255,255,255,.12); color: #8b949e; background: rgba(255,255,255,.03);',
-      '  white-space: nowrap; font-size: 10px;',
+      '  border: 1px solid rgba(255,255,255,.14); color: #9ca3af; background: rgba(255,255,255,.04);',
+      '  white-space: nowrap; font: 600 10px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; cursor: pointer;',
+      '  transition: border-color .18s, background .18s, opacity .18s;',
       '}',
-      '.sc-eye-chip.left.open { border-color: rgba(163, 113, 247, .55); color: #d2a8ff; background: rgba(163, 113, 247, .13); }',
-      '.sc-eye-chip.right.open { border-color: rgba(88, 166, 255, .55); color: #79c0ff; background: rgba(88, 166, 255, .13); }',
+      '.sc-eye-chip:hover { border-color: #fde68a; color: #fff; }',
+      '.sc-eye-chip.left.open { border-color: rgba(163, 113, 247, .62); color: #e9d5ff; background: rgba(163, 113, 247, .15); }',
+      '.sc-eye-chip.right.open { border-color: rgba(88, 166, 255, .62); color: #bae6fd; background: rgba(88, 166, 255, .15); }',
+      '.sc-eye-chip.winked { border-style: dashed; opacity: .72; }',
       '.sc-eye-chip.me { font-weight: 700; }',
       '.sc-focus-core {',
       '  display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;',
-      '  border: 1px solid rgba(210, 153, 34, .45); background: rgba(210, 153, 34, .10); color: #f2cc60;',
-      '  font-weight: 700; font-size: 10.5px; cursor: pointer; white-space: nowrap;',
+      '  border: 1.5px solid rgba(250, 204, 21, .68); background: linear-gradient(135deg, rgba(46, 22, 74, .82), rgba(20, 42, 34, .82));',
+      '  color: #fef08a; font-weight: 700; font-size: 10.5px; cursor: pointer; white-space: nowrap;',
+      '  box-shadow: 0 0 14px rgba(250, 204, 21, .22);',
       '}',
-      '.sc-focus-core.locked {',
-      '  border-color: rgba(63, 185, 80, .7); background: rgba(63, 185, 80, .16); color: #7ee787;',
+      '.sc-focus-core.trinocular {',
+      '  border-color: rgba(74, 222, 128, .8); color: #bbf7d0;',
+      '  box-shadow: 0 0 16px rgba(74, 222, 128, .28);',
       '}',
       '.sc-btn {',
       '  font: 600 10px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;',
-      '  padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16);',
+      '  padding: 4px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16);',
       '  background: rgba(22, 27, 34, .9); color: #c9d1d9; cursor: pointer; white-space: nowrap;',
       '}',
       '.sc-btn:hover { border-color: #58a6ff; color: #fff; }',
-      '.sc-btn.active { border-color: #3fb950; color: #7ee787; background: rgba(63,185,80,.15); }',
-      /* Binocular HUD Focal Reticle */
+      '.sc-btn.active { border-color: #facc15; color: #fef08a; background: rgba(250, 204, 21, .16); }',
+      /* Always-Open 3rd-Eye HUD Reticle */
       '#chiasm-focus-reticle {',
-      '  position: fixed; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px;',
-      '  border-radius: 50%; border: 1.5px dashed rgba(242, 204, 96, .45); pointer-events: none; z-index: 995;',
-      '  transition: left .18s ease-out, top .18s ease-out, width .25s, height .25s, border-color .25s, opacity .3s;',
-      '  opacity: .55; display: flex; align-items: center; justify-content: center;',
+      '  position: fixed; left: 50%; top: 50%; width: 38px; height: 28px; margin: -14px 0 0 -19px;',
+      '  pointer-events: none; z-index: 995; display: flex; align-items: center; justify-content: center;',
+      '  transition: left .18s ease-out, top .18s ease-out, transform .18s ease, opacity .25s;',
+      '  opacity: .72; filter: drop-shadow(0 0 10px rgba(250, 204, 21, .35));',
       '}',
-      '#chiasm-focus-reticle::after {',
-      '  content: ""; width: 5px; height: 5px; border-radius: 50%; background: #f2cc60; opacity: .75;',
-      '}',
-      'body[data-stereo="locked"] #chiasm-focus-reticle {',
-      '  width: 28px; height: 28px; margin: -14px 0 0 -14px; border-style: solid;',
-      '  border-color: rgba(126, 231, 135, .85); box-shadow: 0 0 18px rgba(63, 185, 80, .35); opacity: .9;',
-      '}',
-      'body[data-stereo="locked"] #chiasm-focus-reticle::after { background: #7ee787; box-shadow: 0 0 8px #7ee787; }',
+      'body[data-wink="left"] #chiasm-focus-reticle { transform: translateX(6px); filter: drop-shadow(0 0 12px rgba(88, 166, 255, .55)); }',
+      'body[data-wink="right"] #chiasm-focus-reticle { transform: translateX(-6px); filter: drop-shadow(0 0 12px rgba(163, 113, 247, .55)); }',
+      'body[data-wink="both"] #chiasm-focus-reticle { transform: scale(1.22); opacity: .96; filter: drop-shadow(0 0 18px rgba(250, 204, 21, .8)); }',
       /* Pairing & bingoCube QR Modal */
       '#sc-pair-modal {',
       '  position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%); z-index: 1005;',
@@ -419,14 +465,12 @@
       '  padding: 4px 8px; font: 10px ui-monospace, monospace; cursor: pointer; text-align: left;',
       '}',
       '.sc-route-btn.active { color: #ecfdf5; border-color: #4ade80; background: rgba(34, 197, 94, .18); font-weight: 700; }',
-      '.sc-url-box {',
-      '  display: flex; gap: 6px; margin: 6px 0; align-items: center;',
-      '}',
+      '.sc-url-box { display: flex; gap: 6px; margin: 6px 0; align-items: center; }',
       '.sc-url-box input {',
       '  flex: 1; background: #06080c; border: 1px solid #30363d; border-radius: 8px; padding: 5px 8px;',
       '  color: #7ee787; font: 10.5px ui-monospace, monospace; outline: none;',
       '}',
-      /* Embedded Mobile Left-Eye Twin Dock (for testing or single-screen binocular lock) */
+      /* Embedded Mobile Left-Eye Twin Dock */
       '#sc-left-twin {',
       '  position: fixed; left: 12px; bottom: 52px; width: 320px; height: 500px; max-height: calc(100vh - 110px);',
       '  z-index: 1003; background: #05070b; border: 1.5px solid rgba(163, 113, 247, .65); border-radius: 20px;',
@@ -445,19 +489,27 @@
       '  gap: 8px; padding: 6px 10px; background: rgba(20, 14, 34, .94); border-bottom: 1px solid rgba(163, 113, 247, .45);',
       '  font: 10.5px ui-monospace, monospace; color: #d2a8ff;',
       '}',
-      '@media (max-width: 720px) {',
-      '  #optic-chiasm.stereo-chiasm-bar { gap: 5px !important; padding: 4px 8px !important; font-size: 9.5px !important; }',
+      '@media (max-width: 820px) {',
+      '  #optic-chiasm.stereo-chiasm-bar { gap: 4px !important; padding: 4px 8px !important; font-size: 9.5px !important; }',
       '  .sc-hide-sm { display: none !important; }',
       '}'
     ].join('\n');
     D.head.appendChild(st);
   }
 
-  // ── 3. Read Current HUD State & Sensors ──────────────────────────────────
+  // ── 3. Read Current HUD State, Blink State & Sensors ─────────────────────
+  function isLeftBlinked() {
+    return !!(state.winkLeft || state.autoBlinkL || (state.comparator && state.comparatorPhase === 'left'));
+  }
+  function isRightBlinked() {
+    return !!(state.winkRight || state.autoBlinkR || (state.comparator && state.comparatorPhase === 'right'));
+  }
+
   function currentHudSnapshot(extraHook, extraOrgan) {
     var view = (D.body && D.body.getAttribute('data-hud-view')) || (state.eye === 'left' ? 'layers' : 'centre');
     var nh = W.NestGateHooks && W.NestGateHooks.state ? W.NestGateHooks.state() : null;
     var cb = W.ChipmunkBigBandGA && W.ChipmunkBigBandGA.getState ? W.ChipmunkBigBandGA.getState() : null;
+    var myBlink = state.eye === 'left' ? isLeftBlinked() : isRightBlinked();
     return {
       eye: state.eye,
       device: state.device,
@@ -472,6 +524,10 @@
       organ: extraOrgan || (nh && nh.front) || state.focus.organ || 'chipmunk',
       layer: 'skin',
       klein: nh ? !!nh.klein : !!state.focus.klein,
+      blink: myBlink,
+      blink_left: isLeftBlinked(),
+      blink_right: isRightBlinked(),
+      comparator: !!state.comparator,
       hook: extraHook || undefined,
       beats: cb ? (cb.beats || 0) : 0,
       breaths: cb ? (cb.breaths || 0) : 0,
@@ -479,7 +535,7 @@
     };
   }
 
-  // ── 4. Enforce Lock vs Float on DOM ──────────────────────────────────────
+  // ── 4. Enforce Always-Open 3rd-Eye Lock & Stereo Blink Parallax on DOM ───
   function syncPolarPaneClass() {
     if (!D.body) return;
     var terra = D.getElementById('hud-terra');
@@ -493,32 +549,35 @@
   var unlockedAnnounced = false;
   function applyStereoState() {
     if (!D.body) return;
+    var bL = isLeftBlinked();
+    var bR = isRightBlinked();
+    var winkMode = (bL && bR) ? 'both' : (bL ? 'left' : (bR ? 'right' : 'none'));
+
     D.body.setAttribute('data-eye-role', state.eye);
-    D.body.setAttribute('data-stereo', state.locked ? 'locked' : 'monocular');
+    D.body.setAttribute('data-third-eye', 'open'); // ALWAYS 3RD EYE IN THE HUD!
+    D.body.setAttribute('data-stereo', 'locked');  // Never floats unlocked because 3rd Eye holds Null 0.00!
+    D.body.setAttribute('data-trinocular', state.trinocular ? '1' : '0');
+    D.body.setAttribute('data-wink', winkMode);
     syncPolarPaneClass();
 
-    if (state.locked) {
-      // STOP FLOATING: anchor float-off.js & pbody-orient.js
-      if (W._floatOff && typeof W._floatOff.here === 'function') {
-        try { W._floatOff.here(); } catch (e) {}
-      }
-      D.body.classList.remove('float-off', 'hud-night');
-      D.body.dataset.bodyState = 'locked';
-      var host = D.getElementById('membrane-focal-svg');
-      if (host) {
-        host.style.filter = '';
-        host.style.transform = 'translate(0px, 0px)';
-      }
-      if (!unlockedAnnounced) {
-        unlockedAnnounced = true;
-        try {
-          D.dispatchEvent(new CustomEvent('pi-unlock', {
-            detail: { count: 3, t: performance.now() / 1000, stereo: true, vergence: state.vergence }
-          }));
-        } catch (e) {}
-      }
-    } else {
-      unlockedAnnounced = false;
+    // ALWAYS anchor float-off.js & pbody-orient.js via the Always-Open 3rd Eye!
+    if (W._floatOff && typeof W._floatOff.here === 'function') {
+      try { W._floatOff.here(); } catch (e) {}
+    }
+    D.body.classList.remove('float-off', 'hud-night');
+    D.body.dataset.bodyState = 'locked';
+    var host = D.getElementById('membrane-focal-svg');
+    if (host) {
+      host.style.filter = '';
+      host.style.transform = 'translate(0px, 0px)';
+    }
+    if (!unlockedAnnounced) {
+      unlockedAnnounced = true;
+      try {
+        D.dispatchEvent(new CustomEvent('pi-unlock', {
+          detail: { count: 3, t: performance.now() / 1000, stereo: true, thirdEye: true, vergence: state.vergence }
+        }));
+      } catch (e) {}
     }
 
     updateChiasmUI();
@@ -551,31 +610,54 @@
     if (state.eye === 'left') leftCandidate = meSnap;
     else rightCandidate = meSnap;
 
-    var lOpen = !!(leftCandidate && (nowS - leftCandidate.ts) < 30);
-    var rOpen = !!(rightCandidate && (nowS - rightCandidate.ts) < 30);
-    state.leftOpen = lOpen;
-    state.rightOpen = rOpen;
-    state.leftPeer = lOpen ? leftCandidate : null;
-    state.rightPeer = rOpen ? rightCandidate : null;
-    state.locked = lOpen && rOpen;
+    var lPaired = !!(leftCandidate && (nowS - leftCandidate.ts) < 30);
+    var rPaired = !!(rightCandidate && (nowS - rightCandidate.ts) < 30);
+    var bL = isLeftBlinked() || !!(lPaired && leftCandidate.blink && state.eye !== 'right');
+    var bR = isRightBlinked() || !!(rPaired && rightCandidate.blink && state.eye !== 'left');
 
-    var lx = lOpen ? leftCandidate.gx : 0.35;
-    var ly = lOpen ? leftCandidate.gy : 0.55;
-    var rx = rOpen ? rightCandidate.gx : 0.65;
-    var ry = rOpen ? rightCandidate.gy : 0.45;
+    state.leftPaired = lPaired;
+    state.rightPaired = rPaired;
+    state.leftOpen = lPaired && !bL;
+    state.rightOpen = rPaired && !bR;
+    state.thirdEyeOpen = true; // ALWAYS OPEN IN THE HUD!
+    state.leftPeer = lPaired ? leftCandidate : null;
+    state.rightPeer = rPaired ? rightCandidate : null;
+    state.locked = true;
+    state.trinocular = !!(state.leftOpen && state.rightOpen && state.thirdEyeOpen);
+    state.eyesOpenCount = 1 + (state.leftOpen ? 1 : 0) + (state.rightOpen ? 1 : 0);
+
+    var lx = lPaired ? leftCandidate.gx : 0.35;
+    var ly = lPaired ? leftCandidate.gy : 0.55;
+    var rx = rPaired ? rightCandidate.gx : 0.65;
+    var ry = rPaired ? rightCandidate.gy : 0.45;
     var disp = Math.sqrt((lx - rx) * (lx - rx) + (ly - ry) * (ly - ry));
     state.disparity = +disp.toFixed(4);
-    state.vergence = state.locked ? +Math.max(0, (1 - Math.min(disp / 0.85, 1)) * 100).toFixed(1) : 0;
+    state.vergence = (lPaired && rPaired)
+      ? +Math.max(0, (1 - Math.min(disp / 0.85, 1)) * 100).toFixed(1)
+      : 61.8;
 
-    var fx = state.locked ? (lx + rx) * 0.5 : (rOpen ? rx : lx);
-    var fy = state.locked ? (ly + ry) * 0.5 : (rOpen ? ry : ly);
+    // 3rd Eye sits at (0.5, 0.5) Null 0.00; blinking Left or Right shifts stereo weight toward open eye + 3rd Eye!
+    var fx, fy;
+    if (state.leftOpen && state.rightOpen) {
+      fx = (lx + rx + 0.5) / 3;
+      fy = (ly + ry + 0.5) / 3;
+    } else if (state.leftOpen && !state.rightOpen) {
+      fx = lx * 0.58 + 0.5 * 0.42;
+      fy = ly * 0.58 + 0.5 * 0.42;
+    } else if (state.rightOpen && !state.leftOpen) {
+      fx = rx * 0.58 + 0.5 * 0.42;
+      fy = ry * 0.58 + 0.5 * 0.42;
+    } else {
+      // Both lateral eyes blinked/winked shut => Pure 3rd Eye at Null 0.00!
+      fx = 0.5;
+      fy = 0.5;
+    }
     state.focus.x = +fx.toFixed(4);
     state.focus.y = +fy.toFixed(4);
 
     if (srv && srv.focus) {
       state.focus.organ = srv.focus.organ || state.focus.organ;
       state.focus.klein = !!srv.focus.klein;
-      // If the OTHER eye fired a hook, mirror it into the HUD focus!
       if (srv.focus.hook_seq && srv.focus.hook_seq > state.lastHookSeq) {
         var prevSeq = state.lastHookSeq;
         state.lastHookSeq = srv.focus.hook_seq;
@@ -600,29 +682,69 @@
     }
   }
 
-  // ── 6. Real Binocular #triOverlay & #triInfo ("eyes" viewpoint) ──────────
+  // ── 6. Trinocular #triOverlay & #triInfo ("eyes" Sensing Triangle) ───────
   function setAttr(id, k, v) {
     var el = D.getElementById(id);
     if (el) el.setAttribute(k, v);
+  }
+
+  var triBoxesWired = false;
+  function wireTriInfoBoxes() {
+    if (triBoxesWired) return;
+    var bl = D.getElementById('tri-box-l');
+    var b3 = D.getElementById('tri-box-3rd');
+    var br = D.getElementById('tri-box-r');
+    if (!bl && !b3 && !br) return;
+    triBoxesWired = true;
+    if (bl) bl.onclick = function () { toggleWink('left'); };
+    if (br) br.onclick = function () { toggleWink('right'); };
+    if (b3) b3.onclick = function () { launchThirdEyeTriangle(); };
+  }
+
+  function launchThirdEyeTriangle() {
+    if (W._thirdEye && typeof W._thirdEye.activate === 'function') {
+      W._thirdEye.activate();
+    } else if (W.hudOne && typeof W.hudOne.show === 'function') {
+      W.hudOne.show('eyes');
+    }
   }
 
   function updateTriangulationOverlay() {
     var overlay = D.getElementById('triOverlay');
     if (!overlay) return;
     overlay.setAttribute('data-stereo-driven', '1');
+    wireTriInfoBoxes();
 
-    // ViewBox is 1000 x 600: Left Eye (mobile), Right Eye (browser), Gaia Spine (chiasm anchor)
-    var lx = (state.leftPeer ? state.leftPeer.gx : 0.28) * 1000;
-    var ly = (state.leftPeer ? state.leftPeer.gy : 0.56) * 600;
-    var rx = (state.rightPeer ? state.rightPeer.gx : 0.72) * 1000;
-    var ry = (state.rightPeer ? state.rightPeer.gy : 0.44) * 600;
+    var bL = isLeftBlinked();
+    var bR = isRightBlinked();
+
+    // ViewBox is 1000 x 600: Anatomical Inter-Pupillary Triangle (Left Eye at ~310, Right Eye at ~690, 3rd Eye Apex at 500,205)
+    var rawLx = state.leftPeer ? state.leftPeer.gx : 0.5;
+    var rawLy = state.leftPeer ? state.leftPeer.gy : 0.5;
+    var rawRx = state.rightPeer ? state.rightPeer.gx : 0.5;
+    var rawRy = state.rightPeer ? state.rightPeer.gy : 0.5;
+    var lx = 310 + (rawLx - 0.5) * 220;
+    var ly = 395 + (rawLy - 0.5) * 140;
+    var rx = 690 + (rawRx - 0.5) * 220;
+    var ry = 395 + (rawRy - 0.5) * 140;
     var gx = 500;
-    var gy = state.locked ? 240 : 190;
+    var gy = 205;
 
-    var fx = state.locked ? (lx + rx) * 0.5 : (lx + rx + gx) / 3;
-    var fy = state.locked ? (ly + ry) * 0.5 : (ly + ry + gy) / 3;
+    var fx, fy;
+    if (!bL && !bR) {
+      fx = (lx + rx + gx) / 3;
+      fy = (ly + ry + gy) / 3;
+    } else if (bL && !bR) {
+      fx = rx * 0.55 + gx * 0.45;
+      fy = ry * 0.55 + gy * 0.45;
+    } else if (!bL && bR) {
+      fx = lx * 0.55 + gx * 0.45;
+      fy = ly * 0.55 + gy * 0.45;
+    } else {
+      fx = gx;
+      fy = gy;
+    }
 
-    // t-user = Left Eye (Mobile, violet), t-player = Right Eye (Browser, green), t-gaia = HUD Focus/Spine (blue/gold)
     setAttr('t-user', 'cx', lx.toFixed(1));
     setAttr('t-user', 'cy', ly.toFixed(1));
     setAttr('t-player', 'cx', rx.toFixed(1));
@@ -630,85 +752,210 @@
     setAttr('t-gaia', 'cx', gx.toFixed(1));
     setAttr('t-gaia', 'cy', gy.toFixed(1));
 
+    var eye3 = D.getElementById('eye-3rd-group');
+    var eyeL = D.getElementById('eye-l-group');
+    var eyeR = D.getElementById('eye-r-group');
+    if (eye3) eye3.setAttribute('transform', 'translate(' + gx.toFixed(1) + ',' + gy.toFixed(1) + ')');
+    if (eyeL) eyeL.setAttribute('transform', 'translate(' + lx.toFixed(1) + ',' + ly.toFixed(1) + ')');
+    if (eyeR) eyeR.setAttribute('transform', 'translate(' + rx.toFixed(1) + ',' + ry.toFixed(1) + ')');
+
+    var lidL = D.getElementById('eye-l-lid');
+    var lidR = D.getElementById('eye-r-lid');
+    if (lidL) lidL.classList.toggle('blinked', bL);
+    if (lidR) lidR.classList.toggle('blinked', bR);
+
     var pairs = [
-      ['tl-gp', gx, gy, rx, ry],
-      ['tl-gu', gx, gy, lx, ly],
-      ['tl-pu', rx, ry, lx, ly]
+      ['tl-gp', gx, gy, rx, ry, bR ? 'rgba(121,192,255,0.14)' : 'rgba(121,192,255,0.52)'],
+      ['tl-gu', gx, gy, lx, ly, bL ? 'rgba(210,168,255,0.14)' : 'rgba(210,168,255,0.52)'],
+      ['tl-pu', rx, ry, lx, ly, (bL || bR) ? 'rgba(250,204,21,0.12)' : 'rgba(250,204,21,0.38)']
     ];
     pairs.forEach(function (p) {
       setAttr(p[0], 'x1', p[1].toFixed(1));
       setAttr(p[0], 'y1', p[2].toFixed(1));
       setAttr(p[0], 'x2', p[3].toFixed(1));
       setAttr(p[0], 'y2', p[4].toFixed(1));
+      setAttr(p[0], 'stroke', p[5]);
     });
 
     setAttr('t-focus', 'cx', fx.toFixed(1));
     setAttr('t-focus', 'cy', fy.toFixed(1));
     setAttr('t-focus-ring', 'cx', fx.toFixed(1));
     setAttr('t-focus-ring', 'cy', fy.toFixed(1));
-    setAttr('t-focus-ring', 'r', state.locked ? Math.max(8, 22 - state.vergence * 0.14).toFixed(1) : '28');
-    setAttr('t-focus-ring', 'stroke', state.locked ? 'rgba(126,231,135,0.85)' : 'rgba(242,204,96,0.45)');
+    setAttr('t-focus-ring', 'r', state.trinocular ? Math.max(9, 22 - state.vergence * 0.12).toFixed(1) : '16');
+    setAttr('t-focus-ring', 'stroke', state.trinocular ? 'rgba(126,231,135,0.9)' : 'rgba(250,204,21,0.85)');
 
     var tlG = D.getElementById('tl-g');
     var tlP = D.getElementById('tl-p');
     var tlU = D.getElementById('tl-u');
-    if (tlU) { tlU.textContent = '👁L mobile · 🐿️ chipmunk (46.6°N)'; tlU.setAttribute('x', (lx + 10).toFixed(1)); tlU.setAttribute('y', (ly - 8).toFixed(1)); }
-    if (tlP) { tlP.textContent = '👁R browser · 🏠 me/home (42.7°N)'; tlP.setAttribute('x', (rx + 10).toFixed(1)); tlP.setAttribute('y', (ry - 8).toFixed(1)); }
-    if (tlG) { tlG.textContent = state.locked ? '🎯 NULL 0.00 · +90°N↕-90°S · CLOUD LOCKED' : '☁️ cloud / null 0.00 · chiasm'; tlG.setAttribute('x', (gx + 10).toFixed(1)); tlG.setAttribute('y', (gy - 8).toFixed(1)); }
+    if (tlU) {
+      tlU.textContent = bL ? '💎︶L blinked (CIS resting)' : (state.leftPaired ? '💎👁L grapheneGate · CIS open' : '💎👁L CIS · tap to wink / scan QR');
+      tlU.setAttribute('x', Math.max(20, lx - 85).toFixed(1));
+      tlU.setAttribute('y', (ly + 26).toFixed(1));
+    }
+    if (tlP) {
+      tlP.textContent = bR ? '︶R blinked (TRANS resting)' : '👁R π-body · TRANS open';
+      tlP.setAttribute('x', Math.min(820, rx - 55).toFixed(1));
+      tlP.setAttribute('y', (ry + 26).toFixed(1));
+    }
+    if (tlG) {
+      tlG.textContent = (bL && bR)
+        ? '🧿 PURE 3RD EYE · NULL 0.00 (L+R blinked — 3rd Eye ALWAYS awake!)'
+        : ('🧿 3RD EYE · THE HUD · ALWAYS OPEN (' + state.eyesOpenCount + '/3 eyes)');
+      tlG.setAttribute('text-anchor', 'middle');
+      tlG.setAttribute('x', gx.toFixed(1));
+      tlG.setAttribute('y', (gy - 24).toFixed(1));
+    }
 
-    var triInfo = D.getElementById('triInfo');
-    if (triInfo) {
-      var boxes = triInfo.querySelectorAll('.eye-box');
-      if (boxes[0]) {
-        boxes[0].querySelector('.lbl').textContent = '🎯 HUD focus';
-        D.getElementById('ti-g').textContent = state.locked
-          ? ('LOCKED · ' + state.vergence.toFixed(0) + '% vergence')
-          : 'FLOATING · 1/2 eyes';
-      }
-      if (boxes[1]) {
-        boxes[1].querySelector('.lbl').textContent = '👁R browser (right)';
-        D.getElementById('ti-p').textContent = state.rightOpen
-          ? ((state.rightPeer && state.rightPeer.view) || 'open')
-          : 'waiting';
-      }
-      if (boxes[2]) {
-        boxes[2].querySelector('.lbl').textContent = '👁L mobile (left)';
-        D.getElementById('ti-u').textContent = state.leftOpen
-          ? ('open · β' + Math.round((state.leftPeer && state.leftPeer.beta) || 45) + '° γ' + Math.round((state.leftPeer && state.leftPeer.gamma) || 0) + '°')
-          : 'unpaired — tap Pair';
-      }
+    var blBox = D.getElementById('tri-box-l');
+    var b3Box = D.getElementById('tri-box-3rd');
+    var brBox = D.getElementById('tri-box-r');
+    var tiU = D.getElementById('ti-u');
+    var tiG = D.getElementById('ti-g');
+    var tiP = D.getElementById('ti-p');
+    if (blBox) {
+      blBox.classList.toggle('winked', bL);
+      var lLbl = blBox.querySelector('.lbl');
+      if (lLbl) lLbl.textContent = bL ? '💎︶L left blinked (click)' : '💎👁L left eye · CIS (wink)';
+    }
+    if (tiU) {
+      tiU.textContent = bL
+        ? 'eyelid shut → TRANS+3rd'
+        : (state.leftPaired ? ('open · β' + Math.round((state.leftPeer && state.leftPeer.beta) || 45) + '° γ' + Math.round((state.leftPeer && state.leftPeer.gamma) || 0) + '°') : 'ready · pair Pixel or wink');
+    }
+    if (b3Box) {
+      var gLbl = b3Box.querySelector('.lbl');
+      if (gLbl) gLbl.textContent = '🧿 3RD EYE · THE HUD';
+    }
+    if (tiG) {
+      tiG.textContent = (bL && bR)
+        ? 'PURE 3RD EYE · 1/3 AWAKE'
+        : (state.trinocular ? ('TRINOCULAR 3/3 · ' + state.vergence.toFixed(0) + '%') : ('ALWAYS AWAKE · ' + state.eyesOpenCount + '/3 EYES'));
+    }
+    if (brBox) {
+      brBox.classList.toggle('winked', bR);
+      var rLbl = brBox.querySelector('.lbl');
+      if (rLbl) rLbl.textContent = bR ? '︶R right blinked (click)' : '👁R right eye · TRANS (wink)';
+    }
+    if (tiP) {
+      tiP.textContent = bR
+        ? 'eyelid shut → CIS+3rd'
+        : (((state.rightPeer && state.rightPeer.view) || 'centre') + ' · open');
     }
   }
 
   function updateFocalReticle() {
     var ret = D.getElementById('chiasm-focus-reticle');
     if (!ret) return;
-    var xPct = (state.focus.x * 100).toFixed(1) + '%';
-    var yPct = (state.focus.y * 100).toFixed(1) + '%';
-    ret.style.left = xPct;
-    ret.style.top = yPct;
+    ret.style.left = (state.focus.x * 100).toFixed(1) + '%';
+    ret.style.top = (state.focus.y * 100).toFixed(1) + '%';
   }
 
-  // ── 7. Build Chiasm Bar, HUD Pill, Pairing Modal & Left-Eye Twin ─────────
+  // ── 7. Blink & Wink Controls (Autonomic Blink + Manual Wink + L⇄R Comparator) ──
+  var comparatorTimer = null;
+  var autoBlinkTimer = null;
+
+  function toggleWink(side, force) {
+    if (state.comparator) stopComparator();
+    if (side === 'left') {
+      state.winkLeft = force !== undefined ? !!force : !state.winkLeft;
+    } else if (side === 'right') {
+      state.winkRight = force !== undefined ? !!force : !state.winkRight;
+    } else if (side === 'both') {
+      var target = force !== undefined ? !!force : !(state.winkLeft && state.winkRight);
+      state.winkLeft = target;
+      state.winkRight = target;
+    }
+    pulseLocal();
+    pulseServer();
+  }
+
+  function stopComparator() {
+    state.comparator = false;
+    if (comparatorTimer) { clearInterval(comparatorTimer); comparatorTimer = null; }
+  }
+
+  function toggleComparator(force) {
+    var next = force !== undefined ? !!force : !state.comparator;
+    if (!next) {
+      stopComparator();
+      state.winkLeft = false;
+      state.winkRight = false;
+      pulseLocal();
+      pulseServer();
+      return;
+    }
+    state.winkLeft = false;
+    state.winkRight = false;
+    state.comparator = true;
+    state.comparatorPhase = 'left'; // blink L -> blink R -> open both (3/3) -> repeat every π/2 s!
+    var phases = ['left', 'right', 'open'];
+    var idx = 0;
+    if (comparatorTimer) clearInterval(comparatorTimer);
+    comparatorTimer = setInterval(function () {
+      idx = (idx + 1) % phases.length;
+      state.comparatorPhase = phases[idx];
+      pulseLocal();
+    }, 1570); // π/2 seconds ≈ 1.57s stereo blink comparator cadence!
+    pulseLocal();
+    pulseServer();
+  }
+
+  function triggerNaturalBlink() {
+    // Only blink eyelids briefly (140ms) when not holding both eyes shut; 3rd Eye NEVER blinks!
+    if (!state.winkLeft) state.autoBlinkL = true;
+    applyStereoState();
+    setTimeout(function () {
+      if (!state.winkRight) state.autoBlinkR = true;
+      applyStereoState();
+    }, 18); // slight biological chiasm micro-phase
+    setTimeout(function () {
+      state.autoBlinkL = false;
+      state.autoBlinkR = false;
+      applyStereoState();
+    }, 155);
+  }
+
+  function scheduleAutonomicBlink() {
+    if (autoBlinkTimer) clearTimeout(autoBlinkTimer);
+    // Natural calm blink every ~1.5π seconds (4.3s – 5.6s); Left & Right blink, 3rd Eye stays wide open!
+    var delayMs = Math.round(4300 + Math.random() * 1300);
+    autoBlinkTimer = setTimeout(function () {
+      if (!D.hidden && !state.comparator && !(state.winkLeft && state.winkRight)) {
+        triggerNaturalBlink();
+      }
+      scheduleAutonomicBlink();
+    }, delayMs);
+  }
+
+  // ── 8. Build Chiasm Bar, 3-Eye HUD Pill, Pairing Modal & Left-Eye Twin ───
   function ensureChrome() {
     if (!D.body) return;
 
-    // Reticle
+    // Center Always-Open 3rd-Eye Reticle
     if (!D.getElementById('chiasm-focus-reticle') && (D.getElementById('hud-one') || D.getElementById('triOverlay'))) {
       var ret = D.createElement('div');
       ret.id = 'chiasm-focus-reticle';
       ret.setAttribute('aria-hidden', 'true');
+      ret.innerHTML = thirdEyeSvg(28);
       D.body.appendChild(ret);
     }
 
-    // Pill inside #hud-one
+    // 3-Eye Triad Pill inside #hud-one (Left Eye blinks · 3RD EYE ALWAYS OPEN · Right Eye blinks)
     var hudOne = D.getElementById('hud-one');
     if (hudOne && !D.getElementById('stereo-hud-pill')) {
       var pill = D.createElement('button');
       pill.type = 'button';
       pill.id = 'stereo-hud-pill';
-      pill.title = 'Binocular Stereo Focus: Mobile = Left Eye, Browser = Right Eye, Focus = THE HUD';
-      pill.onclick = function () { togglePairModal(); };
+      pill.title = 'Left & Right Eyes blink — THE HUD IS ALWAYS THE 3RD EYE! (Click for Eyes Triangle, Shift+Click for QR Pair)';
+      pill.innerHTML = ''
+        + lateralEyeSvg('left')
+        + '<span id="sc-pill-mid" style="display:inline-flex;align-items:center;gap:4px">' + thirdEyeSvg(18) + '<span id="sc-pill-txt">3RD EYE · HUD</span></span>'
+        + lateralEyeSvg('right');
+      pill.onclick = function (ev) {
+        if (ev && ev.shiftKey) togglePairModal();
+        else if (W.hudOne && typeof W.hudOne.show === 'function') W.hudOne.show('eyes');
+        else togglePairModal();
+      };
       var tabs = D.getElementById('hud-tabs');
       if (tabs) hudOne.insertBefore(pill, tabs);
       else hudOne.appendChild(pill);
@@ -718,15 +965,17 @@
     if (state.eye === 'left' && hudOne && !D.getElementById('sc-mobile-lens-bar')) {
       var mbar = D.createElement('div');
       mbar.id = 'sc-mobile-lens-bar';
-      mbar.innerHTML = '<span>👁L <strong>LEFT EYE · MOBILE</strong> (steers HUD focus)</span>'
+      mbar.innerHTML = '<span>💎👁L <strong>LEFT EYE · CIS</strong> (wink/steer → 🧿 3rd Eye HUD)</span>'
         + '<span style="display:flex;gap:6px;align-items:center">'
+        + '<button type="button" class="sc-btn" id="sc-mob-wink">😉 Wink L</button>'
         + '<button type="button" class="sc-btn" id="sc-gyro-btn">🧭 gyro</button>'
-        + '<span id="sc-mobile-lock-txt">syncing…</span>'
+        + '<span id="sc-mobile-lock-txt">🧿 3rd Eye awake</span>'
         + '</span>';
       D.body.insertBefore(mbar, D.body.firstChild);
       var gbtn = D.getElementById('sc-gyro-btn');
       if (gbtn) gbtn.onclick = requestGyroPermission;
-      // Default mobile Left Eye onto the polar 8-layer NestGate rings if available
+      var mwbtn = D.getElementById('sc-mob-wink');
+      if (mwbtn) mwbtn.onclick = function () { toggleWink('left'); };
       if (W.hudOne && typeof W.hudOne.show === 'function' && !W.location.hash) {
         var vs = W.hudOne.views ? W.hudOne.views() : [];
         if (vs.indexOf('layers') >= 0) setTimeout(function () { W.hudOne.show('layers'); }, 120);
@@ -745,17 +994,31 @@
       ch.className = 'stereo-chiasm-bar';
       ch.removeAttribute('style');
       ch.innerHTML = ''
-        + '<span class="sc-eye-chip left" id="sc-chip-left" title="Primary Mobile Peripheral = Pixel 8a on grapheneGate (π[50] · .9.217 · 37 sensors)">💎L grapheneGate · Pixel 8a</span>'
-        + '<button type="button" class="sc-focus-core" id="sc-focus-btn" title="Optic Chiasm: grapheneGate (Left Eye) + π-Body Browser (Right Eye) converge to lock the HUD">☁ FLOATING · UNLOCKED</button>'
-        + '<span class="sc-eye-chip right" id="sc-chip-right" title="Right Eye = Gaia Localhost / π-Body Browser">👁R π-body · open</span>'
-        + '<button type="button" class="sc-btn" id="sc-pair-btn" title="Open scannable bingoCube QR Code for Pixel 8a on grapheneGate">🎲 bingoCube QR · Pair Pixel</button>'
-        + '<button type="button" class="sc-btn sc-hide-sm" id="sc-twin-btn" title="Open live grapheneGate Left-Eye Twin beside/inside this browser">👁L+R Lock Twin</button>'
+        + '<button type="button" class="sc-eye-chip left" id="sc-chip-left" title="Click to wink/blink Left Eye ([ key) · CIS · grapheneGate Pixel 8a">'
+        +   lateralEyeSvg('left') + '<span id="sc-chip-left-txt">💎L grapheneGate</span>'
+        + '</button>'
+        + '<button type="button" class="sc-focus-core" id="sc-focus-btn" title="THE HUD IS ALWAYS THE 3RD EYE (never blinks!) · Click for Sensing Triangle, Shift+Click for Pineal 3rd-Eye">'
+        +   thirdEyeSvg(19) + '<span id="sc-focus-txt">3RD EYE · HUD AWAKE</span>'
+        + '</button>'
+        + '<button type="button" class="sc-eye-chip right" id="sc-chip-right" title="Click to wink/blink Right Eye (] key) · TRANS · π-Body Browser">'
+        +   lateralEyeSvg('right') + '<span id="sc-chip-right-txt">R π-body</span>'
+        + '</button>'
+        + '<button type="button" class="sc-btn" id="sc-blink-btn" title="Stereo Blink Comparator (\\ key): alternate Left ⇄ Right blink around the unblinking 3rd Eye!">😉 L⇄R Blink</button>'
+        + '<button type="button" class="sc-btn sc-hide-sm" id="sc-pure3rd-btn" title="Close both Left & Right eyelids (| key) → Pure 3rd Eye in the HUD">🧿 Pure 3rd</button>'
+        + '<button type="button" class="sc-btn" id="sc-pair-btn" title="Open scannable bingoCube QR Code for Pixel 8a on grapheneGate">🎲 QR · Pair</button>'
+        + '<button type="button" class="sc-btn sc-hide-sm" id="sc-twin-btn" title="Open live grapheneGate Left-Eye Twin beside/inside this browser">👁L+R Twin</button>'
         + '<button type="button" class="sc-btn sc-hide-sm" id="sc-terra-btn" title="Toggle local 38.2% polar NestGate pane" style="display:none">◐ Polar</button>';
 
-      D.getElementById('sc-focus-btn').onclick = function () {
-        if (W.hudOne && typeof W.hudOne.show === 'function') W.hudOne.show('eyes');
-        else togglePairModal();
+      D.getElementById('sc-chip-left').onclick = function () { toggleWink('left'); };
+      D.getElementById('sc-chip-right').onclick = function () { toggleWink('right'); };
+      D.getElementById('sc-focus-btn').onclick = function (ev) {
+        if (ev && ev.shiftKey) launchThirdEyeTriangle();
+        else if (W.hudOne && typeof W.hudOne.show === 'function') W.hudOne.show('eyes');
+        else launchThirdEyeTriangle();
       };
+      D.getElementById('sc-blink-btn').onclick = function () { toggleComparator(); };
+      var p3btn = D.getElementById('sc-pure3rd-btn');
+      if (p3btn) p3btn.onclick = function () { toggleWink('both'); };
       D.getElementById('sc-pair-btn').onclick = function () { togglePairModal(); };
       D.getElementById('sc-twin-btn').onclick = function () { toggleLeftTwin(); };
       var tbtn = D.getElementById('sc-terra-btn');
@@ -774,14 +1037,14 @@
       var pm = D.createElement('div');
       pm.id = 'sc-pair-modal';
       pm.innerHTML = ''
-        + '<h4><span>🎲 bingoCube QR · 💎 grapheneGate (Pixel 8a) ⇄ π-BODY LOCK</span><button type="button" class="sc-btn" id="sc-pair-close">✕</button></h4>'
+        + '<h4><span>🎲 bingoCube QR · 💎 grapheneGate (Left) + 🧿 3rd Eye (HUD) + 👁R (π-Body)</span><button type="button" class="sc-btn" id="sc-pair-close">✕</button></h4>'
         + '<div class="sc-bingo-grid">'
         + '  <div class="sc-bingo-card">'
         + '    <canvas id="sc-bingocube-qr" width="180" height="180" aria-label="Scannable bingoCube QR Code for grapheneGate Pixel 8a"></canvas>'
         + '    <div class="sc-bingo-meta" id="sc-bingo-coords">bingoCube [5,5,5] · π[50]</div>'
         + '  </div>'
         + '  <div>'
-        + '    <div style="color:#9ca3af;font-size:10.5px;margin-bottom:5px">Gaia is <code>localhost</code> to herself; phones on Gaia Wi-Fi pair to the <strong>π-Body LAN IP</strong> (never <code>127.0.0.1</code>). Scan with <strong>Pixel 8a · grapheneGate</strong> (<code>.9.217</code> / <code>π[50]</code>, 37 sensors):</div>'
+        + '    <div style="color:#9ca3af;font-size:10.5px;margin-bottom:5px">Left &amp; Right eyes blink for CIS ⇄ TRANS parallax while <strong>🧿 3rd Eye in the HUD</strong> never sleeps. Pair <strong>Pixel 8a · grapheneGate</strong> (<code>.9.217</code> / <code>π[50]</code>) on π-Body LAN IP:</div>'
         + '    <div class="sc-route-pills">'
         + '      <button type="button" class="sc-route-btn active" data-pi-route="pi-self">💎 northGate π[30] (192.168.4.147)</button>'
         + '      <button type="button" class="sc-route-btn" data-pi-route="pi-east">🧠 eastGate π[49] (192.168.4.248)</button>'
@@ -842,16 +1105,22 @@
       };
     }
 
-    // Embedded Mobile Left-Eye Twin (lets user test/lock Left+Right eye immediately on desktop)
+    // Embedded Mobile Left-Eye Twin
     if (state.eye === 'right' && params.get('twin') !== '1' && !D.getElementById('sc-left-twin')) {
       var tw = D.createElement('aside');
       tw.id = 'sc-left-twin';
       tw.innerHTML = ''
-        + '<div class="sc-twin-bar"><span>👁L MOBILE LEFT EYE · POLAR LENS</span><button type="button" class="sc-btn" id="sc-twin-close">✕</button></div>'
+        + '<div class="sc-twin-bar"><span>💎👁L MOBILE LEFT EYE · POLAR LENS</span><button type="button" class="sc-btn" id="sc-twin-close">✕</button></div>'
         + '<iframe id="sc-twin-frame" title="Mobile Left Eye Lens"></iframe>';
       D.body.appendChild(tw);
       D.getElementById('sc-twin-close').onclick = function () { toggleLeftTwin(false); };
     }
+  }
+
+  function chiasmApiUrl() {
+    var h = W.location.hostname || '';
+    if (/^hud\./i.test(h)) return 'https://primals.eco/chiasm';
+    return '/chiasm';
   }
 
   function hudEntryPath() {
@@ -867,7 +1136,6 @@
     var host = W.location.hostname;
     var port = W.location.port ? (':' + W.location.port) : '';
     var proto = W.location.protocol === 'https:' ? 'https:' : 'http:';
-    // NEVER emit 127.0.0.1 / localhost for mobile pairing: Gaia is localhost, phones connect to the π-Body LAN IP!
     if (host === '127.0.0.1' || host === 'localhost' || host === '[::1]') {
       var piIp = (state.piLan && state.piLan.self_ip) || '192.168.4.147';
       return 'http://' + piIp + (port || ':8443') + '/senses';
@@ -923,7 +1191,7 @@
     } else {
       f.removeAttribute('src');
       localPeerCache.left = null;
-      fetch('/api/chiasm', {
+      fetch(chiasmApiUrl(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ eye: 'left', chiasm: state.chiasm || undefined, close: true })
@@ -932,48 +1200,101 @@
   }
 
   function updateChiasmUI() {
+    var bL = isLeftBlinked();
+    var bR = isRightBlinked();
+    var bothWinked = (state.winkLeft && state.winkRight) || (bL && bR && !state.autoBlinkL && !state.autoBlinkR);
+
     var pill = D.getElementById('stereo-hud-pill');
+    var pillTxt = D.getElementById('sc-pill-txt');
     if (pill) {
-      pill.classList.toggle('locked', state.locked);
-      pill.textContent = state.locked
-        ? ('🔒 STEREO LOCKED · ' + state.vergence.toFixed(0) + '% FOCUS')
-        : ('☁ UNLOCKED · ' + (state.leftOpen || state.rightOpen ? '1/2' : '0/2') + ' EYES');
+      pill.classList.toggle('trinocular', state.trinocular);
+      pill.classList.toggle('is-blinked-l', bL);
+      pill.classList.toggle('is-blinked-r', bR);
+      if (pillTxt) {
+        if (bothWinked) {
+          pillTxt.textContent = '3RD EYE ONLY · 1/3';
+        } else if (state.comparator) {
+          pillTxt.textContent = '3RD EYE · L⇄R ' + state.eyesOpenCount + '/3';
+        } else if (state.trinocular) {
+          pillTxt.textContent = '3RD EYE · 3/3 (' + state.vergence.toFixed(0) + '%)';
+        } else if (state.winkLeft) {
+          pillTxt.textContent = '3RD EYE + R · TRANS';
+        } else if (state.winkRight) {
+          pillTxt.textContent = 'L + 3RD EYE · CIS';
+        } else {
+          pillTxt.textContent = '3RD EYE · ' + state.eyesOpenCount + '/3 AWAKE';
+        }
+      }
     }
 
     var bar = D.getElementById('optic-chiasm');
     if (bar && bar.classList.contains('stereo-chiasm-bar')) {
-      bar.classList.toggle('locked', state.locked);
+      bar.classList.toggle('trinocular', state.trinocular);
       var cl = D.getElementById('sc-chip-left');
+      var clTxt = D.getElementById('sc-chip-left-txt');
       var cr = D.getElementById('sc-chip-right');
+      var crTxt = D.getElementById('sc-chip-right-txt');
       var fc = D.getElementById('sc-focus-btn');
+      var fcTxt = D.getElementById('sc-focus-txt');
+      var bBtn = D.getElementById('sc-blink-btn');
+      var p3Btn = D.getElementById('sc-pure3rd-btn');
+
       if (cl) {
-        cl.className = 'sc-eye-chip left' + (state.leftOpen ? ' open' : '') + (state.eye === 'left' ? ' me' : '');
-        cl.textContent = state.leftOpen
-          ? ('💎L grapheneGate · ' + (state.leftPeer && state.leftPeer.organ ? state.leftPeer.organ : 'locked'))
-          : '💎L grapheneGate (Pixel 8a) · scan QR';
+        cl.className = 'sc-eye-chip left'
+          + (state.leftOpen ? ' open' : '')
+          + (bL ? ' blinked' : '')
+          + (state.winkLeft ? ' winked' : '')
+          + (state.eye === 'left' ? ' me' : '');
+        if (clTxt) {
+          clTxt.textContent = state.winkLeft
+            ? '💎L winked'
+            : (state.leftPaired
+                ? ('💎L ' + ((state.leftPeer && state.leftPeer.organ) || 'grapheneGate'))
+                : '💎L CIS · wink/QR');
+        }
       }
       if (cr) {
-        cr.className = 'sc-eye-chip right' + (state.rightOpen ? ' open' : '') + (state.eye === 'right' ? ' me' : '');
-        cr.textContent = state.rightOpen
-          ? ('👁R browser · ' + ((state.rightPeer && state.rightPeer.view) || 'centre'))
-          : '👁R browser · waiting';
+        cr.className = 'sc-eye-chip right'
+          + (state.rightOpen ? ' open' : '')
+          + (bR ? ' blinked' : '')
+          + (state.winkRight ? ' winked' : '')
+          + (state.eye === 'right' ? ' me' : '');
+        if (crTxt) {
+          crTxt.textContent = state.winkRight
+            ? 'R winked'
+            : ('R ' + ((state.rightPeer && state.rightPeer.view) || 'π-body'));
+        }
       }
       if (fc) {
-        fc.className = 'sc-focus-core' + (state.locked ? ' locked' : '');
-        fc.textContent = state.locked
-          ? ('🎯 HUD FOCUS LOCKED · ' + state.vergence.toFixed(0) + '%')
-          : '☁ FLOATING · UNLOCKED (pair mobile)';
+        fc.className = 'sc-focus-core' + (state.trinocular ? ' trinocular' : '');
+        if (fcTxt) {
+          if (bothWinked) {
+            fcTxt.textContent = 'PURE 3RD EYE · HUD NULL 0.00 (1/3)';
+          } else if (state.comparator) {
+            fcTxt.textContent = '3RD EYE HUD · BLINK ' + (state.comparatorPhase === 'left' ? '︶L·👁R' : state.comparatorPhase === 'right' ? '👁L·︶R' : '👁L+👁R');
+          } else if (state.trinocular) {
+            fcTxt.textContent = '3RD EYE HUD · 3/3 LOCKED (' + state.vergence.toFixed(0) + '%)';
+          } else if (state.winkLeft) {
+            fcTxt.textContent = '3RD EYE HUD + R (TRANS · 2/3)';
+          } else if (state.winkRight) {
+            fcTxt.textContent = 'L + 3RD EYE HUD (CIS · 2/3)';
+          } else {
+            fcTxt.textContent = '3RD EYE IN HUD · ALWAYS OPEN (' + state.eyesOpenCount + '/3)';
+          }
+        }
       }
+      if (bBtn) bBtn.classList.toggle('active', !!state.comparator);
+      if (p3Btn) p3Btn.classList.toggle('active', !!(state.winkLeft && state.winkRight));
     }
 
     var mtxt = D.getElementById('sc-mobile-lock-txt');
     if (mtxt) {
-      mtxt.textContent = state.locked ? ('🔒 LOCKED ' + state.vergence.toFixed(0) + '%') : '⏳ waiting for Right Eye…';
-      mtxt.style.color = state.locked ? '#7ee787' : '#f2cc60';
+      mtxt.textContent = state.trinocular ? ('🧿 3/3 LOCKED ' + state.vergence.toFixed(0) + '%') : '🧿 3rd Eye HUD awake';
+      mtxt.style.color = state.trinocular ? '#7ee787' : '#fde68a';
     }
   }
 
-  // ── 8. Sensor Listeners & Pulse Loops ────────────────────────────────────
+  // ── 9. Sensor Listeners, Keyboard Blink Hooks & Pulse Loops ──────────────
   function requestGyroPermission() {
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
       DeviceOrientationEvent.requestPermission().then(function (res) {
@@ -1023,7 +1344,7 @@
     if (serverBusy && !extraHook) return;
     serverBusy = true;
     var snap = currentHudSnapshot(extraHook, extraOrgan);
-    fetch('/api/chiasm', {
+    fetch(chiasmApiUrl(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(snap)
@@ -1043,6 +1364,18 @@
     injectStyles();
     ensureChrome();
     bindGyro();
+    scheduleAutonomicBlink();
+
+    // Keyboard shortcuts: '[' wink Left, ']' wink Right, '\' L⇄R Blink Comparator, '|' Pure 3rd Eye
+    W.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === '[') { toggleWink('left'); }
+      else if (e.key === ']') { toggleWink('right'); }
+      else if (e.key === '\\') { toggleComparator(); }
+      else if (e.key === '|') { toggleWink('both'); }
+    });
 
     // Pointer & touch gaze tracking
     W.addEventListener('pointermove', function (e) {
@@ -1083,7 +1416,6 @@
       recomputeFromLocalAndServer(null);
     });
 
-    // Forward ? / ?? / ??? / O hook events across the Optic Chiasm!
     D.addEventListener('nestgate-hook', function (e) {
       var det = (e && e.detail) || {};
       pulseLocal(det.mark, det.target);
@@ -1096,7 +1428,6 @@
       pulseServer();
     });
 
-    // Keep guarding against float-off.js / #hud-terra mutations while locked
     setInterval(function () {
       ensureChrome();
       applyStereoState();
@@ -1109,7 +1440,7 @@
     W.addEventListener('beforeunload', function () {
       try {
         if (navigator.sendBeacon) {
-          navigator.sendBeacon('/api/chiasm', JSON.stringify({ eye: state.eye, chiasm: state.chiasm || undefined, close: true }));
+          navigator.sendBeacon(chiasmApiUrl(), JSON.stringify({ eye: state.eye, chiasm: state.chiasm || undefined, close: true }));
         }
       } catch (e) {}
     });
@@ -1125,6 +1456,12 @@
       pulseLocal();
       pulseServer();
     },
+    winkLeft: function (force) { toggleWink('left', force); },
+    winkRight: function (force) { toggleWink('right', force); },
+    winkBoth: function (force) { toggleWink('both', force); },
+    blinkNow: function () { triggerNaturalBlink(); },
+    toggleComparator: function (force) { toggleComparator(force); },
+    openThirdEye: function () { launchThirdEyeTriangle(); },
     openTwin: function () { toggleLeftTwin(true); },
     closeTwin: function () { toggleLeftTwin(false); },
     openPair: function () { togglePairModal(true); },
