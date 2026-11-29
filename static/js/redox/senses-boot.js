@@ -43,6 +43,7 @@
     if (['ouroboros', 'mercator', 'matrix'].includes(h)) st.tab = 'ouroboros';
     else if (['ectoderm', 'paintings', 'art'].includes(h)) st.tab = 'ectoderm';
     else if (['layers', 'tube'].includes(h)) st.tab = 'layers';
+    else if (['anderson', 'sporeprint', 'rebalance'].includes(h)) st.tab = 'anderson';
     else if (['membrane', 'atlas', 'research', 'resume', 'chipmunk'].includes(h)) st.tab = h;
 
     document.addEventListener('click', (ev) => {

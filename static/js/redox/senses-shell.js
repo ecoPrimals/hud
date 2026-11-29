@@ -16,6 +16,11 @@
         </div>`;
       return;
     }
+    if (tab === 'anderson') {
+      stage.innerHTML = `<div id="sn-anderson-mount"></div>`;
+      if (window.GaiaAndersonRebalance) window.GaiaAndersonRebalance.mount(document.getElementById('sn-anderson-mount'));
+      return;
+    }
     if (tab === 'ectoderm') {
       stage.innerHTML = `<div id="sn-ectoderm-mount"></div>`;
       if (window.GaiaEctodermSkin) window.GaiaEctodermSkin.mount(document.getElementById('sn-ectoderm-mount'));
