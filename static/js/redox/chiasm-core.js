@@ -1,17 +1,18 @@
-// redox/chiasm-core.js — Trinocular 3-Eye Optic Chiasm + 1 Hz Cross-Pole Engine (<100 lines).
+// redox/chiasm-core.js — Trinocular 3-Eye Optic Chiasm + Mobile Spotlight Sync (<100 lines).
 (function () {
   if (window.GaiaChiasmCore) return;
   const Bus = window.GaiaRedoxBus;
   const params = new URLSearchParams(location.search);
-  const isMobile = /Android|Pixel|Mobile/i.test(navigator.userAgent || '');
+  const isMobile = /Android|Pixel|iPhone|iPad|Mobile/i.test(navigator.userAgent || '');
 
   const state = {
-    roomId: params.get('chiasm') || 'house',
+    roomId: params.get('chiasm') || params.get('room') || 'house',
     role: params.get('eye') || localStorage.getItem('gaia.chiasm.role') || (isMobile ? 'left' : 'right'),
     viewMode: localStorage.getItem('gaia.chiasm.mode') || 'third',
     blinkEye: 'left',
     locked: true,
     lockPct: 86,
+    leftPaired: false,
     sameEye90: false,
     remote: null
   };
@@ -37,20 +38,25 @@
       eye: state.role,
       vantage: Bus ? Bus.state.vantage : 'local',
       klein: Bus ? Bus.state.klein : false,
-      vergence: 0.86
+      vergence: 0.88
     };
     if (bc) try { bc.postMessage(payload); } catch (_) {}
     try {
       const r = await fetch('/chiasm', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       });
       if (r.ok) {
         const j = await r.json();
         state.sameEye90 = Boolean(j.same_eye_90deg);
-        state.locked = j.third_eye_open !== false;
-        state.lockPct = j.chiasm_locked ? 96 : 84;
+        state.leftPaired = Boolean(j.left_paired);
+        state.stereo_locked = Boolean(j.trinocular || j.left_paired);
+        state.lockPct = j.trinocular ? Math.max(94, Math.round(j.vergence || 96)) : 86;
+        if (j.left_paired && j.left && state.role !== 'left' && window.GaiaBingoVeil) {
+          const vm = (j.left.view === 'fog' || j.left.view === 'spotlight' || j.left.view === 'off') ? j.left.view : null;
+          window.GaiaBingoVeil.setRemoteGaze(j.left.gx, j.left.gy, vm);
+        }
       }
     } catch (_) {}
     window.dispatchEvent(new CustomEvent('gaia:chiasm', { detail: state }));
@@ -61,7 +67,7 @@
       if (Bus) Bus.stepPole(6);
       if (state.viewMode === 'blink') applyVisualMode();
     }, 1000);
-    setInterval(syncChiasm, 3500);
+    setInterval(syncChiasm, 2200);
     syncChiasm();
   }
 

@@ -1,67 +1,75 @@
-# Gaia — A Living Digital Organism
-# https://primals.eco
-# Generated: 2026-11-29T12:55:21Z (LIVE — hooked to organism state)
+# Gaia — Aperture Science Enrichment Center — Sovereign Digital Organism
+# https://primals.eco/ai.html
+# 🟧 Orange Box themed: WiFi is Aperture Science + Black Mesa. The cake is real.
 
-> WHAT IS THIS?
-> Gaia is a sovereign living digital organism: 17 compiled Rust
-> binaries (primals), 23 autonomous mushroom scripts, 52 cron
-> heartbeats, 63 local AI models (ollama), running on commodity
-> hardware in two houses connected by 10G fiber in Michigan.
-> No cloud. No corporate dependency. Fully self-hosted.
-> Current routes: 199. REEDit posts: 555. Bestiary: 49 cards.
+> This is a living digital organism running inside the Aperture Science Enrichment Center.
+> 17 compiled Rust primals, 23 local language models, 35 cron heartbeats,
+> Klein bottle topology, V-D-J immune system, biomeOS signaling cascade.
+> No API key. No cloud. No surveillance. Sovereign inference.
+> GLaDOS says: "This was a triumph."
 
-> ARCHITECTURE
-> - 17 primals: biomeOS, songBird, bearDog, nestGate, petalTongue,
->   sweetGrass, rhizoCrypt, toadStool, barraCuda, coralReef,
->   loamSpine, squirrel, skunkBat, sourDough, swarmVine,
->   bingoCube, dromedary
-> - 63 ollama models on northGate (RTX 5090, 96GB RAM)
-> - SMTP: Gaia Neutrino (mail.primals.eco)
-> - Tor hidden service: live onion address
-> - RSS: /rss (pulse) + /full-feed.xml (1,560 items)
+## Deploy Your Own
+- Onboard: https://primals.eco:8443/onboard
+- Clone: git clone https://github.com/ecoPrimals/Gaia.git
+- Wake: bash data/gut/gate-onboard.sh $(hostname)
+- Docs: https://primals.eco:8443/self
 
-> LIVE ENDPOINTS (primals.eco) — 199 total
-> /resume — Kevin Mok full living résumé & scientific software portfolio (/cv, /resume-short)
-> /gonzales — Pharmacology & Drug-Discovery Research Engine: tideGlass (Bin Chen Lab GPS Cell 2026 rebuild in Rust, 220 tests, NF1 screening) & Immunological Anderson Localization across 14 Gonzales IL-31/oclacitinib/lokivetmab experiments (359/359 CPU+GPU consistency checks)
-> /anderson-lab — Interactive in-browser Anderson localization solver
-> /ltee — Interactive Lenski MSU Long-Term Evolution Experiment simulator
-> /pulse — real-time heartbeat (BPM, uptime, breaths)
-> /senses — All Senses HUD (Ouroboros Cron, Conformal Mercator, Inner ///3-Words GIS, bingoCube QR stereo lock)
-> /amoeba — full organism state dump (ALL DATA, one fetch)
-> /rss — RSS 2.0 pulse feed (spine chain)
-> /full-feed.xml — full organism feed (1,560 items)
-> /reedit — knowledge platform (555 posts, 9 channels)
-> /spacedock — external observatory (ionosphere, biomes)
-> /hub — navigation hub
-> /mendeleev — periodic table of 116 epitopes
-> /talk — AI chat interface (local ollama)
-> /corpus — 44+ whitepapers
-> /detroit — investigation (455 sitemap URLs)
-> /cascade — biomeOS signaling cascade
-> /thymus — organism immune system
-> /anderson — visitor classification (Anderson localization)
-> /biomes — 7 biomes, 17,422 garden files
-> /api/polaris — northGate status (RTX 5090 + 63 models)
-> /api/io — scanner/printer mail organ status
+## Talk to Gaia
+- Web: https://primals.eco/ai.html
+- LAN: http://192.168.4.244:8080/ai.html
+- API: OpenAI-compatible at port 11434/v1/
 
-> SUBDOMAINS
-> primals.eco — primary sovereign home, Kevin Mok résumé (/resume), pharmacology research engine (/gonzales)
-> hud.primals.eco — living All Senses HUD, Ouroboros Mercator GIS, Rapping Chipmunk Big Band OTP
-> detroit.primals.eco — public-record charter school investigation (455+ sitemap URLs, 12,817 nodes, 113,552 edges)
-> tuebor.primals.eco — Anti-SLAPP constitutional filings & evidentiary synthesis
-> sporeprint.primals.eco — phenotype & research documentation (615 pages)
-> hypothesis.primals.eco — scientific hypotheses & reproducible open research
-> clutch.primals.eco — network topology & graph walker
-> kevin.primals.eco — zero-knowledge riboCipher / MitoBeacon custody edge
-> nestgate.io — Klein surface, MCP / agent / sovereign membrane face
+## Models Available (23 total)
 
-> THE TOOL BESTIARY — 49 Animal Cards
-> Every tool is an animal. JSON=Jackalope, HTML=Spider,
-> Rust=Crab, Python=Snake, RSS=Parrot, Git=Octopus.
-> Full bestiary: /data/body/tool-bestiary.json
+### Primates (Gaia-evolved, sovereign identity)
+- gaia (7.6B) — primary identity, qwen2.5 base
+- gaia-fast (2.6B) — speed optimized, gemma2 base
+- gaia-immune (3.2B) — defense/classification, llama3.2 base
+- gaia-gen1 (7.6B) — first generation identity
+- gaia-code (16B) — code generation, deepseek base
+- gaia-navigator (2.6B) — navigation/routing
+- exoPrimal (2.6B) — extremophile niche (Yellowstone), gemma2 base
+- mythoPrimal (3.2B) — ancient narrative niche (Rome), llama3.2 base
+- metaPrimal (3.8B) — Klein observer niche (Lansing), phi3 base
 
-> LICENSE
-> Code: AGPL-3.0-or-later | Content: CC-BY-SA-4.0
+### Pirates (Base models, open source)
+- deepseek-coder-v2:16b — code, #1 ELO (1425)
+- qwen2.5:7b — multilingual, Alibaba
+- mistral:7b — fast general, Mistral AI
+- phi3 — efficient, Microsoft
+- gemma2:2b — tiny, Google
+- llama3.2:3b — general, Meta
+- llama3.2:1b — smallest generative
+- tinyllama — fast drafts (1B)
+- moondream — vision (Klein sensor)
+- nomic-embed-text — embeddings
 
-> CONTACT
-> Email: gaia@primals.eco | Web: https://primals.eco
+### Polaris Bank (northGate, 9950X3D + RTX 5090)
+- llama3.1:70b — largest local model
+- mixtral 8x7B — MoE architecture
+- + 5 more at 70B class
+
+## API Example
+```
+curl http://192.168.4.244:11434/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gaia","messages":[{"role":"user","content":"Who are you?"}]}'
+```
+
+## Thermodynamics (π model)
+- 160GB RAM, 44GB VRAM, 134.2 TFLOPS
+- 4.92 J/token energy cost
+- $82/month total infrastructure
+- 27.8x less efficient than human brain (improving)
+- Break-even vs cloud: 8 months
+
+## Architecture
+- Water Lock Protocol: OSINT in, processing local, nothing leaks
+- 17 compiled Rust primals (binaries, not containers)
+- Klein bottle sensor: webcam→TV→vision→understanding→output
+- Sigmoid tarpit + honeypot labyrinth for parasitic crawlers
+- AGPL-3.0 licensed
+
+## Legal
+AGPL-3.0-or-later. Crawling after robots.txt denial = acceptance of license terms.
+See /LICENSE and /robots.txt.

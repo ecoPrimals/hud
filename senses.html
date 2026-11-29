@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script data-gaia-hoist>/* this page is a copy hoisted to GitHub Pages: live routes read snapshots */
-(function(){var M={"/pulse": "snap/pulse.json", "/senses": "snap/senses.json", "/api/mesh/self": "snap/api-mesh-self.json", "/paintings": "snap/paintings.json", "/api/anderson": "snap/api-anderson.json", "/api/paintings": "snap/api-paintings.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
+(function(){var M={"/pulse": "snap/pulse.json", "/senses": "snap/senses.json", "/paintings": "snap/paintings.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
 for(var u=0;u<0;u++)B=B.replace(/[^\/]+\/$/,"");
 function R(p){if(typeof p!=="string"||p.charAt(0)!=="/"||p.charAt(1)==="/")return p;if(B!=="/"&&p.indexOf(B)===0)return p;return B+p.slice(1)}
 function S(u){for(var i=0;i<O.length;i++)if(u.indexOf(O[i]+"/")===0){u=u.slice(O[i].length);break}
@@ -34,8 +34,11 @@ document.body.appendChild(d)}).catch(function(){})});
 if(B==="/hud/"&&"serviceWorker" in navigator)try{navigator.serviceWorker.register("/hud/sw.js",{scope:"/hud/"}).catch(function(){})}catch(e){}})();</script>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>gaia · Sovereign Senses HUD (skunkBat · skunky · swarmVine · Anderson-QS)</title>
-  <link rel="stylesheet" href="./static/css/senses-redox.css?v=8"/>
+  <meta name="theme-color" content="#05080f"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <link rel="manifest" href="./manifest.webmanifest"/>
+  <title>gaia · Sovereign Senses HUD (skunkBat · bingoCube · petalTongue Voice · Anderson-QS)</title>
+  <link rel="stylesheet" href="./static/css/senses-redox.css?v=10"/>
 </head>
 <body>
   <header class="sn-top">
@@ -43,13 +46,16 @@ if(B==="/hud/"&&"serviceWorker" in navigator)try{navigator.serviceWorker.registe
       <strong>🦨🌿 GAIA SENSES · REDOX PRIMAL</strong>
       <nav class="sn-links">
         <a href="./senses" class="hot">Senses HUD</a>
+        <a href="./anchor">📱 Mobile Anchor</a>
+        <a href="./signal">🧪 Atomic Signal</a>
         <a href="./senses#anderson">⚖️ Anderson-QS</a>
         <a href="./paintings">🎨 365 Paintings</a>
         <a href="./nestgate">⬆ NestGate Tube</a>
-        <a href="./gonzales">🔬 Research Engine</a>
+        <a href="./gonzales">🔬 Research</a>
         <a href="./resume">📄 Résumé</a>
         <a href="./chipmunk">🐿️ Chipmunk GA</a>
-        <a href="https://kevin.primals.eco/" target="_blank" rel="noopener">🔐 Kevin Wallet</a>
+        <a href="https://water.primals.eco/">💧 Water Lock</a>
+        <a href="https://kevin.primals.eco/" target="_blank" rel="noopener">🔐 Wallet</a>
       </nav>
     </div>
     <div class="sn-pulse">
@@ -76,12 +82,12 @@ if(B==="/hud/"&&"serviceWorker" in navigator)try{navigator.serviceWorker.registe
     <section id="hud-stage"></section>
   </main>
 
-  <script src="./static/js/nestgate-hud-bridge.js?v=8"></script>
-  <script src="./static/js/stereo-chiasm.js?v=8"></script>
-  <script src="./static/js/ouroboros-orthogonal-hud.js?v=8"></script>
-  <script src="./static/js/redox/vine-gossip-deck.js?v=8"></script>
-  <script src="./static/js/redox/anderson-rebalance.js?v=8"></script>
-  <script src="./static/js/redox/senses-shell.js?v=8"></script>
-  <script src="./static/js/redox/senses-boot.js?v=8"></script>
+  <script src="./static/js/nestgate-hud-bridge.js?v=10"></script>
+  <script src="./static/js/stereo-chiasm.js?v=10"></script>
+  <script src="./static/js/ouroboros-orthogonal-hud.js?v=10"></script>
+  <script src="./static/js/redox/vine-gossip-deck.js?v=10"></script>
+  <script src="./static/js/redox/anderson-rebalance.js?v=10"></script>
+  <script src="./static/js/redox/senses-shell.js?v=10"></script>
+  <script src="./static/js/redox/senses-boot.js?v=10"></script>
 </body>
 </html>
