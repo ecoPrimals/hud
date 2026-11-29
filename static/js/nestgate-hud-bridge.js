@@ -1,17 +1,20 @@
-// nestgate-hud-bridge.js — Redoxed Entry Shim (<100 lines) loading static/js/redox/*.js.
+// nestgate-hud-bridge.js — Redoxed Entry Shim (<100 lines) loading Torus + 365 Ectoderm modules.
 (function () {
   if (window.__gaiaRedoxBridgeLoading) return;
   window.__gaiaRedoxBridgeLoading = true;
 
   const MODULES = [
-    '/static/js/redox/bus.js?v=5',
-    '/static/js/redox/layers-data.js?v=5',
-    '/static/js/redox/styles.js?v=5',
-    '/static/js/redox/neural-client.js?v=5',
-    '/static/js/redox/cross-pole-svg.js?v=5',
-    '/static/js/redox/neural-deck.js?v=5',
-    '/static/js/redox/vantage-prism.js?v=5',
-    '/static/js/redox/tube-board.js?v=5'
+    '/static/js/redox/bus.js?v=6',
+    '/static/js/redox/layers-data.js?v=6',
+    '/static/js/redox/styles.js?v=6',
+    '/static/js/redox/url-anatomy.js?v=6',
+    '/static/js/redox/neural-client.js?v=6',
+    '/static/js/redox/cross-pole-svg.js?v=6',
+    '/static/js/redox/neural-deck.js?v=6',
+    '/static/js/redox/ectoderm-lightbox.js?v=6',
+    '/static/js/redox/ectoderm-skin.js?v=6',
+    '/static/js/redox/vantage-prism.js?v=6',
+    '/static/js/redox/tube-board.js?v=6'
   ];
 
   function loadSeq(idx, done) {
@@ -28,6 +31,8 @@
     const Bus = window.GaiaRedoxBus;
     if (window.GaiaVantagePrism) window.GaiaVantagePrism.mount();
     if (window.GaiaTubeBoard) window.GaiaTubeBoard.mountAll();
+    const ectHost = document.getElementById('hud-ectoderm');
+    if (ectHost && window.GaiaEctodermSkin) window.GaiaEctodermSkin.mount(ectHost);
 
     window.GaiaNestGateBridge = {
       getState: () => (Bus ? Bus.state : {}),

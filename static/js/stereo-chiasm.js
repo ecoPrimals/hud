@@ -1,13 +1,13 @@
-// stereo-chiasm.js — Redoxed Entry Shim (<100 lines) loading Trinocular Optic Chiasm modules.
+// stereo-chiasm.js — Redoxed Entry Shim (<100 lines) loading Trinocular π-Eye Chiasm modules.
 (function () {
   if (window.__gaiaRedoxChiasmLoading) return;
   window.__gaiaRedoxChiasmLoading = true;
 
   const MODULES = [
-    '/static/js/redox/bus.js?v=5',
-    '/static/js/redox/styles.js?v=5',
-    '/static/js/redox/chiasm-core.js?v=5',
-    '/static/js/redox/chiasm-bar.js?v=5'
+    '/static/js/redox/bus.js?v=6',
+    '/static/js/redox/styles.js?v=6',
+    '/static/js/redox/chiasm-core.js?v=6',
+    '/static/js/redox/chiasm-bar.js?v=6'
   ];
 
   function loadSeq(idx, done) {

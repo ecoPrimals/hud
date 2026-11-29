@@ -1,4 +1,4 @@
-// redox/chiasm-bar.js — Bottom Trinocular 3-Eye HUD Bar + grapheneGate QR Modal (<100 lines).
+// redox/chiasm-bar.js — Bottom Trinocular 3-Eye HUD Bar + 4 Seats + QR Modal (<100 lines).
 (function () {
   if (window.GaiaChiasmBar) return;
   const Core = window.GaiaChiasmCore;
@@ -48,13 +48,13 @@
     const cs = Core.state;
     const v = Bus ? Bus.state.vantage : 'local';
     bar.innerHTML = `
-      <span style="color:#86efac;font-weight:700">👁 3RD EYE HUD · ${cs.sameEye90 ? '90° SHIFT' : '3D LOCKED'} (${cs.lockPct}%)</span>
-      <button class="grx-mini-btn ${v === 'local' ? 'on' : ''}" data-vg="local">🏠 LOCAL</button>
-      <button class="grx-mini-btn ${v === 'out' ? 'on' : ''}" data-vg="out">🔭 OUT</button>
-      <button class="grx-mini-btn ${v === 'in' ? 'on' : ''}" data-vg="in">🔬 IN</button>
+      <span style="color:#86efac;font-weight:700">👁 π-EYE HUD · ${cs.sameEye90 ? '90° SHIFT' : '3D LOCKED'} (${cs.lockPct}%)</span>
+      <button class="grx-mini-btn ${v === 'local' ? 'on' : ''}" data-vg="local">🏠 i¹ LOCAL</button>
+      <button class="grx-mini-btn ${v === 'out' ? 'on' : ''}" data-vg="out">🔭 i² OUT</button>
+      <button class="grx-mini-btn ${v === 'in' ? 'on' : ''}" data-vg="in">🔬 i⁰ IN</button>
+      <button class="grx-mini-btn ${v === 'eye' ? 'on' : ''}" data-vg="eye">🎨 i³ 365</button>
       <button class="grx-mini-btn ${cs.viewMode === 'blink' ? 'on' : ''}" data-vm="blink">L⇄R Blink</button>
       <button class="grx-mini-btn ${cs.viewMode === 'third' ? 'on' : ''}" data-vm="third">Pure 3rd</button>
-      <button class="grx-mini-btn ${cs.viewMode === 'twin' ? 'on' : ''}" data-vm="twin">L+R Twin</button>
       <button class="grx-mini-btn" data-qr="1">QR · Pair</button>`;
   }
 

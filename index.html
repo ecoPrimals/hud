@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script data-gaia-hoist>/* this page is a copy hoisted to GitHub Pages: live routes read snapshots */
-(function(){var M={"/api/mesh": "snap/api-mesh.json", "/human": "snap/human.json", "/senses": "snap/senses.json", "/thymus": "snap/thymus.json", "/pulse": "snap/pulse.json", "/api/mesh/self": "snap/api-mesh-self.json", "/signal": "snap/signal.json", "/whitePaper": "snap/whitepaper.json", "/api/geo-beacons": "snap/api-geo-beacons.json", "/chiasm": "snap/chiasm.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
+(function(){var M={"/api/mesh": "snap/api-mesh.json", "/human": "snap/human.json", "/senses": "snap/senses.json", "/thymus": "snap/thymus.json", "/pulse": "snap/pulse.json", "/api/mesh/self": "snap/api-mesh-self.json", "/signal": "snap/signal.json", "/whitePaper": "snap/whitepaper.json", "/api/geo-beacons": "snap/api-geo-beacons.json", "/api/paintings": "snap/api-paintings.json", "/chiasm": "snap/chiasm.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
 for(var u=0;u<0;u++)B=B.replace(/[^\/]+\/$/,"");
 function R(p){if(typeof p!=="string"||p.charAt(0)!=="/"||p.charAt(1)==="/")return p;if(B!=="/"&&p.indexOf(B)===0)return p;return B+p.slice(1)}
 function S(u){for(var i=0;i<O.length;i++)if(u.indexOf(O[i]+"/")===0){u=u.slice(O[i].length);break}
@@ -3423,6 +3423,7 @@ body { padding-bottom: 76px !important; }
   <p><strong>🪼 nestgate.io = THE TUBE BODY</strong> · all 8 layers pulled up around the plumb 1 Hz Cross-Pole (<code>up ⟳ · down ⟲ · near ⇄ · ⇆ far</code>) · <a data-path="/nestgate#layers" href="https://nestgate.io/#layers" target="_blank" rel="noopener">open nestgate.io Tube Body</a> · <a data-path="/canvas" href="./canvas">open canvas</a></p>
 </section>
 <section id="hud-nestgate-layers" class="hud-masked" aria-label="all 8 NestGate layers, chipmunk, cron rings, and expanding bubbles"></section>
+<section id="hud-ectoderm" class="hud-masked" aria-label="Gaia Ectoderm Skin — all 365 paintings eaten across 3 silos into the 5-Band Redox Prism"></section>
 <section id="hud-chipmunk-face" class="hud-frame hud-masked" aria-label="nestgate.io/chipmunk membrane &amp; Big Band">
   <iframe title="Chipmunk inside the membrane (nestgate.io/chipmunk)" data-src="./chipmunk" loading="lazy"></iframe>
   <p>nestgate.io/chipmunk · sort entities on the membrane while the 6-VPS Big Band steps Beat+Breath OTP · <a data-path="/chipmunk" href="./chipmunk" target="_blank" rel="noopener">open /chipmunk</a> · <a data-path="/chipmunk-song-live.html" href="./chipmunk-song-live.html" target="_blank" rel="noopener">open Big Band Studio</a></p>
@@ -3482,6 +3483,7 @@ body { padding-bottom: 76px !important; }
   var VIEWS = [
     { key: 'centre', label: 'centre', hint: 'the black spot is the water · the globe on it is the earth as the HUD\u2019s clock: midnight UTC at the top, the gold hand the sun, the edge of the shadow the hour · drag turns it · the wheel travels in time · a pin opens the atlas there', always: true },
     { key: 'ouroboros', label: '\ud83d\udc0d ouroboros \u00b7 mercator', hint: 'TIME IS A FLAT CIRCLE: Eternal Outer Cron Ouroboros (7 rings) bounding Globe \u27c2 Conformal Mercator Map \u27c2 8\u00d78 Dot\u00b7Matrix \u27c2 Solar Sound Spectrum \u27c2 Synoptic Cloud Fleet Meteorology', take: [D.getElementById('hud-ouroboros')] },
+    { key: 'ectoderm', label: '\ud83c\udfa8 ectoderm \u00b7 365', hint: 'ALL 365 Paintings eaten & healed from 3 severed silos (paintings/ 324 + data/paintings/ 26 + static/paintings/ 15 = R6 365\u00b0 Orbital Skin) across the 5-Band Redox Prism + 1/\u03c0 Gaze Triangulation', take: [D.getElementById('hud-ectoderm')] },
     { key: 'research', label: 'research \u00b7 gonzales', hint: 'Kevin Mok \u2014 Drug Discovery & Pharmacology Research Engine: tideGlass (GPS Cell 2026 rebuild, 7 Rust modules, 220 tests, NF1), Anderson-QS itch localization (359/359 checks), and live browser solvers', take: [D.getElementById('hud-research')] },
     { key: 'resume', label: 'resume \u00b7 cv', hint: 'Kevin Mok \u2014 Living R\u00e9sum\u00e9 & Portfolio (175+ papers reproduced, 93,700+ tests, MSU PFAS Lab, Sandia National Labs, MSU Bioeconomy Institute, U.S. Army) + 1-page printable PDF', take: [D.getElementById('hud-resume')] },
     { key: 'atlas', label: 'atlas', hint: 'the stories, pinned above the places they are about · the sun and the moon where they stand, at any time: the keys at the foot travel · \u201ccore\u201d shows the three plumb lines and the one unit', take: [D.getElementById('hud-atlas')] },
@@ -3940,8 +3942,8 @@ body { padding-bottom: 76px !important; }
 })();
 </script>
 <script src="./static/js/chipmunk-bigband-ga.js?v=2"></script>
-<script src="./static/js/nestgate-hud-bridge.js?v=5"></script>
-<script src="./static/js/stereo-chiasm.js?v=5"></script>
+<script src="./static/js/nestgate-hud-bridge.js?v=6"></script>
+<script src="./static/js/stereo-chiasm.js?v=6"></script>
 <script src="./static/js/ouroboros-orthogonal-hud.js?v=2"></script>
 <!-- ONE-HUD:END -->
 </body>

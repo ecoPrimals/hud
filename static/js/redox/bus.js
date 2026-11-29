@@ -1,18 +1,17 @@
-// redox/bus.js — Shared Reactive State + Vantage/Pole/Hook Event Bus (<100 lines).
+// redox/bus.js — Shared Reactive State: 4 Seats (i⁰,i¹,i²,i³) + Klein + Hooks (<100 lines).
 (function () {
   if (window.GaiaRedoxBus) return;
   const subs = new Set();
-  const initHash = (location.hash || '').toLowerCase();
-  const initVantage = initHash.includes('vantage=out') ? 'out' : (initHash.includes('vantage=in') ? 'in' : 'local');
+  const h = (location.hash || '').toLowerCase();
+  const initV = h.includes('vantage=out') ? 'out' : (h.includes('vantage=in') ? 'in' : (h.includes('ectoderm') || h.includes('vantage=eye') ? 'eye' : 'local'));
 
   const state = {
-    vantage: localStorage.getItem('gaia.hud.vantage') || initVantage || 'local',
+    vantage: localStorage.getItem('gaia.hud.vantage') || initV || 'local',
     klein: false,
     poleDeg: 0,
-    poleSpinHz: 1 / 60,
     activeLayer: 'skin',
     hooks: { q1: true, q2: false, q3: false },
-    cron: { R0: true, R1: false, R2: true, R3: false, R4: false, R5: false, R6: false },
+    cron: { R0: true, R1: false, R2: true, R3: false, R4: false, R5: false, R6: true },
     vantagePayload: null,
     lastRpcResult: null
   };
@@ -28,7 +27,7 @@
     subscribe(fn) { subs.add(fn); return () => subs.delete(fn); },
     emit,
     setVantage(mode) {
-      const m = (mode === 'out' || mode === 'in') ? mode : 'local';
+      const m = (mode === 'out' || mode === 'in' || mode === 'eye') ? mode : 'local';
       state.vantage = m;
       state.klein = (m === 'out');
       state.hooks.q2 = state.klein;
@@ -50,7 +49,7 @@
     },
     toggleHook(k) {
       if (k in state.hooks) state.hooks[k] = !state.hooks[k];
-      if (k === 'q2') state.klein = state.hooks.q2;
+      if (k === 'q2') state.klein = state.hooks[k];
       emit('hook', k);
     },
     toggleCron(r) {

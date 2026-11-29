@@ -1,4 +1,4 @@
-// redox/neural-deck.js — Live biomeOS + neuralAPI 14-Primal Bin & Vantage Deck (<100 lines).
+// redox/neural-deck.js — Live 4-Seat Torus + biomeOS 14-Primal + Berry Core Deck (<100 lines).
 (function () {
   if (window.GaiaNeuralDeck) return;
   const DEFAULT_BINS = [
@@ -9,7 +9,7 @@
   function renderPrimals(biomeos) {
     const list = (biomeos && Array.isArray(biomeos.primals) && biomeos.primals.length)
       ? biomeos.primals
-      : DEFAULT_BINS.map(id => ({ id, alive: true, ribo: id === 'sweetGrass' || id === 'toadStool', latency_us: 190 }));
+      : DEFAULT_BINS.map(id => ({ id, alive: true, ribo: id === 'sweetGrass' || id === 'toadStool', latency_us: 185 }));
     return `<div class="grx-primals">${list.map(p => `
       <div class="grx-pill ${p.alive ? '' : 'off'}" title="PID ${p.pid || 'sock'} · ${p.latency_us || 0}µs">
         <span>${p.alive ? '●' : '○'} ${p.id}${p.ribo ? ' <b style="color:#fbbf24">🧬</b>' : ''}</span>
@@ -19,18 +19,20 @@
 
   function renderRightCard(state) {
     const vp = state.vantagePayload || {};
-    const bio = vp.biomeos || { family_id: 'gaia-pi', primals_alive: 14, primals_total: 14, capabilities_count: 48, petaltongue_web_8094: true };
-    const rpcStr = state.lastRpcResult ? JSON.stringify(state.lastRpcResult.res).slice(0, 175) : 'Ready — click a neuralAPI RPC capability below';
-    const modeNote = state.vantage === 'out'
-      ? `<div style="color:#fed7aa;font-size:10.5px;margin-bottom:5px">🔭 <b>OUT → HUD:</b> Geosync WAN &amp; <code>out.nestgate.io</code> looking INWARD across Klein-inverted Skin Membrane (<a href="/outer-face" target="_blank" style="color:#fb923c">open /outer-face ↗</a>)</div>`
-      : (state.vantage === 'in'
-        ? `<div style="color:#99f6e4;font-size:10.5px;margin-bottom:5px">🔬 <b>IN → HUD:</b> Inside <code>biomeOS</code> Nucleus looking OUTWARD via <code>neuralAPI</code> + <code>petalTongue :8094</code> (<a href="/neural" target="_blank" style="color:#2dd4bf">open /neural ↗</a>)</div>`
-        : `<div style="color:#86efac;font-size:10.5px;margin-bottom:5px">🏠 <b>LOCAL → HUD:</b> Standing at House Ground (<code>northGate .147 ⇄ eastGate .248 ⇄ grapheneGate .217</code>)</div>`);
+    const bio = vp.biomeos || { family_id: 'gaia-pi', primals_alive: 14, primals_total: 14, capabilities_count: 112, petaltongue_web_8094: true };
+    const artCnt = vp.paintings_eaten || 365;
+    const rpcStr = state.lastRpcResult ? JSON.stringify(state.lastRpcResult.res).slice(0, 165) : 'Click a neuralAPI RPC capability below';
+    const noteBySeat = {
+      out: `<div style="color:#fed7aa;font-size:10.5px;margin-bottom:5px">🔭 <b>i²=-1 · OUTER OUTSIDE (TRANS):</b> 1.7m² Skin Armor (<code>1/π</code> filter) looking IN across Medial Klein Twist (<a href="/outer-face" target="_blank" style="color:#fb923c">/outer-face ↗</a>)</div>`,
+      in: `<div style="color:#99f6e4;font-size:10.5px;margin-bottom:5px">🔬 <b>i⁰=+1 · INNER OUTSIDE (CIS):</b> 32m² Gut Sieve + Cochlea + 3-Axis Vestibular + Berry 🔑 Null Core (<a href="/neural" target="_blank" style="color:#2dd4bf">/neural ↗</a>)</div>`,
+      eye: `<div style="color:#e9d5ff;font-size:10.5px;margin-bottom:5px">🎨 <b>i³=-i · 4TH SEAT (π PUPIL):</b> All <b>${artCnt}</b> Paintings eaten across 3 silos into 5-Band Redox (<a href="/paintings" target="_blank" style="color:#c084fc">/paintings ↗</a>)</div>`,
+      local: `<div style="color:#86efac;font-size:10.5px;margin-bottom:5px">🏠 <b>i¹=+i · MEDIAL KLEIN FOLD:</b> Where Two Outsides Meet · N:<code>nestGate</code>(Mouth) ⇄ E:<code>eastGate</code>(Stomach)</div>`
+    };
     return `
       <div class="grx-card">
-        ${modeNote}
+        ${noteBySeat[state.vantage] || noteBySeat.local}
         <div class="grx-row" style="margin-bottom:4px">
-          <span style="font-size:10.5px;color:#fde68a">⚡ biomeOS [${bio.family_id}] · <b>${bio.primals_alive}/${bio.primals_total}</b> Rust Bins · <b>${bio.capabilities_count}</b> Caps · petalTongue:8094 ${bio.petaltongue_web_8094 ? '🟢' : '🟡'}</span>
+          <span style="font-size:10.2px;color:#fde68a">⚡ biomeOS [${bio.family_id}] · <b>${bio.primals_alive}/${bio.primals_total}</b> Bins · <b>${bio.capabilities_count}</b> Caps · <b>${artCnt}</b> Ectoderm Art · PT:8094 ${bio.petaltongue_web_8094 ? '🟢' : '🟡'}</span>
         </div>
         ${renderPrimals(bio)}
         <div class="grx-row" style="margin-top:7px;gap:5px">
