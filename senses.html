@@ -2924,45 +2924,69 @@ main.gaia-shell.internal-mode #neutron-label{display: block;}
   font:10px/1.4 monospace; text-align:center;
   border:1px solid rgba(255,255,255,0.08);
 }
-.tri-info .eye-box.g { border-color:rgba(88,166,255,0.3); color:#58a6ff; }
-.tri-info .eye-box.p { border-color:rgba(100,255,100,0.3); color:#64ff64; }
-.tri-info .eye-box.u { border-color:rgba(200,100,255,0.3); color:#c864ff; }
-.tri-info .eye-box .lbl { font-size:11px; letter-spacing:0.08em; }
+.tri-info .eye-box.g { border-color:rgba(250,204,21,0.55); color:#fde68a; background:rgba(28,20,42,0.9); box-shadow:0 0 18px rgba(192,132,252,0.22); cursor:pointer; }
+.tri-info .eye-box.p { border-color:rgba(88,166,255,0.4); color:#79c0ff; cursor:pointer; }
+.tri-info .eye-box.u { border-color:rgba(200,100,255,0.4); color:#d2a8ff; cursor:pointer; }
+.tri-info .eye-box.winked { opacity:0.58; border-style:dashed; }
+.tri-info .eye-box .lbl { font-size:11px; letter-spacing:0.08em; font-weight:700; }
+.tri-svg-lid { transform-box:fill-box; transform-origin:center; transition:transform 110ms cubic-bezier(.4,0,.2,1); }
+.tri-svg-lid.blinked { transform:scaleY(0.08); }
 </style>
 
 <div class="tri-overlay" id="triOverlay">
-  <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+  <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" data-polar-locked="1">
     <defs>
       <filter id="triGlow"><feGaussianBlur stdDeviation="3" result="b"/>
         <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
       <radialGradient id="focusGrad">
-        <stop offset="0%" stop-color="white" stop-opacity="0.6"/>
+        <stop offset="0%" stop-color="#fde68a" stop-opacity="0.85"/>
+        <stop offset="55%" stop-color="#c084fc" stop-opacity="0.35"/>
         <stop offset="100%" stop-color="white" stop-opacity="0"/>
       </radialGradient>
     </defs>
-    <!-- Triangle lines -->
-    <line id="tl-gp" class="tri-line" stroke="rgba(80,180,130,0.3)" x1="500" y1="300" x2="500" y2="300"/>
-    <line id="tl-gu" class="tri-line" stroke="rgba(150,120,200,0.3)" x1="500" y1="300" x2="500" y2="300"/>
-    <line id="tl-pu" class="tri-line" stroke="rgba(180,150,100,0.25)" x1="500" y1="300" x2="500" y2="300"/>
-    <!-- Focus point -->
-    <circle id="t-focus" cx="500" cy="300" r="6" fill="url(#focusGrad)" filter="url(#triGlow)"/>
-    <circle id="t-focus-ring" class="tri-focus-ring" cx="500" cy="300" r="12" stroke="rgba(255,255,255,0.15)"/>
-    <!-- Eye dots -->
-    <circle id="t-gaia" class="tri-dot" cx="500" cy="200" r="4" fill="#58a6ff" stroke="#58a6ff" stroke-width="0.5"/>
-    <circle id="t-player" class="tri-dot" cx="600" cy="400" r="4" fill="#64ff64" stroke="#64ff64" stroke-width="0.5"/>
-    <circle id="t-user" class="tri-dot" cx="400" cy="400" r="4" fill="#c864ff" stroke="#c864ff" stroke-width="0.5"/>
+    <!-- Sensing Triangle lines (n=3: Left Eye + Right Eye + Always-Open 3rd Eye in HUD) -->
+    <line id="tl-gp" class="tri-line" stroke="rgba(121,192,255,0.42)" x1="500" y1="220" x2="720" y2="380"/>
+    <line id="tl-gu" class="tri-line" stroke="rgba(210,168,255,0.42)" x1="500" y1="220" x2="280" y2="380"/>
+    <line id="tl-pu" class="tri-line" stroke="rgba(250,204,21,0.28)" x1="720" y1="380" x2="280" y2="380"/>
+    <!-- 3rd Eye HUD Convergence Focus (NEVER BLINKS) -->
+    <circle id="t-focus" cx="500" cy="300" r="9" fill="url(#focusGrad)" filter="url(#triGlow)"/>
+    <circle id="t-focus-ring" class="tri-focus-ring" cx="500" cy="300" r="18" stroke="rgba(250,204,21,0.75)"/>
+    <!-- Animated SVG Eyes: Left & Right blink; 3rd Eye (Gaia HUD) NEVER blinks -->
+    <g id="eye-3rd-group" transform="translate(500,220)">
+      <path d="M-22 0 Q0 -15 22 0 Q0 15 -22 0 Z" fill="rgba(24,16,40,0.88)" stroke="#facc15" stroke-width="1.8" filter="url(#triGlow)"/>
+      <circle cx="0" cy="0" r="6.5" fill="#c084fc"/>
+      <circle cx="0" cy="0" r="2.8" fill="#fef08a"/>
+    </g>
+    <g id="eye-r-group" transform="translate(720,380)">
+      <g id="eye-r-lid" class="tri-svg-lid">
+        <path d="M-18 0 Q0 -11 18 0 Q0 11 -18 0 Z" fill="rgba(10,20,34,0.88)" stroke="#79c0ff" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="5" fill="#58a6ff"/>
+        <circle cx="0" cy="0" r="2" fill="#05080f"/>
+      </g>
+    </g>
+    <g id="eye-l-group" transform="translate(280,380)">
+      <g id="eye-l-lid" class="tri-svg-lid">
+        <path d="M-18 0 Q0 -11 18 0 Q0 11 -18 0 Z" fill="rgba(24,12,36,0.88)" stroke="#d2a8ff" stroke-width="1.5"/>
+        <circle cx="0" cy="0" r="5" fill="#a371f7"/>
+        <circle cx="0" cy="0" r="2" fill="#05080f"/>
+      </g>
+    </g>
+    <!-- Compatibility anchor dots -->
+    <circle id="t-gaia" class="tri-dot" cx="500" cy="220" r="2.5" fill="#fde68a" stroke="#facc15" stroke-width="0.5"/>
+    <circle id="t-player" class="tri-dot" cx="720" cy="380" r="2.5" fill="#79c0ff" stroke="#58a6ff" stroke-width="0.5"/>
+    <circle id="t-user" class="tri-dot" cx="280" cy="380" r="2.5" fill="#d2a8ff" stroke="#c864ff" stroke-width="0.5"/>
     <!-- Labels -->
-    <text id="tl-g" class="tri-label" fill="#58a6ff" x="500" y="190">gaia</text>
-    <text id="tl-p" class="tri-label" fill="#64ff64" x="610" y="405">player</text>
-    <text id="tl-u" class="tri-label" fill="#c864ff" x="370" y="405">user</text>
+    <text id="tl-g" class="tri-label" fill="#fde68a" x="500" y="196">🧿 3RD EYE · THE HUD (always open)</text>
+    <text id="tl-p" class="tri-label" fill="#79c0ff" x="742" y="384">👁R browser · TRANS</text>
+    <text id="tl-u" class="tri-label" fill="#d2a8ff" x="150" y="384">💎👁L grapheneGate · CIS</text>
   </svg>
 </div>
 
 <div class="tri-info" id="triInfo">
-  <div class="eye-box g"><div class="lbl">👁 gaia</div><div id="ti-g">scanning</div></div>
-  <div class="eye-box p"><div class="lbl">👁 player</div><div id="ti-p">walking</div></div>
-  <div class="eye-box u"><div class="lbl">👁 user</div><div id="ti-u">arriving</div></div>
+  <div class="eye-box u" id="tri-box-l" title="Click to wink/blink Left Eye (CIS · Mobile)"><div class="lbl">💎👁L left eye (CIS)</div><div id="ti-u">grapheneGate · blinkable</div></div>
+  <div class="eye-box g" id="tri-box-3rd" title="THE HUD IS ALWAYS THE 3RD EYE — never blinks! Click to open full Sensing Triangle"><div class="lbl">🧿 3RD EYE · THE HUD</div><div id="ti-g">ALWAYS OPEN · NULL 0.00</div></div>
+  <div class="eye-box p" id="tri-box-r" title="Click to wink/blink Right Eye (TRANS · Browser)"><div class="lbl">👁R right eye (TRANS)</div><div id="ti-p">π-body · blinkable</div></div>
 </div>
 
 <script>
@@ -3891,10 +3915,11 @@ body { padding-bottom: 76px !important; }
   window.hudOne = { show: show, views: function () { return VIEWS.map(function (v) { return v.key; }); } };
 })();
 </script>
-<script src="./static/js/chipmunk-bigband-ga.js?v=1"></script>
-<script src="./static/js/nestgate-hud-bridge.js?v=1"></script>
-<script src="./static/js/stereo-chiasm.js?v=1"></script>
-<script src="./static/js/ouroboros-orthogonal-hud.js?v=1"></script>
+<script src="./static/js/chipmunk-bigband-ga.js?v=2"></script>
+<script src="./static/js/nestgate-hud-bridge.js?v=2"></script>
+<script src="./static/js/third-eye.js?v=2"></script>
+<script src="./static/js/stereo-chiasm.js?v=2"></script>
+<script src="./static/js/ouroboros-orthogonal-hud.js?v=2"></script>
 <!-- ONE-HUD:END -->
 </body>
 </html>
