@@ -3,23 +3,23 @@
   if (window.GaiaNeuralDeck) return;
   const DEFAULT_BINS = [
     'biomeOS', 'petalTongue', 'bearDog', 'songBird', 'squirrel', 'nestGate', 'rhizoCrypt',
-    'loamSpine', 'coralReef', 'barraCuda', 'bingoCube', 'skunkBat', 'sweetGrass', 'toadStool'
+    'loamSpine', 'coralReef', 'barraCuda', 'bingoCube', 'skunkBat', 'swarmVine', 'sweetGrass', 'toadStool'
   ];
 
   function renderPrimals(biomeos) {
     const list = (biomeos && Array.isArray(biomeos.primals) && biomeos.primals.length)
       ? biomeos.primals
-      : DEFAULT_BINS.map(id => ({ id, alive: true, ribo: id === 'sweetGrass' || id === 'toadStool', latency_us: 185 }));
+      : DEFAULT_BINS.map(id => ({ id, alive: true, ribo: id === 'sweetGrass' || id === 'toadStool', g65: id === 'skunkBat' || id === 'swarmVine', latency_us: 185 }));
     return `<div class="grx-primals">${list.map(p => `
       <div class="grx-pill ${p.alive ? '' : 'off'}" title="PID ${p.pid || 'sock'} · ${p.latency_us || 0}µs">
-        <span>${p.alive ? '●' : '○'} ${p.id}${p.ribo ? ' <b style="color:#fbbf24">🧬</b>' : ''}</span>
+        <span>${p.alive ? '●' : '○'} ${p.id}${p.ribo ? ' <b style="color:#fbbf24">🧬</b>' : ''}${p.g65 ? ' <b style="color:#86efac">🌿</b>' : ''}</span>
         <span style="color:#94a3b8">${p.latency_us || 180}µs</span>
       </div>`).join('')}</div>`;
   }
 
   function renderRightCard(state) {
     const vp = state.vantagePayload || {};
-    const bio = vp.biomeos || { family_id: 'gaia-pi', primals_alive: 14, primals_total: 14, capabilities_count: 112, petaltongue_web_8094: true };
+    const bio = vp.biomeos || { family_id: 'gaia-pi', primals_alive: 15, primals_total: 15, capabilities_count: 128, petaltongue_web_8094: true };
     const artCnt = vp.paintings_eaten || 365;
     const rpcStr = state.lastRpcResult ? JSON.stringify(state.lastRpcResult.res).slice(0, 165) : 'Click a neuralAPI RPC capability below';
     const noteBySeat = {
