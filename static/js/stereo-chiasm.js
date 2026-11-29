@@ -86,6 +86,7 @@
     autoBlinkR: false,    // Brief 140ms autonomic eyelid shutter (Right)
     comparator: false,    // Alternating L ⇄ R Stereo Blink Comparator mode (period = π/2 s)
     comparatorPhase: 'left',
+    crossShift: false,    // 90° Cross-Pole Perspective Shift (L 0° Axial ⟳ ⊥ R 90° Cross ⇄ = THE SAME ONE EYE!)
     vergence: 61.8,
     disparity: 0.3,
     leftPaired: false,
@@ -380,6 +381,8 @@
       '.is-blinked-r .sc-lid-right, .sc-eye-chip.right.blinked .sc-lid-right { transform: scaleY(0.08); opacity: .25; }',
       '.is-blinked-r .sc-arc-right, .sc-eye-chip.right.blinked .sc-arc-right { opacity: 1; }',
       '.sc-third-eye-svg { filter: drop-shadow(0 0 6px rgba(250, 204, 21, .55)); }',
+      '@keyframes sc-cross-swing { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }',
+      '.sc-spinbar { display: inline-block; width: 16px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #576574 50%, #fde68a 50%); vertical-align: middle; margin-right: 3px; animation: sc-cross-swing 1s cubic-bezier(.37,0,.63,1) infinite; }',
       /* Status triad badge inside #hud-one */
       '#stereo-hud-pill {',
       '  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;',
@@ -658,6 +661,7 @@
     if (srv && srv.focus) {
       state.focus.organ = srv.focus.organ || state.focus.organ;
       state.focus.klein = !!srv.focus.klein;
+      state.crossShift = !!srv.focus.klein;
       if (srv.focus.hook_seq && srv.focus.hook_seq > state.lastHookSeq) {
         var prevSeq = state.lastHookSeq;
         state.lastHookSeq = srv.focus.hook_seq;
@@ -788,19 +792,21 @@
     var tlP = D.getElementById('tl-p');
     var tlU = D.getElementById('tl-u');
     if (tlU) {
-      tlU.textContent = bL ? '💎︶L blinked (CIS resting)' : (state.leftPaired ? '💎👁L grapheneGate · CIS open' : '💎👁L CIS · tap to wink / scan QR');
-      tlU.setAttribute('x', Math.max(20, lx - 85).toFixed(1));
+      var lPersp = state.crossShift ? '90° Cross ⇄' : '0° Axial ⟳';
+      tlU.textContent = bL ? '💎︶L blinked (CIS resting)' : ('💎👁L SAME EYE · ' + lPersp + (state.leftPaired ? ' · grapheneGate' : ' · tap/QR'));
+      tlU.setAttribute('x', Math.max(20, lx - 95).toFixed(1));
       tlU.setAttribute('y', (ly + 26).toFixed(1));
     }
     if (tlP) {
-      tlP.textContent = bR ? '︶R blinked (TRANS resting)' : '👁R π-body · TRANS open';
-      tlP.setAttribute('x', Math.min(820, rx - 55).toFixed(1));
+      var rPersp = state.crossShift ? '0° Axial ⟳' : '90° Cross ⇄';
+      tlP.textContent = bR ? '︶R blinked (TRANS resting)' : ('👁R SAME EYE · ' + rPersp + ' · Tube');
+      tlP.setAttribute('x', Math.min(790, rx - 65).toFixed(1));
       tlP.setAttribute('y', (ry + 26).toFixed(1));
     }
     if (tlG) {
       tlG.textContent = (bL && bR)
-        ? '🧿 PURE 3RD EYE · NULL 0.00 (L+R blinked — 3rd Eye ALWAYS awake!)'
-        : ('🧿 3RD EYE · THE HUD · ALWAYS OPEN (' + state.eyesOpenCount + '/3 eyes)');
+        ? '🧿 PURE ONE EYE · NULL 0.00 (L+R = 1 Eye across 90° Cross-Pole!)'
+        : ('🧿 ONE EYE · 90°⊥ CROSS-POLE (' + state.eyesOpenCount + '/3 · L⟳ ⊥ R⇄ = SAME EYE)');
       tlG.setAttribute('text-anchor', 'middle');
       tlG.setAttribute('x', gx.toFixed(1));
       tlG.setAttribute('y', (gy - 24).toFixed(1));
@@ -898,6 +904,19 @@
     }, 1570); // π/2 seconds ≈ 1.57s stereo blink comparator cadence!
     pulseLocal();
     pulseServer();
+  }
+
+  function toggleCrossPoleShift(force) {
+    var next = force !== undefined ? !!force : !state.crossShift;
+    state.crossShift = next;
+    state.focus.klein = next;
+    if (W.NestGateHooks && typeof W.NestGateHooks.shiftCrossPole === 'function') {
+      W.NestGateHooks.shiftCrossPole(next);
+    } else {
+      D.dispatchEvent(new CustomEvent('gaia-stereo-cross-pole', { detail: { crossShift: next } }));
+    }
+    pulseLocal('??', 'klein');
+    pulseServer('??', 'klein');
   }
 
   function triggerNaturalBlink() {
@@ -1000,9 +1019,10 @@
         + '<button type="button" class="sc-focus-core" id="sc-focus-btn" title="THE HUD IS ALWAYS THE 3RD EYE (never blinks!) · Click for Sensing Triangle, Shift+Click for Pineal 3rd-Eye">'
         +   thirdEyeSvg(19) + '<span id="sc-focus-txt">3RD EYE · HUD AWAKE</span>'
         + '</button>'
-        + '<button type="button" class="sc-eye-chip right" id="sc-chip-right" title="Click to wink/blink Right Eye (] key) · TRANS · π-Body Browser">'
-        +   lateralEyeSvg('right') + '<span id="sc-chip-right-txt">R π-body</span>'
+        + '<button type="button" class="sc-eye-chip right" id="sc-chip-right" title="Click to wink/blink Right Eye (] key) · TRANS · 90° Cross View of Same Eye">'
+        +   lateralEyeSvg('right') + '<span id="sc-chip-right-txt">R 90°⇄</span>'
         + '</button>'
+        + '<button type="button" class="sc-btn" id="sc-crosspole-btn" title="✚ Cross-Pole Shift (/ key · ??): Mobile L (0° Axial ⟳) & Browser R (90° Cross ⇄) are THE SAME ONE EYE!"><span class="sc-spinbar"></span>✚ 90° Pole</button>'
         + '<button type="button" class="sc-btn" id="sc-blink-btn" title="Stereo Blink Comparator (\\ key): alternate Left ⇄ Right blink around the unblinking 3rd Eye!">😉 L⇄R Blink</button>'
         + '<button type="button" class="sc-btn sc-hide-sm" id="sc-pure3rd-btn" title="Close both Left & Right eyelids (| key) → Pure 3rd Eye in the HUD">🧿 Pure 3rd</button>'
         + '<button type="button" class="sc-btn" id="sc-pair-btn" title="Open scannable bingoCube QR Code for Pixel 8a on grapheneGate">🎲 QR · Pair</button>'
@@ -1016,6 +1036,7 @@
         else if (W.hudOne && typeof W.hudOne.show === 'function') W.hudOne.show('eyes');
         else launchThirdEyeTriangle();
       };
+      D.getElementById('sc-crosspole-btn').onclick = function () { toggleCrossPoleShift(); };
       D.getElementById('sc-blink-btn').onclick = function () { toggleComparator(); };
       var p3btn = D.getElementById('sc-pure3rd-btn');
       if (p3btn) p3btn.onclick = function () { toggleWink('both'); };
@@ -1118,8 +1139,6 @@
   }
 
   function chiasmApiUrl() {
-    var h = W.location.hostname || '';
-    if (/^hud\./i.test(h)) return 'https://primals.eco/chiasm';
     return '/chiasm';
   }
 
@@ -1237,7 +1256,10 @@
       var fc = D.getElementById('sc-focus-btn');
       var fcTxt = D.getElementById('sc-focus-txt');
       var bBtn = D.getElementById('sc-blink-btn');
+      var cpBtn = D.getElementById('sc-crosspole-btn');
       var p3Btn = D.getElementById('sc-pure3rd-btn');
+      var lAngle = state.crossShift ? '90°⇄' : '0°⟳';
+      var rAngle = state.crossShift ? '0°⟳' : '90°⇄';
 
       if (cl) {
         cl.className = 'sc-eye-chip left'
@@ -1249,8 +1271,8 @@
           clTxt.textContent = state.winkLeft
             ? '💎L winked'
             : (state.leftPaired
-                ? ('💎L ' + ((state.leftPeer && state.leftPeer.organ) || 'grapheneGate'))
-                : '💎L CIS · wink/QR');
+                ? ('💎L ' + lAngle + ' ' + ((state.leftPeer && state.leftPeer.organ) || 'grapheneGate'))
+                : ('💎L ' + lAngle + ' CIS'));
         }
       }
       if (cr) {
@@ -1262,27 +1284,28 @@
         if (crTxt) {
           crTxt.textContent = state.winkRight
             ? 'R winked'
-            : ('R ' + ((state.rightPeer && state.rightPeer.view) || 'π-body'));
+            : ('R ' + rAngle + ' ' + ((state.rightPeer && state.rightPeer.view) || 'Tube'));
         }
       }
       if (fc) {
         fc.className = 'sc-focus-core' + (state.trinocular ? ' trinocular' : '');
         if (fcTxt) {
           if (bothWinked) {
-            fcTxt.textContent = 'PURE 3RD EYE · HUD NULL 0.00 (1/3)';
+            fcTxt.textContent = 'ONE EYE · HUD NULL 0.00 (1/3)';
           } else if (state.comparator) {
-            fcTxt.textContent = '3RD EYE HUD · BLINK ' + (state.comparatorPhase === 'left' ? '︶L·👁R' : state.comparatorPhase === 'right' ? '👁L·︶R' : '👁L+👁R');
+            fcTxt.textContent = 'ONE EYE 90°⊥ · BLINK ' + (state.comparatorPhase === 'left' ? '︶L·👁R' : state.comparatorPhase === 'right' ? '👁L·︶R' : '👁L+👁R');
           } else if (state.trinocular) {
-            fcTxt.textContent = '3RD EYE HUD · 3/3 LOCKED (' + state.vergence.toFixed(0) + '%)';
+            fcTxt.textContent = 'ONE EYE 90°⊥ · 3/3 LOCKED (' + state.vergence.toFixed(0) + '%)';
           } else if (state.winkLeft) {
-            fcTxt.textContent = '3RD EYE HUD + R (TRANS · 2/3)';
+            fcTxt.textContent = 'ONE EYE + R (' + rAngle + ' · 2/3)';
           } else if (state.winkRight) {
-            fcTxt.textContent = 'L + 3RD EYE HUD (CIS · 2/3)';
+            fcTxt.textContent = 'L (' + lAngle + ') + ONE EYE (2/3)';
           } else {
-            fcTxt.textContent = '3RD EYE IN HUD · ALWAYS OPEN (' + state.eyesOpenCount + '/3)';
+            fcTxt.textContent = 'ONE EYE · 90°⊥ CROSS (' + state.eyesOpenCount + '/3)';
           }
         }
       }
+      if (cpBtn) cpBtn.classList.toggle('active', !!state.crossShift);
       if (bBtn) bBtn.classList.toggle('active', !!state.comparator);
       if (p3Btn) p3Btn.classList.toggle('active', !!(state.winkLeft && state.winkRight));
     }
@@ -1375,6 +1398,15 @@
       else if (e.key === ']') { toggleWink('right'); }
       else if (e.key === '\\') { toggleComparator(); }
       else if (e.key === '|') { toggleWink('both'); }
+      else if (e.key === '/') { toggleCrossPoleShift(); }
+    });
+
+    D.addEventListener('gaia-cross-pole', function (ev) {
+      var d = (ev && ev.detail) || {};
+      state.crossShift = !!d.klein;
+      state.focus.klein = !!d.klein;
+      updateChiasmUI();
+      updateTriangulationOverlay();
     });
 
     // Pointer & touch gaze tracking
@@ -1461,6 +1493,7 @@
     winkBoth: function (force) { toggleWink('both', force); },
     blinkNow: function () { triggerNaturalBlink(); },
     toggleComparator: function (force) { toggleComparator(force); },
+    shiftCrossPole: function (force) { toggleCrossPoleShift(force); },
     openThirdEye: function () { launchThirdEyeTriangle(); },
     openTwin: function () { toggleLeftTwin(true); },
     closeTwin: function () { toggleLeftTwin(false); },

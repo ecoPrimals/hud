@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script data-gaia-hoist>/* this page is a copy hoisted to GitHub Pages: live routes read snapshots */
-(function(){var M={"/api/mesh": "snap/api-mesh.json", "/human": "snap/human.json", "/senses": "snap/senses.json", "/thymus": "snap/thymus.json", "/pulse": "snap/pulse.json", "/api/mesh/self": "snap/api-mesh-self.json", "/amoeba": "snap/amoeba.json", "/signal": "snap/signal.json", "/whitePaper": "snap/whitepaper.json", "/api/geo-beacons": "snap/api-geo-beacons.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
+(function(){var M={"/api/mesh": "snap/api-mesh.json", "/human": "snap/human.json", "/senses": "snap/senses.json", "/thymus": "snap/thymus.json", "/pulse": "snap/pulse.json", "/api/mesh/self": "snap/api-mesh-self.json", "/signal": "snap/signal.json", "/whitePaper": "snap/whitepaper.json", "/amoeba": "snap/amoeba.json", "/api/geo-beacons": "snap/api-geo-beacons.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
 for(var u=0;u<0;u++)B=B.replace(/[^\/]+\/$/,"");
 function R(p){if(typeof p!=="string"||p.charAt(0)!=="/"||p.charAt(1)==="/")return p;if(B!=="/"&&p.indexOf(B)===0)return p;return B+p.slice(1)}
 function S(u){for(var i=0;i<O.length;i++)if(u.indexOf(O[i]+"/")===0){u=u.slice(O[i].length);break}
@@ -2279,20 +2279,36 @@ main.gaia-shell.internal-mode #neutron-label{display: block;}
         <path d="M180 100 Q320 250 180 400" fill="none" stroke="#9b7ed4" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.3"/>
         <path d="M320 100 Q180 250 320 400" fill="none" stroke="#9b7ed4" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.3"/>
 
-        <!-- eastGate BRAIN & ironGate FORGE equatorial anchors -->
+        <!-- eastGate BRAIN & ironGate FORGE equatorial anchors + 1 Hz SPINNING CROSS-POLE BARS (up ⟳ · down ⟲ · near ⇄ · ⇆ far) -->
+        <line x1="62" y1="250" x2="438" y2="250" stroke="#bc8cff" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.55"/>
+        <g class="ng-pole north"><rect x="234" y="58" width="16" height="4" rx="2"/><rect class="lit" x="250" y="58" width="16" height="4" rx="2"/></g>
+        <text x="276" y="63" fill="#93c5fd" font-size="7" font-family="monospace" font-weight="bold">up ⟳</text>
+        <g class="ng-pole south"><rect x="234" y="438" width="16" height="4" rx="2"/><rect class="lit" x="250" y="438" width="16" height="4" rx="2"/></g>
+        <text x="276" y="443" fill="#fdba74" font-size="7" font-family="monospace" font-weight="bold">down ⟲</text>
+        <g style="cursor:pointer" data-tube-hook="??" data-tube-target="klein">
+          <rect x="34" y="236" width="54" height="28" rx="6" fill="#090d16" stroke="#2dd4bf" stroke-width="1"/>
+          <g class="ng-pole near"><rect x="46" y="248" width="15" height="4" rx="2"/><rect class="lit" x="61" y="248" width="15" height="4" rx="2"/></g>
+          <text x="61" y="231" fill="#5eead4" font-size="6.5" text-anchor="middle" font-family="monospace" font-weight="bold">near ⇄</text>
+        </g>
+        <g style="cursor:pointer" data-tube-hook="??" data-tube-target="klein">
+          <rect x="412" y="236" width="54" height="28" rx="6" fill="#090d16" stroke="#fb923c" stroke-width="1"/>
+          <g class="ng-pole far"><rect x="424" y="248" width="15" height="4" rx="2"/><rect class="lit" x="439" y="248" width="15" height="4" rx="2"/></g>
+          <text x="439" y="231" fill="#fdba74" font-size="6.5" text-anchor="middle" font-family="monospace" font-weight="bold">⇆ far</text>
+        </g>
         <circle cx="380" cy="250" r="5.5" fill="#0d1117" stroke="#5aad72" stroke-width="1.1"/>
-        <text x="392" y="253" fill="#5aad72" font-size="6" font-family="monospace">🧠.244</text>
+        <text x="392" y="253" fill="#5aad72" font-size="6" font-family="monospace">🧠.248</text>
         <circle cx="120" cy="250" r="5.5" fill="#0d1117" stroke="#9b7ed4" stroke-width="1.1"/>
-        <text x="82" y="253" fill="#9b7ed4" font-size="6" font-family="monospace">🔥.237</text>
+        <text x="90" y="253" fill="#9b7ed4" font-size="6" font-family="monospace">🔥.237</text>
       </svg>
       <div id="tube-hook-bar" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 4px">
-        <button type="button" class="ng-hk-btn" data-hk="?" data-tube-btn="north">? North Pole (+90°N · Out)</button>
+        <button type="button" class="ng-hk-btn" onclick="if(window.NestGateHooks)window.NestGateHooks.pullAllLayersUp()" style="border-color:#5aad72;color:#86efac">⬆ Pull All 8 Layers · Tube Body</button>
+        <button type="button" class="ng-hk-btn" onclick="if(window.NestGateHooks)window.NestGateHooks.shiftCrossPole()" style="border-color:#bc8cff;color:#d2a8ff"><span class="ng-inline-spinbar"></span>?? Cross-Pole (90° Shift)</button>
+        <button type="button" class="ng-hk-btn" data-hk="?" data-tube-btn="north">? North Pole (+90°N · up ⟳)</button>
         <button type="button" class="ng-hk-btn" data-hk="??" data-tube-btn="null">?? Null Center (0.00 · Anchor)</button>
-        <button type="button" class="ng-hk-btn" data-hk="?" data-tube-btn="south">? South Pole (-90°S · Out)</button>
-        <button type="button" class="ng-hk-btn" data-hk="???" data-tube-btn="sphere">??? Lock Tube ⇔ Globe Sphere</button>
+        <button type="button" class="ng-hk-btn" data-hk="?" data-tube-btn="south">? South Pole (-90°S · down ⟲)</button>
         <button type="button" class="ng-hk-btn" data-hk="O" data-tube-btn="rings">O Core Rings (1.00 / .55 / .19)</button>
       </div>
-      <div style="color:#6e7681;font-size:.7em;margin-top:4px;font-family:monospace">NULL CENTER (0.00) shoots plumb OUT to +90°N North Pole (🔭 Telescope) &amp; -90°S South Pole (🔬 Microscope) — Tube Body = Cross-Body of the HUD Globe Sphere</div>
+      <div style="color:#8b949e;font-size:.72em;margin-top:4px;font-family:monospace">🪼 <strong>nestgate.io = THE TUBE BODY</strong> · Spinning Cross-Pole (<strong>up ⟳ · down ⟲ · near ⇄ · ⇆ far</strong>) binds Mobile <strong>L (0° Axial ⟳)</strong> &amp; Browser <strong>R (90° Cross ⇄)</strong> as <strong>THE SAME ONE EYE</strong>!</div>
     </div>
     <!-- ═══ END JELLYFISH TUBE ═══ -->
 
@@ -2949,16 +2965,20 @@ main.gaia-shell.internal-mode #neutron-label{display: block;}
     <line id="tl-gp" class="tri-line" stroke="rgba(121,192,255,0.42)" x1="500" y1="220" x2="720" y2="380"/>
     <line id="tl-gu" class="tri-line" stroke="rgba(210,168,255,0.42)" x1="500" y1="220" x2="280" y2="380"/>
     <line id="tl-pu" class="tri-line" stroke="rgba(250,204,21,0.28)" x1="720" y1="380" x2="280" y2="380"/>
-    <!-- 3rd Eye HUD Convergence Focus (NEVER BLINKS) -->
+    <!-- 3rd Eye HUD Convergence Focus + 1 Hz Bound Cross-Pole (L 0°⟳ ⊥ R 90°⇄ = SAME ONE EYE!) -->
     <circle id="t-focus" cx="500" cy="300" r="9" fill="url(#focusGrad)" filter="url(#triGlow)"/>
     <circle id="t-focus-ring" class="tri-focus-ring" cx="500" cy="300" r="18" stroke="rgba(250,204,21,0.75)"/>
-    <!-- Animated SVG Eyes: Left & Right blink; 3rd Eye (Gaia HUD) NEVER blinks -->
+    <g transform="translate(500,300)" opacity="0.88">
+      <g class="ng-pole north"><rect x="-24" y="-2" width="24" height="4" rx="2"/><rect class="lit" x="0" y="-2" width="24" height="4" rx="2"/></g>
+    </g>
+    <!-- Animated SVG Eyes: Left (0° Axial ⟳) & Right (90° Cross ⇄) are THE SAME ONE EYE across the Cross-Pole! -->
     <g id="eye-3rd-group" transform="translate(500,220)">
       <path d="M-22 0 Q0 -15 22 0 Q0 15 -22 0 Z" fill="rgba(24,16,40,0.88)" stroke="#facc15" stroke-width="1.8" filter="url(#triGlow)"/>
       <circle cx="0" cy="0" r="6.5" fill="#c084fc"/>
       <circle cx="0" cy="0" r="2.8" fill="#fef08a"/>
     </g>
     <g id="eye-r-group" transform="translate(720,380)">
+      <g class="ng-pole near"><rect x="-22" y="-22" width="22" height="4" rx="2"/><rect class="lit" x="0" y="-22" width="22" height="4" rx="2"/></g>
       <g id="eye-r-lid" class="tri-svg-lid">
         <path d="M-18 0 Q0 -11 18 0 Q0 11 -18 0 Z" fill="rgba(10,20,34,0.88)" stroke="#79c0ff" stroke-width="1.5"/>
         <circle cx="0" cy="0" r="5" fill="#58a6ff"/>
@@ -2966,6 +2986,8 @@ main.gaia-shell.internal-mode #neutron-label{display: block;}
       </g>
     </g>
     <g id="eye-l-group" transform="translate(280,380)">
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#d2a8ff" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.7"/>
+      <g class="ng-pole north"><rect x="-18" y="-24" width="18" height="3.5" rx="1.7"/><rect class="lit" x="0" y="-24" width="18" height="3.5" rx="1.7"/></g>
       <g id="eye-l-lid" class="tri-svg-lid">
         <path d="M-18 0 Q0 -11 18 0 Q0 11 -18 0 Z" fill="rgba(24,12,36,0.88)" stroke="#d2a8ff" stroke-width="1.5"/>
         <circle cx="0" cy="0" r="5" fill="#a371f7"/>
@@ -3396,9 +3418,9 @@ body { padding-bottom: 76px !important; }
     <a data-path="/resume-short" href="./resume-short" target="_blank" rel="noopener">open /resume-short (PDF)</a>
   </p>
 </section>
-<section id="hud-orrery" class="hud-frame hud-masked" aria-label="orrery, the trans face">
-  <iframe title="Orrery: one body, eight rings, the sky where it stands now" data-src="./nestgate" loading="lazy"></iframe>
-  <p>the trans face is two things: this orrery and <a data-path="/canvas" href="./canvas">the canvas</a> · <a data-path="/nestgate" href="./nestgate" target="_blank" rel="noopener">open the orrery on its own</a></p>
+<section id="hud-orrery" class="hud-frame hud-masked" aria-label="nestgate.io, the tube body">
+  <iframe title="nestgate.io — THE TUBE BODY (8 Pulled-Up Layers &amp; Spinning Cross-Pole)" data-src="./nestgate#layers" loading="lazy"></iframe>
+  <p><strong>🪼 nestgate.io = THE TUBE BODY</strong> · all 8 layers pulled up around the plumb 1 Hz Cross-Pole (<code>up ⟳ · down ⟲ · near ⇄ · ⇆ far</code>) · <a data-path="/nestgate#layers" href="https://nestgate.io/#layers" target="_blank" rel="noopener">open nestgate.io Tube Body</a> · <a data-path="/canvas" href="./canvas">open canvas</a></p>
 </section>
 <section id="hud-nestgate-layers" class="hud-masked" aria-label="all 8 NestGate layers, chipmunk, cron rings, and expanding bubbles"></section>
 <section id="hud-chipmunk-face" class="hud-frame hud-masked" aria-label="nestgate.io/chipmunk membrane &amp; Big Band">
@@ -3463,14 +3485,14 @@ body { padding-bottom: 76px !important; }
     { key: 'research', label: 'research \u00b7 gonzales', hint: 'Kevin Mok \u2014 Drug Discovery & Pharmacology Research Engine: tideGlass (GPS Cell 2026 rebuild, 7 Rust modules, 220 tests, NF1), Anderson-QS itch localization (359/359 checks), and live browser solvers', take: [D.getElementById('hud-research')] },
     { key: 'resume', label: 'resume \u00b7 cv', hint: 'Kevin Mok \u2014 Living R\u00e9sum\u00e9 & Portfolio (175+ papers reproduced, 93,700+ tests, MSU PFAS Lab, Sandia National Labs, MSU Bioeconomy Institute, U.S. Army) + 1-page printable PDF', take: [D.getElementById('hud-resume')] },
     { key: 'atlas', label: 'atlas', hint: 'the stories, pinned above the places they are about · the sun and the moon where they stand, at any time: the keys at the foot travel · \u201ccore\u201d shows the three plumb lines and the one unit', take: [D.getElementById('hud-atlas')] },
-    { key: 'orrery', label: 'orrery \u00b7 trans', hint: 'the trans face: one body, eight rings, and on the outermost the sun, the moon and the planets where they stand at the HUD\u2019s time, the meridian of the place stood on up · the green 1.00 is one earth radius, split at its two gold core rings', take: [D.getElementById('hud-orrery')] },
-    { key: 'layers', label: 'layers \u00b7 nest', hint: 'all 8 NestGate cis/trans layers (skin, head, brain, heart, guts, metabolism, muscle, ground), O active cron rings, and expanding organ bubbles — hooked by ? ?? ??? O', take: [D.getElementById('hud-nestgate-layers')] },
+    { key: 'orrery', label: 'orrery \u00b7 trans', hint: 'nestgate.io as THE TUBE BODY: one body, all 8 layers pulled up, and the 1 Hz Spinning Cross-Pole (up \u27f3 \u00b7 down \u27f2 \u00b7 near \u21c4 \u00b7 \u21c6 far)', take: [D.getElementById('hud-orrery')] },
+    { key: 'layers', label: '\u2b06 8 layers \u00b7 tube', hint: 'ALL 8 NestGate cis/trans layers PULLED UP around nestgate.io as THE TUBE BODY + 1 Hz Spinning Cross-Pole (??) \u2014 Mobile L (0\u00b0\u27f3) & Browser R (90\u00b0\u21c4) = THE SAME ONE EYE', take: [D.getElementById('hud-nestgate-layers')] },
     { key: 'chipmunk', label: 'chipmunk \u00b7 band', hint: 'nestgate.io/chipmunk inside the membrane + 6-VPS Rapping Chipmunk Big Band sorting rhymes & Beat+Breath RFC 4226 OTP', take: [D.getElementById('hud-chipmunk-face')] },
     { key: 'surfaces', label: 'surfaces', hint: 'every surface on one map - where we can go', take: [one('#nav-ring')] },
-    { key: 'eyes', label: 'eyes', hint: 'left eye (CIS) & right eye (TRANS) blink → it is ALWAYS the 3rd Eye awake in the HUD (Null 0.00)', take: [one('#triInfo')], show: [one('#triOverlay')] },
+    { key: 'eyes', label: 'eyes \u00b7 90\u00b0\u27c2', hint: 'Mobile L (0\u00b0 Axial \u27f3) & Browser R (90\u00b0 Cross \u21c4) ARE THE SAME ONE EYE across a 90\u00b0 Cross-Perspective Shift \u2192 Always Awake in the HUD (Null 0.00)', take: [one('#triInfo')], show: [one('#triOverlay')] },
     { key: 'body', label: 'body', hint: 'head · torso · arms · legs · faces - the gate\u2019s paths by region', take: [one('#gate-endpoints')], show: [one('#axial-indicator')] },
     { key: 'gut', label: 'gut', hint: 'thymus · ecosystem · the record · an organism that is a node of the spore graph is hung on it: its page, its pin on the atlas, the gate that runs it now', show: gut.concat(all('.hud-footer')) },
-    { key: 'tube', label: 'tube', hint: 'telescope \u2194 microscope - 4422 \u2194 641', show: [tube] },
+    { key: 'tube', label: '\ud83e\udebc tube \u00b7 nestgate', hint: 'nestgate.io = THE TUBE BODY: 1 Hz Spinning Cross-Pole (up \u27f3 \u00b7 down \u27f2 \u00b7 near \u21c4 \u00b7 \u21c6 far) + Telescope (+90\u00b0N) \u2194 Microscope (-90\u00b0S)', show: [tube, D.getElementById('hud-orrery')] },
     { key: 'membrane', label: 'membrane', hint: 'the first HUD\u2019s controls - asleep until her scripts are served from this gate', show: membrane },
     { key: 'mesh', label: 'mesh \u00b7 house', hint: 'this body and the other - each reflects what it sees · under them the whole house, drawn as a world by the engine, and how each gate stands now', take: [D.getElementById('hud-mesh')] },
     { key: 'sky', label: 'night sky', hint: 'the stars that stand over the place now, all the way round, with the daylight taken away · the moon where it stands, in its phase · press a pin on the atlas and this is the sky from there · the moon is the white paper, the stars are the spore print', take: [sky] }
@@ -3481,8 +3503,10 @@ body { padding-bottom: 76px !important; }
   // the two framed pages. On the HUD's own names every page path folds back to the HUD, so the orrery is asked of the other face there.
   all('.hud-frame').forEach(function (sec) {
     var f = sec.querySelector('iframe'), src = f.getAttribute('data-src');
-    if (folded && src.indexOf('/static/') !== 0) f.setAttribute('data-src', '//primals.eco' + src);
-    all('a[data-path]', sec).forEach(function (a) { var p = a.getAttribute('data-path'); a.href = folded && p.indexOf('/static/') !== 0 ? '//primals.eco' + p : p; });
+    if (folded && src.indexOf('/static/') !== 0 && src.indexOf('/nestgate') !== 0 && src.indexOf('/chipmunk') !== 0) {
+      f.setAttribute('data-src', '//primals.eco' + src);
+    }
+    all('a[data-path]', sec).forEach(function (a) { var p = a.getAttribute('data-path'); a.href = folded && p.indexOf('/static/') !== 0 ? (p.indexOf('/nestgate') === 0 ? 'https://nestgate.io/#layers' : '//primals.eco' + p) : p; });
   });
   D.addEventListener('hud-one-view', function (e) {                 // a frame fills the first time its view is opened, not before
     var v = byKey[e.detail];
@@ -3916,8 +3940,8 @@ body { padding-bottom: 76px !important; }
 })();
 </script>
 <script src="./static/js/chipmunk-bigband-ga.js?v=2"></script>
-<script src="./static/js/nestgate-hud-bridge.js?v=2"></script>
-<script src="./static/js/stereo-chiasm.js?v=2"></script>
+<script src="./static/js/nestgate-hud-bridge.js?v=4"></script>
+<script src="./static/js/stereo-chiasm.js?v=4"></script>
 <script src="./static/js/ouroboros-orthogonal-hud.js?v=2"></script>
 <!-- ONE-HUD:END -->
 </body>

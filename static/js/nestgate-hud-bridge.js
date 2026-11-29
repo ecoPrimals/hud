@@ -32,7 +32,7 @@
     { id: 'signal',   label: 'signal',     say: 'observatory: what touches the membrane',              layer: 'skin',       face: 'cis',   url: '/signal',             hook: '?' },
     { id: 'outer',    label: 'outer face', say: 'the face the houses show (out.nestgate.io)',          layer: 'skin',       face: 'trans', url: '/outer-face',         hook: '??' },
     { id: 'ghost',    label: 'ghost',      say: 'the thin veil over any face',                         layer: 'skin',       face: 'trans', url: '/ghost',              hook: '?' },
-    { id: 'senses',   label: 'all senses', say: 'every sense at once (in.nestgate.io / hud)',          layer: 'head',       face: 'cis',   url: '/senses',             hook: '???' },
+    { id: 'senses',   label: 'all senses', say: 'every sense at once (in.nestgate.io / hud)',          layer: 'head',       face: 'cis',   url: '/static/atlas.html?face', hook: '???' },
     { id: 'windows',  label: 'windows',    say: 'observation windows: the eyes',                       layer: 'head',       face: 'cis',   url: '/spacedeck',          hook: '?' },
     { id: 'room',     label: 'room face',  say: 'the ear in the room',                                 layer: 'head',       face: 'cis',   url: '/static/tv-face.html', hook: '?' },
     { id: 'deck',     label: 'space deck', say: 'the mouth & command bridge',                          layer: 'head',       face: 'trans', url: '/static/deck.html',   hook: '??' },
@@ -117,20 +117,20 @@
     hookHistory: ['?? chipmunk'],
     visionIdx: 0,
     skinAutoRotate: true,
+    tubeSpineMode: 'both', // 'corona' | 'nestgate' | 'both' — nestgate.io as the central Tube Body spine!
+    crossPoleShift: false, // 90° Cross-Pole perspective shift (L 0° Axial ⟳ ⊥ R 90° Cross ⇄ = SAME ONE EYE!)
     atlasGaze: { lat: 26.0, lon: -84.55, k: 1.04, nearName: 'Home · Michigan', core: true }
   };
 
+  // PULL ALL 8 LAYERS UP BY DEFAULT: wake the anchor organ on every one of the 8 layers!
   ORGANS.forEach(function (o) { state.organState[o.id] = 0; });
-  state.organState.chipmunk = 1; // chipmunk awake on the membrane by default
+  ['chipmunk', 'senses', 'klein', 'bigband', 'hub', 'crons', 'apu', 'terra'].forEach(function (id) {
+    state.organState[id] = 1;
+  });
 
   function byId(id) { return document.getElementById(id); }
 
   function resolveOrganUrl(url) {
-    var host = global.location.hostname || '';
-    var folded = /^hud\./.test(host) || host === 'in.nestgate.io';
-    if (folded && url.charAt(0) === '/' && url.indexOf('/static/') !== 0 && url.indexOf('/js/') !== 0) {
-      return '//primals.eco' + url;
-    }
     return url;
   }
 
@@ -311,12 +311,36 @@
       '.ng-bubble-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}',
       '.ng-mini-bubble{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--lc,#5aad72);background:#0b0f16;color:var(--lc,#5aad72);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;cursor:pointer;transition:transform .28s cubic-bezier(.2,.9,.3,1),box-shadow .25s;text-align:center;padding:2px}',
       '.ng-mini-bubble:hover,.ng-mini-bubble.awake{transform:scale(1.26);z-index:4;box-shadow:0 0 18px color-mix(in srgb,var(--lc,#5aad72) 45%,transparent);background:#111923}',
-      /* Full NestGate 8-Layer Viewpoint inside hud.primals.eco */
-      '#hud-nestgate-layers{padding:12px;color:#e0dcd6;font-family:"JetBrains Mono","Courier New",monospace}',
-      '.ng-toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:8px 10px;background:#0d1117;border:1px solid #1e2633;border-radius:8px}',
-      '.ng-corona-wrap{display:grid;grid-template-columns:minmax(290px,460px) 1fr;gap:14px;align-items:start}',
-      '@media(max-width:900px){.ng-corona-wrap{grid-template-columns:1fr}}',
-      '.ng-stage{position:relative;width:100%;aspect-ratio:1;max-width:460px;margin:0 auto}',
+      /* Full NestGate 8-Layer Pulled-Up Tube Body Viewpoint inside hud.primals.eco */
+      '#hud-nestgate-layers{padding:10px 12px 64px;color:#e0dcd6;font-family:"JetBrains Mono","Courier New",monospace}',
+      '.ng-toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:8px 10px;background:#0d1117;border:1px solid rgba(90,173,114,.45);border-radius:10px}',
+      /* 3-Column Pulled-Up Layout: CIS (8 layers) | nestgate.io TUBE BODY + CROSS-POLE | TRANS (8 layers) */
+      '.ng-pulled-grid{display:grid;grid-template-columns:minmax(230px,1fr) minmax(320px,430px) minmax(230px,1fr);gap:10px;align-items:start}',
+      '@media(max-width:1024px){.ng-pulled-grid{grid-template-columns:1fr}}',
+      '.ng-col-stack{display:flex;flex-direction:column;gap:6px}',
+      '.ng-col-hdr{padding:5px 9px;border-radius:7px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;background:#0b1018;border:1px solid #1f2937}',
+      '.ng-col-hdr.cis{border-color:rgba(0,191,165,.5);color:#5eead4}',
+      '.ng-col-hdr.trans{border-color:rgba(255,145,0,.5);color:#fdba74}',
+      '.ng-tube-spine{position:sticky;top:54px;display:flex;flex-direction:column;gap:8px;background:rgba(9,13,20,.94);border:1.5px solid rgba(90,173,114,.5);border-radius:12px;padding:10px;box-shadow:0 0 28px rgba(90,173,114,.12)}',
+      '@media(max-width:1024px){.ng-tube-spine{position:static;order:-1}}',
+      '.ng-tube-iframe-wrap{width:100%;height:420px;border-radius:9px;overflow:hidden;border:1px solid rgba(212,175,55,.45);background:#06080c}',
+      '.ng-tube-iframe-wrap iframe{width:100%;height:100%;border:0;background:#06080c}',
+      /* Phase-Locked 1 Hz Spinning Cross-Pole Bars (ONE bar seen from 4 places: up ⟳, down ⟲, near ⇄, far ⇆) */
+      '.ng-pole{transform-box:fill-box;transform-origin:50% 50%}',
+      '.ng-pole rect{fill:#576574}',
+      '.ng-pole rect.lit{fill:#fde68a}',
+      '.ng-pole.north{animation:ng-bar-up 1s linear infinite}',
+      '.ng-pole.south{transform:rotate(180deg);animation:ng-bar-down 1s linear infinite}',
+      '.ng-pole.near{animation:ng-bar-near 1s cubic-bezier(.37,0,.63,1) infinite}',
+      '.ng-pole.far{transform:scaleX(-1);animation:ng-bar-far 1s cubic-bezier(.37,0,.63,1) infinite}',
+      '@keyframes ng-bar-up{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}',
+      '@keyframes ng-bar-down{from{transform:rotate(180deg)}to{transform:rotate(-180deg)}}',
+      '@keyframes ng-bar-near{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}',
+      '@keyframes ng-bar-far{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(1)}}',
+      '.ng-bar-hit{cursor:pointer}',
+      '.ng-bar-hit:hover text{fill:#fef08a!important}',
+      '.ng-inline-spinbar{display:inline-block;width:18px;height:4px;border-radius:2px;background:linear-gradient(90deg,#576574 50%,#fde68a 50%);vertical-align:middle;margin:0 3px;animation:ng-bar-near 1s cubic-bezier(.37,0,.63,1) infinite}',
+      '.ng-stage{position:relative;width:100%;aspect-ratio:1;max-width:410px;margin:0 auto}',
       '.ng-stage svg{width:100%;height:100%;display:block;overflow:visible}',
       '.ng-discs{position:absolute;inset:0;pointer-events:none}',
       '.ng-bubble{--z:1;position:absolute;left:calc(var(--x) - var(--d)*var(--z)/2);top:calc(var(--y) - var(--d)*var(--z)/2);width:calc(var(--d)*var(--z));aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:auto;cursor:pointer;background:#0d1117;border:1.5px solid var(--lc,#5aad72);color:var(--lc,#5aad72);font:8.5px/1.15 "JetBrains Mono",monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:left .45s ease,top .45s ease,width .45s cubic-bezier(.2,.9,.3,1),box-shadow .3s}',
@@ -325,8 +349,6 @@
       '.ng-bubble.touch{--z:2.6;z-index:25;border-width:2.5px}',
       '.ng-bubble iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(.055);pointer-events:none;opacity:.92}',
       '.ng-bubble .hk-tag{font-size:7px;opacity:.75;color:#e6edf3}',
-      '.ng-board{display:grid;grid-template-columns:1fr 1fr;gap:6px}',
-      '@media(max-width:560px){.ng-board{grid-template-columns:1fr}}',
       '.ng-face-card{background:#0d1117;border:1px solid #1e2430;border-left:3px solid var(--lc,#5aad72);border-radius:6px;padding:7px 9px}',
       '.ng-face-card.trans{border-left:1px solid #1e2430;border-right:3px solid var(--lc,#5aad72)}',
       '.ng-face-head{display:flex;justify-content:space-between;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:#8b949e;margin-bottom:5px}',
@@ -423,8 +445,8 @@
       strip.className = 'ng-hook-strip';
       strip.innerHTML =
         '<button type="button" class="ng-hk-btn" data-hk="?" title="? Hook — 1D Button/Pulse: wake organ &amp; pull hook-keys">?</button>' +
-        '<button type="button" class="ng-hk-btn" data-hk="??" title="?? Hook — 2D Toggle: flip cis↔trans Klein fold &amp; sort">??</button>' +
-        '<button type="button" class="ng-hk-btn" data-hk="???" title="??? Hook — 3D Deep: cycle φ bubble pane &amp; evolve Big Band GA">???</button>' +
+        '<button type="button" class="ng-hk-btn" data-hk="??" title="?? Cross-Pole Hook — 90° Cross-Perspective Shift (near ⇄ ↔ far ⇆ / cis↔trans)"><span class="ng-inline-spinbar"></span>?? cross-pole</button>' +
+        '<button type="button" class="ng-hk-btn" data-hk="???" title="??? Hook — Pull All 8 Layers Up around nestgate.io Tube Body">⬆ 8 layers · tube</button>' +
         '<button type="button" class="ng-hk-btn" data-hk="O" title="O Hook — Active Cron Rings &amp; Expanding NestGate Bubbles">O · crons</button>' +
         '<button type="button" class="ng-hk-btn" id="ng-bigband-pill" title="Rapping Chipmunk &amp; 6-VPS Sovereign Big Band (Beat+Breath OTP)" style="border-color:rgba(63,185,80,.55);color:#56d364">🐿️🎤 band</button>';
       var tabs = byId('hud-tabs');
@@ -433,10 +455,15 @@
 
       var btns = strip.querySelectorAll('button[data-hk]');
       btns[0].onclick = function () { pullHook('?', 'chipmunk', { buttonEl: this }); };
-      btns[1].onclick = function () { pullHook('??', 'klein', { foldKlein: true, buttonEl: this }); };
+      btns[1].onclick = function () {
+        state.crossPoleShift = !state.crossPoleShift;
+        pullHook('??', 'klein', { foldKlein: true, buttonEl: this });
+        document.dispatchEvent(new CustomEvent('gaia-cross-pole', { detail: { klein: state.klein, crossPoleShift: state.crossPoleShift } }));
+      };
       btns[2].onclick = function () {
+        ORGANS.forEach(function (o) { if (!state.organState[o.id]) state.organState[o.id] = 1; });
         if (global.hudOne && typeof global.hudOne.show === 'function') global.hudOne.show('layers');
-        pullHook('???', 'bigband', { buttonEl: this });
+        pullHook('???', 'senses', { buttonEl: this });
       };
       btns[3].onclick = function () { pullHook('O', 'crons', { buttonEl: this }); };
       byId('ng-bigband-pill').onclick = function () {
@@ -460,32 +487,71 @@
   }
 
   // =========================================================================
-  // FULL 8-LAYER NESTGATE CORONA + CIS/TRANS BOARD SECTION FOR hud.primals.eco
   // =========================================================================
+  // FULL 8-LAYER PULLED-UP TUBE BODY + SPINNING CROSS-POLE FOR hud.primals.eco
+  // =========================================================================
+  function lockSpinningBarsPhase(root) {
+    try {
+      (root || document).getAnimations({ subtree: true }).forEach(function (a) {
+        if (a.animationName && a.animationName.indexOf('ng-bar-') === 0) {
+          a.startTime = 0;
+        }
+      });
+    } catch (_) {}
+  }
+
+  function resolveNestGateTubeUrl() {
+    return '/nestgate#layers';
+  }
+
   function buildHudLayersSection() {
     var sec = byId('hud-nestgate-layers');
     if (!sec) return;
+    var tubeUrl = resolveNestGateTubeUrl();
+    var extTubeUrl = 'https://nestgate.io/#layers';
     sec.innerHTML =
       '<div class="ng-toolbar">' +
         '<div>' +
-          '<strong style="color:#5aad72">nestgate.io //\\\\ 8-LAYER KLEIN BODY &amp; CHIPMUNK CORONA</strong> ' +
-          '<span style="font-size:10px;color:#8b949e" id="ng-corona-status">cis · in | terra 1.00 | trans · out</span>' +
+          '<strong style="color:#5aad72">🪼 ALL 8 LAYERS PULLED UP · nestgate.io TUBE BODY &amp; ✚ SPINNING CROSS-POLE (??)</strong> ' +
+          '<span style="font-size:10px;color:#8b949e" id="ng-corona-status">8/8 layers awake · cis ⇄ | ✚ tube 1.00 | ⇆ trans</span>' +
         '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:5px">' +
-          '<button type="button" class="ng-hk-btn" data-hk="?" id="ng-wake-all">? wake all</button>' +
-          '<button type="button" class="ng-hk-btn" id="ng-sleep-all">sleep</button>' +
-          '<button type="button" class="ng-hk-btn" data-hk="??" id="ng-invert-btn">?? invert · klein</button>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">' +
+          '<button type="button" class="ng-hk-btn" data-hk="?" id="ng-wake-all" title="Pull &amp; wake all 16 cis+trans organ bubbles across all 8 layers">⬆ Pull All 8 Layers Awake</button>' +
+          '<button type="button" class="ng-hk-btn" id="ng-sleep-all">fold</button>' +
+          '<button type="button" class="ng-hk-btn" data-hk="??" id="ng-invert-btn" title="Bind Cross-Pole ?? — Shift 90° Cross Perspective (near ⇄ ↔ far ⇆)"><span class="ng-inline-spinbar"></span>?? Cross-Pole Shift</button>' +
           '<button type="button" class="ng-hk-btn" data-hk="O" id="ng-crons-btn">O cron rings</button>' +
-          '<a href="/chipmunk" class="ng-hk-btn" style="text-decoration:none;color:#56d364;border-color:#56d364">🐿️ nestgate.io/chipmunk</a>' +
-          '<a href="/chipmunk-song-live.html" class="ng-hk-btn" style="text-decoration:none;color:#39d3f5;border-color:#39d3f5">🎺 Big Band OTP Studio</a>' +
+          '<button type="button" class="ng-hk-btn" id="ng-spine-mode-btn" style="border-color:rgba(212,175,55,.6);color:#fde68a" title="Cycle Tube Spine: Corona + nestgate.io / Corona Only / Live nestgate.io Only">🪼 Spine: Both</button>' +
+          '<a href="' + extTubeUrl + '" target="_blank" rel="noopener" class="ng-hk-btn" style="text-decoration:none;color:#fde68a;border-color:#d4af37">↗ nestgate.io Tube</a>' +
+          '<a href="/chipmunk" class="ng-hk-btn" style="text-decoration:none;color:#56d364;border-color:#56d364">🐿️ /chipmunk</a>' +
         '</div>' +
       '</div>' +
-      '<div class="ng-corona-wrap">' +
-        '<div class="ng-stage" id="ng-stage">' +
-          '<svg viewBox="0 0 1000 1000" id="ng-corona-svg" aria-label="8 NestGate layers, cron rings, and expanding organ bubbles"></svg>' +
-          '<div class="ng-discs" id="ng-discs"></div>' +
+      '<div style="margin-bottom:9px;padding:6px 10px;border-radius:8px;background:rgba(15,23,42,.78);border:1px solid rgba(188,140,255,.35);font-size:10px;color:#cbd5e1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">' +
+        '<span><strong style="color:#d2a8ff">✚ ONE EYE · 90° CROSS-PERSPECTIVE SHIFT:</strong> Mobile <b style="color:#5eead4">L (0° Axial · ⟳ rings)</b> &amp; Browser <b style="color:#fdba74">R (90° Cross · ⇄ bars)</b> are <b>THE SAME ONE EYE</b> looking down vs across the <b>nestgate.io Tube Body</b>!</span>' +
+        '<span style="color:#fde68a;font-weight:700">1 Hz Phase-Locked Bars: up ⟳ · down ⟲ · near ⇄ · ⇆ far</span>' +
+      '</div>' +
+      '<div class="ng-pulled-grid">' +
+        '<div class="ng-col-stack">' +
+          '<div class="ng-col-hdr cis" id="ng-hdr-left"><span>◀ CIS · IN · near ⇄ (8 Layers)</span><span>Mobile 0° ⟳</span></div>' +
+          '<div class="ng-col-stack" id="ng-col-left"></div>' +
         '</div>' +
-        '<div class="ng-board" id="ng-board"></div>' +
+        '<div class="ng-tube-spine" id="ng-tube-spine">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 4px;border-bottom:1px solid rgba(90,173,114,.25)">' +
+            '<strong style="font-size:10.5px;color:#86efac;letter-spacing:.06em">🪼 THE TUBE BODY · nestgate.io</strong>' +
+            '<span style="font-size:9.5px;color:#fde68a" id="ng-crosspole-readout">✚ CROSS-POLE: 0° CIS ⇄</span>' +
+          '</div>' +
+          '<div class="ng-stage" id="ng-stage">' +
+            '<svg viewBox="0 0 1000 1000" id="ng-corona-svg" aria-label="8 NestGate layers, 1 Hz spinning cross-pole bars, cron rings, and expanding organ bubbles"></svg>' +
+            '<div class="ng-discs" id="ng-discs"></div>' +
+          '</div>' +
+          '<div class="ng-tube-iframe-wrap" id="ng-tube-iframe-wrap">' +
+            '<iframe id="ng-tube-body-iframe" src="' + tubeUrl + '" loading="lazy" title="nestgate.io — The Tube Body (8 Pulled-Up Layers &amp; Spinning Cross-Pole)"></iframe>' +
+          '</div>' +
+          '<div id="ng-skin-slot"></div>' +
+        '</div>' +
+        '<div class="ng-col-stack">' +
+          '<div class="ng-col-hdr trans" id="ng-hdr-right"><span>TRANS · OUT · ⇆ far (8 Layers) ▶</span><span>Browser 90° ⇄</span></div>' +
+          '<div class="ng-col-stack" id="ng-col-right"></div>' +
+        '</div>' +
       '</div>';
 
     byId('ng-wake-all').onclick = function () {
@@ -494,41 +560,89 @@
     };
     byId('ng-sleep-all').onclick = function () {
       ORGANS.forEach(function (o) { state.organState[o.id] = 0; });
+      ['chipmunk', 'senses', 'klein', 'bigband', 'hub', 'crons', 'apu', 'terra'].forEach(function (id) { state.organState[id] = 1; });
       renderAll();
       syncOutToGaiaOne();
     };
     byId('ng-invert-btn').onclick = function () {
+      state.crossPoleShift = !state.crossPoleShift;
       pullHook('??', 'klein', { foldKlein: true, buttonEl: this });
+      document.dispatchEvent(new CustomEvent('gaia-cross-pole', { detail: { klein: state.klein, crossPoleShift: state.crossPoleShift } }));
     };
     byId('ng-crons-btn').onclick = function () {
       pullHook('O', 'crons', { buttonEl: this });
     };
+    byId('ng-spine-mode-btn').onclick = function () {
+      var modes = ['both', 'corona', 'nestgate'];
+      var labels = { both: '🪼 Spine: Both', corona: '✚ Spine: Cross-Pole', nestgate: '🪼 Spine: nestgate.io' };
+      state.tubeSpineMode = modes[(modes.indexOf(state.tubeSpineMode) + 1) % modes.length];
+      this.textContent = labels[state.tubeSpineMode];
+      var stg = byId('ng-stage'), ifw = byId('ng-tube-iframe-wrap');
+      if (stg) stg.style.display = state.tubeSpineMode === 'nestgate' ? 'none' : '';
+      if (ifw) {
+        ifw.style.display = state.tubeSpineMode === 'corona' ? 'none' : '';
+        ifw.style.height = state.tubeSpineMode === 'nestgate' ? '640px' : '420px';
+      }
+    };
+  }
+
+  function renderFaceCardHtml(L, actualFace) {
+    var organsHere = ORGANS.filter(function (o) { return o.layer === L.id && o.face === actualFace; });
+    var layerIdx = LAYER_META.findIndex(function (x) { return x.id === L.id; }) + 1;
+    var chips = organsHere.map(function (o) {
+      var st = state.organState[o.id] || 0;
+      var isAct = state.activeHookOrgan === o.id;
+      return '<div class="ng-organ-row">' +
+        '<button type="button" class="ng-organ-chip' + (st > 0 ? ' awake' : '') + '" style="--lc:' + L.color + (isAct ? ';box-shadow:0 0 10px ' + L.color : '') + '" data-oid="' + o.id + '" title="' + o.say + '">' +
+          '<span>' + o.label + (st === 2 ? ' ◉' : st === 1 ? ' ○' : '') + '</span>' +
+        '</button>' +
+        '<button type="button" class="ng-mini-hk" data-mhk="?" data-moid="' + o.id + '" title="? Wake &amp; link ' + o.label + '">?</button>' +
+        '<button type="button" class="ng-mini-hk" data-mhk="??" data-moid="' + o.id + '" title="?? Cross-Pole toggle ' + o.label + '">??</button>' +
+        '<button type="button" class="ng-mini-hk" data-mhk="???" data-moid="' + o.id + '" title="??? Expand φ-pane for ' + o.label + '">???</button>' +
+        '<button type="button" class="ng-mini-hk" data-mhk="O" data-moid="' + o.id + '" title="O Link ' + o.label + ' to Cron &amp; GIS O-Rings">O</button>' +
+      '</div>';
+    }).join('');
+    return '<div class="ng-face-card ' + actualFace + '" style="--lc:' + L.color + '">' +
+      '<div class="ng-face-head"><span>L' + layerIdx + ' · ' + L.id + '</span><span>' + actualFace + (actualFace === 'cis' ? ' · in ⇄' : ' · out ⇆') + '</span></div>' +
+      '<div>' + chips + '</div>' +
+    '</div>';
   }
 
   function renderCoronaAndBoard() {
     var svgEl = byId('ng-corona-svg');
     var discsEl = byId('ng-discs');
-    var boardEl = byId('ng-board');
-    if (!svgEl || !discsEl || !boardEl) return;
+    var leftCol = byId('ng-col-left');
+    var rightCol = byId('ng-col-right');
+    var skinSlot = byId('ng-skin-slot');
+    if (!svgEl || !discsEl || !leftCol || !rightCol) return;
 
     var C = 500;
     var cisLeft = !state.klein;
     var parts = [];
     // Cis / Trans hemispheres
-    parts.push('<path d="M500,26 A474,474 0 0 0 500,974 Z" fill="' + (cisLeft ? '#00bfa5' : '#ff9100') + '" fill-opacity="0.045"/>');
-    parts.push('<path d="M500,26 A474,474 0 0 1 500,974 Z" fill="' + (cisLeft ? '#ff9100' : '#00bfa5') + '" fill-opacity="0.045"/>');
-    parts.push('<text x="20" y="34" fill="' + (cisLeft ? '#00bfa5' : '#ff9100') + '" font-size="18" font-family="monospace">' + (cisLeft ? 'cis · in' : 'trans · out') + '</text>');
-    parts.push('<text x="980" y="34" text-anchor="end" fill="' + (cisLeft ? '#ff9100' : '#00bfa5') + '" font-size="18" font-family="monospace">' + (cisLeft ? 'out · trans' : 'in · cis') + '</text>');
+    parts.push('<path d="M500,38 A462,462 0 0 0 500,962 Z" fill="' + (cisLeft ? '#00bfa5' : '#ff9100') + '" fill-opacity="0.05"/>');
+    parts.push('<path d="M500,38 A462,462 0 0 1 500,962 Z" fill="' + (cisLeft ? '#ff9100' : '#00bfa5') + '" fill-opacity="0.05"/>');
+    // Equatorial Cross-Pole Axis (near ⇄ ↔ 0 · NULL ↔ ⇆ far)
+    parts.push('<line x1="38" y1="500" x2="962" y2="500" stroke="#bc8cff" stroke-width="1.8" stroke-dasharray="5 5" stroke-opacity="0.65"/>');
 
-    // 8 Layer Rings
+    // 8 Layer Rings + 8 Edge-On Swinging Tube Bars along the central axis (showing Circle ⟳ = Bar ⇄ across 90° shift!)
     var ordered = state.klein ? LAYER_META.slice().reverse() : LAYER_META;
     var ringRadiusByLayer = {};
     ordered.forEach(function (L, i) {
-      var r = 135 + i * 42;
+      var r = 132 + i * 39;
       ringRadiusByLayer[L.id] = r;
       var anyAwake = ORGANS.some(function (o) { return o.layer === L.id && state.organState[o.id] > 0; });
-      parts.push('<circle cx="500" cy="500" r="' + r + '" fill="none" stroke="' + L.color + '" stroke-opacity="' + (anyAwake ? '0.82' : '0.28') + '" stroke-width="' + (anyAwake ? '2.4' : '1.3') + '"/>');
-      parts.push('<text x="500" y="' + (500 - r + 13) + '" text-anchor="middle" fill="' + L.color + '" font-size="14" font-family="monospace">' + L.id + '</text>');
+      parts.push('<circle cx="500" cy="500" r="' + r + '" fill="none" stroke="' + L.color + '" stroke-opacity="' + (anyAwake ? '0.84' : '0.3') + '" stroke-width="' + (anyAwake ? '2.4' : '1.3') + '"/>');
+      parts.push('<text x="500" y="' + (500 - r + 13) + '" text-anchor="middle" fill="' + L.color + '" font-size="13" font-family="monospace">' + L.id + '</text>');
+      // Edge-on swinging bar at the top & bottom tube positions for each layer (90° cross-perspective projection!)
+      var barY = 128 + i * 98;
+      var barW = 34 + i * 8;
+      parts.push(
+        '<g class="ng-pole ' + (i % 2 === 0 ? 'near' : 'far') + '" opacity="0.52">' +
+          '<rect x="' + (500 - barW) + '" y="' + (barY - 2) + '" width="' + barW + '" height="4" rx="2" fill="' + L.color + '"/>' +
+          '<rect class="lit" x="500" y="' + (barY - 2) + '" width="' + barW + '" height="4" rx="2"/>' +
+        '</g>'
+      );
     });
 
     // Precompute every organ bubble's Corona (x, y) so we can draw live ? / ?? / ??? / O Hook-Link Nerve Arcs!
@@ -538,14 +652,14 @@
       var side = (face === 'cis') !== state.klein ? -1 : 1;
       list.forEach(function (o, idx) {
         var r = ringRadiusByLayer[o.layer] || 220;
-        var span = 0.84 * Math.PI;
+        var span = 0.82 * Math.PI;
         var m = -span / 2 + ((idx + 0.5) / list.length) * span;
         organCoords[o.id] = { x: C + side * r * Math.cos(m), y: C + r * Math.sin(m) };
       });
     });
 
     // Outer Active Cron Ring (O Hook)
-    var cronR = 478;
+    var cronR = 462;
     var cronCoords = {};
     parts.push('<circle cx="500" cy="500" r="' + cronR + '" fill="none" stroke="#ffd93d" stroke-opacity="0.35" stroke-dasharray="4 6"/>');
     CRON_RING_DEFS.forEach(function (cr, idx) {
@@ -554,14 +668,12 @@
       var cy = C + Math.sin(ang) * cronR;
       cronCoords[cr.ring] = { x: cx, y: cy, color: cr.color };
       var isLit = state.activeCronRings.indexOf(cr.ring) >= 0;
-      parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (isLit ? 11 : 6) + '" fill="' + cr.color + '" fill-opacity="' + (isLit ? '0.95' : '0.3') + '"><title>O cron ring ' + cr.ring + ': ' + cr.label + ' (' + cr.period + ')</title></circle>');
+      parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (isLit ? 10 : 5.5) + '" fill="' + cr.color + '" fill-opacity="' + (isLit ? '0.95' : '0.3') + '"><title>O cron ring ' + cr.ring + ': ' + cr.label + ' (' + cr.period + ')</title></circle>');
     });
 
-    // Plumb Null-Polar Axis (NULL 0.00 -> +90°N North Pole UP & -90°S South Pole DOWN)
-    parts.push('<line x1="500" y1="500" x2="500" y2="38" stroke="#58a6ff" stroke-width="2.4" stroke-dasharray="6 4"/>');
-    parts.push('<text x="500" y="24" text-anchor="middle" fill="#58a6ff" font-size="14" font-family="monospace" font-weight="bold">🔭 +90°N NULL→NORTH</text>');
-    parts.push('<line x1="500" y1="500" x2="500" y2="962" stroke="#f0a968" stroke-width="2.4" stroke-dasharray="6 4"/>');
-    parts.push('<text x="500" y="990" text-anchor="middle" fill="#f0a968" font-size="14" font-family="monospace" font-weight="bold">🔬 -90°S NULL→SOUTH</text>');
+    // Plumb Null-Polar Tube Axis (NULL 0.00 -> +90°N North Pole UP & -90°S South Pole DOWN)
+    parts.push('<line x1="500" y1="500" x2="500" y2="54" stroke="#58a6ff" stroke-width="2.4" stroke-dasharray="6 4"/>');
+    parts.push('<line x1="500" y1="500" x2="500" y2="946" stroke="#f0a968" stroke-width="2.4" stroke-dasharray="6 4"/>');
 
     // Live Hook-to-Hook & Hook-to-O-Ring Nerve Arcs from activeHookOrgan!
     var activeCoord = organCoords[state.activeHookOrgan];
@@ -571,7 +683,7 @@
         var peer = organCoords[pair[1]];
         if (peer) {
           var stroke = pair[0] === '?' ? '#58a6ff' : pair[0] === '??' ? '#bc8cff' : pair[0] === '???' ? '#3fb950' : '#ffd93d';
-          parts.push('<path d="M' + activeCoord.x.toFixed(1) + ',' + activeCoord.y.toFixed(1) + ' Q500,500 ' + peer.x.toFixed(1) + ',' + peer.y.toFixed(1) + '" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-opacity="0.82"/>');
+          parts.push('<path d="M' + activeCoord.x.toFixed(1) + ',' + activeCoord.y.toFixed(1) + ' Q500,500 ' + peer.x.toFixed(1) + ',' + peer.y.toFixed(1) + '" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-opacity="0.84"/>');
         }
       });
       (activeLinks.rings || []).forEach(function (rIdx) {
@@ -582,14 +694,78 @@
       });
     }
 
-    // Terra 1.00 / .55 / .19 + NULL 0.00 Core at centre
-    parts.push('<circle cx="500" cy="500" r="88" fill="#143a66" fill-opacity="0.55" stroke="#5aad72" stroke-width="2.2"/>');
-    parts.push('<circle cx="500" cy="500" r="48" fill="none" stroke="#d4af37" stroke-opacity="0.7" stroke-width="1.8"/>');
-    parts.push('<circle cx="500" cy="500" r="17" fill="#090d14" stroke="#3fb950" stroke-opacity="0.95" stroke-width="2.2"/>');
-    parts.push('<text x="500" y="497" text-anchor="middle" fill="#7ee787" font-size="14" font-family="monospace" font-weight="bold">0 · NULL</text>');
-    parts.push('<text x="500" y="515" text-anchor="middle" fill="#e8f6ee" font-size="13" font-family="monospace">terra 1.00</text>');
+    // =====================================================================
+    // THE 4 PHASE-LOCKED 1 Hz SPINNING CROSS-POLE BARS (ONE BAR FROM 4 SEATS)
+    // =====================================================================
+    // 1. NORTH POLE: up ⟳ (+90°N)
+    parts.push(
+      '<g class="ng-bar-hit" data-pole-act="north">' +
+        '<title>up ⟳ (+90°N North Pole) — 1 Hz clockwise axial bar · click to aim North Pole</title>' +
+        '<circle cx="500" cy="36" r="26" fill="#090d16" fill-opacity="0.9" stroke="#58a6ff" stroke-width="1.6"/>' +
+        '<g class="ng-pole north"><rect x="478" y="33" width="22" height="6" rx="3"/><rect class="lit" x="500" y="33" width="22" height="6" rx="3"/></g>' +
+        '<text x="536" y="41" fill="#93c5fd" font-size="16" font-family="monospace" font-weight="bold">up ⟳ +90°N</text>' +
+      '</g>'
+    );
+    // 2. SOUTH POLE: down ⟲ (-90°S)
+    parts.push(
+      '<g class="ng-bar-hit" data-pole-act="south">' +
+        '<title>down ⟲ (-90°S South Pole) — 1 Hz counter-clockwise axial bar · click to aim South Pole</title>' +
+        '<circle cx="500" cy="964" r="26" fill="#090d16" fill-opacity="0.9" stroke="#f0a968" stroke-width="1.6"/>' +
+        '<g class="ng-pole south"><rect x="478" y="961" width="22" height="6" rx="3"/><rect class="lit" x="500" y="961" width="22" height="6" rx="3"/></g>' +
+        '<text x="536" y="969" fill="#fdba74" font-size="16" font-family="monospace" font-weight="bold">down ⟲ -90°S</text>' +
+      '</g>'
+    );
+    // 3. LEFT CROSS-POLE: near ⇄ (CIS / Mobile 0° -> Edge-on Cross Bar)
+    parts.push(
+      '<g class="ng-bar-hit" data-pole-act="near">' +
+        '<title>near ⇄ (Cross-Pole ??) — Same 1 Hz bar seen edge-on from CIS / near · click for ?? Cross-Pole Shift</title>' +
+        '<rect x="6" y="476" width="96" height="48" rx="10" fill="#090d16" fill-opacity="0.92" stroke="' + (cisLeft ? '#2dd4bf' : '#fb923c') + '" stroke-width="1.6"/>' +
+        '<g class="ng-pole near"><rect x="30" y="497" width="24" height="6" rx="3"/><rect class="lit" x="54" y="497" width="24" height="6" rx="3"/></g>' +
+        '<text x="54" y="466" text-anchor="middle" fill="' + (cisLeft ? '#5eead4' : '#fdba74') + '" font-size="15" font-family="monospace" font-weight="bold">' + (cisLeft ? 'near ⇄ cis' : 'near ⇄ trans') + '</text>' +
+      '</g>'
+    );
+    // 4. RIGHT CROSS-POLE: ⇆ far (TRANS / Browser 90° -> Mirrored Edge-on Cross Bar)
+    parts.push(
+      '<g class="ng-bar-hit" data-pole-act="far">' +
+        '<title>⇆ far (Cross-Pole ??) — Same 1 Hz bar seen from TRANS / far · click for ?? Cross-Pole Shift</title>' +
+        '<rect x="898" y="476" width="96" height="48" rx="10" fill="#090d16" fill-opacity="0.92" stroke="' + (cisLeft ? '#fb923c' : '#2dd4bf') + '" stroke-width="1.6"/>' +
+        '<g class="ng-pole far"><rect x="922" y="497" width="24" height="6" rx="3"/><rect class="lit" x="946" y="497" width="24" height="6" rx="3"/></g>' +
+        '<text x="946" y="466" text-anchor="middle" fill="' + (cisLeft ? '#fdba74' : '#5eead4') + '" font-size="15" font-family="monospace" font-weight="bold">' + (cisLeft ? '⇆ far trans' : '⇆ far cis') + '</text>' +
+      '</g>'
+    );
+
+    // Terra 1.00 / .55 / .19 + NULL 0.00 + BOUND CENTRAL CROSS-POLE (✚ ??)
+    parts.push('<g class="ng-bar-hit" data-pole-act="cross">' +
+      '<title>✚ BOUND CROSS-POLE (??) — Null 0.00 Tube Core · Click to shift 90° Cross Perspective</title>' +
+      '<circle cx="500" cy="500" r="84" fill="#143a66" fill-opacity="0.6" stroke="#5aad72" stroke-width="2.2"/>' +
+      '<circle cx="500" cy="500" r="48" fill="none" stroke="#d4af37" stroke-opacity="0.78" stroke-width="1.8"/>' +
+      '<g class="ng-pole north" opacity="0.88"><rect x="466" y="498" width="34" height="4" rx="2"/><rect class="lit" x="500" y="498" width="34" height="4" rx="2"/></g>' +
+      '<g class="ng-pole near" opacity="0.92"><rect x="498" y="466" width="4" height="34" rx="2" fill="#2dd4bf"/><rect x="498" y="500" width="4" height="34" rx="2" fill="#fde68a"/></g>' +
+      '<circle cx="500" cy="500" r="18" fill="#090d14" stroke="#fde68a" stroke-opacity="0.95" stroke-width="2.2"/>' +
+      '<text x="500" y="489" text-anchor="middle" fill="#fde68a" font-size="13" font-family="monospace" font-weight="bold">✚ ?? POLE</text>' +
+      '<text x="500" y="528" text-anchor="middle" fill="#e8f6ee" font-size="13" font-family="monospace">tube 1.00</text>' +
+    '</g>');
+
     svgEl.setAttribute('data-polar-locked', '1');
     svgEl.innerHTML = parts.join('');
+    lockSpinningBarsPhase(svgEl);
+
+    svgEl.querySelectorAll('.ng-bar-hit').forEach(function (g) {
+      g.onclick = function () {
+        var act = g.getAttribute('data-pole-act');
+        if (act === 'north') {
+          if (global.hudGis) global.hudGis.send({ op: 'fly', lat: 89.9, lon: 0, k: 1.45, dial: false, core: true });
+          pullHook('?', 'senses', { skipGis: true });
+        } else if (act === 'south') {
+          if (global.hudGis) global.hudGis.send({ op: 'fly', lat: -89.9, lon: 0, k: 1.45, dial: false, core: true });
+          pullHook('?', 'terra', { skipGis: true });
+        } else {
+          state.crossPoleShift = !state.crossPoleShift;
+          pullHook('??', 'klein', { foldKlein: true });
+          document.dispatchEvent(new CustomEvent('gaia-cross-pole', { detail: { klein: state.klein, crossPoleShift: state.crossPoleShift, pole: act } }));
+        }
+      };
+    });
 
     // Expanding Organ Bubbles (.ng-bubble) on each ring
     ['cis', 'trans'].forEach(function (face) {
@@ -636,82 +812,83 @@
       });
     });
 
-    // Unrolled 8-Layer Cis / Trans Board beside the Corona (with Rotating SKIN Gaze + ? / ?? / ??? / O buttons on EVERY organ!)
-    var rowsHtml = [];
+    // Update Column Headers + All 8 Pulled-Up CIS & TRANS Layer Stacks around the Tube Body!
+    var leftFace = state.klein ? 'trans' : 'cis';
+    var rightFace = state.klein ? 'cis' : 'trans';
+    var hdrL = byId('ng-hdr-left'), hdrR = byId('ng-hdr-right'), cpRead = byId('ng-crosspole-readout');
+    if (hdrL) {
+      hdrL.className = 'ng-col-hdr ' + leftFace;
+      hdrL.innerHTML = leftFace === 'cis'
+        ? '<span>◀ CIS · IN · near ⇄ (8 Layers)</span><span>Mobile 0° ⟳</span>'
+        : '<span>◀ TRANS · OUT · near ⇄ (Klein Inverted)</span><span>Shifted 90° ⇄</span>';
+    }
+    if (hdrR) {
+      hdrR.className = 'ng-col-hdr ' + rightFace;
+      hdrR.innerHTML = rightFace === 'trans'
+        ? '<span>TRANS · OUT · ⇆ far (8 Layers) ▶</span><span>Browser 90° ⇄</span>'
+        : '<span>CIS · IN · ⇆ far (Klein Inverted) ▶</span><span>Shifted 0° ⟳</span>';
+    }
+    if (cpRead) {
+      cpRead.textContent = state.klein
+        ? '✚ CROSS-POLE: 90°/180° SHIFTED (TRANS ⇄ CIS)'
+        : '✚ CROSS-POLE: 0° UPRIGHT (CIS ⇄ TRANS)';
+    }
+
+    leftCol.innerHTML = ordered.map(function (L) { return renderFaceCardHtml(L, leftFace); }).join('');
+    rightCol.innerHTML = ordered.map(function (L) { return renderFaceCardHtml(L, rightFace); }).join('');
+
+    [leftCol, rightCol].forEach(function (col) {
+      col.querySelectorAll('.ng-organ-chip').forEach(function (btn) {
+        btn.onclick = function () {
+          var oid = btn.getAttribute('data-oid');
+          var o = ORGANS.find(function (x) { return x.id === oid; });
+          if (o) pullHook(o.hook || '???', o.id);
+        };
+      });
+      col.querySelectorAll('.ng-mini-hk').forEach(function (btn) {
+        btn.onclick = function () {
+          pullHook(btn.getAttribute('data-mhk'), btn.getAttribute('data-moid'), { buttonEl: btn });
+        };
+      });
+    });
+
+    // Rotating SKIN Gaze Card docked cleanly in #ng-skin-slot inside the central Tube Body spine
     var vis = GAIA_VISIONS[state.visionIdx % GAIA_VISIONS.length];
     var gz = state.atlasGaze || {};
     var gzText = (gz.nearName ? gz.nearName + ' · ' : '') +
       (typeof gz.lat === 'number' ? Math.abs(gz.lat).toFixed(1) + '°' + (gz.lat < 0 ? 'S ' : 'N ') + Math.abs(gz.lon).toFixed(1) + '°' + (gz.lon < 0 ? 'W' : 'E') : 'Earth Sphere');
 
-    rowsHtml.push(
-      '<div class="ng-skin-card">' +
-        '<div class="ng-skin-frame" style="background:radial-gradient(circle at 32% 36%,' + vis.hueA + ' 0%,#090d16 58%),radial-gradient(circle at 72% 32%,' + vis.hueB + ' 0%,transparent 52%)">' +
-          '<svg viewBox="0 0 180 104" style="position:absolute;inset:0;width:100%;height:100%;opacity:.85">' +
-            '<ellipse cx="56" cy="44" rx="22" ry="13" fill="none" stroke="#ffd93d" stroke-width="1.2" opacity=".8"/>' +
-            '<circle cx="56" cy="44" r="4" fill="#ffd93d"/>' +
-            '<ellipse cx="124" cy="42" rx="22" ry="13" fill="none" stroke="#58a6ff" stroke-width="1.2" opacity=".85"/>' +
-            '<circle cx="124" cy="42" r="4" fill="#58a6ff"/>' +
-            '<path d="M46,74 Q90,94 134,74" fill="none" stroke="#5aad72" stroke-width="1.8" opacity=".85"/>' +
-          '</svg>' +
-          '<img src="https://nestgate.io/data/paintings/' + vis.id + '.jpg" alt="' + vis.title + '" onerror="this.style.display=\'none\'">' +
-          '<span class="ng-skin-badge">' + vis.title + '</span>' +
-        '</div>' +
-        '<div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
-            '<strong style="color:#5aad72;font-size:10.5px">👁️ SKIN · TRANS · OUT — WHAT GAIA IS LOOKING AT</strong>' +
-            '<span style="font-size:9px;color:#8b949e">' + (state.skinAutoRotate ? '⟳ rotating 12s' : '⏸ locked') + ' · ' + ((state.visionIdx % GAIA_VISIONS.length) + 1) + '/' + GAIA_VISIONS.length + '</span>' +
+    if (skinSlot) {
+      skinSlot.innerHTML =
+        '<div class="ng-skin-card" style="grid-column:auto;margin-bottom:0">' +
+          '<div class="ng-skin-frame" style="background:radial-gradient(circle at 32% 36%,' + vis.hueA + ' 0%,#090d16 58%),radial-gradient(circle at 72% 32%,' + vis.hueB + ' 0%,transparent 52%)">' +
+            '<svg viewBox="0 0 180 104" style="position:absolute;inset:0;width:100%;height:100%;opacity:.85">' +
+              '<ellipse cx="56" cy="44" rx="22" ry="13" fill="none" stroke="#ffd93d" stroke-width="1.2" opacity=".8"/>' +
+              '<circle cx="56" cy="44" r="4" fill="#ffd93d"/>' +
+              '<ellipse cx="124" cy="42" rx="22" ry="13" fill="none" stroke="#58a6ff" stroke-width="1.2" opacity=".85"/>' +
+              '<circle cx="124" cy="42" r="4" fill="#58a6ff"/>' +
+              '<path d="M46,74 Q90,94 134,74" fill="none" stroke="#5aad72" stroke-width="1.8" opacity=".85"/>' +
+            '</svg>' +
+            '<img src="https://nestgate.io/data/paintings/' + vis.id + '.jpg" alt="' + vis.title + '" onerror="this.style.display=\'none\'">' +
+            '<span class="ng-skin-badge">' + vis.title + '</span>' +
           '</div>' +
-          '<div style="font-size:10px;color:#e6edf3;margin:3px 0">' + vis.seat + ' <span style="color:#58a6ff">· GIS Eye: ' + gzText + '</span></div>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px">' +
-            '<button type="button" class="ng-hk-btn" id="ng-skin-prev" title="Previous Gaia Vision">◀</button>' +
-            '<button type="button" class="ng-hk-btn" id="ng-skin-next" title="Next Gaia Vision">▶</button>' +
-            '<button type="button" class="ng-hk-btn" data-hk="?" id="ng-skin-aim" title="Aim GIS Earth Sphere at what Gaia Skin is looking at">? Aim GIS (' + vis.gis.label + ')</button>' +
-            '<button type="button" class="ng-hk-btn" data-hk="??" id="ng-skin-lock" title="Lock / Resume Skin Gaze Rotation">' + (state.skinAutoRotate ? '?? Lock Gaze' : '?? Resume Rotate') + '</button>' +
-            '<button type="button" class="ng-hk-btn" data-hk="O" id="ng-skin-ring" title="Pulse Skin O-Ring &amp; Sidereal Cron">O · skin ring</button>' +
+          '<div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
+              '<strong style="color:#5aad72;font-size:10px">👁️ SKIN · OUT — GAIA GAZE</strong>' +
+              '<span style="font-size:9px;color:#8b949e">' + (state.skinAutoRotate ? '⟳ 12s' : '⏸') + ' · ' + ((state.visionIdx % GAIA_VISIONS.length) + 1) + '/' + GAIA_VISIONS.length + '</span>' +
+            '</div>' +
+            '<div style="font-size:9.5px;color:#e6edf3;margin:3px 0">' + vis.seat + ' <span style="color:#58a6ff">· ' + gzText + '</span></div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">' +
+              '<button type="button" class="ng-hk-btn" id="ng-skin-prev">◀</button>' +
+              '<button type="button" class="ng-hk-btn" id="ng-skin-next">▶</button>' +
+              '<button type="button" class="ng-hk-btn" data-hk="?" id="ng-skin-aim">? Aim (' + vis.gis.label + ')</button>' +
+              '<button type="button" class="ng-hk-btn" data-hk="??" id="ng-skin-lock">' + (state.skinAutoRotate ? '?? Lock' : '?? Rotate') + '</button>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-      '</div>'
-    );
+        '</div>';
+    }
 
-    ordered.forEach(function (L) {
-      ['cis', 'trans'].forEach(function (face) {
-        var actualFace = state.klein ? (face === 'cis' ? 'trans' : 'cis') : face;
-        var organsHere = ORGANS.filter(function (o) { return o.layer === L.id && o.face === actualFace; });
-        var chips = organsHere.map(function (o) {
-          var st = state.organState[o.id] || 0;
-          var isAct = state.activeHookOrgan === o.id;
-          return '<div class="ng-organ-row">' +
-            '<button type="button" class="ng-organ-chip' + (st > 0 ? ' awake' : '') + '" style="--lc:' + L.color + (isAct ? ';box-shadow:0 0 10px ' + L.color : '') + '" data-oid="' + o.id + '" title="' + o.say + '">' +
-              '<span>' + o.label + (st === 2 ? ' ◉' : st === 1 ? ' ○' : '') + '</span>' +
-            '</button>' +
-            '<button type="button" class="ng-mini-hk" data-mhk="?" data-moid="' + o.id + '" title="? Wake &amp; link ' + o.label + '">?</button>' +
-            '<button type="button" class="ng-mini-hk" data-mhk="??" data-moid="' + o.id + '" title="?? Toggle ' + o.label + '">??</button>' +
-            '<button type="button" class="ng-mini-hk" data-mhk="???" data-moid="' + o.id + '" title="??? Expand φ-pane for ' + o.label + '">???</button>' +
-            '<button type="button" class="ng-mini-hk" data-mhk="O" data-moid="' + o.id + '" title="O Link ' + o.label + ' to Cron &amp; GIS O-Rings">O</button>' +
-          '</div>';
-        }).join('');
-        rowsHtml.push(
-          '<div class="ng-face-card ' + actualFace + '" style="--lc:' + L.color + '">' +
-            '<div class="ng-face-head"><span>' + L.id + '</span><span>' + actualFace + (actualFace === 'cis' ? ' · in' : ' · out') + '</span></div>' +
-            '<div>' + chips + '</div>' +
-          '</div>'
-        );
-      });
-    });
-    boardEl.innerHTML = rowsHtml.join('');
-    boardEl.querySelectorAll('.ng-organ-chip').forEach(function (btn) {
-      btn.onclick = function () {
-        var oid = btn.getAttribute('data-oid');
-        var o = ORGANS.find(function (x) { return x.id === oid; });
-        if (o) pullHook(o.hook || '???', o.id);
-      };
-    });
-    boardEl.querySelectorAll('.ng-mini-hk').forEach(function (btn) {
-      btn.onclick = function () {
-        pullHook(btn.getAttribute('data-mhk'), btn.getAttribute('data-moid'), { buttonEl: btn });
-      };
-    });
-    var prevB = byId('ng-skin-prev'), nextB = byId('ng-skin-next'), aimB = byId('ng-skin-aim'), lockB = byId('ng-skin-lock'), ringB = byId('ng-skin-ring');
+    var prevB = byId('ng-skin-prev'), nextB = byId('ng-skin-next'), aimB = byId('ng-skin-aim'), lockB = byId('ng-skin-lock');
     if (prevB) prevB.onclick = function () { state.visionIdx = (state.visionIdx + GAIA_VISIONS.length - 1) % GAIA_VISIONS.length; renderAll(); };
     if (nextB) nextB.onclick = function () { state.visionIdx = (state.visionIdx + 1) % GAIA_VISIONS.length; renderAll(); };
     if (aimB) aimB.onclick = function () {
@@ -719,13 +896,12 @@
       pullHook('?', 'outer', { skipGis: true });
     };
     if (lockB) lockB.onclick = function () { state.skinAutoRotate = !state.skinAutoRotate; renderAll(); };
-    if (ringB) ringB.onclick = function () { pullHook('O', 'outer'); };
 
     var statusEl = byId('ng-corona-status');
     if (statusEl) {
       var awakeCnt = ORGANS.filter(function (o) { return state.organState[o.id] > 0; }).length;
-      statusEl.textContent = awakeCnt + '/' + ORGANS.length + ' bubbles awake · ' +
-        (state.klein ? 'INVERTED (trans↔cis)' : 'UPRIGHT (cis↔trans)') +
+      statusEl.textContent = '8/8 layers pulled up · ' + awakeCnt + '/' + ORGANS.length + ' organs awake · ' +
+        (state.klein ? 'CROSS-SHIFTED (trans↔cis)' : 'UPRIGHT (cis↔trans)') +
         ' · crons [' + state.activeCronRings.join(',') + ']';
     }
   }
@@ -966,6 +1142,17 @@
         renderAll();
       });
     }
+
+    // Listen to Cross-Pole Perspective Shift from Stereo Chiasm (L 0° Axial ⟳ ⊥ R 90° Cross ⇄)
+    document.addEventListener('gaia-stereo-cross-pole', function (ev) {
+      var wantShift = ev && ev.detail && typeof ev.detail.crossShift === 'boolean' ? ev.detail.crossShift : !state.klein;
+      if (state.klein !== wantShift) {
+        state.klein = wantShift;
+        state.crossPoleShift = wantShift;
+        renderAll();
+        syncOutToGaiaOne({ mark: '??', target: 'klein', layer: 'brain', mode: 'cross-pole', ts: Date.now() });
+      }
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -976,6 +1163,22 @@
     ORGANS: ORGANS,
     CRON_RINGS: CRON_RING_DEFS,
     pull: pullHook,
+    shiftCrossPole: function (forceVal) {
+      var next = typeof forceVal === 'boolean' ? forceVal : !state.klein;
+      state.klein = next;
+      state.crossPoleShift = next;
+      announceHook('✚ ?? Cross-Pole Shift → ' + (next ? '90° Cross (TRANS ⇄ CIS)' : '0° Axial (CIS ⇄ TRANS)'), '#bc8cff');
+      renderAll();
+      syncOutToGaiaOne({ mark: '??', target: 'klein', layer: 'brain', mode: 'cross-pole', ts: Date.now() });
+      document.dispatchEvent(new CustomEvent('gaia-cross-pole', { detail: { klein: state.klein, crossPoleShift: state.crossPoleShift } }));
+      return state.klein;
+    },
+    pullAllLayersUp: function () {
+      ORGANS.forEach(function (o) { if (!state.organState[o.id]) state.organState[o.id] = 1; });
+      if (global.hudOne && typeof global.hudOne.show === 'function') global.hudOne.show('layers');
+      renderAll();
+      syncOutToGaiaOne();
+    },
     state: function () { return state; },
     render: renderAll
   };
