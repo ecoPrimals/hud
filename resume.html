@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-gaia-hoist>/* this page is a copy hoisted to GitHub Pages: live routes read snapshots */
+(function(){var M={"/api/mesh": "snap/api-mesh.json", "/human": "snap/human.json", "/senses": "snap/senses.json", "/thymus": "snap/thymus.json", "/pulse": "snap/pulse.json", "/api/mesh/self": "snap/api-mesh-self.json", "/amoeba": "snap/amoeba.json", "/signal": "snap/signal.json", "/whitePaper": "snap/whitepaper.json", "/api/geo-beacons": "snap/api-geo-beacons.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
+for(var u=0;u<0;u++)B=B.replace(/[^\/]+\/$/,"");
+function R(p){if(typeof p!=="string"||p.charAt(0)!=="/"||p.charAt(1)==="/")return p;if(B!=="/"&&p.indexOf(B)===0)return p;return B+p.slice(1)}
+function S(u){for(var i=0;i<O.length;i++)if(u.indexOf(O[i]+"/")===0){u=u.slice(O[i].length);break}
+var q=u.indexOf("?"),p=q<0?u:u.slice(0,q);return M[p]?B+M[p]+"?t="+Date.now():R(u)}
+window.fetch=function(u,o){try{if(typeof u==="string")return f.call(window,S(u),o)}catch(e){}return f.call(window,u,o)};
+try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(typeof u==="string")arguments[1]=S(u);return xo.apply(this,arguments)}}catch(e){}
+function P(c,k){try{var p=c.prototype,d=Object.getOwnPropertyDescriptor(p,k);if(d&&d.set)Object.defineProperty(p,k,{get:d.get,set:function(v){d.set.call(this,R(v))},configurable:true,enumerable:d.enumerable})}catch(e){}}
+P(HTMLScriptElement,"src");P(HTMLImageElement,"src");P(HTMLLinkElement,"href");P(HTMLIFrameElement,"src");P(HTMLMediaElement,"src");P(HTMLSourceElement,"src");
+var sa=Element.prototype.setAttribute;
+try{Element.prototype.setAttribute=function(k,v){if((k==="src"||k==="href"||k==="poster")&&this.tagName!=="A")v=R(v);return sa.call(this,k,v)}}catch(e){}
+/* a link stays inside this site whether it is written from the root or with this origin in full (a page that
+   builds its links from location.host would otherwise land beside the site); a link to a live route opens its snapshot */
+function A(a){try{var h=a.getAttribute("href");if(!h)return;var o=location.origin,p=null;
+if(h.charAt(0)==="/"&&h.charAt(1)!=="/")p=h;else if(h.indexOf(o+"/")===0)p=h.slice(o.length);else if(h===o)p="/";
+if(p===null)return;if(p+"/"===B)p=B;for(var i=0;i<SITES.length;i++)if(SITES[i]!==B&&p.indexOf(SITES[i])===0)return;
+var q=p.search(/[?#]/),k=q<0?p:p.slice(0,q),n=M[k]?B+M[k]:R(p);if(n!==h)sa.call(a,"href",n)}catch(e){}}
+function AA(n){if(!n||n.nodeType!==1)return;if(n.tagName==="A")A(n);if(n.querySelectorAll){var l=n.querySelectorAll("a[href]");for(var i=0;i<l.length;i++)A(l[i])}}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(a)A(a)},true);
+document.addEventListener("DOMContentLoaded",function(){AA(document.documentElement)});
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==="attributes"){if(ms[i].target.tagName==="A")A(ms[i].target);continue}
+for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeType!==1)continue;AA(n);
+var l=n.matches&&n.matches('img[src^="/"]')?[n]:[];if(n.querySelectorAll)l=l.concat([].slice.call(n.querySelectorAll('img[src^="/"]')));
+for(var k=0;k<l.length;k++){var s=l[k].getAttribute("src");if(s.charAt(1)!=="/"&&R(s)!==s)l[k].src=s}}}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]})}catch(e){}
+if(true)document.addEventListener("DOMContentLoaded",function(){f.call(window,B+"snap/meta.json?t="+Date.now()).then(function(r){return r.json()}).then(function(m){
+var d=document.createElement("div");d.textContent="snapshot \u00b7 "+m.by+" \u00b7 "+m.ts.replace("T"," ").slice(0,16)+" UTC \u00b7 the live gate is at home";
+d.style.cssText="position:fixed;right:8px;bottom:6px;z-index:99999;font:11px monospace;color:#ccc;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:3px;pointer-events:none";
+document.body.appendChild(d)}).catch(function(){})});
+/* the old HUD's pages beside this face ask from the root; the worker places those asks (pages-bounce/sw.js, set by pages-bounce.py) */
+if(B==="/hud/"&&"serviceWorker" in navigator)try{navigator.serviceWorker.register("/hud/sw.js",{scope:"/hud/"}).catch(function(){})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Mok &mdash; R&eacute;sum&eacute;, Microbiology &amp; Scientific Computing Portfolio | primals.eco</title>
+<meta name="description" content="Kevin Mok (MSU Microbiology): microbiologist, computational biologist, and Rust/GPU systems engineer. Creator of tideGlass (GPS Cell 2026 drug-screening rebuild), Anderson-QS immunological signaling solver, and consumer-GPU lattice QCD.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Kevin Mok">
+<link rel="canonical" href="https://primals.eco/resume">
+<link rel="sitemap" type="application/xml" href="https://primals.eco/sitemap.xml">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Gaia · primals.eco">
+<meta property="og:title" content="Kevin Mok — Résumé &amp; Living Scientific Software Portfolio">
+<meta property="og:description" content="Microbiologist &amp; data scientist rebuilding published science as self-verifying Rust &amp; GPU software: tideGlass drug screening, immunological Anderson localization, and lattice QCD.">
+<meta property="og:url" content="https://primals.eco/resume">
+<meta property="og:image" content="https://primals.eco/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kevin Mok — Résumé &amp; Living Portfolio">
+<meta name="twitter:description" content="tideGlass (GPS Cell 2026 rebuild in Rust), immunological Anderson signaling, and consumer-GPU lattice QCD.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://primals.eco/resume",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://primals.eco/resume#kevin-mok",
+    "name": "Kevin Mok",
+    "url": "https://primals.eco/resume",
+    "jobTitle": "Microbiologist & Scientific Software Engineer",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Michigan State University" },
+    "sameAs": ["https://primals.eco/gonzales", "https://github.com/ecoPrimals"]
+  }
+}
+</script>
+<style>
+:root {
+  --bg: #08090b; --card: #111417; --line: #232830;
+  --text: #e0dcd6; --muted: #9a958d; --bright: #f5f0e8;
+  --amber: #d4a574; --green: #5aad72; --blue: #7ea6dc;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--text); font: 16px/1.55 var(--font); }
+main { max-width: 900px; margin: 0 auto; padding: 40px 24px 64px; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 2.3rem; line-height: 1.15; margin: 0 0 6px; color: var(--bright); letter-spacing: -0.01em; }
+h2 { font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber);
+     margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.18rem; margin: 0 0 2px; color: var(--bright); }
+p { margin: 0 0 12px; }
+.lead { font-size: 1.2rem; color: var(--bright); margin: 0 0 14px; max-width: 46em; }
+.contact { color: var(--muted); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+button.print { font: inherit; font-size: 0.85rem; color: var(--text); background: var(--card);
+               border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+button.print:hover { border-color: var(--amber); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 6px; }
+.fact { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.fact b { display: block; font-size: 1.35rem; color: var(--bright); line-height: 1.2; }
+.fact span { color: var(--muted); font-size: 0.85rem; }
+.work { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--green);
+        border-radius: 8px; padding: 20px 22px; margin: 0 0 16px; }
+.work .for { color: var(--amber); font-size: 0.92rem; margin: 0 0 12px; }
+.work dl { margin: 0; display: grid; grid-template-columns: 8.5em 1fr; gap: 8px 16px; }
+.work dt { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; padding-top: 3px; }
+.work dd { margin: 0; }
+.tag { display: inline-block; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+       border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; color: var(--muted); margin-left: 8px; vertical-align: 3px; }
+ol.steps { margin: 0 0 12px; padding-left: 1.3em; }
+ol.steps li { margin: 0 0 7px; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; }
+td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:first-child { white-space: nowrap; color: var(--bright); font-family: var(--mono); font-size: 0.9rem; width: 13.5em; }
+.job { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; margin: 0 0 14px; }
+.job .when { color: var(--muted); font-size: 0.9rem; white-space: nowrap; text-align: right; }
+.job .role { color: var(--amber); font-size: 0.95rem; }
+.job p { grid-column: 1 / -1; margin: 4px 0 0; color: var(--text); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.note { color: var(--muted); font-size: 0.85rem; margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); }
+.live { color: var(--muted); font-size: 0.88rem; margin: 10px 0 0; }
+.live b { color: var(--green); font-weight: 600; }
+.live i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 7px; }
+.acts { display: flex; flex-direction: column; align-items: stretch; gap: 8px; text-align: center; white-space: nowrap; } .acts a.go { margin: 0; }
+.try { border-left-color: var(--amber); }
+.try ul { margin: 0; padding-left: 1.2em; } .try li { margin: 0 0 8px; } .try li:last-child { margin: 0; }
+a.go { display: inline-block; background: var(--green); color: #06120a; font-weight: 600; border-radius: 6px; padding: 8px 14px; margin: 2px 0 12px; }
+a.go:hover { text-decoration: none; filter: brightness(1.1); }
+@media (max-width: 700px) {
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .work dl { grid-template-columns: 1fr; gap: 2px 0; } .work dd { margin-bottom: 8px; }
+  .two { grid-template-columns: 1fr; } td:first-child { width: auto; white-space: normal; }
+  .job { grid-template-columns: 1fr; } .job .when { text-align: left; }
+  .top { flex-direction: column; gap: 4px; } .acts { flex-direction: row; margin-bottom: 12px; }
+}
+@media print {
+  :root { --bg: #fff; --card: #fff; --line: #c9c9c9; --text: #111; --muted: #444; --bright: #000;
+          --amber: #7a4a12; --green: #2d6b3f; --blue: #1a3f7a; }
+  html, body { background: #fff; }
+  body { font-size: 10.5pt; line-height: 1.4; }
+  main { max-width: none; padding: 0; }
+  button.print, .screen { display: none !important; }
+  a.go { background: none; padding: 0; margin: 0 0 6pt; font-weight: 600; }
+  h1 { font-size: 20pt; } h2 { margin: 16pt 0 7pt; } .lead { font-size: 12pt; }
+  .work, .job, .fact, tr { break-inside: avoid; }
+  .work { padding: 10pt 12pt; margin-bottom: 9pt; }
+  a { color: inherit; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #444; word-break: break-all; }
+  .contact a::after, a.plain::after { content: ""; }
+  @page { margin: 16mm 15mm; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <div>
+    <h1>Kevin Mok</h1>
+    <p class="lead">Microbiologist and data scientist. I rebuild published science as software that runs on any machine and checks its own answers.</p>
+  </div>
+  <div class="acts screen"><a class="go plain" href="./gonzales">Research Engine (Gonzales / MSU) &rarr;</a><a class="go plain" style="background:#232830;color:#f5f0e8" href="./static/anderson.html#transition">Run an experiment &rarr;</a><button class="print" onclick="window.print()">Print / save as PDF</button></div>
+</div>
+<div class="contact">
+  <span>Lansing, Michigan</span>
+  <a href="mailto:mokkevin@msu.edu">mokkevin@msu.edu</a>
+  <a href="mailto:eco.primal@pm.me">eco.primal@pm.me</a>
+  <a href="https://primals.eco">primals.eco</a>
+  <a class="screen" href="./resume-short">One-page PDF version</a>
+  <a class="screen" href="./gonzales">Research Engine</a>
+  <a href="https://github.com/syntheticChemistry">github.com/syntheticChemistry</a>
+  <a href="https://github.com/protoKarya">github.com/protoKarya</a>
+</div>
+
+<h2>What this is</h2>
+<p>ecoPrimals is a scientific computing system I designed and built on hardware I own. It takes a published paper, rebuilds the computation from the methods section and the original data, compares the rebuilt numbers with the published ones, and packages the result as a single program that anyone can run and that reports its own pass or fail.</p>
+<p>It is written in Rust and runs on eleven machines linked by an encrypted network that is part of the project. It needs no cloud account and no vendor-specific graphics toolkit. All of it is open source under AGPL-3.0. I publish it as ecoPrimals; it is my work, and it carries my name.</p>
+<p>I am looking for research-computing and data roles, and for contract work: rebuilding a lab's ageing pipeline into something reproducible, reproducing a paper, or setting up computing a group owns outright.</p>
+<div class="facts">
+  <div class="fact"><b>175+</b><span>published papers reproduced with stated numerical tolerances</span></div>
+  <div class="fact"><b>93,700+</b><span>automated tests</span></div>
+  <div class="fact"><b>43</b><span>public repositories, Rust</span></div>
+  <div class="fact"><b>1</b><span>person, working with AI coding agents</span></div>
+</div>
+<p class="live screen" id="live" hidden></p>
+
+<h2>Three working systems</h2>
+
+<div class="work">
+  <h3>tideGlass <span class="tag">drug discovery</span></h3>
+  <p class="for">Task set by Andrea Gonzales, Pharmacology &amp; Toxicology, Michigan State University (June 2026). Original platform: GPS, Bin Chen Lab, MSU &mdash; published in <em>Cell</em>, 2026.</p>
+  <dl>
+    <dt>The problem</dt>
+    <dd>GPS predicts how a compound changes gene expression from its chemical structure alone, then searches compound libraries for ones that reverse a disease's expression signature. Behind it sit more than ten years of research code: Python 2, pinned dependencies, a web portal. The science is sound; the software is hard to hand to anyone else.</dd>
+    <dt>What I built</dt>
+    <dd>I traced the work back twenty years through its papers (Connectivity Map 2006, LINCS, RGES 2017, OCTAD 2021, GPS 2026) and rebuilt it from the published methods and primary data rather than porting the old code. The result is one Rust program with seven science modules: noise cleaning, expression prediction, reversal screening, lead optimisation by tree search, and parity with the earlier methods. Each paper's headline claim is a test target.</dd>
+    <dt>Where it stands</dt>
+    <dd>220 tests. Reconstruction, reproduction, validation and rebuild are complete (August 2026). In progress: packaging it as a self-verifying artifact, and extending the screen to neurofibromatosis (NF1) tumour signatures. Next: review by the Bin Chen lab.</dd>
+    <dt>Explore</dt>
+    <dd><a class="plain" href="./sporeprint/products/tideglass/">The seven modules and where each phase stands</a></dd>
+    <dt>Code</dt>
+    <dd><a href="https://github.com/protoKarya/tideGlass">github.com/protoKarya/tideGlass</a></dd>
+  </dl>
+</div>
+
+<div class="work">
+  <h3>Anderson-QS <span class="tag">biology &times; physics</span></h3>
+  <p class="for">One question, asked of bacteria and of skin: when does a chemical signal get through?</p>
+  <dl>
+    <dt>The idea</dt>
+    <dd>Bacteria coordinate by releasing signal molecules (quorum sensing). Immune cells do the same with cytokines. Whether such a signal spreads or stays local depends on how mixed the surrounding cells are and on the shape of the space. Physics has had the mathematics for this since Anderson's 1958 work on waves in disordered material. I use it as a working model: cell diversity is the disorder, and biofilm versus shaken flask, or intact versus scratched skin, is the geometry.</dd>
+    <dt>Evidence</dt>
+    <dd>Applied to Andrea Gonzales's published work on itch signalling (IL-31, oclacitinib): values printed in three of her papers (oclacitinib potencies, lokivetmab kinetics, serum IL-31) are entered by hand and run through standard dose-response and kinetic models, on processor and graphics card alike. All 359 checks across the fourteen experiments passed (March 2026). They test the models and the agreement between machines. They do not yet read the measurements behind the papers, so this is a consistency check and not yet an independent reproduction. The underlying mathematics is checked against eleven papers, from Anderson 1958 to Bourgain and Kachkovskiy 2018 (417+ checks). The same graphics-card eigenvalue code serves the lattice QCD work below.</dd>
+    <dt>Open questions</dt>
+    <dd>Two predictions are waiting for a bench test. Biofilm and shaken-flask cultures should fall into different signalling regimes; the test bed is Lenski's long-term <em>E. coli</em> experiment, packaged to run from a USB stick. And adding tissue geometry should change which existing drugs score well for repurposing.</dd>
+    <dt>Run it</dt>
+    <dd><a class="plain" href="./static/anderson.html">The model itself, in your browser</a>: choose the shape and the disorder and watch the two regimes appear.</dd>
+    <dt>Explore</dt>
+    <dd><a class="plain" href="./sporeprint/science/01-anderson-qs/">The hypothesis</a> &middot; <a class="plain" href="./sporeprint/science/12-immunological-anderson/">in immune signalling</a> &middot; worked notebooks: <a class="plain" href="./sporeprint/lab/notebooks/03-gonzales-deep-dive/">Gonzales's pharmacology</a>, <a class="plain" href="./sporeprint/lab/notebooks/05-soil-anderson-deep-dive/">soil</a>, <a class="plain" href="./sporeprint/lab/notebooks/13-ltee-anderson-fitness/">Lenski's experiment</a> &middot; <a class="plain" href="./sporeprint/lab/wetspring-validation-summary/">every check</a></dd>
+    <dt>Code</dt>
+    <dd><a href="https://github.com/syntheticChemistry/wetSpring">github.com/syntheticChemistry/wetSpring</a> &middot; <a href="https://github.com/sporeGarden/lithoSpore">github.com/sporeGarden/lithoSpore</a></dd>
+  </dl>
+</div>
+
+<div class="work">
+  <h3>hotSpring <span class="tag">plasma physics &middot; lattice QCD</span></h3>
+  <p class="for">Began as reproductions of plasma simulations from Michael Murillo's group (Computational Mathematics, Science &amp; Engineering, MSU), then extended to lattice QCD, starting from the papers of Thomas Chuna of that group.</p>
+  <dl>
+    <dt>The problem</dt>
+    <dd>This kind of physics normally needs a supercomputer allocation and NVIDIA's CUDA. I wanted to know whether graphics cards anyone can buy, from any maker, give the right physics.</dd>
+    <dt>Plasma</dt>
+    <dd>Nine of nine reference cases at 10,000 particles match the published Dense Plasma Properties Database, with energy drift at or below 0.002%, in 3.7 hours on one consumer card. Reproducing the original Python turned up five silent bugs in it.</dd>
+    <dt>Lattice QCD</dt>
+    <dd>SU(3) gauge theory with dynamical fermions, written as WGSL shaders over Vulkan. NVIDIA and AMD cards agree to 6 parts per million. Configurations are written in the MILC format that existing lattice codes read, and a round trip agrees to 3&times;10<sup>&minus;9</sup>. The simulation runs 40 to 53 times faster than on the processor. All checks against Chuna's three papers pass.</dd>
+    <dt>Where it stands</dt>
+    <dd>A preprint is written and not yet submitted (August 2026). Not done: the comparison against Kokkos that I promised. Early figures for neuromorphic chips came from a simulator and are being re-measured on the hardware.</dd>
+    <dt>Explore</dt>
+    <dd><a class="plain" href="./sporeprint/science/10-dynamical-qcd-production/">The lattice QCD production run</a> &middot; worked notebooks: <a class="plain" href="./sporeprint/lab/notebooks/03-sarkas-yukawa-md/">plasma molecular dynamics</a>, <a class="plain" href="./sporeprint/lab/notebooks/07-quenched-qcd/">quenched QCD</a> &middot; <a class="plain" href="./sporeprint/lab/hotspring-validation-summary/">every check</a></dd>
+    <dt>Code</dt>
+    <dd><a href="https://github.com/syntheticChemistry/hotSpring">github.com/syntheticChemistry/hotSpring</a></dd>
+  </dl>
+</div>
+
+<p>All three are being brought up as running services on <a class="plain" href="https://nestgate.io">nestgate.io</a>, the project's data commons, so that a visitor can run the checks and read the result instead of downloading code.</p>
+
+<h2>Do the science yourself</h2>
+<div class="work try">
+  <a class="go plain" href="./static/anderson.html#transition">Run an experiment now &rarr;</a>
+  <ul>
+    <li><strong>In your browser, now.</strong> <a class="plain" href="./static/anderson.html">The Anderson experiment</a> runs on your own processor in under a minute. It checks itself against exact answers before it shows you anything, and you can download your numbers with the seed that reproduces them. <a class="plain" href="./static/ltee.html">Lenski's long-term evolution experiment</a> is there too: the published colony counts, checked against the archive's checksum, with the two rival curves fitted as you watch.</li>
+    <li><strong>Read the worked analyses.</strong> <a class="plain" href="./sporeprint/lab/notebooks/">Ninety-eight notebooks</a> are published with their outputs, and <a class="plain" href="./sporeprint/science/">the science pages</a> set out, study by study, what was reproduced and how it was checked.</li>
+    <li><strong>On your own machine.</strong> <a class="plain" href="./sporeprint/lab/reproduce/">Stand the whole system up</a> on a 64-bit Linux machine with 16 GB of memory and run the same workloads. The repositories build from source with the standard Rust toolchain.</li>
+  </ul>
+</div>
+
+<h2>The thesis I want to write</h2>
+<p><strong>Constrained evolution: where computation meets microbiology.</strong> The work above feeds one claim. Living systems and computing systems that evolve under tight constraint show the same statistical signatures: independent lines converge on the same solutions, gains follow a power law, specialists become narrow, passenger changes ride along with useful ones, and innovations depend on what came before.</p>
+<p>The test I propose is biological. <a class="plain" href="./sporeprint/thesis/14-biological-validation/">Chapter 14, Biological Validation</a>, sets it out: read those signatures in the frozen record of Richard Lenski's long-term evolution experiment, begun in 1988 and kept at Michigan State for most of its life: twelve populations of <em>E. coli</em>, more than 75,000 generations, a sample frozen every 500. The first steps are built. <a class="plain" href="./static/ltee.html">The experiment's published fitness measurements can be fitted in your browser</a>, repeating the test of whether adaptation levels off. And <a class="plain" href="./sporeprint/lab/lithospore/">lithoSpore</a> packages seven analyses built around the experiment's papers as one program that runs from a USB stick. Most of them still run on stand-in numbers built from published parameters; moving each onto the published measurements, as the fitness page now is, comes next.</p>
+<p>This is the thesis I want to write as a doctoral student at Michigan State, between two departments: Computational Mathematics, Science and Engineering (CMSE), where the physics on this page comes from, and Microbiology, Genetics and Immunology (the department long known as MMG), where the experiment lives. <a class="plain" href="./sporeprint/thesis/">The full draft is public.</a></p>
+
+<h2>How I built it</h2>
+<ol class="steps">
+  <li><strong>The paper is the specification.</strong> I read the methods, fetch the data from its original source, and write down each number the paper claims.</li>
+  <li><strong>Baseline first.</strong> I run the authors' own code where it still runs and record what it produces. This is where upstream bugs show up.</li>
+  <li><strong>Rebuild and compare.</strong> I rewrite the computation in Rust and compare it with the baseline under a named tolerance, each with its reason written down. hotSpring alone has 308 of them.</li>
+  <li><strong>Move to the graphics card and compare again,</strong> across makers, so that no result depends on one vendor's hardware.</li>
+  <li><strong>Package.</strong> The result is one static program that carries its own checks. It runs from a USB stick with no installation and no network, and exits with an error if its inputs were altered.</li>
+  <li><strong>Audit my own claims.</strong> I go back through what I have told people and mark each claim true, unverified or not done. The two gaps listed under hotSpring come from that audit.</li>
+</ol>
+<p>I work with AI coding agents. I set the constraints and the acceptance checks, the agents write most of the code, and nothing is kept unless it passes. Every commit is public.</p>
+
+<p>The system underneath, each part a separate program:</p>
+<table>
+  <tr><td>bearDog</td><td>Keys and signing. Secrets stay inside one process and never travel between machines.</td></tr>
+  <tr><td>songBird</td><td>Encrypted network between machines. A machine proves it belongs with a signed certificate, not a password.</td></tr>
+  <tr><td>nestGate</td><td>Storage in which every dataset is named by the hash of its contents.</td></tr>
+  <tr><td>barraCuda, toadStool</td><td>Mathematics on the graphics card through WGSL and Vulkan: NVIDIA, AMD and Intel alike, at double precision.</td></tr>
+  <tr><td>biomeOS</td><td>Starts and supervises the parts as one system on each machine.</td></tr>
+  <tr><td>rhizoCrypt, loamSpine, sweetGrass</td><td>The record of which data and which code produced which result.</td></tr>
+  <tr><td>Gaia</td><td>The self-hosted front: web, mail and a live dashboard, served from machines at home.</td></tr>
+</table>
+<p>Hardware (mid-2026): eleven machines running Linux, Windows and Android, with about 1 TB of memory, 248 GB of graphics memory across NVIDIA and AMD, 122 TB of storage and three neuromorphic chips.</p>
+
+<h2>Experience</h2>
+<div class="job">
+  <div><h3>ecoPrimals</h3><span class="role">Founder and lead architect</span></div>
+  <div class="when">2023 &ndash; present</div>
+  <p>Designed and built everything on this page.</p>
+</div>
+<div class="job">
+  <div><h3>PFAS Research Lab, Michigan State University</h3><span class="role">Research Specialist</span></div>
+  <div class="when">Oct 2024 &ndash; Oct 2025</div>
+  <p>Scaled the lab's capacity to measure &ldquo;forever chemicals&rdquo; in environmental samples. Put EPA methods and written operating procedures in place, and brought data science and molecular methods to detection and remediation work.</p>
+</div>
+<div class="job">
+  <div><h3>Sandia National Laboratories</h3><span class="role">Research Fellow</span></div>
+  <div class="when">Summer 2024</div>
+  <p>Studied the effect of bacterial toxins on algae grown in open raceway ponds, using high-throughput sequencing and bioinformatics. Designed and ran the experiments and the analysis.</p>
+</div>
+<div class="job">
+  <div><h3>MSU Bioeconomy Institute</h3><span class="role">Biotechnician</span></div>
+  <div class="when">Jan 2019 &ndash; May 2024</div>
+  <p>Contract fermentation lab, biosafety level 2: fungi, mycobacteria, anaerobes and engineered organisms, from bench reactors to pilot scale. Ran chemical assays (HPLC, mass spectrometry, enzyme kinetics) and microbial counts for client reports. Wrote the programs that controlled fermentation parameters and automated the lab's data processing. Trained every new hire.</p>
+</div>
+<div class="job">
+  <div><h3>Hausbeck Plant Pathology Lab and ROME Lab, MSU</h3><span class="role">Research Assistant</span></div>
+  <div class="when">Jan 2018 &ndash; Jan 2019</div>
+  <p>Ran spore traps on farms across Mid-Michigan and worked directly with growers. Isolated rumen bacteria and presented the results at the university's undergraduate research forum.</p>
+</div>
+<div class="job">
+  <div><h3>U.S. Army, 25th Infantry Division, Schofield Barracks</h3><span class="role">Infantryman</span></div>
+  <div class="when">2012 &ndash; 2015</div>
+  <p>Company intelligence support: produced intelligence reports and terrain models from maps and satellite imagery, and briefed 130 soldiers. Radio operator: responsible for $2 million of communications equipment with zero loss; managed and installed cryptographic keys for secure communications.</p>
+</div>
+
+<div class="two">
+  <div>
+    <h2>Education</h2>
+    <p><strong>M.S. Data Science</strong>, Michigan State University, 2023 &ndash; 2025<br>
+    <span style="color:var(--muted)">Completed while working full time in the lab.</span></p>
+    <p><strong>B.S. Microbiology</strong>, minor in Bioethics, Michigan State University, 2018</p>
+  </div>
+  <div>
+    <h2>Skills</h2>
+    <p><strong>Software:</strong> Rust, Python, R, SQL; graphics-card computing (WGSL, Vulkan); Linux administration, networking, applied cryptography.</p>
+    <p><strong>Analysis:</strong> bioinformatics (sequencing, metagenomics, gene expression), statistics, machine learning.</p>
+    <p><strong>Bench:</strong> aseptic technique, fermentation to pilot scale, HPLC, mass spectrometry, biosafety level 2.</p>
+  </div>
+</div>
+
+<p class="note">Figures come from each project's own validation records at the dates shown. The repositories are public, and each carries the checks that produce its numbers.</p>
+
+</main>
+<script>
+/* The live line: ask the machine that served this page about itself. Shown only if it answers. */
+(function () {
+  var el = document.getElementById('live'); if (!el || !window.fetch) return;
+  fetch('/api/mesh/self').then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+    if (!s || typeof s.name !== 'string' || typeof s.gate_up_secs !== 'number') return;
+    var t = s.gate_up_secs, up = t < 5400 ? Math.max(1, Math.round(t / 60)) + ' minutes' : t < 172800 ? Math.round(t / 3600) + ' hours' : Math.round(t / 86400) + ' days';
+    var parts = s.pi_body && s.pi_body.up && s.pi_body.up.length;
+    el.textContent = '';
+    el.appendChild(document.createElement('i'));
+    var b = document.createElement('b'); b.textContent = 'Live. ';
+    el.appendChild(b);
+    el.appendChild(document.createTextNode('This page reached you from ' + s.name + ', one of the machines at home. Its web front has been up ' + up +
+      (parts ? ', and ' + parts + ' of the system\u2019s programs are running on it right now.' : '.')));
+    el.hidden = false;
+  }).catch(function () {});
+})();
+</script>
+
+<script src="./js/synapse.js"></script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-gaia-hoist>/* this page is a copy hoisted to GitHub Pages: live routes read snapshots */
+(function(){var M={"/api/mesh": "snap/api-mesh.json", "/human": "snap/human.json", "/senses": "snap/senses.json", "/thymus": "snap/thymus.json", "/pulse": "snap/pulse.json", "/api/mesh/self": "snap/api-mesh-self.json", "/amoeba": "snap/amoeba.json", "/signal": "snap/signal.json", "/whitePaper": "snap/whitepaper.json", "/api/geo-beacons": "snap/api-geo-beacons.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
+for(var u=0;u<0;u++)B=B.replace(/[^\/]+\/$/,"");
+function R(p){if(typeof p!=="string"||p.charAt(0)!=="/"||p.charAt(1)==="/")return p;if(B!=="/"&&p.indexOf(B)===0)return p;return B+p.slice(1)}
+function S(u){for(var i=0;i<O.length;i++)if(u.indexOf(O[i]+"/")===0){u=u.slice(O[i].length);break}
+var q=u.indexOf("?"),p=q<0?u:u.slice(0,q);return M[p]?B+M[p]+"?t="+Date.now():R(u)}
+window.fetch=function(u,o){try{if(typeof u==="string")return f.call(window,S(u),o)}catch(e){}return f.call(window,u,o)};
+try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(typeof u==="string")arguments[1]=S(u);return xo.apply(this,arguments)}}catch(e){}
+function P(c,k){try{var p=c.prototype,d=Object.getOwnPropertyDescriptor(p,k);if(d&&d.set)Object.defineProperty(p,k,{get:d.get,set:function(v){d.set.call(this,R(v))},configurable:true,enumerable:d.enumerable})}catch(e){}}
+P(HTMLScriptElement,"src");P(HTMLImageElement,"src");P(HTMLLinkElement,"href");P(HTMLIFrameElement,"src");P(HTMLMediaElement,"src");P(HTMLSourceElement,"src");
+var sa=Element.prototype.setAttribute;
+try{Element.prototype.setAttribute=function(k,v){if((k==="src"||k==="href"||k==="poster")&&this.tagName!=="A")v=R(v);return sa.call(this,k,v)}}catch(e){}
+/* a link stays inside this site whether it is written from the root or with this origin in full (a page that
+   builds its links from location.host would otherwise land beside the site); a link to a live route opens its snapshot */
+function A(a){try{var h=a.getAttribute("href");if(!h)return;var o=location.origin,p=null;
+if(h.charAt(0)==="/"&&h.charAt(1)!=="/")p=h;else if(h.indexOf(o+"/")===0)p=h.slice(o.length);else if(h===o)p="/";
+if(p===null)return;if(p+"/"===B)p=B;for(var i=0;i<SITES.length;i++)if(SITES[i]!==B&&p.indexOf(SITES[i])===0)return;
+var q=p.search(/[?#]/),k=q<0?p:p.slice(0,q),n=M[k]?B+M[k]:R(p);if(n!==h)sa.call(a,"href",n)}catch(e){}}
+function AA(n){if(!n||n.nodeType!==1)return;if(n.tagName==="A")A(n);if(n.querySelectorAll){var l=n.querySelectorAll("a[href]");for(var i=0;i<l.length;i++)A(l[i])}}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(a)A(a)},true);
+document.addEventListener("DOMContentLoaded",function(){AA(document.documentElement)});
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==="attributes"){if(ms[i].target.tagName==="A")A(ms[i].target);continue}
+for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeType!==1)continue;AA(n);
+var l=n.matches&&n.matches('img[src^="/"]')?[n]:[];if(n.querySelectorAll)l=l.concat([].slice.call(n.querySelectorAll('img[src^="/"]')));
+for(var k=0;k<l.length;k++){var s=l[k].getAttribute("src");if(s.charAt(1)!=="/"&&R(s)!==s)l[k].src=s}}}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]})}catch(e){}
+if(true)document.addEventListener("DOMContentLoaded",function(){f.call(window,B+"snap/meta.json?t="+Date.now()).then(function(r){return r.json()}).then(function(m){
+var d=document.createElement("div");d.textContent="snapshot \u00b7 "+m.by+" \u00b7 "+m.ts.replace("T"," ").slice(0,16)+" UTC \u00b7 the live gate is at home";
+d.style.cssText="position:fixed;right:8px;bottom:6px;z-index:99999;font:11px monospace;color:#ccc;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:3px;pointer-events:none";
+document.body.appendChild(d)}).catch(function(){})});
+/* the old HUD's pages beside this face ask from the root; the worker places those asks (pages-bounce/sw.js, set by pages-bounce.py) */
+if(B==="/hud/"&&"serviceWorker" in navigator)try{navigator.serviceWorker.register("/hud/sw.js",{scope:"/hud/"}).catch(function(){})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Mok &mdash; Research Engine: tideGlass (GPS Cell 2026) &amp; Gonzales IL-31 Pharmacology | primals.eco</title>
+<meta name="description" content="Reproducible pharmacology &amp; drug-discovery research engine by Kevin Mok: tideGlass (Bin Chen Lab Cell 2026 GPS platform rebuilt in 7 Rust modules / 220 tests / NF1 screening), Immunological Anderson localization across 14 Gonzales IL-31/oclacitinib/lokivetmab experiments, and live in-browser solvers.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Kevin Mok">
+<link rel="canonical" href="https://primals.eco/gonzales">
+<link rel="sitemap" type="application/xml" href="https://primals.eco/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Gaia · primals.eco">
+<meta property="og:title" content="Kevin Mok — Pharmacology &amp; Drug-Discovery Research Engine">
+<meta property="og:description" content="tideGlass (GPS Cell 2026 rebuild in Rust, 220 tests, NF1 screening) + Immunological Anderson Localization across 14 Gonzales IL-31/JAK1 experiments (359/359 CPU+GPU checks) + live solvers.">
+<meta property="og:url" content="https://primals.eco/gonzales">
+<meta property="og:image" content="https://primals.eco/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pharmacology &amp; Drug-Discovery Research Engine — Kevin Mok">
+<meta name="twitter:description" content="tideGlass (Cell 2026 GPS rebuild in Rust) + Gonzales IL-31 / oclacitinib / lokivetmab Anderson localization + live browser experiments.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "tideGlass & Anderson-QS Pharmacology Research Engine",
+  "url": "https://primals.eco/gonzales",
+  "programmingLanguage": "Rust",
+  "author": { "@type": "Person", "name": "Kevin Mok", "url": "https://primals.eco/resume" },
+  "description": "Independent open-source Rust reconstruction of the Genomic Phenotypic Screening (GPS) drug-repurposing framework and immunological Anderson localization across IL-31/JAK1 pruritus experiments."
+}
+</script>
+<style>
+:root {
+  --bg: #08090b; --card: #111417; --card-hi: #151a20; --line: #232830;
+  --text: #e0dcd6; --muted: #9a958d; --bright: #f5f0e8;
+  --amber: #d4a574; --green: #5aad72; --blue: #7ea6dc; --purple: #b392f0;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; color: var(--text); font: 16px/1.55 var(--font); }
+nav.top-nav {
+  position: sticky; top: 0; z-index: 50; background: rgba(8,9,11,0.92);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+.top-nav-inner {
+  max-width: 1040px; margin: 0 auto; padding: 10px 24px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 0.9rem;
+}
+.top-nav-inner .brand { font-weight: 700; color: var(--amber); margin-right: 6px; }
+.top-nav-inner a { color: var(--muted); text-decoration: none; }
+.top-nav-inner a:hover, .top-nav-inner a.active { color: var(--bright); }
+.top-nav-inner .spacer { flex: 1; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+  font-size: 0.84rem; color: var(--bright) !important; font-weight: 600;
+}
+.pill.green { background: var(--green); color: #051209 !important; border-color: var(--green); }
+.pill.amber { border-color: var(--amber); color: var(--amber) !important; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 36px 24px 72px; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 8px; color: var(--bright); letter-spacing: -0.01em; }
+h2 {
+  font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber);
+  margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 1.18rem; margin: 0 0 4px; color: var(--bright); }
+p { margin: 0 0 12px; }
+.lead { font-size: 1.15rem; color: var(--bright); max-width: 52em; margin-bottom: 14px; }
+.submeta { color: var(--muted); font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 18px; }
+
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 22px; }
+a.btn, button.btn {
+  font: inherit; font-size: 0.9rem; font-weight: 600; padding: 9px 15px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--card); color: var(--bright); cursor: pointer; text-decoration: none;
+}
+a.btn.primary, button.btn.primary { background: var(--green); border-color: var(--green); color: #041108; }
+a.btn.amber, button.btn.amber { border-color: var(--amber); color: var(--amber); }
+a.btn:hover, button.btn:hover { filter: brightness(1.1); text-decoration: none; }
+
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 8px; }
+.metric { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 13px 15px; }
+.metric b { display: block; font-size: 1.35rem; color: var(--bright); font-family: var(--mono); }
+.metric span { font-size: 0.83rem; color: var(--muted); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--green);
+  border-radius: 9px; padding: 20px 22px; margin-bottom: 16px;
+}
+.card.amber { border-left-color: var(--amber); }
+.card.purple { border-left-color: var(--purple); }
+.badge {
+  display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em;
+  border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; color: var(--muted); margin-left: 7px; vertical-align: 2px;
+}
+.for-line { color: var(--amber); font-size: 0.92rem; margin-bottom: 10px; }
+dl.spec { margin: 0; display: grid; grid-template-columns: 9em 1fr; gap: 8px 16px; }
+dl.spec dt { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; padding-top: 3px; }
+dl.spec dd { margin: 0; }
+
+.lab-box {
+  background: var(--card-hi); border: 1px solid #2b3440; border-radius: 10px; overflow: hidden; margin-top: 12px;
+}
+.lab-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: #0d1015; border-bottom: 1px solid var(--line);
+}
+.lab-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.lab-tabs button {
+  font: 600 0.83rem var(--mono); padding: 6px 12px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer;
+}
+.lab-tabs button[aria-selected="true"] {
+  background: rgba(90,173,114,0.18); border-color: var(--green); color: var(--bright);
+}
+.lab-frame { width: 100%; height: 640px; border: 0; display: block; background: #08090b; }
+
+table.map { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 0.93rem; }
+table.map th { text-align: left; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); }
+table.map td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.map td:first-child { font-family: var(--mono); color: var(--bright); white-space: nowrap; }
+
+.live-banner { color: var(--muted); font-size: 0.88rem; margin-top: 10px; }
+.live-banner i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 7px; }
+.live-banner b { color: var(--green); }
+
+@media (max-width: 760px) {
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+  dl.spec { grid-template-columns: 1fr; gap: 2px 0; }
+  dl.spec dd { margin-bottom: 8px; }
+  .lab-frame { height: 540px; }
+}
+@media print {
+  nav.top-nav, .lab-box, .no-print { display: none !important; }
+  :root { --bg: #fff; --card: #fff; --line: #ccc; --text: #111; --muted: #444; --bright: #000; --amber: #7a4a12; --green: #2d6b3f; --blue: #1a3f7a; }
+  html, body { background: #fff; font-size: 10pt; }
+  main { max-width: none; padding: 0; }
+}
+</style>
+</head>
+<body>
+
+<nav class="top-nav" aria-label="Research Engine and Portfolio Navigation">
+  <div class="top-nav-inner">
+    <a href="./" class="brand">primals.eco</a>
+    <a href="./resume">Living R&eacute;sum&eacute;</a>
+    <a href="./resume-short">1-Page PDF R&eacute;sum&eacute;</a>
+    <a href="./gonzales" class="active">Research Engine (Gonzales / MSU)</a>
+    <a href="./sporeprint/lab/notebooks/">98 Lab Notebooks</a>
+    <a href="./hud">Live HUD</a>
+    <span class="spacer"></span>
+    <a href="#live-lab" class="pill green">Run Live in Browser &darr;</a>
+    <a href="./resume" class="pill amber">Kevin Mok &middot; R&eacute;sum&eacute;</a>
+  </div>
+</nav>
+
+<main>
+  <h1>Research Engine &mdash; Reproducible Pharmacology &amp; Drug Discovery</h1>
+  <p class="lead">
+    Built by <strong>Kevin Mok</strong> (M.S. Data Science, B.S. Microbiology, Michigan State University).
+    Published methods and primary datasets are rebuilt into self-checking Rust software with cryptographic provenance &mdash; running on commodity hardware with zero cloud or vendor lock-in.
+  </p>
+  <div class="submeta">
+    <span>East Lansing / Lansing, MI</span>
+    <a href="mailto:mokkevin@msu.edu">mokkevin@msu.edu</a>
+    <a href="mailto:eco.primal@pm.me">eco.primal@pm.me</a>
+    <a href="https://orcid.org/0009-0004-2141-0321">ORCID 0009-0004-2141-0321</a>
+    <a href="https://github.com/protoKarya/tideGlass">github.com/protoKarya/tideGlass</a>
+    <a href="https://github.com/syntheticChemistry">github.com/syntheticChemistry</a>
+  </div>
+
+  <div class="cta-row no-print">
+    <a class="btn primary" href="#live-lab">Run Anderson &amp; LTEE Live in Browser &rarr;</a>
+    <a class="btn amber" href="./resume">Full Living R&eacute;sum&eacute; &amp; Portfolio</a>
+    <a class="btn" href="./resume-short">One-Page Printable R&eacute;sum&eacute; (PDF)</a>
+    <a class="btn" href="./sporeprint/products/tideglass/">tideGlass 7-Module Architecture</a>
+    <a class="btn" href="./sporeprint/lab/notebooks/03-gonzales-deep-dive/">Gonzales Pharmacology Notebook</a>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><b>tideGlass</b><span>7 Rust modules rebuilding GPS (<em>Cell</em>, 2026) &middot; 220 tests</span></div>
+    <div class="metric"><b>359 / 359</b><span>CPU + GPU checks across 14 Gonzales JAK/IL-31 experiments</span></div>
+    <div class="metric"><b>175+</b><span>published papers reproduced with explicit numerical tolerances</span></div>
+    <div class="metric"><b>98</b><span>worked lab notebooks + 93,700+ automated Rust tests</span></div>
+  </div>
+  <p class="live-banner" id="live-gate" hidden></p>
+
+  <h2>1. Active Pharmacology &amp; Translational Threads (Gonzales Lab / MSU)</h2>
+
+  <div class="card">
+    <h3>tideGlass &mdash; Sovereign Rebuild of the GPS Drug-Screening Engine <span class="badge">Cell 2026 &middot; Primary Deliverable</span></h3>
+    <p class="for-line">Assigned by Andrea J. Gonzales, PhD (Pharmacology &amp; Toxicology, MSU &middot; June 2026) from Bin Chen Lab's GPS platform (<em>Cell</em>, 2026; Zenodo 17653393).</p>
+    <dl class="spec">
+      <dt>The bottleneck</dt>
+      <dd>GPS predicts drug-induced transcriptomic shifts directly from chemical structures (SMILES &rarr; gene expression) and screens compound libraries to reverse disease signatures. The legacy stack spans 10+ years of Python 2, Fortran, and pinned portal dependencies &mdash; scientifically powerful, but hard to audit, extend, or hand to a new lab member.</dd>
+      <dt>What the engine does</dt>
+      <dd>Traced 20 years of lineage (Connectivity Map 2006 &rarr; LINCS L1000 &rarr; RGES 2017 &rarr; OCTAD 2021 &rarr; GPS 2026) and rebuilt the pipeline from published equations and primary data as a single Rust binary with seven modules: <strong>RCL</strong> (collaborative noise filtering), <strong>GPS4Drug</strong> (SMILES &rarr; expression + reversal scoring), <strong>MolSearch</strong> (MCTS multi-objective lead optimization), and parity harnesses against earlier benchmarks.</dd>
+      <dt>NF1 &amp; One Health</dt>
+      <dd>Extending reversal screening to <strong>neurofibromatosis (NF1)</strong> transcriptomic signatures (NF Data Portal / Pluto.bio; RAS/MAPK &amp; STAT3 convergence with JAK/STAT signaling) alongside ADDRC compound screening.</dd>
+      <dt>Inspect</dt>
+      <dd>
+        <a href="./sporeprint/products/tideglass/">7-Module Status &amp; Validation Breakdown</a> &middot;
+        <a href="https://github.com/protoKarya/tideGlass">Source Repository (220 tests)</a>
+      </dd>
+    </dl>
+  </div>
+
+  <div class="card amber">
+    <h3>Immunological Anderson Localization &amp; Itch Signaling <span class="badge">IL-31 &middot; Oclacitinib &middot; Lokivetmab</span></h3>
+    <p class="for-line">Connecting Gonzales 2013, Gonzales 2014, and Fleck/Gonzales 2021 pharmacology with spatial wave-localization physics.</p>
+    <dl class="spec">
+      <dt>Biological question</dt>
+      <dd>Why does a cytokine or quorum-sensing signal propagate across tissue in one geometry (lesional / disrupted barrier) and stay localized in another (intact heterogeneous tissue)? Cell-to-cell receptor variance acts as disorder; tissue architecture sets dimensionality.</dd>
+      <dt>Current validation</dt>
+      <dd>Published values from three Gonzales papers (oclacitinib JAK1/2/3/TYK2 IC<sub>50</sub> potencies, lokivetmab PK decay, serum IL-31 kinetics) run through deterministic CPU and Vulkan/WGSL GPU models: <strong>359/359 checks pass across 14 experiments</strong> (157 framework checks + 133 CPU&harr;GPU parity checks + pharmacology curve checks). Note: these currently enter published summary parameters rather than raw bench CSVs, so they serve as an audited model &amp; cross-hardware consistency baseline ready for raw lab datasets. Underlying Anderson localization math is independently verified against 11 physics papers (417+ checks).</dd>
+      <dt>Inspect &amp; Run</dt>
+      <dd>
+        <a href="#live-lab" onclick="selectLab('anderson')">Run Anderson Solver Below</a> &middot;
+        <a href="./sporeprint/lab/notebooks/03-gonzales-deep-dive/">Notebook 03: Gonzales Deep Dive</a> &middot;
+        <a href="./sporeprint/science/12-immunological-anderson/">Paper 12: Immunological Anderson</a> &middot;
+        <a href="./sporeprint/science/gonzales-explorer/">Gonzales Explorer Spec</a> &middot;
+        <a href="./sporeprint/lab/wetspring-validation-summary/">wetSpring Validation Summary</a>
+      </dd>
+    </dl>
+  </div>
+
+  <div class="card purple">
+    <h3>Compound Registration, Audit Provenance &amp; AI Pattern Assessment <span class="badge">Lab Infrastructure</span></h3>
+    <p class="for-line">Zero-license-cost, self-hosted compound &amp; assay data spine mapped directly to wet-lab workflows.</p>
+    <table class="map">
+      <thead>
+        <tr><th>Engine Component</th><th>Wet-Lab / Pharmacology Role</th><th>Guarantee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>nestGate (CAS)</td><td>Compound, SMILES &amp; raw-assay registry (ChEMBL 37: 2.9M compounds, 24.5M bioactivities ingested at 16.5 GB/s)</td><td>Every file addressed by BLAKE3 content hash &mdash; zero silent mutation</td></tr>
+        <tr><td>rhizoCrypt + loamSpine</td><td>Immutable experiment &amp; parameter audit trail</td><td>Ed25519-signed DAG + append-only ledger from raw plate read to figure</td></tr>
+        <tr><td>sweetGrass</td><td>Compound &rarr; assay &rarr; notebook attribution braid</td><td>W3C PROV-O lineage exportable with every result</td></tr>
+        <tr><td>barraCuda + neuralSpring</td><td>Dose-response, IC<sub>50</sub>, population PK (NONMEM parity), NMF &amp; AI structure-activity pattern detection</td><td>Vendor-agnostic Vulkan/WGSL GPU compute (NVIDIA, AMD, Intel; no CUDA lock-in)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="live-lab">2. Run the Research Engine Right Now in Your Browser</h2>
+  <p>
+    Nothing to install and no server trust required: the computations below execute directly on your own machine's processor, run automated mathematical self-checks before displaying results, and let you export seeded JSON/CSV reproduction files.
+  </p>
+
+  <div class="lab-box no-print">
+    <div class="lab-bar">
+      <div class="lab-tabs" role="tablist" aria-label="In-Browser Scientific Experiments">
+        <button type="button" role="tab" id="tab-anderson" aria-selected="true" onclick="selectLab('anderson')">1. Anderson Localization Solver (6 self-checks)</button>
+        <button type="button" role="tab" id="tab-ltee" aria-selected="false" onclick="selectLab('ltee')">2. Lenski MSU E. coli LTEE Fitness Fitter (Dryad MD5 verified)</button>
+      </div>
+      <a id="lab-ext-link" href="./static/anderson.html#transition" target="_blank" rel="noopener" style="font-size:0.84rem">Open full-screen &nearr;</a>
+    </div>
+    <iframe id="lab-iframe" class="lab-frame" src="./static/anderson.html" loading="lazy" title="Interactive In-Browser Scientific Experiment"></iframe>
+  </div>
+
+  <h2>3. Direct Links for Review &amp; Hiring</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>For Hiring Managers &amp; PIs</h3>
+      <p><a href="./resume"><strong>Full Living R&eacute;sum&eacute; (<code>/resume</code>)</strong></a> &mdash; 3 flagship systems, bench + national-lab experience (MSU PFAS Lab, Sandia National Labs, MSU Bioeconomy Institute, U.S. Army), education, and live hardware telemetry.</p>
+      <p style="margin:0"><a href="./resume-short"><strong>One-Page Printable R&eacute;sum&eacute; (<code>/resume-short</code>)</strong></a> &mdash; formatted to save cleanly as a single US Letter PDF via <code>Ctrl+P</code>.</p>
+    </div>
+    <div class="card amber">
+      <h3>Worked Notebooks &amp; Reproducibility</h3>
+      <p><a href="./sporeprint/lab/notebooks/"><strong>98 Published Notebooks</strong></a> &mdash; pharmacology, metagenomics, 16S pipelines, plasma MD, and lattice QCD with full outputs.</p>
+      <p style="margin:0"><a href="./sporeprint/thesis/14-biological-validation/"><strong>Doctoral Thesis Proposal (CMSE &times; MMG)</strong></a> &mdash; testing constrained-evolution statistical laws in Lenski's 75,000-generation MSU <em>E. coli</em> archive.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+function selectLab(which) {
+  var f = document.getElementById('lab-iframe');
+  var ext = document.getElementById('lab-ext-link');
+  var bA = document.getElementById('tab-anderson');
+  var bL = document.getElementById('tab-ltee');
+  var url = which === 'ltee' ? '/static/ltee.html' : '/static/anderson.html';
+  if (f && f.getAttribute('src') !== url) f.setAttribute('src', url);
+  if (ext) ext.href = url;
+  if (bA) bA.setAttribute('aria-selected', which === 'anderson' ? 'true' : 'false');
+  if (bL) bL.setAttribute('aria-selected', which === 'ltee' ? 'true' : 'false');
+}
+(function () {
+  var el = document.getElementById('live-gate');
+  if (!el || !window.fetch) return;
+  fetch('/api/mesh/self').then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+    if (!s || typeof s.name !== 'string' || typeof s.gate_up_secs !== 'number') return;
+    var t = s.gate_up_secs;
+    var up = t < 5400 ? Math.max(1, Math.round(t / 60)) + ' minutes' : t < 172800 ? Math.round(t / 3600) + ' hours' : Math.round(t / 86400) + ' days';
+    var parts = s.pi_body && s.pi_body.up && s.pi_body.up.length;
+    el.innerHTML = '<i></i><b>Live self-hosted research gate:</b> served by <code>' + s.name + '</code> (up ' + up + (parts ? ', ' + parts + ' Rust primals active' : '') + ').';
+    el.hidden = false;
+  }).catch(function () {});
+})();
+</script>
+
+<script src="./js/synapse.js"></script>
+</body>
+</html>

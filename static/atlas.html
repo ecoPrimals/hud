@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script data-gaia-hoist>/* this page is a copy hoisted to GitHub Pages: live routes read snapshots */
-(function(){var M={"/api/mesh": "snap/api-mesh.json", "/human": "snap/human.json", "/senses": "snap/senses.json", "/thymus": "snap/thymus.json", "/pulse": "snap/pulse.json", "/amoeba": "snap/amoeba.json", "/signal": "snap/signal.json", "/whitePaper": "snap/whitepaper.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
+(function(){var M={"/api/mesh": "snap/api-mesh.json", "/human": "snap/human.json", "/senses": "snap/senses.json", "/thymus": "snap/thymus.json", "/pulse": "snap/pulse.json", "/api/mesh/self": "snap/api-mesh-self.json", "/amoeba": "snap/amoeba.json", "/signal": "snap/signal.json", "/whitePaper": "snap/whitepaper.json", "/api/geo-beacons": "snap/api-geo-beacons.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
 for(var u=0;u<1;u++)B=B.replace(/[^\/]+\/$/,"");
 function R(p){if(typeof p!=="string"||p.charAt(0)!=="/"||p.charAt(1)==="/")return p;if(B!=="/"&&p.indexOf(B)===0)return p;return B+p.slice(1)}
 function S(u){for(var i=0;i<O.length;i++)if(u.indexOf(O[i]+"/")===0){u=u.slice(O[i].length);break}
@@ -461,29 +461,49 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
     ctx.restore(); return q;
   }
   function drawCore(s, anchor) {
-    var n = proj(90, 0), so = proj(-90, 0), f = 1.1;
+    var n = proj(90, 0), so = proj(-90, 0), f = 1.15;
     ctx.save();
     ctx.strokeStyle = 'rgba(212,175,55,.75)'; ctx.lineWidth = 1.4; ctx.fillStyle = 'rgba(212,175,55,.07)';
     ctx.beginPath(); ctx.arc(cx, cy, R * CORE_OUT, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = 'rgba(212,175,55,.16)'; ctx.beginPath(); ctx.arc(cx, cy, R * CORE_IN, 0, 7); ctx.fill(); ctx.stroke();
-    // the axis: one line through both poles and the core. The far half is dashed.
-    [[n, 'north pole · the top that spins'], [so, 'south pole · the still foot']].forEach(function (e) {
-      var p = e[0];
-      ctx.beginPath(); ctx.strokeStyle = 'rgba(200,214,229,.7)'; ctx.lineWidth = 1.2; ctx.setLineDash(p.z < 0 ? [3, 5] : []);
-      ctx.moveTo(cx, cy); ctx.lineTo(cx + (p.x - cx) * f, cy + (p.y - cy) * f); ctx.stroke(); ctx.setLineDash([]);
-      ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fillStyle = p === n ? '#c8d6e5' : '#06080b'; ctx.fill(); ctx.stroke();
-      if (R * Math.hypot(p.x - cx, p.y - cy) > 1) word(e[1], p.x + 8, p.y + (p === n ? -9 : 11), '#c8d6e5', 'left', 10);
+    // NULL-POLAR AXIS: relative from NULL CENTER (0.00) OUT to NORTH POLE (+90°N) and OUT to SOUTH POLE (-90°S).
+    [
+      [n,  face ? '🔭 +90°N · NULL→NORTH' : 'north pole (+90°N) · NULL→NORTH OUT · telescope', '#58a6ff'],
+      [so, face ? '🔬 -90°S · NULL→SOUTH' : 'south pole (-90°S) · NULL→SOUTH OUT · microscope', '#f0a968']
+    ].forEach(function (e) {
+      var p = e[0], col = e[2], ex = cx + (p.x - cx) * f, ey = cy + (p.y - cy) * f;
+      ctx.beginPath(); ctx.strokeStyle = col; ctx.lineWidth = 2.0; ctx.setLineDash(p.z < -0.15 ? [4, 4] : []);
+      ctx.moveTo(cx, cy); ctx.lineTo(ex, ey); ctx.stroke(); ctx.setLineDash([]);
+      // Outward polar arrowhead from Null Center -> Pole
+      var ang = Math.atan2(ey - cy, ex - cx), ah = 6.5;
+      if (Math.hypot(ex - cx, ey - cy) > 10) {
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - ah * Math.cos(ang - 0.45), ey - ah * Math.sin(ang - 0.45));
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - ah * Math.cos(ang + 0.45), ey - ah * Math.sin(ang + 0.45));
+        ctx.strokeStyle = col; ctx.lineWidth = 1.7; ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, 7); ctx.fillStyle = p === n ? '#58a6ff' : '#f0a968'; ctx.fill();
+      ctx.strokeStyle = '#06080b'; ctx.lineWidth = 1.2; ctx.stroke();
+      if (R * Math.hypot(p.x - cx, p.y - cy) > 1) word(e[1], ex + (p === n ? 0 : 0), ey + (ey <= cy ? -9 : 11), col, 'center', face ? 9.5 : 10);
     });
     ctx.restore();
     plumb(s.sun, '#ffd93d'); plumb(s.moon, '#c8d6e5');
     var q = plumb(anchor, '#2ecc71', true), dx = q.x - cx, dy = q.y - cy, len = Math.hypot(dx, dy);
     if (len > 60) {
       var ox = -dy / len * 11, oy = dx / len * 11;
-      word('1.00', cx + dx * 0.8 + ox * 1.3, cy + dy * 0.8 + oy * 1.3, '#2ecc71', 'center', 13);
-      word('.55', cx + dx * CORE_OUT + ox, cy + dy * CORE_OUT + oy, '#d4af37', 'center', 10);
-      word('.19', cx + dx * CORE_IN + ox, cy + dy * CORE_IN + oy, '#d4af37', 'center', 10);
+      word('1.00', cx + dx * 0.8 + ox * 1.3, cy + dy * 0.8 + oy * 1.3, '#2ecc71', 'center', 12);
+      word('.55', cx + dx * CORE_OUT + ox, cy + dy * CORE_OUT + oy, '#d4af37', 'center', 9.5);
+      word('.19', cx + dx * CORE_IN + ox, cy + dy * CORE_IN + oy, '#d4af37', 'center', 9.5);
     }
-    ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 7); ctx.fillStyle = '#2ecc71'; ctx.fill();
+    // NULL CENTER OF GAIA (0.00)
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, 5.5, 0, 7); ctx.fillStyle = '#0b1017'; ctx.fill();
+    ctx.strokeStyle = '#3fb950'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, 2.2, 0, 7); ctx.fillStyle = '#58a6ff'; ctx.fill();
+    word('0 · NULL', cx + 9, cy, '#7ee787', 'left', face ? 9.5 : 10.5);
+    ctx.restore();
   }
   function line(list, colour, width, dash) {
     ctx.save(); ctx.strokeStyle = colour; ctx.lineWidth = width; if (dash) ctx.setLineDash(dash);
@@ -501,16 +521,20 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
       for (i = 0; i < 3; i++) line(along(c[i].p, c[(i + 1) % 3].p, 8), GOLD, 1.8);
       return;
     }
-    T.wide.forEach(function (w) {                                    // the widened corners: a ring each; their names are the pins' own, written only where the pins' names are not
+    T.wide.forEach(function (w) {                                    // the widened corners: geo-locked Me / Chipmunk / Cloud GIS intermesh
       var q = proj(w.p.lat, w.p.lon); if (q.z < 0) return;
-      ctx.save(); ctx.strokeStyle = GOLD; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(q.x, q.y, 8 * rs, 0, 7); ctx.stroke(); ctx.restore();
-      if (face) label(w.short, q.x, q.y + 17, GOLD, 'center', 9);
+      var roleTag = w.p.id === 'pictured-rocks' ? '🐿️ Chipmunk · Pictured Rocks'
+                  : w.p.id === 'yellowstone' ? '☁️ Cloud · Yellowstone'
+                  : w.p.id === 'alexandria' ? '☁️ Cloud · Alexandria' : w.short;
+      ctx.save(); ctx.strokeStyle = w.p.id === 'pictured-rocks' ? '#7ee787' : GOLD; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(q.x, q.y, 8 * rs, 0, 7); ctx.stroke(); ctx.restore();
+      if (face) label(roleTag, q.x, q.y + 16, w.p.id === 'pictured-rocks' ? '#7ee787' : GOLD, 'center', 9);
     });
     for (i = 0; i < 3; i++) wide = Math.max(wide, Math.hypot(at[i].x - at[(i + 1) % 3].x, at[i].y - at[(i + 1) % 3].y));
     ctx.save(); ctx.strokeStyle = GOLD; ctx.lineWidth = 1.4;
     function ring(q, r) { ctx.beginPath(); ctx.arc(q.x, q.y, r * rs, 0, 7); ctx.stroke(); }
-    if (wide < 70) {                                                  // from far off the three corners are one mark
-      m = proj(T.mid.lat, T.mid.lon); if (m.z > 0) { ring(m, 10); label('the triangle', m.x, m.y + 21, GOLD, 'center', 10); }
+    if (wide < 70) {                                                  // from far off the three corners are one mark: Me · Home (Michigan)
+      m = proj(T.mid.lat, T.mid.lon); if (m.z > 0) { ring(m, 10); label(face ? '🏠 Me · Home (MI)' : 'the triangle · Home', m.x, m.y + 21, '#58a6ff', 'center', 10); }
     } else {
       var close = Math.hypot(at[0].x - at[1].x, at[0].y - at[1].y) < 90, left = at[0].x <= at[1].x;
       for (i = 0; i < 3; i++) {
@@ -784,9 +808,9 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
   cv.addEventListener('wheel', function (e) {
     e.preventDefault();
     var dy = e.deltaY || e.deltaX;                                   // with Shift held some browsers hand the wheel over as sideways
-    if (face) { here = null; setAhead(ahead + dy * (e.deltaMode ? 0.33 : 0.01) * (e.shiftKey ? 86400000 : 3600000)); }      // on the HUD's face the wheel is the clock: an hour a notch, a day with Shift
-    else if (scrollTime || e.shiftKey) stepTime(dy * (e.deltaMode ? 0.33 : 0.01));
-    else zoom(Math.exp(-dy * (e.deltaMode ? 0.05 : 0.0016)));
+    if (face && e.shiftKey) { here = null; setAhead(ahead + dy * (e.deltaMode ? 0.33 : 0.01) * 86400000); }   // Shift+wheel on HUD face turns the UTC clock
+    else if (!face && (scrollTime || e.shiftKey)) stepTime(dy * (e.deltaMode ? 0.33 : 0.01));
+    else zoom(Math.exp(-dy * (e.deltaMode ? 0.05 : 0.0016)));        // Google-Earth GIS zoom right on the HUD globe!
   }, {passive: false});
   cv.addEventListener('dblclick', function () { if (face) { here = null; setAhead(0); setDial(true); } });
   cv.addEventListener('keydown', function (e) {
@@ -1144,13 +1168,82 @@ button[aria-pressed=true]{color:#06080b;background:var(--green);border-color:var
   if (sky.stars) get('/static/atlas-stars.json').then(function (c) { starCat = c; dirty = true; }).catch(function () {});   // without them the globe stands in an empty sky
   get('/static/atlas-pins.json').then(function (d) {
     pins = d.pins; meta = d; homeId = d.triangle && d.triangle.corners && d.triangle.corners[0] ? d.triangle.corners[0].pin : null; setTriangle(); kTri.hidden = !T; kGraph.hidden = !(d.graph || d.backscatter); fillMoments(); fill(); dirty = true;
-    if (face) {                                                       // the HUD's face: the dial, the triangle with its far body and its widening, and whatever time the address names
-      view.lat = GO.clock[0]; view.lon = GO.clock[1]; view.k = GO.clock[2]; dial = true; tri = !!T; fromHash(); dirty = true;
+    if (face) {                                                       // the HUD's GIS Intermesh Sphere: plumb Null→North (+90°N) & Null→South (-90°S), geo-locked Me+Chipmunk+Cloud triangle & Spore GIS arcs
+      view.lat = 26; view.lon = -84.55; view.k = 1.04; core = true; dial = false; tri = !!T; graphOn = true; fromHash(); dirty = true;
       return;
     }
     askHouse();
     if (!fromHash() && !/[?&]stay\b/.test(location.search)) setTimeout(function () { goTo(GO.michigan[0], GO.michigan[1], GO.michigan[2]); }, 700);
   }).catch(function (e) { panel.textContent = 'The pins did not load.'; if (window.console) console.error(e); });
+  // Live HUD GIS Intermesh & Gaia Gaze Bridge (connects Globe <-> HUD GIS Bar <-> Tube Poles <-> SKIN Gaze)
+  function emitAtlasGaze() {
+    if (window.parent === window) return;
+    var best = null, bd = 999;
+    pins.forEach(function (p) {
+      var d = apart({lat: view.lat, lon: view.lon}, p);
+      if (d < bd) { bd = d; best = p; }
+    });
+    var nearLabel = 'Earth Sphere';
+    if (Math.abs(view.lat) > 82) nearLabel = view.lat > 0 ? '+90°N Polaris · North Pole' : '-90°S Terra · South Pole';
+    else if (Math.abs(view.lat) < 3 && Math.abs(view.lon - (-84.55)) < 8) nearLabel = '0° Null Equator · Plumb Axis';
+    else if (best && bd <= 8.5) nearLabel = short(best.name);
+    else nearLabel = (view.lat >= 0 ? view.lat.toFixed(1) + '°N ' : (-view.lat).toFixed(1) + '°S ') + (view.lon >= 0 ? view.lon.toFixed(1) + '°E' : (-view.lon).toFixed(1) + '°W');
+    try {
+      window.parent.postMessage({
+        gaiaAtlasGaze: {
+          lat: +view.lat.toFixed(4),
+          lon: +view.lon.toFixed(4),
+          k: +view.k.toFixed(3),
+          core: core,
+          tri: tri,
+          graph: graphOn,
+          dial: dial,
+          nearId: (best && bd <= 8.5) ? best.id : null,
+          nearName: nearLabel,
+          nearDeg: +bd.toFixed(1)
+        }
+      }, location.origin);
+    } catch (_) {}
+  }
+  setInterval(emitAtlasGaze, 1200);
+  cv.addEventListener('pointerup', function () { setTimeout(emitAtlasGaze, 60); });
+  cv.addEventListener('wheel', function () { setTimeout(emitAtlasGaze, 60); });
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !e.data || !e.data.gaiaHudGis) return;
+    var cmd = e.data.gaiaHudGis;
+    if (cmd.op === 'fly' && typeof cmd.lat === 'number' && typeof cmd.lon === 'number') {
+      if (cmd.dial === false) dial = false;
+      if (typeof cmd.core === 'boolean') core = cmd.core;
+      goTo(cmd.lat, cmd.lon, cmd.k || 1.1);
+    } else if (cmd.op === 'pin' && cmd.id) {
+      var p = pinOf(cmd.id);
+      if (p) goTo(p.lat, p.lon, cmd.k || 6.5);
+    } else if (cmd.op === 'zoom') {
+      zoom(cmd.factor || 1.35);
+    } else if (cmd.op === 'toggleCore') {
+      core = cmd.value != null ? !!cmd.value : !core;
+      dirty = true;
+    } else if (cmd.op === 'toggleGraph') {
+      graphOn = cmd.value != null ? !!cmd.value : !graphOn;
+      dirty = true;
+    } else if (cmd.op === 'toggleTri') {
+      tri = cmd.value != null ? !!cmd.value : !tri;
+      dirty = true;
+    } else if (cmd.op === 'toggleDial') {
+      dial = cmd.value != null ? !!cmd.value : !dial;
+      if (dial) goTo(90, 0, 1);
+      else goTo(26, -84.55, 1.04);
+      dirty = true;
+    } else if (cmd.op === 'plumbTube') {
+      // Exact cross-body anchor: Null (0.00) at centre, +90°N straight UP, -90°S straight DOWN, facing Home/Michigan
+      dial = false; core = true; tri = !!T; graphOn = true;
+      goTo(0.0, -84.55, 1.0);
+    }
+    dirty = true;
+    setTimeout(emitAtlasGaze, 120);
+  });
+
   window.atlas = {go: goTo, view: view, core: function (on) { core = !!on; kCore.setAttribute('aria-pressed', core ? 'true' : 'false'); dirty = true; }, stand: function (lat, lon) { you = lat == null ? null : {lat: lat, lon: lon}; fill(); dirty = true; }, marks: function () { return marks; }, pick: function (id) { var p = pins.filter(function (q) { return q.id === id; })[0]; if (p) show(p); return !!p; }, at: function (ms) { here = null; setAhead(ms - Date.now()); },
     tri: function (on, stay) { setTri(on, stay); }, measure: measure, noon: function (id, ms) { var p = pins.filter(function (q) { return q.id === id; })[0]; return p ? noon(p, ms == null ? now() : ms) : null; },
     now: now, moment: moment, moments: function () { return moments().map(function (m) { var t = whenOf(m); return {id: m.id, at: m.at, name: m.name, ms: t, stamp: t == null ? null : sky.stamp(t)}; }); },

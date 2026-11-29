@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-gaia-hoist>/* this page is a copy hoisted to GitHub Pages: live routes read snapshots */
+(function(){var M={"/api/mesh": "snap/api-mesh.json", "/human": "snap/human.json", "/senses": "snap/senses.json", "/thymus": "snap/thymus.json", "/pulse": "snap/pulse.json", "/api/mesh/self": "snap/api-mesh-self.json", "/amoeba": "snap/amoeba.json", "/signal": "snap/signal.json", "/whitePaper": "snap/whitepaper.json", "/api/geo-beacons": "snap/api-geo-beacons.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
+for(var u=0;u<0;u++)B=B.replace(/[^\/]+\/$/,"");
+function R(p){if(typeof p!=="string"||p.charAt(0)!=="/"||p.charAt(1)==="/")return p;if(B!=="/"&&p.indexOf(B)===0)return p;return B+p.slice(1)}
+function S(u){for(var i=0;i<O.length;i++)if(u.indexOf(O[i]+"/")===0){u=u.slice(O[i].length);break}
+var q=u.indexOf("?"),p=q<0?u:u.slice(0,q);return M[p]?B+M[p]+"?t="+Date.now():R(u)}
+window.fetch=function(u,o){try{if(typeof u==="string")return f.call(window,S(u),o)}catch(e){}return f.call(window,u,o)};
+try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(typeof u==="string")arguments[1]=S(u);return xo.apply(this,arguments)}}catch(e){}
+function P(c,k){try{var p=c.prototype,d=Object.getOwnPropertyDescriptor(p,k);if(d&&d.set)Object.defineProperty(p,k,{get:d.get,set:function(v){d.set.call(this,R(v))},configurable:true,enumerable:d.enumerable})}catch(e){}}
+P(HTMLScriptElement,"src");P(HTMLImageElement,"src");P(HTMLLinkElement,"href");P(HTMLIFrameElement,"src");P(HTMLMediaElement,"src");P(HTMLSourceElement,"src");
+var sa=Element.prototype.setAttribute;
+try{Element.prototype.setAttribute=function(k,v){if((k==="src"||k==="href"||k==="poster")&&this.tagName!=="A")v=R(v);return sa.call(this,k,v)}}catch(e){}
+/* a link stays inside this site whether it is written from the root or with this origin in full (a page that
+   builds its links from location.host would otherwise land beside the site); a link to a live route opens its snapshot */
+function A(a){try{var h=a.getAttribute("href");if(!h)return;var o=location.origin,p=null;
+if(h.charAt(0)==="/"&&h.charAt(1)!=="/")p=h;else if(h.indexOf(o+"/")===0)p=h.slice(o.length);else if(h===o)p="/";
+if(p===null)return;if(p+"/"===B)p=B;for(var i=0;i<SITES.length;i++)if(SITES[i]!==B&&p.indexOf(SITES[i])===0)return;
+var q=p.search(/[?#]/),k=q<0?p:p.slice(0,q),n=M[k]?B+M[k]:R(p);if(n!==h)sa.call(a,"href",n)}catch(e){}}
+function AA(n){if(!n||n.nodeType!==1)return;if(n.tagName==="A")A(n);if(n.querySelectorAll){var l=n.querySelectorAll("a[href]");for(var i=0;i<l.length;i++)A(l[i])}}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(a)A(a)},true);
+document.addEventListener("DOMContentLoaded",function(){AA(document.documentElement)});
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==="attributes"){if(ms[i].target.tagName==="A")A(ms[i].target);continue}
+for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeType!==1)continue;AA(n);
+var l=n.matches&&n.matches('img[src^="/"]')?[n]:[];if(n.querySelectorAll)l=l.concat([].slice.call(n.querySelectorAll('img[src^="/"]')));
+for(var k=0;k<l.length;k++){var s=l[k].getAttribute("src");if(s.charAt(1)!=="/"&&R(s)!==s)l[k].src=s}}}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]})}catch(e){}
+if(true)document.addEventListener("DOMContentLoaded",function(){f.call(window,B+"snap/meta.json?t="+Date.now()).then(function(r){return r.json()}).then(function(m){
+var d=document.createElement("div");d.textContent="snapshot \u00b7 "+m.by+" \u00b7 "+m.ts.replace("T"," ").slice(0,16)+" UTC \u00b7 the live gate is at home";
+d.style.cssText="position:fixed;right:8px;bottom:6px;z-index:99999;font:11px monospace;color:#ccc;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:3px;pointer-events:none";
+document.body.appendChild(d)}).catch(function(){})});
+/* the old HUD's pages beside this face ask from the root; the worker places those asks (pages-bounce/sw.js, set by pages-bounce.py) */
+if(B==="/hud/"&&"serviceWorker" in navigator)try{navigator.serviceWorker.register("/hud/sw.js",{scope:"/hud/"}).catch(function(){})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Mok &mdash; r&eacute;sum&eacute;</title>
+<meta name="description" content="Kevin Mok: one-page r&eacute;sum&eacute;. Microbiologist and data scientist; builder of ecoPrimals, a self-hosted scientific computing system.">
+<style>
+:root {
+  --bg: #08090b; --line: #232830; --text: #e0dcd6; --muted: #9a958d; --bright: #f5f0e8;
+  --amber: #d4a574; --blue: #7ea6dc;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--text); font: 15px/1.45 var(--font); }
+main { max-width: 820px; margin: 0 auto; padding: 36px 24px 48px; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 4px; color: var(--bright); }
+h2 { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber);
+     margin: 22px 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
+p { margin: 0 0 8px; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.lead { color: var(--bright); margin: 0 0 8px; }
+.contact { color: var(--muted); font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+button.print { font: inherit; font-size: 0.85rem; color: var(--text); background: #111417;
+               border: 1px solid var(--line); border-radius: 6px; padding: 6px 11px; cursor: pointer; white-space: nowrap; }
+button.print:hover { border-color: var(--amber); }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; margin: 0 0 7px; }
+.row b { color: var(--bright); }
+.row .when { color: var(--muted); font-size: 0.9rem; white-space: nowrap; text-align: right; }
+.row p { grid-column: 1 / -1; margin: 1px 0 0; }
+ul { margin: 0 0 6px; padding-left: 1.15em; }
+li { margin: 0 0 5px; }
+li b { color: var(--bright); }
+.two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0 28px; }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } .row .when { text-align: left; } }
+@media print {
+  :root { --bg: #fff; --line: #bdbdbd; --text: #111; --muted: #444; --bright: #000; --amber: #6b3f0c; --blue: #111; }
+  html, body { background: #fff; }
+  body { font-size: 9.4pt; line-height: 1.33; }
+  main { max-width: none; padding: 0; }
+  button.print, .screen { display: none; }
+  h1 { font-size: 18pt; } h2 { margin: 9pt 0 4pt; padding-bottom: 2pt; }
+  p { margin-bottom: 4pt; } li { margin-bottom: 2.5pt; } .row { margin-bottom: 4pt; }
+  @page { size: letter; margin: 12mm 14mm; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+  <div>
+    <h1>Kevin Mok</h1>
+    <p class="lead">Microbiologist and data scientist. I rebuild published science as software that runs on any machine and checks its own answers.</p>
+  </div>
+  <button class="print" onclick="window.print()">Print / save as PDF</button>
+</div>
+<div class="contact">
+  <span>Lansing, Michigan</span>
+  <a href="mailto:mokkevin@msu.edu">mokkevin@msu.edu</a>
+  <a href="mailto:eco.primal@pm.me">eco.primal@pm.me</a>
+  <span>Portfolio: <a href="./resume">primals.eco/resume</a></span>
+  <span>Research Engine: <a href="./gonzales">primals.eco/gonzales</a></span>
+  <span>Code: <a href="https://github.com/syntheticChemistry">github.com/syntheticChemistry</a></span>
+</div>
+
+<h2>Selected work &mdash; ecoPrimals, founder and lead architect, 2023 &ndash; present</h2>
+<p>A self-hosted scientific computing system in Rust, built by one person working with AI coding agents: 175+ published papers reproduced with stated numerical tolerances, 93,700+ automated tests, 43 public repositories, running on eleven machines I own. Open source, AGPL-3.0.</p>
+<ul>
+  <li><b>tideGlass, drug discovery.</b> Rebuilt the GPS drug-screening platform (Bin Chen Lab, MSU; <em>Cell</em> 2026) from its published methods and primary data, on a task set by Andrea Gonzales (MSU Pharmacology &amp; Toxicology). Seven science modules in one program, 220 tests; now being packaged and extended to neurofibromatosis.</li>
+  <li><b>Anderson-QS, biology and physics.</b> Used the physics of waves in disordered material to model when a chemical signal spreads through bacteria or skin. Applied it to the published pharmacology of itch, using values from three of Andrea Gonzales's papers (359 consistency checks pass), and checked the mathematics against eleven papers. The model runs in a browser: <a href="./anderson-lab">primals.eco/anderson-lab</a>.</li>
+  <li><b>hotSpring, plasma physics and lattice QCD.</b> Reproduced plasma simulations from Michael Murillo's group at MSU (nine of nine reference cases; five silent bugs found in the original code), then ran lattice QCD on consumer graphics cards without CUDA. NVIDIA and AMD cards agree to 6 parts per million; 40 to 53 times faster than the processor.</li>
+  <li><b>The platform underneath.</b> Wrote the key management, encrypted networking between machines, content-addressed storage, cross-vendor graphics-card mathematics and provenance records that the science runs on, and self-host the web, mail and build systems.</li>
+</ul>
+
+<h2>Experience</h2>
+<div class="row">
+  <div><b>PFAS Research Lab, Michigan State University</b> &mdash; Research Specialist</div><div class="when">Oct 2024 &ndash; Oct 2025</div>
+  <p>Scaled the lab's capacity to measure &ldquo;forever chemicals&rdquo; in environmental samples; put EPA methods and written procedures in place; applied data science and molecular methods to detection and remediation.</p>
+</div>
+<div class="row">
+  <div><b>Sandia National Laboratories</b> &mdash; Research Fellow</div><div class="when">Summer 2024</div>
+  <p>Designed and ran experiments on bacterial toxins in raceway-pond algae, with high-throughput sequencing and the bioinformatics analysis.</p>
+</div>
+<div class="row">
+  <div><b>MSU Bioeconomy Institute</b> &mdash; Biotechnician</div><div class="when">Jan 2019 &ndash; May 2024</div>
+  <p>Contract fermentation lab, biosafety level 2, bench to pilot scale. Ran HPLC, mass spectrometry and enzyme assays and microbial counts for client reports. Wrote the programs that controlled fermentation and automated the lab's data processing. Trained every new hire.</p>
+</div>
+<div class="row">
+  <div><b>Hausbeck Plant Pathology Lab and ROME Lab, MSU</b> &mdash; Research Assistant</div><div class="when">Jan 2018 &ndash; Jan 2019</div>
+  <p>Ran spore traps on farms across Mid-Michigan and worked with growers; isolated rumen bacteria and presented the results.</p>
+</div>
+<div class="row">
+  <div><b>U.S. Army, 25th Infantry Division</b> &mdash; Infantryman</div><div class="when">2012 &ndash; 2015</div>
+  <p>Company intelligence support: reports and terrain models from maps and satellite imagery, briefings for 130 soldiers. Radio operator: $2 million of communications equipment with zero loss; managed cryptographic keys for secure communications.</p>
+</div>
+
+<div class="two">
+  <div>
+    <h2>Education</h2>
+    <p><b>M.S. Data Science</b>, Michigan State University, 2025<br>Completed while working full time.</p>
+    <p><b>B.S. Microbiology</b>, minor in Bioethics, Michigan State University, 2018</p>
+    <p><b>Doctoral aim:</b> constrained evolution, tested on Lenski's long-term <em>E. coli</em> experiment; computation (CMSE) with microbiology (MMG) at Michigan State. <a href="./sporeprint/thesis/14-biological-validation/">Draft chapter</a>.</p>
+  </div>
+  <div>
+    <h2>Skills</h2>
+    <p><b>Software:</b> Rust, Python, R, SQL; graphics-card computing (WGSL, Vulkan); Linux administration, networking, applied cryptography.</p>
+    <p><b>Analysis:</b> bioinformatics (sequencing, metagenomics, gene expression), statistics, machine learning.</p>
+    <p><b>Bench:</b> aseptic technique, fermentation to pilot scale, HPLC, mass spectrometry, biosafety level 2.</p>
+  </div>
+</div>
+
+<p class="screen" style="color:var(--muted);font-size:0.85rem;margin-top:22px">Detail, evidence and what is not yet done for each project: <a href="./static/resume.html">the full portfolio page</a>. Or <a href="./static/anderson.html#transition">run an experiment now</a>, or <a href="./static/ltee.html">fit Lenski's long-term experiment from its published counts</a>.</p>
+
+</main>
+
+<script src="./js/synapse.js"></script>
+</body>
+</html>

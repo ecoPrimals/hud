@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script data-gaia-hoist>/* this page is a copy hoisted to GitHub Pages: live routes read snapshots */
-(function(){var M={"/api/mesh": "snap/api-mesh.json", "/human": "snap/human.json", "/senses": "snap/senses.json", "/thymus": "snap/thymus.json", "/pulse": "snap/pulse.json", "/amoeba": "snap/amoeba.json", "/signal": "snap/signal.json", "/whitePaper": "snap/whitepaper.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
+(function(){var M={"/api/mesh": "snap/api-mesh.json", "/human": "snap/human.json", "/senses": "snap/senses.json", "/thymus": "snap/thymus.json", "/pulse": "snap/pulse.json", "/api/mesh/self": "snap/api-mesh-self.json", "/amoeba": "snap/amoeba.json", "/signal": "snap/signal.json", "/whitePaper": "snap/whitepaper.json", "/api/geo-beacons": "snap/api-geo-beacons.json"},B=location.pathname.replace(/[^\/]*$/,""),f=window.fetch,O=[location.origin].concat(["https://primals.eco", "http://primals.eco", "//primals.eco", "https://www.primals.eco", "https://nestgate.io", "https://hud.primals.eco"]),SITES=["/hud/", "/nestgate.io/"];
 for(var u=0;u<0;u++)B=B.replace(/[^\/]+\/$/,"");
 function R(p){if(typeof p!=="string"||p.charAt(0)!=="/"||p.charAt(1)==="/")return p;if(B!=="/"&&p.indexOf(B)===0)return p;return B+p.slice(1)}
 function S(u){for(var i=0;i<O.length;i++)if(u.indexOf(O[i]+"/")===0){u=u.slice(O[i].length);break}
@@ -34,7 +34,20 @@ document.body.appendChild(d)}).catch(function(){})});
 if(B==="/hud/"&&"serviceWorker" in navigator)try{navigator.serviceWorker.register("/hud/sw.js",{scope:"/hud/"}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nestgate.io — Klein Face — //\\</title>
+<title>nestgate.io — Sovereign Klein Surface, 8-Layer Body &amp; MCP Membrane</title>
+<meta name="description" content="nestgate.io is Gaia's sovereign Klein-bottle CIS/TRANS membrane: 8 biological-computational layers, Rapping Chipmunk entity sorter, Beat+Breath RFC 4226 OTP, and agent/MCP interface.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://nestgate.io/">
+<link rel="sitemap" type="application/xml" href="https://nestgate.io/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nestgate.io">
+<meta property="og:title" content="nestgate.io — Sovereign Klein Surface &amp; 8-Layer Membrane">
+<meta property="og:description" content="8 CIS/TRANS layers, Rapping Chipmunk Big Band OTP sorter, and sovereign MCP/agent membrane connected to primals.eco.">
+<meta property="og:url" content="https://nestgate.io/">
+<meta property="og:image" content="https://primals.eco/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="nestgate.io — Sovereign Klein Surface">
+<meta name="twitter:description" content="Gaia's 8-layer CIS/TRANS Klein membrane, Rapping Chipmunk Big Band OTP, and sovereign agent interface.">
 <style>
 /* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
    The living organism. Dark with warm accents.
@@ -381,7 +394,7 @@ html.panes #pane-say{display:block}
 </style>
 </head>
 <body>
-<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="./" class="gaia-nav-brand">gaia</a><a href="./#organism">Organism</a><a href="./#investigation">Investigation</a><a href="./#knowledge">Knowledge</a><a href="./#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="./" class="gaia-nav-brand">gaia</a><a href="./resume" style="color:#5aad72;font-weight:600">R&eacute;sum&eacute;</a><a href="./gonzales" style="color:#d4a574;font-weight:600">Research Engine</a><a href="./#organism">Organism</a><a href="./#investigation">Investigation</a><a href="./#knowledge">Knowledge</a><a href="./#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
 <main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
 <div class="body-face">
   <!-- HEADER -->
@@ -458,6 +471,10 @@ html.panes #pane-say{display:block}
         <button type="button" id="key-none" title="let every HUD sleep">none</button>
         <button type="button" id="key-klein" aria-pressed="false" title="turn the face inside out: the sky comes inside, the ground goes to the rim, cis and trans change sides">invert · klein</button>
         <button type="button" id="key-layers" aria-pressed="false" title="unroll the corona: the live views sit in their layers below instead of on the rings">layers</button>
+        <button type="button" id="key-hk-1" data-hook="?" title="? 1D Button Hook: wake chipmunk &amp; signal on the skin ring" style="color:#58a6ff;border-color:rgba(88,166,255,.45)">?</button>
+        <button type="button" id="key-hk-2" data-hook="??" title="?? 2D Toggle Hook: flip cis↔trans Klein fold" style="color:#bc8cff;border-color:rgba(188,140,255,.45)">??</button>
+        <button type="button" id="key-hk-3" data-hook="???" title="??? 3D Deep Hook: expand Rapping Chipmunk Big Band φ-pane" style="color:#3fb950;border-color:rgba(63,185,80,.45)">???</button>
+        <button type="button" id="key-hk-o" data-hook="O" title="O Circle Hook: jump to active cron rings &amp; pulse expanding organ bubbles" style="color:#ffd93d;border-color:rgba(255,217,61,.55)">O · crons</button>
       </div>
     </div>
 
@@ -467,33 +484,33 @@ html.panes #pane-say{display:block}
       </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">skin</button><span class="side">trans · out</span></h2>
-        <div class="cell painting-cell" id="painting-cell">
-          <img id="painting-img" src="./data/paintings/gaia-paints-earth-4th-seat.jpg" alt="Gaia paints Earth">
-          <div class="label" id="painting-label">gaia-paints-earth-4th-seat</div>
-        </div>
+  <div class="cell painting-cell" id="painting-cell">
+    <img id="painting-img" src="./data/paintings/gaia-paints-earth-4th-seat.jpg" alt="Gaia paints Earth">
+    <div class="label" id="painting-label">gaia-paints-earth-4th-seat</div>
+  </div>
       </div>
     </section>
 
     <section class="layer" data-layer="head" style="--i:2" aria-label="head">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">head</button><span class="side">cis · in</span></h2>
-        <div class="cell">
+  <div class="cell">
           <h3>📡 live sensors</h3>
           <div class="feed-list" id="sensor-list">loading...</div>
         </div>
-      </div>
+  </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">head</button><span class="side">trans · out</span></h2>
-      </div>
+  </div>
     </section>
 
     <section class="layer" data-layer="brain" style="--i:3" aria-label="brain">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">brain</button><span class="side">cis · in</span></h2>
-        <div class="cell">
-          <h3>⚡ neurons</h3>
-          <div class="neuron-list" id="neuron-list">loading...</div>
-        </div>
+  <div class="cell">
+    <h3>⚡ neurons</h3>
+    <div class="neuron-list" id="neuron-list">loading...</div>
+  </div>
       </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">brain</button><span class="side">trans · out</span></h2>
@@ -503,36 +520,36 @@ html.panes #pane-say{display:block}
     <section class="layer" data-layer="heart" style="--i:4" aria-label="heart">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">heart</button><span class="side">cis · in</span></h2>
-        <div class="cell">
+  <div class="cell">
           <h3>🫀 pulse</h3>
           <div class="pulse-data" id="pulse-data">loading...</div>
         </div>
       </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">heart</button><span class="side">trans · out</span></h2>
-      </div>
+  </div>
     </section>
 
     <section class="layer" data-layer="guts" style="--i:5" aria-label="guts">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">guts</button><span class="side">cis · in</span></h2>
-        <div class="cell">
+  <div class="cell">
           <h3>📝 reedit</h3>
           <div class="feed-list" id="reedit-feed">loading...</div>
         </div>
       </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">guts</button><span class="side">trans · out</span></h2>
-      </div>
+  </div>
     </section>
 
     <section class="layer" data-layer="metabolism" style="--i:6" aria-label="metabolism">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">metabolism</button><span class="side">cis · in</span></h2>
-        <div class="cell">
-          <h3>⏰ temporal</h3>
-          <div class="pulse-data" id="temporal-data">loading...</div>
-        </div>
+  <div class="cell">
+    <h3>⏰ temporal</h3>
+    <div class="pulse-data" id="temporal-data">loading...</div>
+  </div>
       </div>
       <div class="face trans" data-face="trans">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">metabolism</button><span class="side">trans · out</span></h2>
@@ -555,9 +572,9 @@ html.panes #pane-say{display:block}
     <section class="layer" data-layer="ground" style="--i:8" aria-label="ground">
       <div class="face cis" data-face="cis">
         <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">ground</button><span class="side">cis · in</span></h2>
-        <div class="cell">
-          <h3>🌍 earth</h3>
-          <div class="feed-list" id="earth-data">loading...</div>
+  <div class="cell">
+    <h3>🌍 earth</h3>
+    <div class="feed-list" id="earth-data">loading...</div>
         </div>
       </div>
       <div class="face trans" data-face="trans">
@@ -773,6 +790,7 @@ setInterval(rotatePainting, 20000);
   // On GitHub Pages the gate's pages are copies; the all-senses HUD and the older pane live on the hud site there.
   var away = !!document.querySelector('script[data-gaia-hoist]');
   var HUDS = [ // id, label, what it is, layer, face, at home, on Pages when it differs (null = not there)
+    ['chipmunk','chipmunk',       'membrane sorter & entity deck (nestgate.io/chipmunk)', 'skin', 'cis', 'static/chipmunk.html'],
     ['signal',  'signal',         'observatory: what touches the membrane', 'skin',       'cis',   'static/signal.html'],
     ['outer',   'outer face',     'the face the houses show',               'skin',       'trans', 'static/outer-face.html'],
     ['ghost',   'ghost',          'the thin veil over any face',            'skin',       'trans', 'static/ghost-overlay.html'],
@@ -782,8 +800,10 @@ setInterval(rotatePainting, 20000);
     ['deck',    'space deck',     'the mouth',                              'head',       'trans', 'static/deck.html'],
     ['klein',   'klein',          'sensation: the klein triad',             'brain',      'trans', 'static/klein.html'],
     ['pane',    'sovereign pane', 'the older pane',                         'brain',      'trans', null,                     'https://ecoprimals.github.io/hud/pane.html'],
+    ['bigband', 'big band',       'rapping chipmunk · 6-VPS GA · beat/breath OTP', 'heart', 'cis', '/chipmunk-song-live.html'],
     ['polaris', 'north star',     'heartbeat, compute, tissues',            'heart',      'trans', 'static/polaris.html'],
     ['hub',     'cis\u25c9trans', 'the tract: what came in, where it goes', 'guts',       'trans', 'static/hub.html'],
+    ['apu',     'neural APU',     'biomeOS Neural APU · 17 Rust primals',   'muscle',     'cis',   'static/neural-api.html'],
     ['dock',    'space dock',     'the gallery: what the hands made',       'muscle',     'trans', 'static/spacedock.html']
   ].map(function(h){ return {id:h[0], label:h[1], say:h[2], layer:h[3], face:h[4], url: away && h.length > 6 ? h[6] : h[5], state:0}; })
    .filter(function(h){ return !!h.url; });
@@ -1104,10 +1124,52 @@ setInterval(rotatePainting, 20000);
     ro.observe(board); ro.observe(stage); HUDS.forEach(function(h){ if (h.disc) ro.observe(h.disc); });
   } else window.addEventListener('resize', function(){ HUDS.forEach(fit); });
   setInterval(drawSky, 60000);                        // the sky moves a quarter of a degree a minute
-  if (window.gaiaOne) window.gaiaOne.on(function(){ drawSky(); });   // another face moved the clock or the place: the ring follows
+  // Wire ? / ?? / ??? / O stage keys and two-way gaiaOne sync with hud.primals.eco & nestgate.io/chipmunk
+  var hk1 = document.getElementById('key-hk-1'), hk2 = document.getElementById('key-hk-2'),
+      hk3 = document.getElementById('key-hk-3'), hkO = document.getElementById('key-hk-o');
+  function broadcastCoronaState(hookObj){
+    if (!window.gaiaOne || !window.gaiaOne.set) return;
+    var wk = HUDS.filter(function(h){ return h.state > 0; }).map(function(h){ return h.id; });
+    var fr = null; HUDS.forEach(function(h){ if (h.state === 2) fr = h.id; });
+    var p = {klein: klein, woken: wk, front: fr};
+    if (hookObj) p.hook = hookObj;
+    window.gaiaOne.set(p);
+  }
+  if (hk1) hk1.addEventListener('click', function(){
+    HUDS.forEach(function(h){ if ((h.id === 'chipmunk' || h.id === 'signal') && !h.state) h.state = 1; });
+    paint(); broadcastCoronaState({mark:'?', target:'chipmunk', layer:'skin', mode:'1', ts:Date.now()});
+  });
+  if (hk2) hk2.addEventListener('click', function(){
+    klein = !klein; paint(); broadcastCoronaState({mark:'??', target:'klein', layer:'brain', mode:klein?'1':'0', ts:Date.now()});
+  });
+  if (hk3) hk3.addEventListener('click', function(){
+    var bb = HUDS.filter(function(h){ return h.id === 'bigband'; })[0] || HUDS[0];
+    if (bb) set(bb, bb.state === 2 ? 1 : 2);
+    broadcastCoronaState({mark:'???', target:'bigband', layer:'heart', mode:'2', ts:Date.now()});
+  });
+  if (hkO) hkO.addEventListener('click', function(){
+    var mL = LAYERS.metabolism;
+    if (mL) go(mL, document.getElementById('temporal-data'));
+    HUDS.forEach(function(h){ if (h.id === 'chipmunk' || h.id === 'polaris') if (!h.state) h.state = 1; });
+    paint(); broadcastCoronaState({mark:'O', target:'crons', layer:'metabolism', mode:'ring', ts:Date.now()});
+  });
+  if (window.gaiaOne) window.gaiaOne.on(function(st, changed, wasHeard){
+    drawSky();
+    if (!wasHeard) return;
+    var dirty = false;
+    if (changed && changed.klein && st.klein !== klein) { klein = !!st.klein; dirty = true; }
+    if (changed && changed.woken && Array.isArray(st.woken)) {
+      HUDS.forEach(function(h){
+        var want = st.front === h.id ? 2 : (st.woken.indexOf(h.id) >= 0 ? 1 : 0);
+        if (h.state !== want) { h.state = want; dirty = true; }
+      });
+    }
+    if (dirty) paint();
+  });
   if (!fromHash()) paint();
 })();
 </script>
+<script src="./static/js/stereo-chiasm.js?v=1"></script>
 <!-- HUD-OVERLAY:END -->
 
 <script src="./js/synapse.js"></script>
