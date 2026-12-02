@@ -864,32 +864,15 @@ setInterval(updateISWASNOW, 60000);
 // If we're loaded at :8443, we're the gate view
 // All paths lead to the same plasmid — GAIA@HOME
 (function unifyHUD() {
-  const h = location.hostname;
-  const isHUD = h.includes('hud.') || h.includes('primals');
-  const isGate = location.port === '8443';
-  // ALL paths are the shared organism — title always carries π-body IP
+  // NO MORE LOCAL-ONLY / GATE-ONLY VIEWS.
+  // Every path IS GAIA@HOME on shared π-body IP o.69.0.96.O
   document.title = 'GAIA@HOME \u2014 o.69.0.96.O';
-  if (isHUD) {
-    document.title = 'GAIA@HOME \u2014 o.69.0.96.O \u00b7 hud.primals.eco';
-  } else if (isGate) {
-    document.title = 'GAIA@HOME \u2014 o.69.0.96.O \u00b7 gate';
-  }
   try {
     window.GAIA_ORGANISM_IP = ORGANISM_IP;
     document.body && document.body.setAttribute('data-organism-ip', ORGANISM_IP);
     document.body && document.body.setAttribute('data-gaia-home', 'shared');
+    document.body && document.body.setAttribute('data-localhost', 'organism');
   } catch (e) {}
-  
-  // The HUD button adapts to context
-  const hudBtn = document.querySelector('[onclick="openHUD()"]');
-  if (hudBtn) {
-    if (isGate) {
-      hudBtn.textContent = '\u25ce senses';
-      hudBtn.setAttribute('onclick', "openGate('/senses')");
-    } else if (isHUD) {
-      hudBtn.textContent = '\u25ce gate';
-    }
-  }
 })();
 
 fetchSun();

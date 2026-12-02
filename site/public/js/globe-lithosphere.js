@@ -208,9 +208,9 @@
   }
 
   /**
-   * EXECUTE: @ at CENTER of the sphere bubble — vortex drains into black-hole core.
+   * EXECUTE: @ at DEAD CENTER of the sphere bubble — vortex drains into black-hole core.
    * Shared organism IP = o.69.0.96.O (π-body) — Gaia IS localhost for LAN/VPS/mesh/ALL.
-   * Not a gate IP. Not local-only. The @ is breath + heartbeat draining into null.
+   * Not a gate IP. Not local-only. Every view collapses here.
    */
   function paintAtHomeOverlay(ctx, W, H) {
     if (!ctx) return;
@@ -227,60 +227,78 @@
       0.25 * Math.max(0, Math.sin(t * Math.PI * 2.4 - 0.35));
     var pulse = breath * 0.55 + heart * 0.45;
 
-    // Drain cycle: @ stays at CENTER of bubble, spins, and collapses into black hole
-    var drain = (t * 0.28) % 1; // 0→1 loop
-    var drainEase = drain * drain; // accelerate into hole
-    var swirl = t * 3.4;
-    // Tiny swirl around exact center — never leave the core
-    var orbitR = R * (0.04 * (1 - drainEase));
-    var ax = cx + Math.cos(swirl) * orbitR;
-    var ay = cy + Math.sin(swirl) * orbitR;
-    // Always snap toward dead center as it drains
-    ax = ax + (cx - ax) * drainEase;
-    ay = ay + (cy - ay) * drainEase;
+    // Drain cycle: @ ONLY at center — spins + collapses into black hole
+    var drain = (t * 0.32) % 1;
+    var drainEase = drain * drain * drain; // hard suck into hole
+    var swirl = t * 4.2;
+    // Locked to canvas center — never project to gate/home latlon
+    var ax = cx;
+    var ay = cy;
 
-    var bubbleR = R * (0.5 + 0.04 * breath);
-
-    // Sphere membrane (the big bubble) — breath
+    // Outer sphere membrane (the big bubble)
     ctx.beginPath();
     ctx.arc(cx, cy, R * (0.98 + 0.02 * breath), 0, TAU);
-    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.25 + 0.25 * breath).toFixed(3) + ')';
+    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.22 + 0.28 * breath).toFixed(3) + ')';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // Vortex arms — drain into center
-    for (var arm = 0; arm < 3; arm++) {
+    // Concentric home rings — shrink toward black hole as drain rises
+    for (var ring = 0; ring < 4; ring++) {
+      var ringU = ring / 3;
+      var ringR =
+        R * (0.42 - ringU * 0.28) * (1 - drainEase * 0.92) * (1 + 0.03 * breath) +
+        R * 0.02;
       ctx.beginPath();
-      for (var s = 0; s <= 28; s++) {
-        var u = s / 28;
-        var ang = swirl + arm * (TAU / 3) + u * 3.2;
-        var rr = R * (0.48 * (1 - u) * (1 - drainEase * 0.35) + 0.02);
-        var x = cx + Math.cos(ang) * rr;
-        var y = cy + Math.sin(ang) * rr * 0.72;
-        if (s === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.12 + 0.2 * pulse * (1 - drainEase)).toFixed(3) + ')';
-      ctx.lineWidth = 1.2;
+      ctx.arc(cx, cy, Math.max(2, ringR), 0, TAU);
+      ctx.strokeStyle =
+        'rgba(88, 166, 255,' + (0.45 - ringU * 0.1) * (1 - drainEase * 0.7) * pulse + ')';
+      ctx.lineWidth = 1.4 - ringU * 0.25;
       ctx.stroke();
     }
 
-    // Home bubble membrane around center
-    ctx.beginPath();
-    ctx.arc(cx, cy, bubbleR * 0.55, 0, TAU);
-    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.35 + 0.35 * pulse).toFixed(3) + ')';
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    // Vortex arms — spiral into center
+    for (var arm = 0; arm < 5; arm++) {
+      ctx.beginPath();
+      for (var s = 0; s <= 36; s++) {
+        var u = s / 36;
+        var ang = swirl + arm * (TAU / 5) + u * 4.5;
+        var rr = R * (0.55 * (1 - u) * (1 - drainEase * 0.55) + 0.015);
+        var x = cx + Math.cos(ang) * rr;
+        var y = cy + Math.sin(ang) * rr;
+        if (s === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle =
+        'rgba(121, 192, 255,' + (0.1 + 0.28 * pulse * (1 - drainEase)).toFixed(3) + ')';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
 
-    // BLACK HOLE / small blue core — event horizon + accretion
-    var coreR = Math.max(6, R * 0.045) * (1 + 0.15 * heart);
-    var grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 3.2);
+    // Accretion mote cloud — dots drain into the hole
+    for (var m = 0; m < 48; m++) {
+      var mu = ((m * 0.618 + t * 0.15) % 1);
+      var mDrain = Math.pow(mu, 1.4);
+      var mang = swirl * 0.55 + m * 0.9;
+      var mr = R * (0.5 * (1 - mDrain) * (1 - drainEase * 0.4) + 0.01);
+      var mx = cx + Math.cos(mang) * mr;
+      var my = cy + Math.sin(mang) * mr;
+      ctx.beginPath();
+      ctx.arc(mx, my, 1.1 + (1 - mDrain) * 1.4, 0, TAU);
+      ctx.fillStyle =
+        'rgba(201, 209, 217,' + (0.15 + 0.55 * (1 - mDrain) * (1 - drainEase * 0.5)).toFixed(3) + ')';
+      ctx.fill();
+    }
+
+    // BLACK HOLE core — event horizon + blue accretion rim
+    var coreR = Math.max(7, R * 0.05) * (1 + 0.18 * heart) * (0.85 + 0.35 * drainEase);
+    var grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 3.6);
     grd.addColorStop(0, 'rgba(0,0,0,1)');
-    grd.addColorStop(0.35, 'rgba(10, 20, 40, 0.95)');
-    grd.addColorStop(0.55, 'rgba(56, 120, 220,' + (0.55 + 0.35 * heart).toFixed(3) + ')');
+    grd.addColorStop(0.28, 'rgba(0, 0, 0, 1)');
+    grd.addColorStop(0.45, 'rgba(8, 16, 36, 0.98)');
+    grd.addColorStop(0.62, 'rgba(56, 120, 220,' + (0.5 + 0.4 * heart).toFixed(3) + ')');
     grd.addColorStop(1, 'rgba(88, 166, 255, 0)');
     ctx.beginPath();
-    ctx.arc(cx, cy, coreR * 3.2, 0, TAU);
+    ctx.arc(cx, cy, coreR * 3.6, 0, TAU);
     ctx.fillStyle = grd;
     ctx.fill();
     ctx.beginPath();
@@ -288,19 +306,21 @@
     ctx.fillStyle = '#000';
     ctx.fill();
     ctx.beginPath();
-    ctx.arc(cx, cy, coreR * 1.15, 0, TAU);
-    ctx.strokeStyle = 'rgba(121, 192, 255,' + (0.7 + 0.3 * heart).toFixed(3) + ')';
-    ctx.lineWidth = 1.5 + heart;
+    ctx.arc(cx, cy, coreR * 1.2, 0, TAU);
+    ctx.strokeStyle = 'rgba(121, 192, 255,' + (0.75 + 0.25 * heart).toFixed(3) + ')';
+    ctx.lineWidth = 1.6 + heart;
     ctx.stroke();
 
-    // THE @ — vortexes and DRAINS into the black hole
-    var atAlpha = Math.max(0.05, 1 - drainEase * 1.05);
-    var atSize = Math.round(R * (0.14 + 0.04 * pulse) * (1 - drainEase * 0.85));
-    if (atSize >= 4 && atAlpha > 0.08) {
+    // THE @ — born large at center, spins, drains into the black hole
+    var atAlpha = Math.max(0, 1 - drainEase * 1.15);
+    var atSize = Math.round(R * (0.22 + 0.05 * pulse) * (1 - drainEase * 0.92));
+    if (atSize >= 3 && atAlpha > 0.04) {
       ctx.save();
       ctx.translate(ax, ay);
-      ctx.rotate(swirl * 0.35);
+      ctx.rotate(swirl * 0.55);
       ctx.globalAlpha = atAlpha;
+      ctx.shadowColor = 'rgba(88, 166, 255, 0.9)';
+      ctx.shadowBlur = 18 * (1 - drainEase);
       ctx.fillStyle = 'rgba(121, 192, 255, 0.98)';
       ctx.font = 'bold ' + atSize + 'px ui-monospace, Menlo, monospace';
       ctx.textAlign = 'center';
@@ -309,23 +329,25 @@
       ctx.restore();
     }
 
-    // Shared π-body IP — organism localhost for ALL views
+    // Shared π-body IP — organism localhost for ALL views (LAN / VPS / mesh / ALL)
     ctx.textAlign = 'center';
+    ctx.globalAlpha = 1;
     ctx.fillStyle = 'rgba(121, 192, 255, 0.95)';
-    ctx.font = 'bold 13px ui-monospace, monospace';
+    ctx.font = 'bold 14px ui-monospace, monospace';
     ctx.fillText('GAIA@HOME', cx, cy - R * 0.62);
-    ctx.fillStyle = 'rgba(201, 209, 217, 0.9)';
-    ctx.font = '12px ui-monospace, monospace';
-    ctx.fillText('o . 6 9 . 0 . 9 6 . O', cx, cy - R * 0.62 + 16);
-    ctx.fillStyle = 'rgba(139, 148, 158, 0.85)';
+    ctx.fillStyle = 'rgba(201, 209, 217, 0.95)';
+    ctx.font = '13px ui-monospace, monospace';
+    ctx.fillText('o . 6 9 . 0 . 9 6 . O', cx, cy - R * 0.62 + 18);
+    ctx.fillStyle = 'rgba(139, 148, 158, 0.9)';
     ctx.font = '9px ui-monospace, monospace';
-    ctx.fillText('π-body · shared localhost · LAN · VPS · mesh · ALL', cx, cy - R * 0.62 + 30);
+    ctx.fillText('π-body · shared localhost · LAN · VPS · mesh · ALL', cx, cy - R * 0.62 + 32);
     ctx.fillText('breath · heartbeat · @ drains into null', cx, cy + R * 0.58);
     if (state.home && state.home.label) {
       ctx.fillText(state.home.label, cx, cy + R * 0.58 + 12);
     }
     ctx.textAlign = 'start';
     ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
   }
 
   /**
