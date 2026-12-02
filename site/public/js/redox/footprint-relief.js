@@ -168,7 +168,7 @@
       fetchJson('/data/lansing-crust.geojson'),
       fetchJson('/data/reality/lan-illuminate.geojson'),
       fetchJson('/data/lansing-geode.json'),
-      fetchJson('http://127.0.0.1:3002/api/projects/southgate-samantha').catch(function () { return null; }),
+      fetchJson('https://footprint.primals.eco/api/projects/southgate-samantha').catch(function () { return null; }),
     ]).then(function (arr) {
       state.crust = arr[0];
       state.illuminate = arr[1];
@@ -210,7 +210,7 @@
       '<span class="sn-pill" id="sn-fp-count">…</span></h3>' +
       '<div class="sn-kv">OLD = outer dim sky · reflect IN = bright (sun near · sky far)</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' +
-      '<a class="grx-vbtn active" href="http://127.0.0.1:3002/" target="_blank" rel="noopener">⧉ CAD :3002</a>' +
+      '<a class="grx-vbtn active" href="https://footprint.primals.eco/" target="_blank" rel="noopener">⧉ FootPrint</a>' +
       '<a class="grx-vbtn" href="/data/lansing-crust.geojson" target="_blank" rel="noopener">crust</a>' +
       '<button class="grx-vbtn" type="button" id="sn-fp-reload">↻ reload</button>' +
       '</div>';

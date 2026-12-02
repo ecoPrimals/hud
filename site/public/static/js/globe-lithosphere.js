@@ -17,9 +17,9 @@
   var SCENE_URL = '/data/scenes/earth-lithosphere.json';
   var CRUST_URL = '/data/lansing-crust.geojson';
   var HOME_URLS = [
-    'http://127.0.0.1:3002/api/projects/southgate-samantha',
-    'http://192.168.4.244:3002/api/projects/southgate-samantha',
     'https://footprint.primals.eco/api/projects/southgate-samantha',
+    '/data/gis-reality-seed.json',
+    '/data/gut/gis-reality-seed.json',
   ];
 
   var state = {
