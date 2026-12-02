@@ -1,9 +1,25 @@
 // desk-globe.js — inverse projection of BOTH sides of the HUD
-// the globe is looking around a car and turning on the lights
-// inside your mind, take a walk. flicker lights to see who's outside.
+// DOGFOOD: when GaiaPtHost / GaiaLithosphere ready, Earth face is petalTongue WASM
+// (NODE atomic). Pure canvas project() path is NON-WASM emergency only.
 // moon = angle lever. sun = gradient control. eclipses = patterns.
 (function() {
   'use strict';
+
+  function ensurePtDogfood() {
+    function load(id, src) {
+      if (document.getElementById(id)) return;
+      var s = document.createElement('script');
+      s.id = id;
+      s.src = src;
+      s.async = true;
+      document.head.appendChild(s);
+    }
+    // snowglobe: π glass BEFORE lithosphere so FRONT GIS + BACK cross composite
+    if (!window.GaiaPiBody) load('organism-pi-body-js', '/js/organism-pi-body.js?v=71');
+    if (!window.GaiaPtHost) load('gaia-pt-host-js', '/js/gaia-pt-host.js');
+    if (!window.GaiaLithosphere) load('globe-lithosphere-js', '/js/globe-lithosphere.js?v=71');
+  }
+  ensurePtDogfood();
 
   var PI = Math.PI, TWO_PI = PI * 2;
   var PHI = (1 + Math.sqrt(5)) / 2;
@@ -306,10 +322,16 @@
     wrap.id = 'desk-globe-wrap';
     wrap.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:800;display:none;' +
       'background:rgba(1,4,9,0.95);cursor:grab;';
+    // NODE atomic WebGL (primary) + 2d annotation
+    var glCanvas = document.createElement('canvas');
+    glCanvas.id = 'desk-globe-gl';
+    glCanvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:1;';
+    wrap.appendChild(glCanvas);
     canvas = document.createElement('canvas');
     canvas.id = 'desk-globe-canvas';
-    canvas.style.cssText = 'width:100%;height:100%;';
+    canvas.style.cssText = 'position:relative;z-index:2;width:100%;height:100%;';
     wrap.appendChild(canvas);
+    wrap._glCanvas = glCanvas;
 
     // Close button
     var close = document.createElement('button');
@@ -363,7 +385,19 @@
       if (w.style.display === 'none') {
         w.style.display = 'block';
         resize();
-        if (!ctx) { ctx = canvas.getContext('2d'); render(); }
+        ensurePtDogfood();
+        // Prefer petalTongue WASM sphere; canvas render() is tool-pin overlay / emergency
+        if (window.GaiaLithosphere && window.GaiaLithosphere.isWasm && window.GaiaLithosphere.isWasm()) {
+          window.GaiaLithosphere.renderSphereFace(canvas, w._glCanvas);
+          if (!ctx) ctx = canvas.getContext('2d');
+          // still draw tool pins on top via legacy render for desk UX
+          render();
+        } else if (!ctx) {
+          ctx = canvas.getContext('2d');
+          render();
+        } else {
+          render();
+        }
       } else {
         w.style.display = 'none';
       }
