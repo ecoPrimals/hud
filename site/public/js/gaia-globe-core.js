@@ -1,6 +1,8 @@
 ﻿// G = shared state for all modules. 1.000.null = max 1000 lines per file.
 // Each module reads/writes G. The dots are π drains — section splits.
 // Three digits max. 1 to 0. True/false. The waterfall flows between.
+// DOGFOOD: Earth lithosphere / NODE atomic → gaia-pt-host.js (petalTongue WASM).
+// This file remains the organism HUD chassis (2d). GIS Earth is NOT owned here.
 window.G = {
   PI: Math.PI, TAU: Math.PI * 2, DEG: Math.PI / 180,
   cx: 0, cy: 0, R: 0, W: 0, H: 0,
@@ -12,6 +14,19 @@ window.G = {
 };
 (function() {
   'use strict';
+  // Pull NODE atomic WASM host for plate/quake drawModules (non-blocking)
+  if (!window.GaiaPtHost) {
+    var _pt = document.createElement('script');
+    _pt.src = '/static/js/gaia-pt-host.js?v=56';
+    _pt.async = true;
+    document.head.appendChild(_pt);
+  }
+  if (!window.GaiaLithosphere) {
+    var _li = document.createElement('script');
+    _li.src = '/static/js/globe-lithosphere.js?v=57';
+    _li.async = true;
+    document.head.appendChild(_li);
+  }
   var PI = Math.PI, TAU = PI * 2, DEG = PI / 180;
 
   // ═══════════════════════════════════════════════════════════
