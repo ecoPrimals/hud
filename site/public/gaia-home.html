@@ -1190,14 +1190,14 @@ function triangulate() {
 }
 triangulate();
 </script>
-<script src="/js/organism-pi-body.js?v=69"></script>
+<script src="/js/organism-pi-body.js?v=70"></script>
 <script>
 // Mount the SAME nested π-body used by senses + litho desk — one image, all HUD doors
 (function mountSharedPiBody() {
   function go() {
     var host = document.getElementById('bubble');
     if (!host || !window.GaiaPiBody) return;
-    window.GaiaPiBody.mount(host, { rFrac: 0.42, label: 'perspective · at=home ≡ senses ≡ litho' });
+    window.GaiaPiBody.mount(host, { rFrac: 0.52, label: 'perspective · at=home ≡ senses ≡ litho' });
   }
   if (window.GaiaPiBody) go();
   else window.addEventListener('load', go);

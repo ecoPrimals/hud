@@ -217,14 +217,14 @@
     if (window.GaiaPiBody && typeof window.GaiaPiBody.paint === 'function') {
       window.GaiaPiBody.paint(ctx, W, H, {
         label: label,
-        R: Math.min(W, H) * 0.42,
+        R: Math.min(W, H) * 0.52,
       });
       return;
     }
     // Minimal fallback: center @ + edge only
     var cx = W / 2;
     var cy = H / 2;
-    var R = Math.min(W, H) * 0.42;
+    var R = Math.min(W, H) * 0.52;
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TAU);
     ctx.strokeStyle = 'rgba(88,166,255,0.5)';

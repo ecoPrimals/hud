@@ -46,7 +46,8 @@
 
     var cx = opts.cx != null ? opts.cx : W / 2;
     var cy = opts.cy != null ? opts.cy : H / 2;
-    var R = opts.R != null ? opts.R : Math.min(W, H) * 0.42;
+    // Scale shells to fill the big bubble (~was 0.42 ≈ 80%; 0.52 meets the rim)
+    var R = opts.R != null ? opts.R : Math.min(W, H) * 0.52;
     if (R < 8) return;
 
     var t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
@@ -56,6 +57,9 @@
     var heart = 0.55 + 0.45 * heartRaw + 0.25 * heartDup;
     var heartKick = Math.pow(heartRaw, 1.6);
     var swirl = t * 2.8;
+
+    // STATIC red boundary — the origin the beat always returns to / launches from
+    var redOrigin = R;
 
     // Depth shadow-fill between shells
     for (var li = LAYERS.length - 1; li >= 1; li--) {
@@ -73,8 +77,8 @@
       ctx.fill();
     }
 
-    // BLUE BREATH OUT → edge
-    var breathR = R * (0.12 + 0.86 * breath);
+    // BLUE BREATH OUT → exact edge (redOrigin)
+    var breathR = R * (0.1 + 0.9 * breath); // full exhale kisses the red boundary
     var breathGlow = ctx.createRadialGradient(cx, cy, Math.max(1, breathR * 0.55), cx, cy, breathR);
     breathGlow.addColorStop(0, 'rgba(88, 166, 255, 0)');
     breathGlow.addColorStop(0.7, 'rgba(88, 166, 255,' + (0.06 + 0.1 * breath).toFixed(3) + ')');
@@ -89,18 +93,16 @@
     ctx.lineWidth = 1.5 + breath;
     ctx.stroke();
 
-    // Nested layer rings
+    // Nested layer rings (edge ring stays faint blue under the static red)
     for (var i = 0; i < LAYERS.length; i++) {
       var L = LAYERS[i];
       var lr = R * L.r;
       var isEdge = L.id === 'edge';
       var isCore = L.id === 'core';
+      if (isEdge) continue; // edge = static red origin, drawn below
       ctx.beginPath();
       ctx.arc(cx, cy, lr, 0, TAU);
-      if (isEdge) {
-        ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.4 + 0.35 * breath).toFixed(3) + ')';
-        ctx.lineWidth = 2 + breath;
-      } else if (isCore) {
+      if (isCore) {
         ctx.strokeStyle = 'rgba(121, 192, 255,' + (0.5 + 0.3 * heart).toFixed(3) + ')';
         ctx.lineWidth = 1.2;
       } else {
@@ -108,7 +110,7 @@
         ctx.lineWidth = 1;
       }
       ctx.stroke();
-      if (!isCore && !isEdge) {
+      if (!isCore) {
         ctx.fillStyle = 'rgba(139, 148, 158, 0.55)';
         ctx.font = '8px "Courier New", ui-monospace, monospace';
         ctx.textAlign = 'left';
@@ -116,32 +118,46 @@
       }
     }
 
-    // RED BEAT IN ← boundary pushback
-    var pushFrom = R * (0.98 - 0.08 * heartKick);
-    var pushTo = R * (0.98 - 0.42 * heartKick);
+    // STATIC RED CIRCLE — fixed origin at the bubble rim (never moves)
     ctx.beginPath();
-    ctx.arc(cx, cy, pushFrom, 0, TAU);
-    ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.25 + 0.65 * heartKick).toFixed(3) + ')';
-    ctx.lineWidth = 2.5 + 2.5 * heartKick;
+    ctx.arc(cx, cy, redOrigin, 0, TAU);
+    ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.55 + 0.25 * breath).toFixed(3) + ')';
+    ctx.lineWidth = 2.2;
     ctx.stroke();
+
+    // BOUNCING RED BEAT — launches FROM redOrigin, collapses IN, returns to origin
+    // heartKick=0 → radius == redOrigin (aligned). heartKick=1 → deepest inward.
+    var beatR = redOrigin * (1 - 0.38 * heartKick);
     ctx.beginPath();
-    ctx.arc(cx, cy, pushTo, 0, TAU);
-    ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.08 + 0.35 * heartKick).toFixed(3) + ')';
-    ctx.lineWidth = 1 + heartKick;
+    ctx.arc(cx, cy, beatR, 0, TAU);
+    ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.2 + 0.75 * heartKick).toFixed(3) + ')';
+    ctx.lineWidth = 2 + 3 * heartKick;
+    ctx.shadowColor = 'rgba(248, 81, 73, 0.8)';
+    ctx.shadowBlur = 10 * heartKick;
     ctx.stroke();
+    ctx.shadowBlur = 0;
+    // pressure echo between origin and beat (fill the pushback band)
+    if (heartKick > 0.05) {
+      var midR = (redOrigin + beatR) * 0.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, midR, 0, TAU);
+      ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.08 + 0.28 * heartKick).toFixed(3) + ')';
+      ctx.lineWidth = 1 + heartKick;
+      ctx.stroke();
+    }
     if (heartKick > 0.15) {
       for (var sp = 0; sp < 8; sp++) {
         var sang = swirl * 0.15 + sp * (TAU / 8);
         ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(sang) * pushFrom, cy + Math.sin(sang) * pushFrom);
-        ctx.lineTo(cx + Math.cos(sang) * (R * 0.12), cy + Math.sin(sang) * (R * 0.12));
-        ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.05 + 0.2 * heartKick).toFixed(3) + ')';
-        ctx.lineWidth = 1;
+        ctx.moveTo(cx + Math.cos(sang) * redOrigin, cy + Math.sin(sang) * redOrigin);
+        ctx.lineTo(cx + Math.cos(sang) * beatR, cy + Math.sin(sang) * beatR);
+        ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.08 + 0.25 * heartKick).toFixed(3) + ')';
+        ctx.lineWidth = 1.2;
         ctx.stroke();
       }
     }
 
-    // Blue out-flow spokes
+    // Blue out-flow spokes — stop at breath wave (toward red origin)
     for (var bs = 0; bs < 6; bs++) {
       var bang = -swirl * 0.2 + bs * (TAU / 6);
       ctx.beginPath();
@@ -250,7 +266,7 @@
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         paint(ctx, W, H, {
           clear: true,
-          R: Math.min(W, H) * (opts.rFrac || 0.42),
+          R: Math.min(W, H) * (opts.rFrac || 0.52),
           label: opts.label,
           captions: opts.captions !== false,
         });
