@@ -1829,8 +1829,8 @@
       function () {
         if (W.GaiaLithosphere) return;
         loadScriptOnce('globe-lithosphere-js', [
-          '/static/js/globe-lithosphere.js?v=67',
-          '/js/globe-lithosphere.js?v=67',
+          '/static/js/globe-lithosphere.js?v=68',
+          '/js/globe-lithosphere.js?v=68',
         ]);
       },
     );

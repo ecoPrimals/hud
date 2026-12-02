@@ -208,146 +208,195 @@
   }
 
   /**
-   * EXECUTE: @ at DEAD CENTER of the sphere bubble — vortex drains into black-hole core.
-   * Shared organism IP = o.69.0.96.O (π-body) — Gaia IS localhost for LAN/VPS/mesh/ALL.
-   * Not a gate IP. Not local-only. Every view collapses here.
+   * Nested π-body: @ = INNER Gaia rot at dead center.
+   * Each circle around it is a depth layer (LAN → mesh → VPS/Willis → WAN).
+   * BLUE breath expands OUT to the big-bubble edge.
+   * RED beat pushes IN against that boundary (pushback ring).
+   * Depth / distance / shadow-fill rides these nested shells — not a second @ yet.
+   * Organism IP o.69.0.96.O = shared localhost for ALL layers.
    */
   function paintAtHomeOverlay(ctx, W, H) {
     if (!ctx) return;
     var cx = W / 2;
     var cy = H / 2;
-    var R = Math.min(W, H) * 0.42;
+    var R = Math.min(W, H) * 0.42; // outer membrane radius (big bubble edge)
 
     var t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
-    // Breath ~12/min · Heartbeat ~72 BPM dual thump
-    var breath = 0.5 + 0.5 * Math.sin(t * Math.PI * 0.4);
-    var heart =
-      0.55 +
-      0.45 * Math.max(0, Math.sin(t * Math.PI * 2.4)) +
-      0.25 * Math.max(0, Math.sin(t * Math.PI * 2.4 - 0.35));
-    var pulse = breath * 0.55 + heart * 0.45;
+    // Breath ~12/min OUT · Heartbeat ~72 BPM IN
+    var breath = 0.5 + 0.5 * Math.sin(t * Math.PI * 0.4); // 0→1 exhale push
+    var heartRaw = Math.max(0, Math.sin(t * Math.PI * 2.4));
+    var heartDup = Math.max(0, Math.sin(t * Math.PI * 2.4 - 0.35));
+    var heart = 0.55 + 0.45 * heartRaw + 0.25 * heartDup; // dual thump
+    var heartKick = Math.pow(heartRaw, 1.6); // sharp systolic pushback
+    var swirl = t * 2.8; // inner Gaia rot
 
-    // Drain cycle: @ ONLY at center — spins + collapses into black hole
-    var drain = (t * 0.32) % 1;
-    var drainEase = drain * drain * drain; // hard suck into hole
-    var swirl = t * 4.2;
-    // Locked to canvas center — never project to gate/home latlon
-    var ax = cx;
-    var ay = cy;
+    // Nested shells: ratio of outer R — depth from core → edge
+    // @ core · LAN · mesh · VPS/Willis · WAN · BOUNDARY
+    var LAYERS = [
+      { id: 'core', r: 0.1, label: '@' },
+      { id: 'lan', r: 0.28, label: 'LAN' },
+      { id: 'mesh', r: 0.48, label: 'mesh' },
+      { id: 'vps', r: 0.7, label: 'VPS·Willis' },
+      { id: 'wan', r: 0.88, label: 'WAN' },
+      { id: 'edge', r: 1.0, label: 'boundary' },
+    ];
 
-    // Outer sphere membrane (the big bubble)
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * (0.98 + 0.02 * breath), 0, TAU);
-    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.22 + 0.28 * breath).toFixed(3) + ')';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Concentric home rings — shrink toward black hole as drain rises
-    for (var ring = 0; ring < 4; ring++) {
-      var ringU = ring / 3;
-      var ringR =
-        R * (0.42 - ringU * 0.28) * (1 - drainEase * 0.92) * (1 + 0.03 * breath) +
-        R * 0.02;
+    // Soft depth shadow-fill between shells (darker near core, open toward edge)
+    for (var li = LAYERS.length - 1; li >= 1; li--) {
+      var outer = R * LAYERS[li].r;
+      var inner = R * LAYERS[li - 1].r;
+      var depthShade = ctx.createRadialGradient(cx, cy, inner, cx, cy, outer);
+      var a0 = 0.14 * (1 - (li - 1) / (LAYERS.length - 1));
+      var a1 = 0.04 * (1 - li / LAYERS.length);
+      depthShade.addColorStop(0, 'rgba(0, 8, 24,' + a0.toFixed(3) + ')');
+      depthShade.addColorStop(1, 'rgba(0, 12, 32,' + a1.toFixed(3) + ')');
       ctx.beginPath();
-      ctx.arc(cx, cy, Math.max(2, ringR), 0, TAU);
-      ctx.strokeStyle =
-        'rgba(88, 166, 255,' + (0.45 - ringU * 0.1) * (1 - drainEase * 0.7) * pulse + ')';
-      ctx.lineWidth = 1.4 - ringU * 0.25;
-      ctx.stroke();
-    }
-
-    // Vortex arms — spiral into center
-    for (var arm = 0; arm < 5; arm++) {
-      ctx.beginPath();
-      for (var s = 0; s <= 36; s++) {
-        var u = s / 36;
-        var ang = swirl + arm * (TAU / 5) + u * 4.5;
-        var rr = R * (0.55 * (1 - u) * (1 - drainEase * 0.55) + 0.015);
-        var x = cx + Math.cos(ang) * rr;
-        var y = cy + Math.sin(ang) * rr;
-        if (s === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle =
-        'rgba(121, 192, 255,' + (0.1 + 0.28 * pulse * (1 - drainEase)).toFixed(3) + ')';
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-    }
-
-    // Accretion mote cloud — dots drain into the hole
-    for (var m = 0; m < 48; m++) {
-      var mu = ((m * 0.618 + t * 0.15) % 1);
-      var mDrain = Math.pow(mu, 1.4);
-      var mang = swirl * 0.55 + m * 0.9;
-      var mr = R * (0.5 * (1 - mDrain) * (1 - drainEase * 0.4) + 0.01);
-      var mx = cx + Math.cos(mang) * mr;
-      var my = cy + Math.sin(mang) * mr;
-      ctx.beginPath();
-      ctx.arc(mx, my, 1.1 + (1 - mDrain) * 1.4, 0, TAU);
-      ctx.fillStyle =
-        'rgba(201, 209, 217,' + (0.15 + 0.55 * (1 - mDrain) * (1 - drainEase * 0.5)).toFixed(3) + ')';
+      ctx.arc(cx, cy, outer, 0, TAU);
+      ctx.arc(cx, cy, inner, 0, TAU, true);
+      ctx.fillStyle = depthShade;
       ctx.fill();
     }
 
-    // BLACK HOLE core — event horizon + blue accretion rim
-    var coreR = Math.max(7, R * 0.05) * (1 + 0.18 * heart) * (0.85 + 0.35 * drainEase);
-    var grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 3.6);
+    // BLUE BREATH OUT — expanding wave from @ toward EDGE
+    var breathR = R * (0.12 + 0.86 * breath); // scales all the way to ~edge
+    var breathGlow = ctx.createRadialGradient(cx, cy, Math.max(1, breathR * 0.55), cx, cy, breathR);
+    breathGlow.addColorStop(0, 'rgba(88, 166, 255, 0)');
+    breathGlow.addColorStop(0.7, 'rgba(88, 166, 255,' + (0.06 + 0.1 * breath).toFixed(3) + ')');
+    breathGlow.addColorStop(1, 'rgba(121, 192, 255,' + (0.18 + 0.22 * breath).toFixed(3) + ')');
+    ctx.beginPath();
+    ctx.arc(cx, cy, breathR, 0, TAU);
+    ctx.fillStyle = breathGlow;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, cy, breathR, 0, TAU);
+    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.35 + 0.45 * breath).toFixed(3) + ')';
+    ctx.lineWidth = 1.5 + breath;
+    ctx.stroke();
+
+    // Nested layer rings (static shells — depth landmarks)
+    for (var i = 0; i < LAYERS.length; i++) {
+      var L = LAYERS[i];
+      var lr = R * L.r;
+      var isEdge = L.id === 'edge';
+      var isCore = L.id === 'core';
+      ctx.beginPath();
+      ctx.arc(cx, cy, lr, 0, TAU);
+      if (isEdge) {
+        // big bubble membrane — blue breath holds the skin
+        ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.4 + 0.35 * breath).toFixed(3) + ')';
+        ctx.lineWidth = 2 + breath;
+      } else if (isCore) {
+        ctx.strokeStyle = 'rgba(121, 192, 255,' + (0.5 + 0.3 * heart).toFixed(3) + ')';
+        ctx.lineWidth = 1.2;
+      } else {
+        ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.18 + 0.12 * breath).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+      }
+      ctx.stroke();
+
+      // faint layer labels on the right arc
+      if (!isCore && !isEdge) {
+        ctx.fillStyle = 'rgba(139, 148, 158, 0.55)';
+        ctx.font = '8px ui-monospace, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(L.label, cx + lr + 4, cy - 2);
+      }
+    }
+
+    // RED BEAT IN — pushback ring against the BOUNDARY, then collapse toward @
+    var pushFrom = R * (0.98 - 0.08 * heartKick); // sits on edge, kicks inward
+    var pushTo = R * (0.98 - 0.42 * heartKick); // systolic travel inward
+    var redRing = pushFrom;
+    ctx.beginPath();
+    ctx.arc(cx, cy, redRing, 0, TAU);
+    ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.25 + 0.65 * heartKick).toFixed(3) + ')';
+    ctx.lineWidth = 2.5 + 2.5 * heartKick;
+    ctx.stroke();
+    // echo ring further in (pushback pressure)
+    ctx.beginPath();
+    ctx.arc(cx, cy, pushTo, 0, TAU);
+    ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.08 + 0.35 * heartKick).toFixed(3) + ')';
+    ctx.lineWidth = 1 + heartKick;
+    ctx.stroke();
+    // red→center spokes on beat (IN flow)
+    if (heartKick > 0.15) {
+      for (var sp = 0; sp < 8; sp++) {
+        var sang = swirl * 0.15 + sp * (TAU / 8);
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(sang) * pushFrom, cy + Math.sin(sang) * pushFrom);
+        ctx.lineTo(cx + Math.cos(sang) * (R * 0.12), cy + Math.sin(sang) * (R * 0.12));
+        ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.05 + 0.2 * heartKick).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    // BLUE out-flow spokes (breath) — opposite direction feel
+    for (var bs = 0; bs < 6; bs++) {
+      var bang = -swirl * 0.2 + bs * (TAU / 6);
+      var b0 = R * 0.12;
+      var b1 = breathR;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(bang) * b0, cy + Math.sin(bang) * b0);
+      ctx.lineTo(cx + Math.cos(bang) * b1, cy + Math.sin(bang) * b1);
+      ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.06 + 0.14 * breath).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // INNER null / black-hole core under @
+    var coreR = Math.max(6, R * 0.055) * (1 + 0.12 * heartKick);
+    var grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 3.2);
     grd.addColorStop(0, 'rgba(0,0,0,1)');
-    grd.addColorStop(0.28, 'rgba(0, 0, 0, 1)');
-    grd.addColorStop(0.45, 'rgba(8, 16, 36, 0.98)');
-    grd.addColorStop(0.62, 'rgba(56, 120, 220,' + (0.5 + 0.4 * heart).toFixed(3) + ')');
+    grd.addColorStop(0.4, 'rgba(0,0,0,0.95)');
+    grd.addColorStop(0.65, 'rgba(56, 120, 220,' + (0.45 + 0.35 * heart).toFixed(3) + ')');
     grd.addColorStop(1, 'rgba(88, 166, 255, 0)');
     ctx.beginPath();
-    ctx.arc(cx, cy, coreR * 3.6, 0, TAU);
+    ctx.arc(cx, cy, coreR * 3.2, 0, TAU);
     ctx.fillStyle = grd;
     ctx.fill();
     ctx.beginPath();
     ctx.arc(cx, cy, coreR, 0, TAU);
     ctx.fillStyle = '#000';
     ctx.fill();
-    ctx.beginPath();
-    ctx.arc(cx, cy, coreR * 1.2, 0, TAU);
-    ctx.strokeStyle = 'rgba(121, 192, 255,' + (0.75 + 0.25 * heart).toFixed(3) + ')';
-    ctx.lineWidth = 1.6 + heart;
-    ctx.stroke();
 
-    // THE @ — born large at center, spins, drains into the black hole
-    var atAlpha = Math.max(0, 1 - drainEase * 1.15);
-    var atSize = Math.round(R * (0.22 + 0.05 * pulse) * (1 - drainEase * 0.92));
-    if (atSize >= 3 && atAlpha > 0.04) {
-      ctx.save();
-      ctx.translate(ax, ay);
-      ctx.rotate(swirl * 0.55);
-      ctx.globalAlpha = atAlpha;
-      ctx.shadowColor = 'rgba(88, 166, 255, 0.9)';
-      ctx.shadowBlur = 18 * (1 - drainEase);
-      ctx.fillStyle = 'rgba(121, 192, 255, 0.98)';
-      ctx.font = 'bold ' + atSize + 'px ui-monospace, Menlo, monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('@', 0, 1);
-      ctx.restore();
-    }
+    // THE @ — INNER Gaia rot (stays at center; layers are the depth, not a second @)
+    var atSize = Math.round(R * (0.11 + 0.03 * breath + 0.02 * heartKick));
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(swirl * 0.4);
+    ctx.shadowColor = 'rgba(121, 192, 255, 0.85)';
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = 'rgba(121, 192, 255, 0.98)';
+    ctx.font = 'bold ' + atSize + 'px ui-monospace, Menlo, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('@', 0, 1);
+    ctx.restore();
 
-    // Shared π-body IP — organism localhost for ALL views (LAN / VPS / mesh / ALL)
+    // Caption — inner rot · nested layers · blue OUT / red IN
     ctx.textAlign = 'center';
     ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
     ctx.fillStyle = 'rgba(121, 192, 255, 0.95)';
-    ctx.font = 'bold 14px ui-monospace, monospace';
+    ctx.font = 'bold 13px ui-monospace, monospace';
     ctx.fillText('GAIA@HOME', cx, cy - R * 0.62);
     ctx.fillStyle = 'rgba(201, 209, 217, 0.95)';
-    ctx.font = '13px ui-monospace, monospace';
-    ctx.fillText('o . 6 9 . 0 . 9 6 . O', cx, cy - R * 0.62 + 18);
-    ctx.fillStyle = 'rgba(139, 148, 158, 0.9)';
+    ctx.font = '12px ui-monospace, monospace';
+    ctx.fillText('o . 6 9 . 0 . 9 6 . O', cx, cy - R * 0.62 + 16);
+    ctx.fillStyle = 'rgba(139, 148, 158, 0.88)';
     ctx.font = '9px ui-monospace, monospace';
-    ctx.fillText('π-body · shared localhost · LAN · VPS · mesh · ALL', cx, cy - R * 0.62 + 32);
-    ctx.fillText('breath · heartbeat · @ drains into null', cx, cy + R * 0.58);
+    ctx.fillText('inner @ rot · nested shells · depth = layers', cx, cy - R * 0.62 + 30);
+    ctx.fillStyle = 'rgba(88, 166, 255, 0.75)';
+    ctx.fillText('blue breath OUT → edge', cx, cy + R * 0.55);
+    ctx.fillStyle = 'rgba(248, 81, 73, 0.75)';
+    ctx.fillText('red beat IN ← boundary pushback', cx, cy + R * 0.55 + 12);
     if (state.home && state.home.label) {
-      ctx.fillText(state.home.label, cx, cy + R * 0.58 + 12);
+      ctx.fillStyle = 'rgba(139, 148, 158, 0.7)';
+      ctx.fillText(state.home.label, cx, cy + R * 0.55 + 24);
     }
     ctx.textAlign = 'start';
     ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
   }
 
   /**
