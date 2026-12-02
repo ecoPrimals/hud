@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-face="gis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catch &amp; Release · HUD</title>
+<link rel="canonical" href="https://hud.primals.eco/encounter.html">
+<link rel="stylesheet" href="/static/css/senses-redox.css?v=14">
+<style>
+#bg-super{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
+.cr-wrap{position:relative;z-index:2;max-width:680px;margin:4vh auto 0;padding:20px;text-align:center}
+.cr-drop{width:22px;height:22px;margin:0 auto 12px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:radial-gradient(circle at 35% 35%,#a5f3fc,#2dd4bf 55%,#0284c7);box-shadow:0 0 28px #2dd4bf}
+.cr-panel{background:rgba(7,13,25,.8);backdrop-filter:blur(8px);border:1px solid rgba(45,212,191,.38);border-radius:16px;padding:20px}
+</style>
+</head>
+<body class="sn-pane">
+<header class="sn-top">
+  <div class="sn-brand">
+    <strong>💧 CATCH &amp; RELEASE</strong>
+    <nav class="sn-links"><a href="/">HUD</a><a href="/senses.html">Senses</a><a href="/water.html">Water</a></nav>
+  </div>
+  <div class="sn-pulse"><span class="sn-pill">ψ(path) · interact</span></div>
+</header>
+<canvas id="bg-super"></canvas>
+<main class="cr-wrap">
+  <div class="cr-drop"></div>
+  <section class="cr-panel">
+    <div style="font-size:11px;letter-spacing:.14em;color:#5eead4">CATCH &amp; RELEASE · NOT AN ERROR</div>
+    <h1 id="cr-title" style="font-size:24px;color:#ecfeff;margin:6px 0">ψ(path) Uncollapsed Superposition</h1>
+    <p style="color:#94a3b8;font-size:12.5px">Unmapped paths condense as living drops — splash into water or hold here.</p>
+    <div id="cr-metrics" style="margin:12px 0;padding:8px;border-radius:8px;background:#040a14;border:1px solid #134e4a;color:#99f6e4;font-size:11px">Sampling…</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <a id="cr-splash-now" class="grx-vbtn active" href="https://water.primals.eco">💧 Splash (<span id="cr-sec">9</span>s)</a>
+      <button id="cr-hold-btn" class="grx-vbtn" type="button">🔬 Hold Here</button>
+      <a class="grx-vbtn" href="/senses.html">👁 Dual Totality</a>
+    </div>
+    <div id="cr-renvois" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px"></div>
+  </section>
+</main>
+<script src="/static/js/redox/catch-release-drop.js?v=14"></script>
+</body>
+</html>

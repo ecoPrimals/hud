@@ -27,6 +27,13 @@ window.G = {
     _li.async = true;
     document.head.appendChild(_li);
   }
+  // LIVE WEATHER · USGS QUAKES · GOLGI RTT — petal cut (size law)
+  if (!window.GAIA_GOLGI_DISTANCES) {
+    var _lf = document.createElement('script');
+    _lf.src = '/js/globe-live-feeds.js?v=1';
+    _lf.async = true;
+    document.head.appendChild(_lf);
+  }
   var PI = Math.PI, TAU = PI * 2, DEG = PI / 180;
 
   // ═══════════════════════════════════════════════════════════
@@ -652,40 +659,7 @@ window.G = {
     })
     .catch(function() { /* real world feed not available */ });
 
-  // LIVE WEATHER — fetch fresh from Open-Meteo every pulse
-  window.liveWeather = null;
-  function fetchLiveWeather() {
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=42.37&longitude=-83.00&current=temperature_2m,wind_speed_10m,weather_code,cloud_cover,precipitation&timezone=America/Detroit')
-      .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(w) { if (w && w.current) window.liveWeather = w.current; })
-      .catch(function() { /* weather feed not available */ });
-  }
-  fetchLiveWeather();
-  setInterval(fetchLiveWeather, 300000); // refresh every 5 minutes
-
-  // LIVE EARTHQUAKES — USGS feed
-  window.liveQuakes = null;
-  fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_hour.geojson')
-    .then(function(r) { return r.ok ? r.json() : null; })
-    .then(function(eq) {
-      if (!eq || !eq.features) return;
-      window.liveQuakes = eq;
-      // Plot earthquakes as pins on the globe
-      eq.features.forEach(function(f, i) {
-        if (i >= 5) return; // max 5 quakes on globe
-        var coords = f.geometry.coordinates;
-        var mag = f.properties.mag;
-        var place = f.properties.place || 'unknown';
-        PINS.push({
-          id: 'quake-' + i, name: 'M' + mag.toFixed(1) + ' · ' + place.slice(0, 25),
-          icon: '🌋', lat: coords[1], lon: coords[0],
-          color: mag >= 5 ? '#f85149' : mag >= 3 ? '#d29922' : '#6e7681',
-          sub: mag.toFixed(1) + ' · ' + new Date(f.properties.time).toLocaleTimeString(),
-          href: f.properties.url || '#', face: 'outside', tense: 'now', voxel: 'solar', source: 'quake'
-        });
-      });
-    })
-    .catch(function() { /* quakes feed not available */ });
+  // LIVE WEATHER + USGS QUAKES → js/globe-live-feeds.js (extracted)
 
   function project(lat, lon) {
     var phi = lat * DEG, lam = lon * DEG;
@@ -898,45 +872,8 @@ window.G = {
   window.GAIA_KNOWN_LATENCIES = knownLatencies;
 
   // ═══════════════════════════════════════════════════════════
-  // GOLGI DISTANCE MATRIX — every Golgi membrane measures distance to every other
-  // They know NOTHING else — just relative distance. That's how they back-calculate.
-  // VPS Golgi: golgi-us.primals.eco, golgi-de, golgi-in, golgi-jp
-  // Local Golgi: this machine (eastGate)
-  // Real pings → real RTTs → real distance matrix.
-  // ═══════════════════════════════════════════════════════════
-  var golgiDistanceMatrix = {};
-  var GOLGI_ENDPOINTS = [
-    { id: 'US', url: 'https://primals.eco', name: 'golgi-us' },
-    { id: 'DE', url: 'https://golgi-de.primals.eco', name: 'golgi-de' },
-    { id: 'IN', url: 'https://golgi-in.primals.eco', name: 'golgi-in' },
-    { id: 'JP', url: 'https://golgi-jp.primals.eco', name: 'golgi-jp' }
-  ];
-
-  function probeGolgiDistances() {
-    GOLGI_ENDPOINTS.forEach(function(ep) {
-      var t0 = performance.now();
-      fetch(ep.url, { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
-        .then(function() {
-          var rtt = Math.round(performance.now() - t0);
-          if (!golgiDistanceMatrix[ep.id]) golgiDistanceMatrix[ep.id] = { samples: [], avg: 0 };
-          var gd = golgiDistanceMatrix[ep.id];
-          gd.samples.push(rtt);
-          if (gd.samples.length > 10) gd.samples.shift();
-          gd.avg = Math.round(gd.samples.reduce(function(a,b){return a+b;}, 0) / gd.samples.length);
-          gd.last = rtt;
-          gd.ts = Date.now();
-        })
-        .catch(function() {
-          if (!golgiDistanceMatrix[ep.id]) golgiDistanceMatrix[ep.id] = { samples: [], avg: 999 };
-          golgiDistanceMatrix[ep.id].last = 999;
-          golgiDistanceMatrix[ep.id].ts = Date.now();
-        });
-    });
-  }
-  probeGolgiDistances();
-  setInterval(probeGolgiDistances, 60000); // probe Golgi distances every 60s
-
-  window.GAIA_GOLGI_DISTANCES = golgiDistanceMatrix;
+  // GOLGI DISTANCE MATRIX → js/globe-live-feeds.js (extracted)
+  // window.GAIA_GOLGI_DISTANCES set by globe-live-feeds.js
 
   // When HYPERLOCAL: paint the hyperlocal overlay — Kevin's chair, tamison, MSU
   if (IS_LOCAL) {

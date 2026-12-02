@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-face="gis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaia Ectoderm · 365 Paintings · HUD</title>
+<link rel="canonical" href="https://hud.primals.eco/paintings.html">
+<link rel="stylesheet" href="/static/css/senses-redox.css?v=14">
+</head>
+<body class="sn-pane">
+<header class="sn-top">
+  <div class="sn-brand">
+    <strong>🎨 GAIA ECTODERM · 365 PAINTINGS</strong>
+    <nav class="sn-links">
+      <a href="/">HUD</a>
+      <a href="/senses.html">Senses</a>
+      <a href="/easel.html">Easel</a>
+      <a href="/chipmunk.html">Chipmunk</a>
+    </nav>
+  </div>
+  <div class="sn-pulse"><span class="sn-pill">🖼️ ectoderm · interact</span></div>
+</header>
+<main class="sn-wrap">
+  <section id="ectoderm-full-gallery"></section>
+</main>
+<script src="/static/js/stereo-chiasm.js?v=14"></script>
+<script src="/static/js/redox/guidestone-spectrum.js?v=14"></script>
+<script src="/static/js/redox/ectoderm-lightbox.js?v=14"></script>
+<script src="/static/js/redox/ectoderm-skin.js?v=14"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  if (window.GaiaEctodermSkin) {
+    window.GaiaEctodermSkin.mount(document.getElementById('ectoderm-full-gallery'));
+  }
+});
+</script>
+</body>
+</html>

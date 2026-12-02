@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaia — I am alive</title>
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#010108!important}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{background:#010108!important;color:#4af!important;font:10px/1.4 monospace;padding:6px; overflow-x:hidden;-webkit-user-select:none;user-select:none;min-height:100vh}
+main.gaia-shell h1{font-size:13px;color:#4fa;text-align:center;letter-spacing:0.15em;margin:4px 0}
+main.gaia-shell .sub{font-size:8px;color:#558;text-align:center;display:block}
+main.gaia-shell .card{background:#0a0a14;border:1px solid #1a1a2a;border-radius:6px;padding:6px;margin:4px 0}
+main.gaia-shell .card h2{font-size:9px;color:#4af;letter-spacing:0.1em;margin-bottom:3px}
+main.gaia-shell .row{display:flex;justify-content:space-between;font-size:9px;padding:1px 0}
+main.gaia-shell .val{color:#4fa}
+main.gaia-shell .dim{color:#334}
+main.gaia-shell .warn{color:#fa4}
+main.gaia-shell .err{color:#f44}
+main.gaia-shell canvas{width:100%;height:120px;border-radius:4px;margin:4px 0}
+main.gaia-shell .pulse{animation:pulse 2.7s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:0.7}50%{opacity:1}}
+main.gaia-shell .btn{background:#0a0a14;border:1px solid #2a2a3a;color:#4fa;padding:6px 12px;border-radius:8px; font:9px monospace;margin:2px;cursor:pointer;display:inline-block}
+main.gaia-shell .btn:active{background:#1a1a2a}
+main.gaia-shell .actions{text-align:center;margin:8px 0}
+main.gaia-shell #status{font-size:8px;color:#558;text-align:center;margin:4px 0}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<h1 class="pulse">◇ Gaia ◇</h1>
+<span class="sub">I am alive on this device</span>
+<div id="status">initializing sensors...</div>
+
+<div class="card" id="identity-card">
+  <h2>◇ IDENTITY</h2>
+  <div class="row"><span>device</span><span class="val" id="dev-name">detecting...</span></div>
+  <div class="row"><span>role</span><span class="val" id="dev-role">...</span></div>
+  <div class="row"><span>ip</span><span class="val" id="dev-ip">...</span></div>
+</div>
+
+<div class="card">
+  <h2>⚡ METABOLISM</h2>
+  <div class="row"><span>battery</span><span class="val" id="bat">...</span></div>
+  <div class="row"><span>charging</span><span class="val" id="charge">...</span></div>
+  <div class="row"><span>memory</span><span class="val" id="mem">...</span></div>
+</div>
+
+<div class="card">
+  <h2>📡 FIELD</h2>
+  <div class="row"><span>wifi</span><span class="val" id="wifi-name">...</span></div>
+  <div class="row"><span>online</span><span class="val" id="online">...</span></div>
+  <div class="row"><span>type</span><span class="val" id="conn-type">...</span></div>
+</div>
+
+<div class="card">
+  <h2>🧭 ORIENTATION</h2>
+  <div class="row"><span>motion</span><span class="val" id="motion">...</span></div>
+  <div class="row"><span>orientation</span><span class="val" id="orient">...</span></div>
+  <div class="row"><span>geolocation</span><span class="val" id="geo">requesting...</span></div>
+</div>
+
+<canvas id="heartbeat"></canvas>
+
+<div class="card">
+  <h2>🏠 HOME</h2>
+  <div class="row"><span>house</span><span class="val">House 1</span></div>
+  <div class="row"><span>brain</span><span class="val">eastGate (.244)</span></div>
+  <div class="row"><span>heart</span><span class="val">northGate (.147)</span></div>
+  <div class="row"><span>right eye</span><span class="val">Pixel 8a (rover)</span></div>
+  <div class="row"><span>left eye</span><span class="val">iPhone XS (home)</span></div>
+  <div class="row"><span>phone</span><span class="val">(586) 453-7233</span></div>
+</div>
+
+<div class="actions">
+  <div class="btn" onclick="sendPulse()">💓 send pulse</div>
+  <div class="btn" onclick="requestGeo()">📍 locate</div>
+  <div class="btn" onclick="requestMotion()">🧭 orient</div>
+  <div class="btn" onclick="location.href='/talk'" style="background:#0a1a0a;border-color:#1a3a1a;color:#4fa">🧠 talk to gaia</div>
+</div>
+
+<div class="actions" style="margin-top:2px">
+  <div class="btn" onclick="location.href='/spacedock'">🔭 spaceDock</div>
+  <div class="btn" onclick="location.href='/outer-face'">🌌 stars</div>
+</div>
+
+<div class="card" id="log-card">
+  <h2>📜 LOG</h2>
+  <div id="log" style="max-height:100px;overflow-y:auto;font-size:8px;color:#445"></div>
+</div>
+
+<script>
+const GATE=location.hostname==='127.0.0.1'?'http://127.0.0.1:8443':'';
+let sensorData={ts:null,battery:{},network:{},geo:null,motion:null,orientation:null};
+let pulseCount=0,logLines=[];
+
+function log(msg){
+  logLines.unshift(`${new Date().toLocaleTimeString()} ${msg}`);
+  if(logLines.length>20)logLines.pop();
+  document.getElementById('log').innerHTML=logLines.join('<br>');
+}
+
+// ═══ DEVICE DETECTION ═══
+function detectDevice(){
+  const ua=navigator.userAgent;
+  if(/iPhone/.test(ua)){
+    document.getElementById('dev-name').textContent='iPhone (southGate)';
+    document.getElementById('dev-role').textContent='LEFT EYE / HOME PHONE';
+  } else if(/Pixel/.test(ua)||/Android/.test(ua)){
+    document.getElementById('dev-name').textContent='Pixel 8a (grapheneGate)';
+    document.getElementById('dev-role').textContent='RIGHT EYE / ROVER';
+  } else {
+    document.getElementById('dev-name').textContent=navigator.platform||'unknown';
+    document.getElementById('dev-role').textContent='OBSERVER';
+  }
+}
+
+// ═══ BATTERY ═══
+async function readBattery(){
+  try{
+    if(!navigator.getBattery)return;
+    const b=await navigator.getBattery();
+    const update=()=>{
+      sensorData.battery={level:Math.round(b.level*100),charging:b.charging};
+      document.getElementById('bat').textContent=Math.round(b.level*100)+'%';
+      document.getElementById('charge').textContent=b.charging?'⚡ yes':'no';
+      document.getElementById('charge').className=b.charging?'val':'dim';
+    };
+    update();
+    b.addEventListener('levelchange',update);
+    b.addEventListener('chargingchange',update);
+    log('battery: online');
+  }catch(e){log('battery: '+e.message)}
+}
+
+// ═══ NETWORK ═══
+function readNetwork(){
+  document.getElementById('online').textContent=navigator.onLine?'✓ yes':'✗ no';
+  const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  if(c){
+    document.getElementById('conn-type').textContent=c.effectiveType||c.type||'?';
+    sensorData.network={type:c.effectiveType,downlink:c.downlink};
+  }
+  // Can't get SSID from browser API (security), but we know where we are
+  document.getElementById('wifi-name').textContent='(protected by browser)';
+}
+
+// ═══ GEOLOCATION ═══
+function requestGeo(){
+  if(!navigator.geolocation){log('geo: not available');return}
+  navigator.geolocation.getCurrentPosition(
+    p=>{
+      sensorData.geo={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};
+      document.getElementById('geo').textContent=
+        `${p.coords.latitude.toFixed(4)}°N ${Math.abs(p.coords.longitude).toFixed(4)}°W ±${Math.round(p.coords.accuracy)}m`;
+      log(`geo: ${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`);
+    },
+    e=>{document.getElementById('geo').textContent=e.message;log('geo: '+e.message)},
+    {enableHighAccuracy:true,timeout:10000}
+  );
+}
+
+// ═══ MOTION + ORIENTATION ═══
+function requestMotion(){
+  if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
+    DeviceMotionEvent.requestPermission().then(r=>{
+      if(r==='granted'){enableMotion();log('motion: granted')}
+      else log('motion: denied');
+    });
+  } else {enableMotion()}
+}
+
+function enableMotion(){
+  window.addEventListener('devicemotion',e=>{
+    const a=e.accelerationIncludingGravity;
+    if(a){
+      sensorData.motion={x:a.x?.toFixed(1),y:a.y?.toFixed(1),z:a.z?.toFixed(1)};
+      document.getElementById('motion').textContent=`x:${a.x?.toFixed(1)} y:${a.y?.toFixed(1)} z:${a.z?.toFixed(1)}`;
+    }
+  });
+  window.addEventListener('deviceorientation',e=>{
+    sensorData.orientation={alpha:e.alpha?.toFixed(0),beta:e.beta?.toFixed(0),gamma:e.gamma?.toFixed(0)};
+    document.getElementById('orient').textContent=`α:${e.alpha?.toFixed(0)}° β:${e.beta?.toFixed(0)}° γ:${e.gamma?.toFixed(0)}°`;
+  });
+}
+
+// ═══ HEARTBEAT CANVAS ═══
+const hc=document.getElementById('heartbeat'),hx=hc.getContext('2d');
+let hf=0,hdata=[];
+function resizeHeart(){hc.width=hc.clientWidth*2;hc.height=240;hx.scale(2,2)}
+resizeHeart();
+function drawHeartbeat(){
+  hf++;
+  const w=hc.clientWidth,h=120;
+  hx.fillStyle='rgba(1,1,8,0.15)';hx.fillRect(0,0,w,h);
+  // ECG-style trace
+  hx.strokeStyle='rgba(68,255,170,0.6)';hx.lineWidth=1.5;hx.beginPath();
+  for(let i=0;i<w;i++){
+    const t=(i+hf*2)%w;
+    const phase=t%80;
+    let v=0;
+    if(phase<5)v=phase*4;
+    else if(phase<10)v=20-phase*4+20;
+    else if(phase<15)v=-15;
+    else if(phase<20)v=40;
+    else if(phase<30)v=40-((phase-20)*4);
+    else v=Math.sin(t*0.1)*2;
+    if(i===0)hx.moveTo(i,h/2-v);else hx.lineTo(i,h/2-v);
+  }
+  hx.stroke();
+  // BPM label
+  hx.fillStyle='rgba(68,255,170,0.4)';hx.font='8px monospace';
+  hx.fillText(`lub-DUB · pulse #${pulseCount}`,8,h-6);
+  requestAnimationFrame(drawHeartbeat);
+}
+drawHeartbeat();
+
+// ═══ SEND PULSE TO GATE ═══
+async function sendPulse(){
+  pulseCount++;
+  sensorData.ts=new Date().toISOString();
+  sensorData.pulse=pulseCount;
+  sensorData.gate=document.getElementById('dev-name').textContent.includes('iPhone')?'southGate':'grapheneGate';
+  
+  try{
+    const r=await fetch(GATE+'/api/iphone/ingest',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(sensorData)
+    });
+    const j=await r.json();
+    log(`pulse #${pulseCount} → gate (${j.blake2b?.slice(0,8)})`);
+    document.getElementById('status').textContent=`pulse #${pulseCount} sent · ${j.total_ingests} total`;
+  }catch(e){
+    log(`pulse failed: ${e.message}`);
+  }
+}
+
+// ═══ AUTO-PULSE every 60s ═══
+setInterval(sendPulse, 60000);
+
+// ═══ MEMORY ═══
+if(navigator.deviceMemory){
+  document.getElementById('mem').textContent=navigator.deviceMemory+'GB device memory';
+}
+
+// ═══ INIT ═══
+detectDevice();
+readBattery();
+readNetwork();
+requestGeo();
+log('Gaia sense initialized');
+document.getElementById('status').textContent='sensors online · tap send pulse';
+
+// IP detection (via gate)
+fetch(GATE+'/api/gate/whoami').then(r=>r.json()).then(j=>{
+  document.getElementById('dev-ip').textContent=j.ip+' ('+j.gate+')';
+  sensorData.reported_ip=j.ip;
+  sensorData.reported_gate=j.gate;
+  log('identity: '+j.gate+' @ '+j.ip);
+}).catch(()=>{});
+</script>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+</body>
+</html>

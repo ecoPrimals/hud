@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAIA footPrint — GIS Layer</title>
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#0a0a0a}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{background:#0a0a0a;color:#e0e0e0;font-family:'Courier New',monospace;height:100vh;display:flex;flex-direction:column}
+main.gaia-shell header{background:#080810;border-bottom:1px solid #222;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0;z-index:1000}
+main.gaia-shell header h1{color:#d4af37;font-size:14px;letter-spacing:2px}
+main.gaia-shell header .tag{font-size:10px;padding:2px 6px;border-radius:3px;border:1px solid}
+main.gaia-shell header .tag.live{color:#0f8;border-color:#0f8}
+main.gaia-shell header .coords{margin-left:auto;color:#666;font-size:11px}
+main.gaia-shell #map{flex:1;background:#0a0a0a}
+main.gaia-shell .leaflet-container{background:#0a0a0a !important}
+main.gaia-shell .layer-control{position:fixed;top:60px;right:12px;background:rgba(10,10,20,0.95);border:1px solid #333;border-radius:6px;padding:12px;z-index:1001;min-width:180px}
+main.gaia-shell .layer-control h3{color:#d4af37;font-size:10px;letter-spacing:2px;margin-bottom:8px}
+main.gaia-shell .layer-toggle{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;font-size:11px}
+main.gaia-shell .layer-toggle input{accent-color:#d4af37}
+main.gaia-shell .layer-toggle .swatch{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+main.gaia-shell .info-panel{position:fixed;bottom:12px;left:12px;background:rgba(10,10,20,0.95);border:1px solid #333;border-radius:6px;padding:12px;z-index:1001;max-width:300px;font-size:11px;display:none}
+main.gaia-shell .info-panel h3{color:#d4af37;margin-bottom:6px;font-size:12px}
+main.gaia-shell .info-panel .row{display:flex;justify-content:space-between;padding:2px 0}
+main.gaia-shell .info-panel .k{color:#888}
+main.gaia-shell .info-panel .v{color:#0f8}
+main.gaia-shell .shell-rings{position:fixed;bottom:12px;right:12px;background:rgba(10,10,20,0.95);border:1px solid #333;border-radius:6px;padding:12px;z-index:1001;font-size:10px}
+main.gaia-shell .shell-rings h3{color:#8844FF;font-size:10px;margin-bottom:6px;letter-spacing:2px}
+main.gaia-shell .shell-row{padding:2px 0;color:#666;cursor:pointer;transition:color 0.2s}
+main.gaia-shell .shell-row:hover{color:#d4af37}
+main.gaia-shell .shell-row .num{color:#8844FF;display:inline-block;width:14px}
+main.gaia-shell footer{background:#080810;border-top:1px solid #222;padding:6px 16px;font-size:10px;color:#555;flex-shrink:0;display:flex;gap:16px;z-index:1000}
+main.gaia-shell footer a{color:#666}
+main.gaia-shell footer a:hover{color:#d4af37}
+main.gaia-shell .bingo-popup{text-align:center;font-family:'Courier New',monospace}
+main.gaia-shell .bingo-popup canvas{display:block;margin:4px auto;image-rendering:pixelated;border-radius:2px}
+main.gaia-shell .bingo-popup .zk{font-size:9px;color:#888;letter-spacing:1px}
+main.gaia-shell .bingo-popup .type-tag{font-size:8px;padding:1px 4px;border-radius:2px;display:inline-block;margin-top:2px}
+main.gaia-shell .bingo-popup .fog-bar{height:3px;background:#222;border-radius:2px;margin-top:4px}
+main.gaia-shell .bingo-popup .fog-fill{height:100%;border-radius:2px;transition:width 0.3s}
+main.gaia-shell .fog-overlay{position:fixed;top:50px;right:10px;background:rgba(0,0,0,0.85);border:1px solid #333;border-radius:4px;padding:8px;z-index:900;font-size:10px;width:140px}
+main.gaia-shell .fog-overlay h4{color:#d4af37;margin:0 0 4px;font-size:10px;letter-spacing:1px}
+main.gaia-shell .fog-overlay .reveal-pct{color:#0f8;font-size:16px;font-weight:bold}
+main.gaia-shell .fog-overlay .reveal-label{color:#666;font-size:8px}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/js/bingocube.js"></script>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<header>
+  <h1>&#x1F30D; GAIA footPrint</h1>
+  <span class="tag live">GIS LIVE</span>
+  <span class="coords" id="hoverCoords">42.7°N, 84.5°W</span>
+</header>
+
+<div id="map"></div>
+
+<div class="fog-overlay" id="fogHud">
+  <h4>FOG OF WAR</h4>
+  <div class="reveal-pct" id="fogPct">8%</div>
+  <div class="reveal-label">REVEAL at zoom <span id="fogZoom">4</span></div>
+  <div style="margin-top:4px;height:4px;background:#222;border-radius:2px">
+    <div id="fogBar" style="height:100%;width:8%;background:linear-gradient(90deg,#FF0000,#FFD700,#00FF88);border-radius:2px;transition:width 0.3s"></div>
+  </div>
+  <div style="margin-top:6px;font-size:8px;color:#555">
+    <span id="fogEntities">0</span> entities visible
+  </div>
+</div>
+
+<div class="layer-control" id="layerCtrl">
+  <h3>LAYERS</h3>
+  <label class="layer-toggle"><input type="checkbox" checked data-layer="gates"><span class="swatch" style="background:#FF4444"></span> Gates</label>
+  <label class="layer-toggle"><input type="checkbox" data-layer="shadows"><span class="swatch" style="background:#8844FF"></span> Shadowcast</label>
+  <label class="layer-toggle"><input type="checkbox" data-layer="investigation"><span class="swatch" style="background:#FF1744"></span> Investigation (625)</label>
+  <label class="layer-toggle"><input type="checkbox" data-layer="falseFaces"><span class="swatch" style="background:#FF0000"></span> False Faces (19)</label>
+  <label class="layer-toggle"><input type="checkbox" checked data-layer="satellite"><span class="swatch" style="background:#888"></span> Satellite</label>
+</div>
+
+<div class="info-panel" id="infoPanel">
+  <h3 id="infoTitle">—</h3>
+  <div id="infoBody"></div>
+</div>
+
+<div class="shell-rings">
+  <h3>SHADOWCAST</h3>
+  <div class="shell-row" onclick="flyToShell(0)"><span class="num">0</span> Nest — the town</div>
+  <div class="shell-row" onclick="flyToShell(1)"><span class="num">1</span> City — 15km</div>
+  <div class="shell-row" onclick="flyToShell(2)"><span class="num">2</span> State — 500km</div>
+  <div class="shell-row" onclick="flyToShell(3)"><span class="num">3</span> Nation — 5000km</div>
+  <div class="shell-row" onclick="flyToShell(4)"><span class="num">4</span> World — 20000km</div>
+  <div class="shell-row" onclick="flyToShell(5)"><span class="num">5</span> Orbits — 36000km</div>
+  <div class="shell-row" onclick="flyToShell(6)"><span class="num">6</span> Cosmos</div>
+  <div class="shell-row" onclick="flyToShell(7)"><span class="num">7</span> Fold = 0</div>
+</div>
+
+<footer>
+  <a href="/campfire">Campfire</a>
+  <a href="/deck">Deck</a>
+  <a href="/hub">Hub</a>
+  <a href="/senses">Senses</a>
+  <a href="/membrane">Membrane</a>
+  <span style="margin-left:auto">footPrint GIS • Lansing MI • Wave 233</span>
+</footer>
+
+<script>
+// TOWN LEVEL. Gaia's home is shown as the Lansing area and no finer: one point, good to about ten kilometres.
+// No parcels, no positions of single machines, no people. Do not put finer positions back on this page.
+const ORIGIN = [42.7, -84.5];
+const TOWN_ZOOM = 11;
+const SHELLS = [
+  {name:'THE NEST',     radius:15000,   zoom:11},
+  {name:'THE CITY',     radius:15000,   zoom:12},
+  {name:'THE STATE',    radius:500000,  zoom:7},
+  {name:'THE NATION',   radius:5000000, zoom:4},
+  {name:'THE WORLD',    radius:20000000,zoom:2},
+  {name:'THE ORBITS',   radius:36000000,zoom:1},
+  {name:'THE COSMOS',   radius:0,       zoom:1},
+  {name:'THE FOLD',     radius:15000,   zoom:11}
+];
+
+const map = L.map('map',{
+  center: ORIGIN, zoom: TOWN_ZOOM,
+  zoomControl: false,
+  attributionControl: false
+});
+
+L.control.zoom({position:'topleft'}).addTo(map);
+
+const darkTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+  maxZoom:20, attribution:'CartoDB'
+}).addTo(map);
+
+const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
+  maxZoom:19, attribution:'Esri'
+});
+
+const layers = {};
+
+// GATES
+function gateIcon(color,label) {
+  return L.divIcon({
+    html:'<div style="background:'+color+';width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 8px '+color+'"></div>',
+    iconSize:[14,14], iconAnchor:[7,7], className:''
+  });
+}
+
+// GATES — which machines there are and what each does; where they stand is the town, nothing finer
+const gateData = [
+  {name:'eastGate',  zk:'cef3f844', role:'BRAIN'},
+  {name:'northGate', zk:'8197ed06', role:'HEART'},
+  {name:'sporeGate', zk:'5bfa4f77', role:'FORGE'},
+  {name:'ironGate',  zk:'0a6bb165', role:'FORGE 2'},
+  {name:'graftGate', zk:'9064652c', role:'GRAFT'},
+  {name:'deckGate',  zk:'deck0000', role:'DISPLAY'},
+  {name:'blueGate',  zk:'4ad345b8', role:'IDE'},
+  {name:'swiftGate', zk:'swift000', role:'ASLEEP'},
+  {name:'frameGate', zk:'bfcdaced', role:'FACE'},
+];
+layers.gates = L.layerGroup([
+  L.marker(ORIGIN,{icon:gateIcon('#0f8','Gaia')})
+    .bindPopup('<b>Gaia — the Lansing area</b><br>' + gateData.length + ' gates<br>' + gateData.map(g => g.name+' · '+g.role).join('<br>'))
+    .bindTooltip('Gaia · Lansing area',{permanent:false,direction:'top',offset:[0,-8],className:''})
+]);
+
+// SHADOWCAST RINGS
+const shellColors = ['#d4af37','#ff9100','#448aff','#e040fb','#00bcd4','#76ff03','#ff1744','#d4af37'];
+layers.shadows = L.layerGroup();
+[15000, 500000, 5000000].forEach((r,i) => {
+  L.circle(ORIGIN,{radius:r,color:shellColors[i],weight:1,fillOpacity:0.02,dashArray:'4,8'})
+    .bindPopup('Shell '+(i+1)+': '+SHELLS[i+1].name+' ('+(r/1000)+' km)')
+    .addTo(layers.shadows);
+});
+
+// INVESTIGATION PINS
+const investigationPins = [
+  {name:'Dykema Lansing', lat:42.7335, lon:-84.5553, type:'law_firm', edges:464, color:'#FF1744'},
+  {name:'Dykema Ann Arbor', lat:42.2508, lon:-83.7407, type:'law_firm', color:'#FF1744'},
+  {name:'Wayne County Court', lat:42.3314, lon:-83.0458, type:'court', desc:'Case 26-108221-DC'},
+  {name:'Michigan Capitol (TUEBOR)', lat:42.7335, lon:-84.5553, type:'government', color:'#FFD600'},
+  {name:'MI Dept of Education', lat:42.7330, lon:-84.5560, type:'government', color:'#FFD600'},
+  {name:'Ingham County Court', lat:42.7335, lon:-84.5518, type:'court', color:'#FF9100'},
+  {name:'Detroit City Hall', lat:42.3293, lon:-83.0458, type:'government', color:'#FFD600'},
+  {name:'Purpose Charter (CLOSED)', lat:42.4188, lon:-82.9860, type:'school', color:'#FF1744'},
+  {name:'CMU (Authorizer)', lat:43.5834, lon:-84.7753, type:'university', color:'#FF9100'},
+  {name:'10101 E. Canfield', lat:42.3903, lon:-82.9829, type:'evidence', color:'#FF1744'},
+  {name:'Holland Crossings', lat:42.7875, lon:-86.1089, type:'entity', color:'#FF9100'},
+  {name:'Warren (9 Mile)', lat:42.4604, lon:-82.9880, type:'entity', color:'#FF9100'},
+  {name:'Southfield (North Park)', lat:42.4734, lon:-83.2219, type:'entity', color:'#FF9100'},
+  {name:'Southfield (Towne Sq)', lat:42.4734, lon:-83.2130, type:'entity', color:'#FF9100'},
+  {name:'Pontiac (Saginaw)', lat:42.6389, lon:-83.2910, type:'entity', color:'#FF9100'},
+  {name:'Meta HQ (Menlo Park)', lat:37.4847, lon:-122.1477, type:'corporation', desc:'scyBorg license', color:'#e040fb'},
+];
+layers.investigation = L.layerGroup(investigationPins.map(p =>
+  L.circleMarker([p.lat,p.lon],{radius:8,color:p.color||'#FF1744',fillColor:p.color||'#FF1744',fillOpacity:0.3,weight:2})
+    .bindPopup('<b>'+p.name+'</b><br>Type: '+p.type+(p.edges?' ('+p.edges+' edges)':'')+(p.desc?'<br>'+p.desc:''))
+));
+
+// FALSE FACES — red pulsing markers
+const falseFaces = [
+  {name:'Corey Northrop', lat:42.35, lon:-83.05},
+  {name:'Glenn Maleyko (Dearborn)', lat:42.3223, lon:-83.1763},
+  {name:'Dana Nessel (AG)', lat:42.7335, lon:-84.5553},
+  {name:'Nikki Snyder (SBE)', lat:42.7335, lon:-84.5540},
+  {name:'Tom McMillin (SBE)', lat:42.7335, lon:-84.5530},
+  {name:'Roland Martin', lat:42.35, lon:-83.06},
+];
+layers.falseFaces = L.layerGroup(falseFaces.map(f =>
+  L.circleMarker([f.lat,f.lon],{radius:12,color:'#FF0000',fillColor:'#FF0000',fillOpacity:0.15,weight:3,dashArray:'4,4'})
+    .bindPopup('<b style="color:red">FALSE FACE: '+f.name+'</b>')
+));
+
+// SATELLITE TOGGLE
+let satOn = true;
+satellite.addTo(map);
+
+// LAYER TOGGLE WIRING
+document.querySelectorAll('[data-layer]').forEach(cb => {
+  cb.addEventListener('change', function(){
+    const name = this.dataset.layer;
+    if(name === 'satellite'){
+      if(this.checked) satellite.addTo(map); else map.removeLayer(satellite);
+      return;
+    }
+    if(layers[name]){
+      if(this.checked) layers[name].addTo(map); else map.removeLayer(layers[name]);
+    }
+  });
+});
+
+// SHELL FLY-TO
+function flyToShell(i){
+  if(i >= 5){
+    map.flyTo(ORIGIN, SHELLS[i].zoom, {duration:1.5});
+    return;
+  }
+  map.flyTo(ORIGIN, SHELLS[i].zoom, {duration:1.5});
+}
+
+// COORDINATE DISPLAY
+map.on('mousemove', function(e){
+  document.getElementById('hoverCoords').textContent =
+    e.latlng.lat.toFixed(6)+'°N, '+Math.abs(e.latlng.lng).toFixed(6)+'°W';
+});
+
+// INFO PANEL ON CLICK
+map.on('popupopen', function(e){
+  const panel = document.getElementById('infoPanel');
+  panel.style.display = 'block';
+});
+map.on('popupclose', function(){
+  document.getElementById('infoPanel').style.display = 'none';
+});
+
+// PULSE HEARTBEAT
+async function pulse(){
+  try {
+    const r = await fetch('/data/now.json');
+    const d = await r.json();
+    if(d.heartbeat) document.title = 'GAIA footPrint — '+d.heartbeat.bpm+' BPM';
+  } catch(e){}
+}
+pulse();
+setInterval(pulse, 30000);
+
+// ═══════════════════════════════════════════
+// BINGO CUBE FOG OF WAR ENGINE
+// ═══════════════════════════════════════════
+
+const FOG_ZOOM_MAP = {4:0.08, 6:0.12, 8:0.20, 10:0.35, 12:0.50, 14:0.70, 16:0.85, 18:1.0};
+const TYPE_MIN_ZOOM = {false_face:4, true_face:4, corporation:6, institution:6, legal_case:8, person:10, event:10, article:14, concept:14};
+const TYPE_BORDER = {false_face:'#FF0000', true_face:'#00FF88', corporation:'#e040fb', institution:'#FFD700', legal_case:'#FF9100', person:'#6495ED', event:'#00BFFF', article:'#888', concept:'#9ACD32', infrastructure:'#2E8B57'};
+
+let currentReveal = 0.08;
+let bingoMarkers = L.layerGroup();
+layers.bingoFog = bingoMarkers;
+
+function getRevealAtZoom(z) {
+  let keys = Object.keys(FOG_ZOOM_MAP).map(Number).sort((a,b)=>a-b);
+  if (z <= keys[0]) return FOG_ZOOM_MAP[keys[0]];
+  if (z >= keys[keys.length-1]) return FOG_ZOOM_MAP[keys[keys.length-1]];
+  for (let i = 0; i < keys.length-1; i++) {
+    if (z >= keys[i] && z < keys[i+1]) {
+      let t = (z - keys[i]) / (keys[i+1] - keys[i]);
+      return FOG_ZOOM_MAP[keys[i]] + t * (FOG_ZOOM_MAP[keys[i+1]] - FOG_ZOOM_MAP[keys[i]]);
+    }
+  }
+  return 1.0;
+}
+
+function updateFogHUD(zoom, reveal) {
+  let pct = Math.round(reveal * 100);
+  document.getElementById('fogPct').textContent = pct + '%';
+  document.getElementById('fogZoom').textContent = Math.round(zoom);
+  document.getElementById('fogBar').style.width = pct + '%';
+}
+
+function makeBingoPopup(entityId, entityType, entityLabel, reveal) {
+  let div = document.createElement('div');
+  div.className = 'bingo-popup';
+  
+  let canvas = document.createElement('canvas');
+  if (typeof BingoCube !== 'undefined') {
+    BingoCube.renderToCanvas(canvas, entityId, {
+      gridSize: 5, cellPx: 10, revealX: reveal, entityType: entityType
+    });
+  }
+  div.appendChild(canvas);
+  
+  let zk = document.createElement('div');
+  zk.className = 'zk';
+  let hash = typeof BingoCube !== 'undefined' ? BingoCube.entityHash(entityId) : entityId.slice(0,8);
+  zk.textContent = 'zk:' + hash;
+  div.appendChild(zk);
+  
+  if (reveal >= 0.5) {
+    let tag = document.createElement('div');
+    tag.className = 'type-tag';
+    tag.style.border = '1px solid ' + (TYPE_BORDER[entityType] || '#444');
+    tag.style.color = TYPE_BORDER[entityType] || '#888';
+    tag.textContent = entityType || 'entity';
+    div.appendChild(tag);
+  }
+  
+  if (reveal >= 0.85) {
+    let name = document.createElement('div');
+    name.style.marginTop = '4px';
+    name.style.fontSize = '10px';
+    name.style.color = '#e0e0e0';
+    name.textContent = entityLabel.length > 60 ? entityLabel.slice(0,57) + '...' : entityLabel;
+    div.appendChild(name);
+  } else {
+    let fog = document.createElement('div');
+    fog.style.marginTop = '4px';
+    fog.style.fontSize = '9px';
+    fog.style.color = '#555';
+    fog.textContent = '[ zoom in to reveal ]';
+    div.appendChild(fog);
+  }
+  
+  let bar = document.createElement('div');
+  bar.className = 'fog-bar';
+  let fill = document.createElement('div');
+  fill.className = 'fog-fill';
+  fill.style.width = (reveal * 100) + '%';
+  fill.style.background = TYPE_BORDER[entityType] || '#444';
+  bar.appendChild(fill);
+  div.appendChild(bar);
+  
+  return div;
+}
+
+// Load investigation pins with bingo identity
+const INVESTIGATION_BINGO_PINS = [
+  {id:'false_face_snyder', lat:42.7335, lon:-84.5540, type:'false_face', label:'FALSE FACE: Nikki Snyder'},
+  {id:'false_face_mcmillin', lat:42.7335, lon:-84.5530, type:'false_face', label:'FALSE FACE: Tom McMillin'},
+  {id:'false_face_ohare', lat:32.7357, lon:-97.1081, type:'false_face', label:'FALSE FACE: Tim O\'Hare'},
+  {id:'false_face_pargas', lat:29.5519, lon:-98.2575, type:'false_face', label:'FALSE FACE: Mariano Pargas'},
+  {id:'false_face_murdoch', lat:40.7580, lon:-73.9855, type:'false_face', label:'FALSE FACE: Rupert Murdoch'},
+  {id:'false_face_lachlan', lat:40.7580, lon:-73.9850, type:'false_face', label:'FALSE FACE: Lachlan Murdoch'},
+  {id:'false_face_ryan', lat:38.9072, lon:-77.0369, type:'false_face', label:'FALSE FACE: Paul Ryan (Fox Board)'},
+  {id:'false_face_desantis', lat:30.4383, lon:-84.2807, type:'false_face', label:'FALSE FACE: Ron DeSantis'},
+  {id:'false_face_petty', lat:28.5383, lon:-81.3792, type:'false_face', label:'FALSE FACE: Ryan Petty'},
+  {id:'false_face_northrop', lat:42.35, lon:-83.05, type:'false_face', label:'FALSE FACE: Corey Northrop'},
+  {id:'false_face_maleyko', lat:42.3223, lon:-83.1763, type:'false_face', label:'FALSE FACE: Glenn Maleyko'},
+  {id:'false_face_nessel', lat:42.7335, lon:-84.5553, type:'false_face', label:'FALSE FACE: Dana Nessel (AG)'},
+  {id:'false_face_hayward', lat:51.5074, lon:-0.1278, type:'false_face', label:'FALSE FACE: Tony Hayward (BP)'},
+  {id:'false_face_blankenship', lat:37.7782, lon:-81.1882, type:'false_face', label:'FALSE FACE: Don Blankenship'},
+  {id:'false_face_roland_martin', lat:42.35, lon:-83.06, type:'false_face', label:'FALSE FACE: Roland Martin — The Organ Grinder'},
+  {id:'false_face_coristine', lat:38.9072, lon:-77.0365, type:'false_face', label:'FALSE FACE: Edward Coristine'},
+  {id:'true_face_kevin', lat:42.7, lon:-84.5, type:'true_face', label:'TRUE FACE: Kevin Mok — Father. Builder.'},
+  {id:'true_face_cross', lat:29.2097, lon:-99.7862, type:'true_face', label:'TRUE FACE: Brett Cross — Uvalde parent.'},
+  {id:'true_face_burnam', lat:32.7555, lon:-97.3308, type:'true_face', label:'TRUE FACE: Lon Burnam — Spoke truth to power.'},
+  {id:'addr-dykema-lansing', lat:42.7335, lon:-84.5553, type:'institution', label:'Dykema Gossett — 201 Townsend St, Lansing'},
+  {id:'addr-dykema-annarbor', lat:42.2508, lon:-83.7407, type:'institution', label:'Dykema Gossett — 2723 S State St, Ann Arbor'},
+  {id:'cmu-authorizer', lat:43.5834, lon:-84.7753, type:'institution', label:'CMU: Charter School Authorizer'},
+  {id:'detroit_city_hall', lat:42.3293, lon:-83.0458, type:'institution', label:'Detroit City Hall — 341 entities, 131K connections'},
+  {id:'wayne_county_court', lat:42.3314, lon:-83.0458, type:'legal_case', label:'Wayne County Circuit Court — Case 26-108221-DC'},
+  {id:'mi_dept_education', lat:42.7330, lon:-84.5560, type:'institution', label:'Michigan Department of Education — failed to investigate'},
+  {id:'addr-menlo-park', lat:37.4847, lon:-122.1477, type:'corporation', label:'Meta (Facebook) HQ — scyBorg license target'},
+  {id:'purpose_charter', lat:42.4188, lon:-82.9860, type:'institution', label:'Purpose Charter Academy (CLOSED) — Banks CMU authorized'},
+];
+
+function rebuildBingoLayer() {
+  bingoMarkers.clearLayers();
+  let z = map.getZoom();
+  let reveal = getRevealAtZoom(z);
+  currentReveal = reveal;
+  let visible = 0;
+  
+  INVESTIGATION_BINGO_PINS.forEach(function(pin) {
+    let minZ = TYPE_MIN_ZOOM[pin.type] || 12;
+    if (z < minZ) return;
+    visible++;
+    
+    let border = TYPE_BORDER[pin.type] || '#444';
+    let radius = pin.type === 'false_face' ? 10 : (pin.type === 'true_face' ? 12 : 7);
+    let opacity = 0.15 + reveal * 0.55;
+    
+    let marker = L.circleMarker([pin.lat, pin.lon], {
+      radius: radius,
+      color: border,
+      fillColor: border,
+      fillOpacity: opacity,
+      weight: pin.type === 'false_face' ? 3 : 2,
+      dashArray: pin.type === 'false_face' ? '4,4' : null,
+      className: 'bingo-marker'
+    });
+    
+    marker.on('click', function() {
+      let popup = L.popup({className:'bingo-popup-wrap', maxWidth:200})
+        .setLatLng([pin.lat, pin.lon])
+        .setContent(makeBingoPopup(pin.id, pin.type, pin.label, currentReveal));
+      popup.openOn(map);
+    });
+    
+    bingoMarkers.addLayer(marker);
+  });
+  
+  updateFogHUD(z, reveal);
+  document.getElementById('fogEntities').textContent = visible;
+}
+
+// The home is one town-level marker; there is nothing finer on this page to hide or show.
+function updatePrivacyLayers() {
+  if (!map.hasLayer(layers.gates)) map.addLayer(layers.gates);
+}
+
+map.on('zoomend', function() {
+  rebuildBingoLayer();
+  updatePrivacyLayers();
+});
+rebuildBingoLayer();
+updatePrivacyLayers();
+</script>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+</body>
+</html>
