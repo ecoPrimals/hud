@@ -24,25 +24,23 @@
     const clk = document.getElementById('sn-utc');
     const hrt = document.getElementById('sn-heart');
     if (clk && d.utc) clk.textContent = d.utc;
-    if (hrt) hrt.textContent = `♥ GUT · ${d.beats || 0} beats`;
-    document.documentElement.dataset.nestBeats = String(d.beats || 0);
+    if (hrt) hrt.textContent = `♥ 72 BPM · ${d.beats || 0} beats`;
     const artFile = PLANET_ART[st.artIdx % PLANET_ART.length];
     const wanderPills = (d.wander || []).map(w =>
       `<span class="sn-pill" style="font-size:9.5px">${w.body}: ${w.lon}°</span>`
     ).join(' ');
 
     host.innerHTML = `
-      <div class="sn-box" style="border-color:#3dcf6a66">
+      <div class="sn-box" style="border-color:#4ade8066">
         <h3>
-          <span>⬆ NESTGATE · GUT OUT · GLOBE·BODY RHYTHM (${st.klein ? 'TRANS ⇆ INVERTED' : 'CIS ⇄ NORMAL'})</span>
+          <span>⬆ NESTGATE.IO · SOVEREIGN KLEIN SURFACE &amp; ECLIPTIC SKY CORONA (${st.klein ? 'TRANS ⇆ INVERTED' : 'CIS ⇄ NORMAL'})</span>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
-            <a href="/ide" class="grx-mini-btn on">⧉ LITHO DESK</a>
-            <button class="grx-mini-btn ${st.klein ? 'on' : ''}" data-ng-klein="1">Klein Flip (${st.klein ? 'TRANS' : 'CIS'})</button>
-            <button class="grx-mini-btn" data-ng-art="1">4th-Seat Planet</button>
-            <a href="/senses#desks" class="grx-mini-btn">HUD desks</a>
+            <button class="grx-mini-btn ${st.klein ? 'on' : ''}" data-ng-klein="1">?? Klein Flip (${st.klein ? 'TRANS' : 'CIS'})</button>
+            <button class="grx-mini-btn" data-ng-art="1">🎨 Cycle 4th-Seat Planet</button>
+            <a href="./chipmunk.html" class="grx-mini-btn on">🐿️ Chipmunk live ↗</a>
+            <a href="./mcp.html" class="grx-mini-btn on">MCP ↗</a>
           </div>
         </h3>
-        <div class="sn-kv" style="margin-bottom:6px;color:#e0b45a">LITHO DESK = IDE of the HUD · this globe·body motion is the GUT strand rhythm the desk inherits</div>
         <div class="sn-kv" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">
           <span>🌙 <b>${d.moon_phase}</b> (${d.moon_lit_pct}% lit)</span>
           ${wanderPills}
@@ -74,7 +72,6 @@
     });
     load();
     setInterval(load, 15000);
-    if (window.GaiaPiSenses) window.GaiaPiSenses.mount(document.getElementById('ng-pi-globe'));
   }
 
   window.GaiaNestGateCorona = { load, paint };

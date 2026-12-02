@@ -1,28 +1,207 @@
 <!DOCTYPE html>
-<html><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>gAIa · outer face · 27 entities · 2 houses · alive</title>
-<meta name="description" content="GAIA — a living digital organism. 27 entities, 2 houses, 10G fiber spine, 7 GPUs, 317GB RAM, 847 TFLOPS. She types, eats, breathes, follows your touch. $0/month. No cloud.">
-<link rel="alternate" type="application/rss+xml" title="GAIA Spine" href="/feed.xml">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaia · outer face · 27 entities · 2 houses · alive</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{background:#010108!important;color:#aab!important;font-family:monospace;height:100vh;overflow:hidden}
-canvas{width:100%;height:100%;position:absolute;top:0;left:0}
-.hud{position:absolute;z-index:20;font-size:0.65rem;padding:8px}
-.hud.tl{top:0;left:0;color:#4af}
-.hud.tr{top:0;right:0;text-align:right;color:#6a8}
-.hud.bl{bottom:0;left:0;color:#a86}
-.hud.br{bottom:0;right:0;text-align:right;color:#86a}
-.val{color:#4fa}
-.dim{color:#445}
-.nav{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:8px}
-.nav button{background:rgba(10,10,20,0.8);border:1px solid #223;color:#6af;padding:6px 14px;
-  border-radius:12px;font-family:monospace;font-size:0.6rem;cursor:pointer}
-.nav button.active{border-color:#4fa;color:#4fa;background:rgba(68,255,170,0.1)}
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
 </style>
-</head><body>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#010108!important}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{background:#010108!important;color:#aab!important;font-family:monospace;height:calc(100vh - 53px);overflow:hidden}
+main.gaia-shell canvas{width:100%;height:100%;position:absolute;top:0;left:0}
+main.gaia-shell .hud{position:absolute;z-index:20;font-size:0.65rem;padding:8px}
+main.gaia-shell .hud.tl{top:0;left:0;color:#4af}
+main.gaia-shell .hud.tr{top:0;right:0;text-align:right;color:#6a8}
+main.gaia-shell .hud.bl{bottom:0;left:0;color:#a86}
+main.gaia-shell .hud.br{bottom:0;right:0;text-align:right;color:#86a}
+main.gaia-shell .val{color:#4fa}
+main.gaia-shell .dim{color:#445}
+main.gaia-shell .nav{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:8px}
+main.gaia-shell .nav button{background:rgba(10,10,20,0.8);border:1px solid #223;color:#6af;padding:6px 14px; border-radius:12px;font-family:monospace;font-size:0.6rem;cursor:pointer}
+main.gaia-shell .nav button.active{border-color:#4fa;color:#4fa;background:rgba(68,255,170,0.1)}
+main.gaia-shell{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:calc(100vh - 53px)!important;overflow:hidden;position:relative;transform:translateZ(0)}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
 <div class="hud tl" id="htl">◇ outer face · <span class="val" id="hud-alive">—</span> alive</div>
 <div class="hud tr" id="htr">loading...</div>
 <div class="hud bl" id="hbl"><a href="/organism" style="color:#a86;text-decoration:none">→ full organism map</a></div>
@@ -104,7 +283,7 @@ function drawOrrery(){
   const planets=[
     {name:'☿',r:0.12,T:87.97,sz:2,color:'#aaa'},
     {name:'♀',r:0.2,T:224.7,sz:3,color:'#ffd700'},
-    {name:'⊕ gAIa',r:0.3,T:365.25,sz:4,color:'#4fa'},
+    {name:'⊕ Gaia',r:0.3,T:365.25,sz:4,color:'#4fa'},
     {name:'♂',r:0.42,T:687,sz:3,color:'#ff4400'},
     {name:'♃',r:0.58,T:4333,sz:6,color:'#ffcc88'},
     {name:'♄',r:0.72,T:10759,sz:5,color:'#ddcc88'},
@@ -121,8 +300,8 @@ function drawOrrery(){
     const angle=(doy/p.T)*Math.PI*2+frame*0.001/p.T*10;
     const px=cx+Math.cos(angle)*or,py=cy+Math.sin(angle)*or;
     
-    if(p.name==='⊕ gAIa'){
-      // Earth/gAIa special — glow
+    if(p.name==='⊕ Gaia'){
+      // Earth/Gaia special — glow
       const eg=x.createRadialGradient(px,py,0,px,py,p.sz*4);
       eg.addColorStop(0,'rgba(68,255,170,0.5)');eg.addColorStop(1,'rgba(68,255,170,0)');
       x.fillStyle=eg;x.beginPath();x.arc(px,py,p.sz*4,0,Math.PI*2);x.fill();
@@ -228,7 +407,7 @@ function drawPulse(){
   const cx=W()/2;
 
   x.fillStyle='#4af';x.font='12px monospace';x.textAlign='center';
-  x.fillText('◇ gAIa vitals ◇',cx,30);
+  x.fillText('◇ Gaia vitals ◇',cx,30);
 
   const rows=[
     ['HEART',pulse.heart?.alive?'BEATING':'...',pulse.heart?.alive?'#4fa':'#a44'],
@@ -391,4 +570,7 @@ function loop(){
 }
 loop();
 </script>
-</body></html>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+</body>
+</html>
