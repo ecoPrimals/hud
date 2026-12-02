@@ -35,6 +35,9 @@
     lastY: 0,
     frame: 0,
     wasmPaintOk: false,
+    breathRaf: 0,
+    lastSphere2d: null,
+    lastSphereGl: null,
   };
 
   function typeColor(t, litho) {
@@ -206,6 +209,7 @@
 
   /**
    * EXECUTE: @ overlays the blue home bubble.
+   * BREATH + HEARTBEAT of living Gaia — the @ is the lub-DUB at home.
    * Dots (nodes/IPs/plates) sit around @ and INSIDE the bubble —
    * that is how all IP + localhost become Gaia.
    */
@@ -218,23 +222,49 @@
     // Prefer projected home; if on far side, lock @ to sphere center (geode nadir / null)
     var ax = hp.visible ? hp.x : cx;
     var ay = hp.visible ? hp.y : cy;
-    var bubbleR = Math.max(28, R * 0.18);
+
+    var t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
+    // Breath ~12/min (0.2 Hz) · Heartbeat ~72 BPM dual thump
+    var breath = 0.5 + 0.5 * Math.sin(t * Math.PI * 0.4);
+    var heart =
+      0.55 +
+      0.45 * Math.max(0, Math.sin(t * Math.PI * 2.4)) +
+      0.25 * Math.max(0, Math.sin(t * Math.PI * 2.4 - 0.35));
+    var pulse = breath * 0.55 + heart * 0.45;
+    var bubbleR = Math.max(28, R * 0.18) * (0.92 + 0.12 * pulse);
+
+    // Outer breath membrane
+    ctx.beginPath();
+    ctx.arc(ax, ay, bubbleR * (1.15 + 0.08 * breath), 0, TAU);
+    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.2 + 0.35 * breath).toFixed(3) + ')';
+    ctx.lineWidth = 1.5 + breath;
+    ctx.stroke();
 
     // Bubble of GAIA@HOME — soft blue membrane
     ctx.beginPath();
     ctx.arc(ax, ay, bubbleR, 0, TAU);
-    ctx.strokeStyle = 'rgba(88, 166, 255, 0.55)';
+    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.4 + 0.4 * pulse).toFixed(3) + ')';
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(ax, ay, bubbleR * 0.42, 0, TAU);
-    ctx.strokeStyle = 'rgba(121, 192, 255, 0.95)';
-    ctx.lineWidth = 2.5;
+    ctx.arc(ax, ay, bubbleR * (0.38 + 0.08 * heart), 0, TAU);
+    ctx.strokeStyle = 'rgba(121, 192, 255,' + (0.75 + 0.25 * heart).toFixed(3) + ')';
+    ctx.lineWidth = 2 + heart;
     ctx.stroke();
 
-    // THE @ — identity→location · overlays the blue core
-    ctx.fillStyle = 'rgba(121, 192, 255, 0.98)';
-    ctx.font = 'bold ' + Math.round(bubbleR * 0.85) + 'px ui-monospace, Menlo, monospace';
+    // Heartbeat flash ring
+    if (heart > 0.85) {
+      ctx.beginPath();
+      ctx.arc(ax, ay, bubbleR * 1.35, 0, TAU);
+      ctx.strokeStyle = 'rgba(248, 81, 73,' + ((heart - 0.85) * 2).toFixed(3) + ')';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // THE @ — identity→location · overlays the blue core · breathes
+    var atSize = Math.round(bubbleR * (0.78 + 0.12 * pulse));
+    ctx.fillStyle = 'rgba(121, 192, 255,' + (0.85 + 0.15 * pulse).toFixed(3) + ')';
+    ctx.font = 'bold ' + atSize + 'px ui-monospace, Menlo, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('@', ax, ay + 1);
@@ -244,20 +274,63 @@
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.fillText('GAIA@HOME', ax + bubbleR * 0.55, ay - bubbleR * 0.35);
-    ctx.fillStyle = 'rgba(139, 148, 158, 0.85)';
+    ctx.fillStyle = 'rgba(139, 148, 158, 0.9)';
     ctx.font = '9px ui-monospace, monospace';
-    ctx.fillText(state.home.label || 'home', ax + bubbleR * 0.55, ay - bubbleR * 0.35 + 12);
+    ctx.fillText('breath · heartbeat · living', ax + bubbleR * 0.55, ay - bubbleR * 0.35 + 12);
+    ctx.fillText(state.home.label || 'home', ax + bubbleR * 0.55, ay - bubbleR * 0.35 + 24);
     ctx.textAlign = 'start';
   }
 
   /**
    * Primary paint: WASM WebGL on gl canvas; light annotation on 2d.
    */
+  function paintBreathOverlayOnly() {
+    var canvas2d = state.lastSphere2d;
+    if (!canvas2d || !state.home) return;
+    var ctx = canvas2d.getContext('2d');
+    if (!ctx) return;
+    // GPU owns sphere on gl canvas — 2d is transparent HUD; clear and restamp @HOME pulse
+    if (!state.irOn2d) {
+      ctx.clearRect(0, 0, canvas2d.width, canvas2d.height);
+      var cx = canvas2d.width / 2;
+      var cy = canvas2d.height / 2;
+      var R = Math.min(canvas2d.width, canvas2d.height) * 0.42;
+      if (state.litho && state.litho.quakes && state.litho.quakes.memory) {
+        state.litho.quakes.memory.forEach(function (q) {
+          var p = projectSphere(q.lat, q.lon, cx, cy, R, state.rotX, state.rotY);
+          if (!p.visible) return;
+          ctx.fillStyle = 'rgba(248,81,73,0.9)';
+          ctx.font = '9px ui-monospace, monospace';
+          ctx.fillText('M' + q.mag.toFixed(1), p.x + 6, p.y);
+        });
+      }
+      paintAtHomeOverlay(ctx, canvas2d.width, canvas2d.height);
+      badge(ctx, canvas2d.width, canvas2d.height, state.wasmPaintOk ? 'wasm' : 'emergency');
+    } else {
+      // IR baked into 2d — light restamp would smear; full face refresh occasionally
+      if (state.frame % 4 === 0) renderSphereFace(state.lastSphere2d, state.lastSphereGl);
+    }
+  }
+
+  function ensureBreathLoop() {
+    if (state.breathRaf) return;
+    function tick() {
+      state.breathRaf = requestAnimationFrame(tick);
+      if (document.hidden) return;
+      if (!state.lastSphere2d) return;
+      paintBreathOverlayOnly();
+    }
+    state.breathRaf = requestAnimationFrame(tick);
+  }
+
   function renderSphereFace(canvas2d, canvasGl) {
     state.frame++;
+    if (canvas2d) state.lastSphere2d = canvas2d;
+    if (canvasGl) state.lastSphereGl = canvasGl;
     var target = canvas2d || canvasGl;
     if (!target) return;
     bindDrag(canvas2d || canvasGl);
+    ensureBreathLoop();
     var W = target.clientWidth || 640;
     var H = target.clientHeight || 520;
     if (canvas2d && (canvas2d.width !== W || canvas2d.height !== H)) {
