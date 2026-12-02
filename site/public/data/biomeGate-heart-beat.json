@@ -1,0 +1,103 @@
+{
+  "ts": "2026-12-02T21:40:02.487471Z",
+  "gate": "biomeGate",
+  "role": "heart",
+  "membrane": "tower-atomic",
+  "wireguard": "deprecated",
+  "gap": {
+    "id": "compute_available",
+    "was": "cpu_fallback only \u2014 no math.sock",
+    "now": "CLOSED",
+    "compute_available": true,
+    "note_cpu_fallback_field": "hardcoded true in petalTongue status handler \u2014 not a live signal"
+  },
+  "arterial": {
+    "petalTongue": "http://192.168.4.113:8090",
+    "health": "ok",
+    "compute_status": {
+      "compute_available": true,
+      "cpu_fallback": true,
+      "discovery_paths": [
+        "/run/user/1000/biomeos/math.sock",
+        "/run/user/1000/biomeos/barracuda.sock",
+        "$COMPUTE_SOCKET env"
+      ],
+      "primal": "barraCuda",
+      "sockets_found": [
+        "/run/user/1000/biomeos/barracuda.sock",
+        "/run/user/1000/biomeos/math.sock",
+        "/run/user/1000/biomeos/math-biomeGate.sock",
+        "/run/user/1000/biomeos/barracuda-biomeGate.sock",
+        "/run/user/1000/biomeos/math-biomeGate.tarpc.sock",
+        "/run/user/1000/biomeos/petaltongue.tarpc.sock",
+        "/run/user/1000/biomeos/visualization-biomeGate.sock",
+        "/run/user/1000/biomeos/petaltongue-biomeGate.sock",
+        "/run/user/1000/biomeos/petaltongue.negotiate.sock"
+      ],
+      "supported_operations": {
+        "linalg": [
+          "solve",
+          "eigenvalues",
+          "svd",
+          "qr"
+        ],
+        "ml": [
+          "mlp_forward",
+          "esn_predict",
+          "attention"
+        ],
+        "physics": [
+          "nbody"
+        ],
+        "project": [
+          "perspective",
+          "lighting"
+        ],
+        "spectral": [
+          "fft",
+          "power_spectrum",
+          "stft"
+        ],
+        "stat": [
+          "mean",
+          "std_dev",
+          "variance",
+          "correlation",
+          "kde",
+          "smooth",
+          "bin",
+          "summary"
+        ],
+        "tessellate": [
+          "sphere",
+          "cylinder",
+          "isosurface"
+        ]
+      }
+    },
+    "compute_stat_summary": {
+      "gpu_accelerated": true,
+      "operation": "math.stat.summary",
+      "result": {
+        "result": 3.0
+      },
+      "duration_ms": 0.29535500000000003
+    }
+  },
+  "math_blood": {
+    "service": "biomeGate-barracuda-math.service",
+    "socket": "/run/user/1000/biomeos/math.sock -> math-biomeGate.sock",
+    "gpu": {
+      "backend": "Vulkan",
+      "device_type": "DiscreteGpu",
+      "driver": "NVIDIA",
+      "driver_info": "580.196.07",
+      "name": "NVIDIA GeForce RTX 3090",
+      "vendor": 4318
+    }
+  },
+  "venous": {
+    "northGate": "192.168.4.147",
+    "hud_vps": "https://hud.primals.eco"
+  }
+}
