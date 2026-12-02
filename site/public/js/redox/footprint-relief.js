@@ -1,6 +1,6 @@
-// redox/footprint-relief.js — OLD field EXPANDS OUT → bright celestial stars.
-// Orbits = concentric rings IN plane.
-// Old crust seed REFLECTS outward → Sagittarius, Libra, … (gold sky ⟂ rings).
+// redox/footprint-relief.js — OLD field = OUTER sky (FAR = dim).
+// Reflection INWARD = BRIGHT gold (NEAR = sun). Sky stars are less bright — they are FAR.
+// Orbits = concentric rings IN plane. Gold volume ⟂ rings (above/below/around).
 (function () {
   if (window.GaiaFootprintRelief) return;
   var TAU = Math.PI * 2;
@@ -54,19 +54,23 @@
     houses: [],
   };
 
-  function goldBright(z, near) {
+  /** Near = sun-bright. Far sky = faint. */
+  function goldByDistance(z, nearness) {
     z = Math.max(0, Math.min(1, z));
-    near = near == null ? 0.6 : near;
-    var r = Math.round(220 + z * 35);
-    var g = Math.round(175 + z * 50 + near * 15);
-    var b = Math.round(70 + z * 40);
-    var a = 0.55 + z * 0.4 + near * 0.15;
+    nearness = Math.max(0, Math.min(1, nearness == null ? 0.5 : nearness));
+    // inverse-square-ish: sun near center, sky far and dim
+    var lum = 0.12 + nearness * nearness * 0.88;
+    var r = Math.round(160 + z * 40 + lum * 95);
+    var g = Math.round(120 + z * 35 + lum * 90);
+    var b = Math.round(45 + z * 25 + lum * 50);
+    var a = 0.12 + lum * 0.85 + z * 0.08;
     return 'rgba(' + r + ',' + g + ',' + b + ',' + Math.min(1, a).toFixed(3) + ')';
   }
 
-  function goldDim(z) {
+  function goldSkyFar(z) {
+    // OLD field on outer shell — FAR = less bright
     z = Math.max(0, Math.min(1, z));
-    return 'rgba(140,120,70,' + (0.08 + z * 0.12).toFixed(3) + ')';
+    return 'rgba(150,125,70,' + (0.1 + z * 0.18).toFixed(3) + ')';
   }
 
   function fetchJson(url) {
@@ -202,9 +206,9 @@
     el.className = 'sn-box';
     el.style.cssText = 'margin:8px 0;border-color:#c9a84c';
     el.innerHTML =
-      '<h3><span>✦ FOOTPRINT · old→celestial expand</span>' +
+      '<h3><span>✦ FOOTPRINT · outer sky FAR · sun INWARD</span>' +
       '<span class="sn-pill" id="sn-fp-count">…</span></h3>' +
-      '<div class="sn-kv">old seed reflects OUT → Libra · Sagittarius · gold sky ⟂ rings</div>' +
+      '<div class="sn-kv">OLD = outer dim sky · reflect IN = bright (sun near · sky far)</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' +
       '<a class="grx-vbtn active" href="http://127.0.0.1:3002/" target="_blank" rel="noopener">⧉ CAD :3002</a>' +
       '<a class="grx-vbtn" href="/data/lansing-crust.geojson" target="_blank" rel="noopener">crust</a>' +
@@ -238,53 +242,69 @@
     };
   }
 
-  /** OLD seed — clustered near home (dim). */
-  function seedUVW(lat, lon, z, R) {
+  /**
+   * OLD field → OUTER sky shell (FAR). Spread AROUND / ABOVE / BELOW the rings.
+   * Brown-gold dots live out here — dim because distant.
+   */
+  function outerSkyUVW(lat, lon, z, R) {
     var bb = state.bbox;
     var spanLon = Math.max(1e-6, bb.e - bb.w);
     var spanLat = Math.max(1e-6, bb.n - bb.s);
     var nx = ((lon - state.home.lon) / spanLon) * 2;
     var ny = ((lat - state.home.lat) / spanLat) * 2;
     var mag = Math.sqrt(nx * nx + ny * ny);
-    if (mag > 1) {
-      nx /= mag;
-      ny /= mag;
-      mag = 1;
+    if (mag < 1e-6) {
+      nx = 0.01;
+      ny = 0;
+      mag = 0.01;
+    } else if (mag > 1.2) {
+      nx *= 1.2 / mag;
+      ny *= 1.2 / mag;
+      mag = 1.2;
     }
-    // OLD field sits tight — the blob that used to stick on the left
-    var shell = R * (0.22 + 0.28 * mag);
     var azi = Math.atan2(ny, nx);
-    var u = Math.cos(azi) * shell;
-    var v = Math.sin(azi) * shell;
-    var w = (0.35 * ny + (z - 0.4) * 0.5) * R * 0.35;
+    // OUTER shell — past the red rim band, around the snowglobe
+    var shell = R * (0.88 + 0.08 * Math.min(1, mag) + 0.02 * z);
+    var u = Math.cos(azi) * shell * 0.92;
+    var v = Math.sin(azi) * shell * 0.92;
+    // perpendicular lift — sky ABOVE/BELOW orbital plane
+    var w = (0.75 * ny + (z - 0.35) * 1.1) * R * 0.72;
+    var len = Math.sqrt(u * u + v * v + w * w) || 1e-6;
+    var maxR = R * 0.98;
+    if (len > maxR) {
+      var s = maxR / len;
+      u *= s;
+      v *= s;
+      w *= s;
+    } else if (len < R * 0.82) {
+      // force OUTER — never sit in the inner disc
+      var t = (R * 0.9) / len;
+      u *= t;
+      v *= t;
+      w *= t;
+    }
     return { u: u, v: v, w: w, azi: azi, mag: mag };
   }
 
   /**
-   * REFLECTION expand — ray from @ through old seed → outer celestial shell.
-   * Same direction, far out ABOVE/BELOW/AROUND the rings.
+   * Reflect INWARD along the ray toward @ — BRIGHT gold (NEAR = sun).
+   * Old outer star → inverted reflection closer to core.
    */
-  function reflectExpand(seed, z, R, houseAzi) {
-    var len = Math.sqrt(seed.u * seed.u + seed.v * seed.v + seed.w * seed.w) || 1e-6;
-    // push OUT to celestial shell
-    var outR = R * (0.78 + 0.18 * z);
-    var u = (seed.u / len) * outR;
-    var v = (seed.v / len) * outR;
-    var w = (seed.w / len) * outR;
-    // bias house center so constellations gather (celestial houses)
-    var hu = Math.cos(houseAzi) * outR * 0.15;
-    var hv = Math.sin(houseAzi) * outR * 0.15;
-    u = u * 0.85 + hu;
-    v = v * 0.85 + hv;
-    // amplify perpendicular so stars read ABOVE/BELOW the ring plane
-    w = w * 1.35 + (z - 0.4) * R * 0.45;
-    var len2 = Math.sqrt(u * u + v * v + w * w) || 1e-6;
-    var maxR = R * 0.97;
-    if (len2 > maxR) {
-      var s = maxR / len2;
-      u *= s; v *= s; w *= s;
-    }
-    return { u: u, v: v, w: w };
+  function reflectInward(sky, z, R, houseAzi) {
+    var len = Math.sqrt(sky.u * sky.u + sky.v * sky.v + sky.w * sky.w) || 1e-6;
+    // nearness: high z / lan → closer to sun (brighter)
+    var nearR = R * (0.12 + 0.28 * (1 - z) + 0.08); // inner band
+    // keep direction of old sky star, pull IN
+    var u = (sky.u / len) * nearR;
+    var v = (sky.v / len) * nearR;
+    var w = (sky.w / len) * nearR * 0.85;
+    // house gather for Libra / Sagittarius near-field figures
+    var hu = Math.cos(houseAzi) * nearR * 0.35;
+    var hv = Math.sin(houseAzi) * nearR * 0.35;
+    u = u * 0.7 + hu;
+    v = v * 0.7 + hv;
+    w = w + (z - 0.4) * R * 0.12;
+    return { u: u, v: v, w: w, nearness: 1 - nearR / R };
   }
 
   function paint(ctx, W, H) {
@@ -297,30 +317,31 @@
     var R = Math.min(W, H) * R_FRAC;
     var i, j;
 
-    // 1) OLD field — dim seed still sits (echo), NOT the stuck grey IR dump
+    // 1) OLD field → OUTER sky (FAR = dim brown-gold). Never the inner disc.
     for (i = 0; i < state.pts.length; i++) {
       var pt = state.pts[i];
-      var seed = seedUVW(pt.lat, pt.lon, pt.z, R);
-      var sScr = projectUVW(seed.u, seed.v, seed.w, cx, cy, elev, axis);
+      var sky = outerSkyUVW(pt.lat, pt.lon, pt.z, R);
+      var sScr = projectUVW(sky.u, sky.v, sky.w, cx, cy, elev, axis);
       ctx.beginPath();
-      ctx.arc(sScr.x, sScr.y, 0.9 + pt.z * 0.6, 0, TAU);
-      ctx.fillStyle = goldDim(pt.z);
+      ctx.arc(sScr.x, sScr.y, 0.7 + pt.z * 0.5, 0, TAU);
+      ctx.fillStyle = goldSkyFar(pt.z);
       ctx.fill();
     }
 
-    // 2) EXPAND — bright new stars = reflections of old seeds into zodiac
+    // 2) Reflect INWARD → BRIGHT gold (NEAR = sun). Sky stars stay dim outside.
     var sprites = [];
-    var houseScr = []; // for labels + stick figures
+    var houseScr = [];
     for (i = 0; i < state.houses.length; i++) {
       var house = state.houses[i];
       var verts = [];
       for (j = 0; j < house.stars.length; j++) {
         var st = house.stars[j];
-        var sd = seedUVW(st.pt.lat, st.pt.lon, st.pt.z, R);
-        var cel = reflectExpand(sd, st.pt.z, R, house.azi0);
-        var scr = projectUVW(cel.u, cel.v, cel.w, cx, cy, elev, axis);
+        var far = outerSkyUVW(st.pt.lat, st.pt.lon, st.pt.z, R);
+        var near = reflectInward(far, st.pt.z, R, house.azi0);
+        var scr = projectUVW(near.u, near.v, near.w, cx, cy, elev, axis);
         sprites.push({
-          x: scr.x, y: scr.y, depth: scr.depth, near: scr.near,
+          x: scr.x, y: scr.y, depth: scr.depth,
+          nearness: near.nearness,
           z: st.pt.z, lan: !!st.pt.lan, bright: house.bright,
           house: house.name,
         });
@@ -334,15 +355,17 @@
       var s = sprites[i];
       var dx = s.x - cx;
       var dy = s.y - cy;
-      if (dx * dx + dy * dy > R * R * 1.2) continue;
-      var rad = s.bright ? 2.2 + s.z * 2.4 : 1.3 + s.z * 1.6;
-      if (s.lan) rad += 0.8;
+      if (dx * dx + dy * dy > R * R * 1.05) continue;
+      // sun-near = bigger + brighter; far sky already painted dim outside
+      var rad = (1.6 + s.nearness * 3.2) * (0.7 + s.z * 0.5);
+      if (s.bright) rad *= 1.25;
+      if (s.lan) rad += 0.9;
       ctx.beginPath();
       ctx.arc(s.x, s.y, rad, 0, TAU);
-      ctx.fillStyle = goldBright(s.z, s.near);
-      if (s.bright || s.lan) {
-        ctx.shadowColor = 'rgba(255,220,120,0.9)';
-        ctx.shadowBlur = s.bright ? 12 : 6;
+      ctx.fillStyle = goldByDistance(s.z, s.nearness);
+      if (s.nearness > 0.55 || s.bright || s.lan) {
+        ctx.shadowColor = 'rgba(255,230,140,0.95)';
+        ctx.shadowBlur = 8 + s.nearness * 14;
       }
       ctx.fill();
       ctx.shadowBlur = 0;
@@ -438,7 +461,7 @@
     ctx.fillStyle = 'rgba(255,215,120,0.8)';
     ctx.font = '8px "Courier New", monospace';
     ctx.textAlign = 'left';
-    ctx.fillText('old seed → expand OUT · Libra · Sagittarius · gold ⟂ rings', 10, H - 28);
+    ctx.fillText('OLD outer sky FAR · reflect IN = sun-bright · Libra · Sagittarius', 10, H - 28);
   }
 
   function boot() {
