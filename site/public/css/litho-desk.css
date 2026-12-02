@@ -1,0 +1,187 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{
+  --void:#030201; --ink:#f2e6c4; --mute:#8a7350; --gold:#e0b45a; --cyan:#5eead4;
+  --red:#e23d2e; --ox:#f08a24; --green:#3dcf6a; --blue:#3aa0ff; --violet:#a855f7;
+  --band:var(--gold);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--void);color:var(--ink);
+  font:12px/1.4 "IBM Plex Mono",ui-monospace,monospace;user-select:none}
+button,input{font:inherit;color:inherit}
+
+/* ===== THE DESK: one surface, not an IDE chrome ===== */
+.desk{
+  position:relative; width:100vw; height:100vh; overflow:hidden;
+  cursor:crosshair; background:#000;
+}
+.desk *{cursor:inherit}
+.desk input,.desk button,.desk .card,.desk .seat,.desk .primal,.desk .ov-toggle{cursor:pointer}
+.desk a{cursor:pointer}
+
+/* Layer 0 — membrane skin (painting IS the desk top) */
+.skin{position:absolute;inset:0;z-index:0;overflow:hidden}
+.skin img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(1.15) contrast(1.05);
+  transform:scale(1.04); transition:filter .5s, opacity .5s}
+.skin .warp{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 48%, transparent 30%, rgba(0,0,0,.55) 75%, rgba(0,0,0,.85) 100%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, color-mix(in srgb, var(--band) 12%, transparent), transparent 70%);
+  mix-blend-mode:multiply}
+.skin .grain{position:absolute;inset:0;pointer-events:none;opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay}
+
+/* Layer 1 — polar HUD overlay (rings, not toolbars) */
+.hud{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hud svg{width:100%;height:100%}
+.hud .lbl{fill:var(--mute);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.hud .gold{fill:var(--gold)}
+.hud .band-arc{fill:none;stroke-width:3;opacity:.55;pointer-events:stroke;cursor:pointer}
+.hud foreignObject{pointer-events:auto}
+
+/* Layer 2 — table field (cards.play) */
+.field{position:absolute;z-index:3; left:50%; top:48%;
+  width:min(72vmin,720px); height:min(72vmin,720px);
+  transform:translate(-50%,-50%); border-radius:50%;
+  pointer-events:none}
+.field .rim{position:absolute;inset:0;border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.45), 0 0 40px color-mix(in srgb, var(--band) 15%, transparent);
+  pointer-events:none}
+.field .gaia{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:88px;height:88px;border-radius:50%;pointer-events:auto;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%, #f5d78a, #9a6b2f 55%, #3a2810);
+  border:2px solid var(--gold); display:flex;align-items:center;justify-content:center;
+  flex-direction:column; gap:2px; z-index:5;
+  box-shadow:0 0 30px color-mix(in srgb, var(--gold) 40%, transparent)}
+.field .gaia b{font-family:Cinzel,serif;font-size:11px;letter-spacing:.12em;color:#1a1004}
+.field .gaia span{font-size:8px;color:#3a2810;letter-spacing:.08em}
+.play{position:absolute;inset:12%; border-radius:50%; pointer-events:auto}
+.card{position:absolute; width:76px; height:96px; border-radius:6px; overflow:hidden;
+  border:1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  background:#0a0806; box-shadow:0 8px 20px rgba(0,0,0,.55);
+  transition:transform .18s, box-shadow .18s; transform:translate(-50%,-50%);
+  pointer-events:auto}
+.card:hover,.card.hot{transform:translate(-50%,-50%) scale(1.08);
+  box-shadow:0 0 0 1px var(--band), 0 12px 28px rgba(0,0,0,.6)}
+.card img{width:100%;height:70%;object-fit:cover;display:block;pointer-events:none}
+.card .tag{padding:3px 4px;font-size:7px;line-height:1.2;color:var(--ink);
+  background:linear-gradient(#1a140c,#0a0806); height:30%; overflow:hidden}
+.card .tag b{color:var(--gold);display:block;font-size:8px}
+.card[data-band="red"]{border-color:var(--red)}
+.card[data-band="ox"]{border-color:var(--ox)}
+.card[data-band="green"]{border-color:var(--green)}
+.card[data-band="blue"]{border-color:var(--blue)}
+.card[data-band="violet"]{border-color:var(--violet)}
+
+/* Layer 3 — seats around the table (hyperlocal) */
+.seats{position:absolute;inset:0;z-index:4;pointer-events:none}
+.seat{position:absolute; transform:translate(-50%,-50%); pointer-events:auto;
+  width:64px; text-align:center}
+.seat .orb{width:44px;height:44px;margin:0 auto 4px;border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  background:rgba(10,8,6,.75); display:flex;align-items:center;justify-content:center;
+  font-size:16px; backdrop-filter:blur(4px);
+  box-shadow:0 0 16px rgba(0,0,0,.4)}
+.seat.on .orb{border-color:var(--band); box-shadow:0 0 18px color-mix(in srgb,var(--band) 45%,transparent)}
+.seat .who{font-size:8px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.seat.on .who{color:var(--gold)}
+
+/* Layer 4 — address strip + overlays toggles (NOT a vscode status bar) */
+.addr{position:absolute; top:14px; left:50%; transform:translateX(-50%); z-index:6;
+  display:flex; gap:6px; align-items:center; pointer-events:auto;
+  background:rgba(6,4,2,.72); border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
+  padding:6px 10px; border-radius:999px; backdrop-filter:blur(8px)}
+.addr button{border:0;background:transparent;color:var(--mute);padding:2px 10px;
+  border-radius:999px; letter-spacing:.08em; font-size:10px; text-transform:uppercase}
+.addr button.on{background:color-mix(in srgb,var(--band) 22%,transparent); color:var(--gold)}
+.addr .pi{color:var(--cyan); font-size:10px; padding:0 6px; border-left:1px solid rgba(255,255,255,.08)}
+
+/* Layer 5 — floating overlays (math / feel / smell / work) */
+.overlays{position:absolute;inset:0;z-index:5;pointer-events:none}
+.ov{position:absolute; pointer-events:auto; background:rgba(6,4,2,.78);
+  border:1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  backdrop-filter:blur(10px); padding:10px 12px; border-radius:4px;
+  max-width:280px; box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.ov h3{font-family:Cinzel,serif; font-size:11px; letter-spacing:.1em; color:var(--gold);
+  margin-bottom:6px; font-weight:500}
+.ov p,.ov li{font-size:10px; color:var(--ink); opacity:.9; line-height:1.45}
+.ov .dim{color:var(--mute); font-size:9px; margin-top:6px}
+.ov-feel{top:12%; right:3%}
+.ov-smell{bottom:22%; right:3%}
+.ov-work{top:12%; left:3%; max-width:300px}
+.ov-mantra{bottom:18%; left:50%; transform:translateX(-50%); max-width:min(640px,90vw);
+  text-align:center; border-radius:8px; pointer-events:none}
+.ov-mantra p{font-family:Cinzel,serif; font-size:12px; letter-spacing:.06em; color:var(--gold)}
+.ov.hidden{display:none}
+
+/* Layer 6 — cards.hand (bottom arc of primals + band paint cards) */
+.hand{position:absolute; left:0; right:0; bottom:0; z-index:7; pointer-events:none;
+  height:150px; background:linear-gradient(transparent, rgba(0,0,0,.88) 40%);
+  display:flex; flex-direction:column; justify-content:flex-end; padding:0 12px 10px}
+.hand .row{display:flex; gap:8px; align-items:flex-end; justify-content:center;
+  pointer-events:auto; overflow-x:auto; padding:6px 4px}
+.hand .label{text-align:center; font-size:9px; letter-spacing:.16em; color:var(--mute);
+  text-transform:uppercase; margin-bottom:4px; pointer-events:none}
+.hand .label b{color:var(--gold)}
+.primal{flex:0 0 auto; width:54px; height:64px; border-radius:6px 6px 10px 10px;
+  border:1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  background:rgba-gradient(180deg,#1a140c,#0a0806); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:2px; transition:transform .15s}
+.primal:hover{transform:translateY(-8px); border-color:var(--band)}
+.primal .sym{font-size:14px}
+.primal .code{font-size:8px; color:var(--gold); letter-spacing:.04em}
+.primal .rx{width:6px;height:6px;border-radius:50%; margin-top:2px}
+.primal[data-rx="red"] .rx{background:var(--red)}
+.primal[data-rx="ox"] .rx{background:var(--ox)}
+.primal[data-rx="blue"] .rx{background:var(--blue)}
+
+.paint-hand .mini{flex:0 0 auto; width:48px; height:64px; border-radius:4px; overflow:hidden;
+  border:1px solid rgba(255,255,255,.12); opacity:.85; transition:transform .15s, opacity .15s}
+.paint-hand .mini:hover,.paint-hand .mini.on{transform:translateY(-10px); opacity:1; border-color:var(--band)}
+.paint-hand .mini img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+
+/* Layer 7 — splatter particles on touch */
+.splats{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.blob{position:absolute; width:120px; height:120px; border-radius:50%;
+  transform:translate(-50%,-50%) scale(.2); opacity:0;
+  background:radial-gradient(circle, color-mix(in srgb, var(--c,#e0b45a) 80%, #fff) 0 8%,
+    color-mix(in srgb, var(--c,#e0b45a) 50%, transparent) 28%, transparent 62%);
+  animation:blob .7s ease-out forwards; mix-blend-mode:screen}
+@keyframes blob{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}
+  60%{opacity:.85} 100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+
+/* Layer 8 — capture / converse strip */
+.converse{position:absolute; left:50%; bottom:168px; transform:translateX(-50%); z-index:9;
+  width:min(560px,92vw); display:flex; gap:6px; pointer-events:auto;
+  background:rgba(6,4,2,.8); border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);
+  padding:6px; border-radius:8px; backdrop-filter:blur(8px)}
+.converse input{flex:1; background:transparent; border:0; outline:none; color:var(--ink);
+  padding:6px 8px; cursor:text}
+.converse button{border:0; background:var(--band); color:#120c04; padding:6px 12px;
+  border-radius:6px; font-weight:600; letter-spacing:.04em}
+
+/* overlay toggles floating left */
+.ov-toggles{position:absolute; left:10px; top:50%; transform:translateY(-50%); z-index:9;
+  display:flex; flex-direction:column; gap:6px; pointer-events:auto}
+.ov-toggle{width:36px; height:36px; border-radius:50%; border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);
+  background:rgba(6,4,2,.75); color:var(--mute); font-size:11px; letter-spacing:0;
+  backdrop-filter:blur(6px)}
+.ov-toggle.on{color:var(--gold); border-color:var(--band);
+  box-shadow:0 0 14px color-mix(in srgb,var(--band) 35%,transparent)}
+
+/* band filter as orbital chips near top — not vscode tabs */
+.orbit{position:absolute; top:58px; left:50%; transform:translateX(-50%); z-index:6;
+  display:flex; gap:4px; pointer-events:auto; flex-wrap:wrap; justify-content:center;
+  max-width:92vw}
+.orbit button{border:1px solid color-mix(in srgb,var(--gold) 25%,transparent);
+  background:rgba(6,4,2,.65); color:var(--mute); padding:3px 8px; border-radius:999px;
+  font-size:9px; letter-spacing:.06em; backdrop-filter:blur(6px)}
+.orbit button.on{color:#120c04; background:var(--band); border-color:transparent}
+
+.whisper{position:absolute; bottom:8px; left:50%; transform:translateX(-50%); z-index:6;
+  font-size:9px; color:var(--mute); letter-spacing:.08em; pointer-events:none; text-align:center}
+.whisper a{color:var(--gold); text-decoration:none; pointer-events:auto; margin:0 6px}
+
+.ov-pane{bottom:28%;left:3%;max-width:320px}

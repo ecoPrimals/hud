@@ -3,74 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HUD · Earth — senses, GIS, pulse</title>
-<meta name="description" content="Earth face. Living senses, GIS, pulse. Science, ME, and tube are other mouths.">
+<title>HUD · Earth — UI & interaction space</title>
+<meta name="description" content="Free-floating Earth HUD. The UI and interaction space — chipmunk, senses, IDE, easel, GIS. Not science. Not tube corona.">
 <link rel="canonical" href="https://hud.primals.eco/">
 <style>
 :root {
   --bg:#08090b; --card:#141719; --line:#1e2228;
   --text:#e0dcd6; --muted:#8a857e; --bright:#f5f0e8;
-  --amber:#d4a574; --green:#5aad72;
+  --amber:#d4a574; --green:#5aad72; --cyan:#5ab8c7;
   --font:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.55 var(--font)}
 a{color:var(--amber);text-decoration:none}
 a:hover{color:var(--bright)}
-.nav{display:flex;gap:16px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(8,9,11,.92);backdrop-filter:blur(8px);z-index:2}
 .nav strong{color:var(--amber)}
 .nav a{color:var(--muted);font-size:.9rem}
 .nav a:hover,.nav a.hot{color:var(--bright)}
-main{max-width:960px;margin:0 auto;padding:40px 20px 64px}
+main{max-width:1040px;margin:0 auto;padding:36px 20px 72px}
 h1{font-size:2rem;color:var(--bright);letter-spacing:-.02em;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:28px;max-width:40rem}
-h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:28px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:42rem}
+h2{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:32px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:108px}
 .card:hover{border-color:var(--amber)}
+.card.hero{border-color:rgba(90,173,114,.45);grid-column:1/-1;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .card h3{color:var(--bright);font-size:1.05rem;margin-bottom:6px}
 .card p{color:var(--muted);font-size:.88rem}
-.tag{display:inline-block;margin-top:10px;font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid #3d4a2d;color:var(--green)}
+.tag{display:inline-block;margin-top:10px;font-size:.7rem;padding:2px 8px;border-radius:99px;border:1px solid #3d4a2d;color:var(--green)}
+.tag.ui{border-color:#2d4a4a;color:var(--cyan)}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.pulse{font-size:.8rem;color:var(--green);margin-left:auto}
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="Faces">
   <strong>HUD · Earth</strong>
-  <a class="hot" href="/">Instruments</a>
+  <a class="hot" href="/">Interact</a>
+  <a href="/chipmunk.html">Chipmunk</a>
+  <a href="/senses.html">Senses</a>
+  <a href="/ide.html">IDE</a>
   <a href="/from/earth/to/me">ME</a>
   <a href="/from/earth/to/science">Science</a>
   <a href="/from/earth/to/tube">Tube</a>
+  <span class="pulse" id="wake">wake · …</span>
 </nav>
 <main>
-  <h1>Earth</h1>
-  <p class="sub">One job: senses, GIS, pulse, body map. Other mouths are visits — not nested here. Law: FACE_ORTHOGONAL.</p>
+  <h1>UI &amp; interaction space</h1>
+  <p class="sub">
+    Free-floating Earth HUD (Fool / card 0). This is where you touch the organism —
+    sort, paint, sense, desk — not the science catalog and not the tube corona.
+    Law: <a href="https://github.com/ecoPrimals/wateringHole/blob/main/foundations/ANCHOR_TRIAD.md">ANCHOR_TRIAD</a>
+    · D in · HUD out.
+  </p>
 
-  <h2>Instruments</h2>
+  <h2>Primary interaction</h2>
   <div class="grid">
-    <a class="card" href="/chipmunk.html"><h3>Chipmunk</h3><p>Ancient membrane HUD — π-ring awareness, sort, braids</p><span class="tag">live</span></a>
-    <a class="card" href="/senses.html"><h3>Senses</h3><p>What the mesh sees and feels</p><span class="tag">live</span></a>
-    <a class="card" href="/gis.html"><h3>GIS</h3><p>Geographic body map</p><span class="tag">live</span></a>
+    <a class="card hero" href="/chipmunk.html">
+      <div>
+        <h3>🐿️ Chipmunk · membrane</h3>
+        <p>Ancient π-ring HUD redoxed here — attention, sort, braids, notes, explorer epitopes. The living sorter.</p>
+        <span class="tag ui">interact</span>
+      </div>
+    </a>
+    <a class="card" href="/senses.html"><h3>Senses · Dual Totality</h3><p>GIS · mesh · membrane — modern interaction shell</p><span class="tag ui">interact</span></a>
+    <a class="card" href="/senses-classic.html"><h3>Senses · classic</h3><p>Ancient chipmunk/klein body — fossil for redox</p><span class="tag">fossil</span></a>
+    <a class="card" href="/ide.html"><h3>IDE</h3><p>Sovereign browser desk</p><span class="tag ui">interact</span></a>
+    <a class="card" href="/easel.html"><h3>Easel</h3><p>Paint with Berry</p><span class="tag ui">interact</span></a>
+    <a class="card" href="/gis.html"><h3>GIS</h3><p>Geographic body map</p><span class="tag ui">interact</span></a>
+    <a class="card" href="/ghost-overlay.html"><h3>Ghost</h3><p>Overlay / phantom panes</p><span class="tag">live</span></a>
+  </div>
+
+  <h2>More instruments</h2>
+  <div class="grid">
+    <a class="card" href="/atlas.html"><h3>Atlas</h3><p>Spatial atlas</p><span class="tag">live</span></a>
+    <a class="card" href="/campfire.html"><h3>Campfire</h3><p>Stories at the fire</p><span class="tag ui">interact</span></a>
+    <a class="card" href="/play.html"><h3>Play</h3><p>Earth play surface</p><span class="tag ui">interact</span></a>
+    <a class="card" href="/gut-games.html"><h3>Gut games</h3><p>Digestive play</p><span class="tag">live</span></a>
     <a class="card" href="/eye.html"><h3>Eye</h3><p>Optic feed</p><span class="tag">live</span></a>
-    <a class="card" href="/cast.html"><h3>Cast</h3><p>Live streams</p><span class="tag">live</span></a>
     <a class="card" href="/field.html"><h3>Field</h3><p>Spatial field</p><span class="tag">live</span></a>
     <a class="card" href="/organism.html"><h3>Organism</h3><p>Body map layers</p><span class="tag">live</span></a>
-    <a class="card" href="/weather.html"><h3>Weather</h3><p>Sky / climate sense</p><span class="tag">live</span></a>
+    <a class="card" href="/weather.html"><h3>Weather</h3><p>Sky / climate</p><span class="tag">live</span></a>
     <a class="card" href="/world.html"><h3>World</h3><p>World plate</p><span class="tag">live</span></a>
+    <a class="card" href="/cast.html"><h3>Cast</h3><p>Live streams</p><span class="tag">live</span></a>
+    <a class="card" href="/hub.html"><h3>Hub</h3><p>Instrument hub</p><span class="tag">live</span></a>
+    <a class="card" href="/signal.html"><h3>Signal</h3><p>Observatory feeds</p><span class="tag">live</span></a>
+    <a class="card" href="/neutron/"><h3>Neutron</h3><p>Messaging panes</p><span class="tag ui">interact</span></a>
+    <a class="card" href="/arcade.html"><h3>Arcade</h3><p>Play shelf</p><span class="tag">live</span></a>
   </div>
 
   <h2>Other mouths</h2>
   <div class="grid">
-    <a class="card" href="/from/earth/to/me"><h3>kevin · ME</h3><p>Who Kevin is · from=earth</p></a>
-    <a class="card" href="/from/earth/to/science"><h3>sporePrint · Science</h3><p>Catalog and lab · from=earth</p></a>
-    <a class="card" href="/from/earth/to/tube"><h3>nestgate · Tube</h3><p>Membrane and MCP · from=earth</p></a>
-    <a class="card" href="https://detroit.primals.eco"><h3>Detroit · Record</h3><p>Case shelf</p></a>
+    <a class="card" href="/from/earth/to/me"><h3>kevin · ME</h3><p>Hire door · from=earth</p></a>
+    <a class="card" href="/from/earth/to/science"><h3>sporePrint · Science</h3><p>Catalog — stays on Pages</p></a>
+    <a class="card" href="/from/earth/to/tube"><h3>nestgate · Tube</h3><p>MCP / Klein — visit</p></a>
   </div>
 
   <footer>
-    Superimposed pages moved to <code>held/other-mouths/</code> in the hud repo.
+    Old HUD organs redoxed into this free-float face.
+    <code>ecoprimals.github.io/hud</code> is a visit — not a second origin.
     <a href="https://github.com/ecoPrimals/wateringHole/blob/main/foundations/FACE_ORTHOGONAL.md">FACE_ORTHOGONAL</a>
   </footer>
 </main>
+<script src="/js/squirrel-agent-bridge.js" defer></script>
+<script>
+window.addEventListener('gaia:squirrel-wake', function (e) {
+  var w = e.detail && e.detail.wake;
+  var el = document.getElementById('wake');
+  if (el && w != null) el.textContent = 'wake · ' + Number(w).toFixed(2);
+});
+</script>
 </body>
 </html>

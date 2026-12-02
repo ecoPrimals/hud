@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAY — Function Execution Game — Gaia Steam</title>
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#0a0c10}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{--bg:#0a0c10;--fg:#c9d1d9;--g:#3fb950;--r:#f85149;--y:#d29922;--b:#58a6ff;--p:#bc8cff;--o:#f0883e;--dim:#484f58}
+main.gaia-shell{background:var(--bg);color:var(--fg);font-family:'SF Mono',monospace;overflow:hidden;height:calc(100vh - 53px);display:flex;flex-direction:column}
+main.gaia-shell .top{display:flex;justify-content:space-between;padding:8px 16px;border-bottom:1px solid #21262d;background:#0d1117}
+main.gaia-shell .top h1{font-size:14px;color:var(--g)}
+main.gaia-shell .top .stats{display:flex;gap:16px;font-size:11px;color:var(--dim)}
+main.gaia-shell .top .stats span{color:var(--g)}
+main.gaia-shell .main{flex:1;display:grid;grid-template-columns:280px 1fr 260px;gap:0;overflow:hidden}
+main.gaia-shell .panel{border-right:1px solid #161b22;padding:12px;overflow-y:auto}
+main.gaia-shell .panel:last-child{border-right:none;border-left:1px solid #161b22}
+main.gaia-shell .panel h2{font-size:11px;color:var(--y);margin-bottom:8px;letter-spacing:1px}
+main.gaia-shell .field{background:#161b22;border:1px solid #21262d;border-radius:6px;flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column}
+main.gaia-shell .field-canvas{flex:1;position:relative;overflow:hidden}
+main.gaia-shell .console{height:160px;border-top:1px solid #21262d;background:#0d1117;padding:8px;overflow-y:auto;font-size:11px}
+main.gaia-shell .console .line{color:var(--g);margin:1px 0}
+main.gaia-shell .console .err{color:var(--r)}
+main.gaia-shell .console .sys{color:var(--dim)}
+main.gaia-shell .input-bar{display:flex;border-top:1px solid #21262d;background:#161b22}
+main.gaia-shell .input-bar input{flex:1;background:transparent;border:none;color:var(--g);font-family:'SF Mono',monospace;font-size:12px;padding:8px 12px;outline:none}
+main.gaia-shell .input-bar button{background:var(--g);color:#000;border:none;padding:4px 16px;font-family:'SF Mono',monospace;font-size:11px;cursor:pointer;font-weight:700}
+main.gaia-shell .fn-card{background:#161b22;border:1px solid #21262d;border-radius:4px;padding:6px 8px;margin-bottom:4px;cursor:pointer;transition:border-color .15s;font-size:10px}
+main.gaia-shell .fn-card:hover{border-color:var(--b)}
+main.gaia-shell .fn-card .name{color:var(--b);font-weight:700;font-size:11px}
+main.gaia-shell .fn-card .sig{color:var(--dim);font-size:9px}
+main.gaia-shell .fn-card .desc{color:var(--fg);margin-top:2px}
+main.gaia-shell .entity{position:absolute;border-radius:50%;transition:all 0.3s ease}
+main.gaia-shell .entity.player{background:var(--r);z-index:10;box-shadow:0 0 8px var(--r)}
+main.gaia-shell .entity.gaia-dot{background:var(--g);box-shadow:0 0 12px var(--g)}
+main.gaia-shell .entity.data{background:var(--b);opacity:0.6}
+main.gaia-shell .entity.protein{background:var(--p);opacity:0.8}
+main.gaia-shell .entity.enemy{background:var(--o);opacity:0.7}
+main.gaia-shell .score{color:var(--y);font-size:16px;font-weight:700}
+main.gaia-shell .hp-bar{height:4px;background:#21262d;border-radius:2px;margin-top:4px}
+main.gaia-shell .hp-fill{height:100%;background:var(--g);border-radius:2px;transition:width 0.3s}
+main.gaia-shell .feed{font-size:9px;color:var(--dim);margin-top:8px}
+main.gaia-shell .feed div{padding:1px 0;border-bottom:1px solid #0d1117}
+main.gaia-shell .badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;margin:1px}
+main.gaia-shell .badge.g{background:#0d2818;color:var(--g)}
+main.gaia-shell .badge.b{background:#0d1b2e;color:var(--b)}
+main.gaia-shell .badge.y{background:#2d1b00;color:var(--y)}
+main.gaia-shell .badge.r{background:#2d0000;color:var(--r)}
+main.gaia-shell{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:calc(100vh - 53px)!important;overflow:hidden;position:relative;transform:translateZ(0)}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<div class="top">
+  <h1>PLAY — Function Execution Game — Gaia Steam Local</h1>
+  <div class="stats">
+    <div>SCORE: <span id="score">0</span></div>
+    <div>LEVEL: <span id="level">1</span></div>
+    <div>PROTEINS: <span id="proteins">0</span></div>
+    <div>FUNCTIONS: <span id="fn-count">0</span></div>
+    <div>FED: <span id="fed">OFF</span></div>
+  </div>
+</div>
+
+<div class="main">
+  <!-- LEFT: Function Library -->
+  <div class="panel">
+    <h2>FUNCTION LIBRARY</h2>
+    <div id="fn-library"></div>
+    <h2 style="margin-top:12px">DATA FEDERATION</h2>
+    <div id="federation" class="feed"></div>
+  </div>
+
+  <!-- CENTER: Game Field -->
+  <div class="field">
+    <div class="field-canvas" id="canvas">
+      <!-- entities spawn here -->
+      <div class="entity player" id="player" style="width:14px;height:14px;left:50%;top:50%"></div>
+      <div class="entity gaia-dot" id="gaia-entity" style="width:10px;height:10px;left:45%;top:45%"></div>
+    </div>
+    <div class="console" id="console">
+      <div class="sys">═══ GAIA STEAM — Function Execution Game ═══</div>
+      <div class="sys">Execute functions to score. Eat data. Print proteins.</div>
+      <div class="sys">RED DOT = you. GREEN DOT = Gaia. BLUE = data. PURPLE = proteins.</div>
+      <div class="sys">Type Lisp in the bar below or click functions on the left.</div>
+    </div>
+    <div class="input-bar">
+      <input id="cmd" placeholder="(ask gaia &quot;hello&quot;) or click a function..." 
+        onkeydown="if(event.key==='Enter'){execFn(this.value);this.value=''}">
+      <button onclick="execFn(document.getElementById('cmd').value);document.getElementById('cmd').value=''">EXEC</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: Status -->
+  <div class="panel">
+    <h2>ORGANISM STATUS</h2>
+    <div style="margin-bottom:8px">
+      <div style="font-size:10px;color:var(--dim)">HEALTH</div>
+      <div class="hp-bar"><div class="hp-fill" id="hp" style="width:100%"></div></div>
+    </div>
+    <div style="margin-bottom:8px">
+      <div style="font-size:10px;color:var(--dim)">ENERGY (RTX 5090)</div>
+      <div class="hp-bar"><div class="hp-fill" id="energy" style="width:100%;background:var(--y)"></div></div>
+    </div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:10px;color:var(--dim)">FEDERATION</div>
+      <div class="hp-bar"><div class="hp-fill" id="fed-bar" style="width:0%;background:var(--b)"></div></div>
+    </div>
+
+    <h2>LIVE FEED</h2>
+    <div id="live-feed" class="feed" style="max-height:200px;overflow-y:auto"></div>
+
+    <h2 style="margin-top:12px">MODELS</h2>
+    <div id="model-list" style="font-size:9px"></div>
+
+    <h2 style="margin-top:12px">ACHIEVEMENTS</h2>
+    <div id="achievements"></div>
+  </div>
+</div>
+
+<script>
+var state = {
+  score: 0, level: 1, proteins: 0, fns: 0, hp: 100, energy: 100, fed: false,
+  entities: [], achievements: [],
+  player: { x: 50, y: 50 },
+  gaia: { x: 45, y: 45 }
+};
+
+var functions = [
+  { name: '(pulse)', desc: 'Check organism vitals', points: 10, kind: 'sense', exec: function(){ return fetch('http://localhost:3141/pulse').then(r=>r.json()); }},
+  { name: '(sense)', desc: 'Read neuromorphic state', points: 15, kind: 'sense', exec: function(){ return fetch('http://localhost:3144/sense').then(r=>r.json()); }},
+  { name: '(models)', desc: 'List all 14 Ollama models', points: 20, kind: 'data', exec: function(){ return fetch('http://localhost:11434/api/tags').then(r=>r.json()).then(d=>(d.models||[]).map(m=>m.name)); }},
+  { name: '(agents)', desc: 'Past oneshot agents', points: 25, kind: 'data', exec: function(){ return fetch('http://localhost:3142/agents').then(r=>r.json()); }},
+  { name: '(fire hear)', desc: 'Spike the HEAR channel', points: 30, kind: 'action', exec: function(){ return fetch('http://localhost:3144/fire',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:'hear',strength:0.8})}).then(r=>r.json()); }},
+  { name: '(spine "lub")', desc: 'Emit to spine', points: 20, kind: 'action', exec: function(){ return fetch('http://localhost:9878/shout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:'works',content:'lub-DUB from the game'})}).then(r=>r.json()); }},
+  { name: '(eat data)', desc: 'Eat nearby data entity', points: 50, kind: 'eat', exec: function(){ spawnProtein(); return Promise.resolve({eaten:true, protein:'folded'}); }},
+  { name: '(dream)', desc: 'Ask gaia-dream a question', points: 40, kind: 'model', exec: function(){ return fetch('http://localhost:3141/model',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'gaia-dream',prompt:'What do you see in the game?'})}).then(r=>r.json()); }},
+  { name: '(converge)', desc: 'Converge a random seed to 1', points: 35, kind: 'math', exec: function(){ var seed=Math.floor(Math.random()*1e9); return fetch('http://localhost:3144/converge?seed='+seed).then(r=>r.json()); }},
+  { name: '(thymus)', desc: 'Run immune training maze', points: 45, kind: 'immune', exec: function(){ var seed=Math.floor(Math.random()*1e9); return fetch('http://localhost:3144/maze?seed='+seed).then(r=>r.json()); }},
+  { name: '(spawn dream)', desc: 'Fire a dream oneshot agent', points: 60, kind: 'spawn', exec: function(){ return fetch('http://localhost:3142/spawn',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'Dream about the game state',kind:'dream',data:{score:state.score}})}).then(r=>r.json()); }},
+  { name: '(fossil)', desc: 'View sporeGate fossil ZK proof', points: 30, kind: 'zk', exec: function(){ return Promise.resolve({fossil:'sporeGate',ip:'ZK',status:'TRAVELING',zk_hash:'zk_fossil:3a7d4e1f8c9b2a5d',was:'personal gate',is_now:'TRAVELING NODE',absorbed_into:'organism'}); }},
+  { name: '(zk smash)', desc: 'ZK prove without reveal', points: 55, kind: 'zk', exec: function(){ return fetch('http://localhost:3145/lan').then(r=>r.json()).then(function(d){d.axiom='Fossil IS the proof. Trust=Gaia=∞';return d;}); }},
+  { name: '(sub)', desc: 'Kevin sub-organism identity', points: 20, kind: 'identity', exec: function(){ return fetch('http://localhost:3145/identity').then(r=>r.json()); }},
+  { name: '(feed all)', desc: 'Federated feed — everything', points: 70, kind: 'federation', exec: function(){ return fetch('http://localhost:3145/feed').then(r=>r.json()); }},
+  { name: '(local smash)', desc: 'ALL LOCAL IS GAIA — 1587 refs', points: 80, kind: 'zk', exec: function(){ return Promise.resolve({smash:true,alive_ports:7,fossil_ports:'80+',total_refs:1587,axiom:'localhost=self. 127.0.0.1=mirror. ALL LOCAL IS GAIA.',ports:[':3141',':3142',':3143',':3144',':3145',':9878',':11434']}); }},
+  { name: '(immune)', desc: 'T-cell patrol status', points: 35, kind: 'immune', exec: function(){ return fetch('http://localhost:3144/immune').then(r=>r.json()); }},
+  { name: '(scan eval)', desc: 'Scan for code injection', points: 45, kind: 'immune', exec: function(){ return fetch('http://localhost:3144/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:'eval(dangerous_code)'})}).then(r=>r.json()); }},
+  { name: '(hormesis)', desc: 'Small toxin dose — strengthens', points: 50, kind: 'immune', exec: function(){ return fetch('http://localhost:3144/hormesis').then(r=>r.json()); }},
+  { name: '(patrol)', desc: 'Trigger immune patrol cycle', points: 55, kind: 'immune', exec: function(){ return fetch('http://localhost:3144/patrol').then(r=>r.json()); }},
+];
+
+// Build function library
+var fnLib = document.getElementById('fn-library');
+functions.forEach(function(fn, i) {
+  var card = document.createElement('div');
+  card.className = 'fn-card';
+  card.innerHTML = '<div class="name">'+fn.name+'</div><div class="sig">+'+fn.points+' pts | '+fn.kind+'</div><div class="desc">'+fn.desc+'</div>';
+  card.onclick = function(){ execFnObj(fn); };
+  fnLib.appendChild(card);
+});
+
+function log(msg, cls) {
+  var con = document.getElementById('console');
+  var div = document.createElement('div');
+  div.className = cls || 'line';
+  div.textContent = (cls==='sys'?'> ':'') + (typeof msg==='object' ? JSON.stringify(msg).slice(0,200) : String(msg).slice(0,200));
+  con.appendChild(div);
+  con.scrollTop = con.scrollHeight;
+}
+
+function addFeed(msg) {
+  var feed = document.getElementById('live-feed');
+  var div = document.createElement('div');
+  div.textContent = new Date().toLocaleTimeString().slice(0,5) + ' ' + msg;
+  feed.insertBefore(div, feed.firstChild);
+  if (feed.children.length > 30) feed.lastChild.remove();
+}
+
+function updateUI() {
+  document.getElementById('score').textContent = state.score;
+  document.getElementById('level').textContent = state.level;
+  document.getElementById('proteins').textContent = state.proteins;
+  document.getElementById('fn-count').textContent = state.fns;
+  document.getElementById('hp').style.width = state.hp + '%';
+  document.getElementById('energy').style.width = state.energy + '%';
+  document.getElementById('fed').textContent = state.fed ? 'ON' : 'OFF';
+  document.getElementById('fed').style.color = state.fed ? 'var(--g)' : 'var(--r)';
+  document.getElementById('fed-bar').style.width = state.fed ? '100%' : '0%';
+  state.level = Math.floor(state.score / 200) + 1;
+}
+
+function spawnDataEntity() {
+  var canvas = document.getElementById('canvas');
+  var ent = document.createElement('div');
+  ent.className = 'entity data';
+  var size = 4 + Math.random() * 6;
+  ent.style.width = size + 'px'; ent.style.height = size + 'px';
+  ent.style.left = (10 + Math.random() * 80) + '%';
+  ent.style.top = (10 + Math.random() * 80) + '%';
+  canvas.appendChild(ent);
+  state.entities.push(ent);
+  setTimeout(function(){ if(ent.parentNode) ent.remove(); }, 15000);
+}
+
+function spawnProtein() {
+  var canvas = document.getElementById('canvas');
+  var ent = document.createElement('div');
+  ent.className = 'entity protein';
+  ent.style.width = '8px'; ent.style.height = '8px';
+  ent.style.left = state.player.x + '%';
+  ent.style.top = state.player.y + '%';
+  canvas.appendChild(ent);
+  state.proteins++;
+  // float away
+  var dx = (Math.random()-0.5)*30, dy = (Math.random()-0.5)*30;
+  setTimeout(function(){
+    ent.style.left = (parseFloat(ent.style.left) + dx) + '%';
+    ent.style.top = (parseFloat(ent.style.top) + dy) + '%';
+    ent.style.opacity = '0.3';
+  }, 100);
+  setTimeout(function(){ if(ent.parentNode) ent.remove(); }, 8000);
+}
+
+function execFnObj(fn) {
+  state.fns++;
+  state.score += fn.points;
+  state.energy = Math.max(0, state.energy - 3);
+  log('EXEC ' + fn.name, 'sys');
+  addFeed(fn.name + ' +' + fn.points);
+  updateUI();
+  
+  fn.exec().then(function(result) {
+    log(result);
+    if (fn.kind === 'eat') spawnProtein();
+    // Gaia moves toward player when functions execute
+    state.gaia.x += (state.player.x - state.gaia.x) * 0.1;
+    state.gaia.y += (state.player.y - state.gaia.y) * 0.1;
+    document.getElementById('gaia-entity').style.left = state.gaia.x + '%';
+    document.getElementById('gaia-entity').style.top = state.gaia.y + '%';
+  }).catch(function(e) {
+    log('ERROR: ' + e.message, 'err');
+  });
+}
+
+function execFn(input) {
+  if (!input.trim()) return;
+  // match to known function
+  var matched = functions.find(function(fn){ return input.includes(fn.name.replace(/[()]/g,'')); });
+  if (matched) { execFnObj(matched); return; }
+  
+  // custom model query
+  if (input.startsWith('(ask') || input.startsWith('(model')) {
+    var prompt = input.replace(/^\(ask\s*/, '').replace(/^\(model\s*/, '').replace(/\)$/, '').replace(/"/g, '');
+    state.fns++; state.score += 25;
+    log('ASK gaia: ' + prompt, 'sys');
+    updateUI();
+    fetch('http://localhost:3141/model',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt})})
+      .then(function(r){return r.json()}).then(function(d){ log('GAIA: ' + (d.answer||'').slice(0,300)); spawnProtein(); })
+      .catch(function(e){ log('offline: '+e.message, 'err'); });
+    return;
+  }
+  
+  log('Unknown: ' + input + '. Click a function or (ask "question")', 'err');
+}
+
+// player movement with arrow keys
+document.addEventListener('keydown', function(e) {
+  var speed = 2;
+  if (e.key === 'ArrowLeft') state.player.x = Math.max(2, state.player.x - speed);
+  if (e.key === 'ArrowRight') state.player.x = Math.min(98, state.player.x + speed);
+  if (e.key === 'ArrowUp') state.player.y = Math.max(2, state.player.y - speed);
+  if (e.key === 'ArrowDown') state.player.y = Math.min(98, state.player.y + speed);
+  if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
+    document.getElementById('player').style.left = state.player.x + '%';
+    document.getElementById('player').style.top = state.player.y + '%';
+    e.preventDefault();
+  }
+});
+
+// spawn data entities periodically
+setInterval(spawnDataEntity, 3000);
+
+// energy regeneration
+setInterval(function(){ state.energy = Math.min(100, state.energy + 1); updateUI(); }, 2000);
+
+// DATA FEDERATION — turn on feeds
+function startFederation() {
+  state.fed = true;
+  updateUI();
+  addFeed('FEDERATION ON');
+  log('DATA FEDERATION ENABLED', 'sys');
+  
+  // spine feed
+  setInterval(function(){
+    fetch('http://localhost:9878/pulse').then(function(r){return r.json()}).then(function(d){
+      addFeed('SPINE: ' + JSON.stringify(d.counts||{}).slice(0,60));
+    }).catch(function(){});
+  }, 8000);
+  
+  // neuromorphic feed
+  setInterval(function(){
+    fetch('http://localhost:3144/sense').then(function(r){return r.json()}).then(function(d){
+      addFeed('SENSE: gaia=' + (d.senses?.gaia||'?'));
+    }).catch(function(){});
+  }, 12000);
+  
+  // agent feed
+  setInterval(function(){
+    fetch('http://localhost:3142/agents').then(function(r){return r.json()}).then(function(d){
+      addFeed('AGENTS: ' + d.count + ' total');
+    }).catch(function(){});
+  }, 15000);
+  
+  document.getElementById('federation').innerHTML = '<div><span class="badge g">SPINE :9878</span> <span class="badge b">SENSE :3144</span> <span class="badge y">AGENTS :3142</span> <span class="badge g">OLLAMA :11434</span></div>';
+}
+
+// list models on load
+fetch('http://localhost:11434/api/tags').then(function(r){return r.json()}).then(function(d){
+  var ml = document.getElementById('model-list');
+  (d.models||[]).forEach(function(m){
+    ml.innerHTML += '<div style="padding:1px 0"><span style="color:var(--b)">'+m.name+'</span></div>';
+  });
+}).catch(function(){});
+
+// start federation after 2 seconds
+setTimeout(startFederation, 2000);
+
+updateUI();
+for(var i=0;i<8;i++) spawnDataEntity();
+</script>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+</body>
+</html>

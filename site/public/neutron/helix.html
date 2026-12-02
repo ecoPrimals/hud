@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="gaia-digested" content="2026-10-26T07:30:00Z"><meta name="gaia-wave" content="214">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>helixVision · sovereign AlphaFold · primals.eco</title>
+<style>
+:root { --bg:#0d1117; --fg:#c9d1d9; --dim:#8b949e; --border:rgba(48,54,61,0.6); }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,sans-serif; }
+.nav { position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:999;
+  display:flex;gap:8px;padding:4px 12px;background:rgba(1,4,9,0.85);border:1px solid rgba(88,166,255,0.15);
+  border-radius:20px;font:11px monospace; }
+.nav a { color:#58a6ff; text-decoration:none; }
+.nav span { color:#30363d; }
+canvas { display:block; width:100%; height:100vh; }
+.overlay { position:fixed; bottom:16px; left:50%; transform:translateX(-50%);
+  background:rgba(1,4,9,0.9); border:1px solid rgba(88,166,255,0.15);
+  border-radius:12px; padding:16px 24px; font:12px monospace; text-align:center;
+  max-width:600px; width:90%; }
+.overlay h2 { font-size:14px; color:#58a6ff; margin-bottom:8px; }
+.overlay .sub { font-size:11px; color:var(--dim); margin-bottom:12px; }
+.primitives { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; }
+.prim { background:rgba(22,27,34,0.8); border:1px solid var(--border); border-radius:6px; padding:8px;
+  text-align:center; }
+.prim .name { font-size:11px; color:#f0883e; font-weight:bold; }
+.prim .desc { font-size:10px; color:var(--dim); margin-top:2px; }
+.mutualism { margin-top:12px; display:flex; gap:12px; justify-content:center; font-size:11px; }
+.mutualism .side { flex:1; text-align:center; padding:8px; border-radius:6px; }
+.mutualism .google { background:rgba(66,133,244,0.1); border:1px solid rgba(66,133,244,0.3); }
+.mutualism .eco { background:rgba(63,185,80,0.1); border:1px solid rgba(63,185,80,0.3); }
+.mutualism .label { font-weight:bold; margin-bottom:4px; }
+.mutualism .google .label { color:#4285f4; }
+.mutualism .eco .label { color:#3fb950; }
+.mutualism .items { color:var(--dim); line-height:1.6; }
+.stats { display:flex; gap:16px; justify-content:center; margin-top:12px; }
+.stat { text-align:center; }
+.stat .num { font-size:18px; font-weight:bold; color:#a371f7; }
+.stat .lbl { font-size:10px; color:var(--dim); }
+.pipeline { margin-top:12px; font-size:10px; color:var(--dim); }
+.pipeline .step { display:inline-block; }
+.pipeline .arrow { color:#30363d; margin:0 4px; }
+.pipeline .step.active { color:#3fb950; }
+.pipeline .step.seed { color:#f0883e; }
+</style>
+</head>
+<body>
+<div class="nav">
+  <a href="/">hud</a><span>·</span>
+  <a href="/neutron/">neutron</a><span>·</span>
+  <a href="/neutron/circulatory.html">circulatory</a><span>·</span>
+  <a href="/neutron/board.html">board</a><span>·</span>
+  <a href="/neutron/globe.html">globe</a><span>·</span>
+  <a href="/neutron/footprint.html">footprint</a><span>·</span>
+  <a href="/neutron/invite.html" style="color:#3fb950">🤝 invite</a><span>·</span>
+  <a href="/desk/">desk</a>
+</div>
+<canvas id="c"></canvas>
+
+<div class="overlay">
+  <h2>helixVision — Sovereign AlphaFold-Quality</h2>
+  <div class="sub">the isomorphism proof: every AlphaFold operation decomposes to 6 universal primitives</div>
+
+  <div class="primitives" id="prims">
+    <div class="prim"><div class="name">GEMM</div><div class="desc">matrix multiply</div></div>
+    <div class="prim"><div class="name">ATTENTION</div><div class="desc">scaled dot-product</div></div>
+    <div class="prim"><div class="name">NORM</div><div class="desc">layer normalization</div></div>
+    <div class="prim"><div class="name">NONLINEAR</div><div class="desc">GELU / SiLU / ReLU</div></div>
+    <div class="prim"><div class="name">REDUCTION</div><div class="desc">sum / mean / max</div></div>
+    <div class="prim"><div class="name">GATING</div><div class="desc">sigmoid modulation</div></div>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="stat"><div class="num" id="checks">154</div><div class="lbl">checks passing</div></div>
+    <div class="stat"><div class="num" id="speedup">8.6×</div><div class="lbl">GPU speedup</div></div>
+    <div class="stat"><div class="num" id="precision">f64</div><div class="lbl">precision</div></div>
+    <div class="stat"><div class="num" id="tolerance">1e⁻¹⁰</div><div class="lbl">tolerance</div></div>
+  </div>
+
+  <div class="mutualism">
+    <div class="side google">
+      <div class="label">Google DeepMind</div>
+      <div class="items">AlphaFold2/3 science<br>open weights<br>search indexing</div>
+    </div>
+    <div class="side eco">
+      <div class="label">ecoPrimals</div>
+      <div class="items">sovereign f64 impl<br>consumer hardware<br>AGPL commons</div>
+    </div>
+  </div>
+
+  <div class="pipeline">
+    <span class="step active">FASTQ</span><span class="arrow">→</span>
+    <span class="step active">16S classify</span><span class="arrow">→</span>
+    <span class="step seed">WGS assemble</span><span class="arrow">→</span>
+    <span class="step seed">structure predict</span><span class="arrow">→</span>
+    <span class="step seed">provenance seal</span><span class="arrow">→</span>
+    <span class="step seed">sentinel monitor</span>
+  </div>
+</div>
+
+<script>
+const C = document.getElementById('c');
+const ctx = C.getContext('2d');
+let W, H, cx, cy;
+let frame = 0;
+let helixPhase = 0;
+
+function resize() {
+  W = C.width = window.innerWidth;
+  H = C.height = window.innerHeight;
+  cx = W / 2;
+  cy = H / 2;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const PRIMITIVES = [
+  { name: 'GEMM', color: '#f0883e', angle: 0 },
+  { name: 'ATTN', color: '#58a6ff', angle: Math.PI / 3 },
+  { name: 'NORM', color: '#a371f7', angle: 2 * Math.PI / 3 },
+  { name: 'NLIN', color: '#3fb950', angle: Math.PI },
+  { name: 'RDUC', color: '#f85149', angle: 4 * Math.PI / 3 },
+  { name: 'GATE', color: '#d29922', angle: 5 * Math.PI / 3 }
+];
+
+const AMINO_ACIDS = 'ACDEFGHIKLMNPQRSTVWY';
+const RESIDUES = [];
+for (let i = 0; i < 120; i++) {
+  RESIDUES.push({
+    aa: AMINO_ACIDS[Math.floor(Math.random() * 20)],
+    offset: Math.random() * Math.PI * 2,
+    radius: 0.4 + Math.random() * 0.3,
+    speed: 0.3 + Math.random() * 0.4,
+    size: 3 + Math.random() * 4
+  });
+}
+
+const HELIX_POINTS = 200;
+const HELIX_TURNS = 6;
+const HELIX_RADIUS = Math.min(W, H) * 0.12;
+const HELIX_LENGTH = Math.min(W, H) * 0.6;
+
+function drawHelix(t) {
+  const helixR = Math.min(W, H) * 0.12;
+  const helixLen = Math.min(W, H) * 0.55;
+  const startY = cy - helixLen / 2;
+
+  for (let strand = 0; strand < 2; strand++) {
+    const phaseOff = strand * Math.PI;
+    ctx.beginPath();
+    for (let i = 0; i <= HELIX_POINTS; i++) {
+      const frac = i / HELIX_POINTS;
+      const angle = frac * HELIX_TURNS * Math.PI * 2 + t + phaseOff;
+      const x = cx + Math.cos(angle) * helixR;
+      const y = startY + frac * helixLen;
+      const depth = Math.sin(angle);
+
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    const strandColor = strand === 0 ? '#58a6ff' : '#a371f7';
+    ctx.strokeStyle = strandColor;
+    ctx.lineWidth = 2.5;
+    ctx.globalAlpha = 0.7;
+    ctx.stroke();
+  }
+
+  for (let i = 0; i < HELIX_POINTS; i += 5) {
+    const frac = i / HELIX_POINTS;
+    const angle1 = frac * HELIX_TURNS * Math.PI * 2 + t;
+    const angle2 = angle1 + Math.PI;
+    const depth1 = Math.sin(angle1);
+    const depth2 = Math.sin(angle2);
+
+    if (depth1 > 0 && depth2 > 0) continue;
+
+    const x1 = cx + Math.cos(angle1) * helixR;
+    const x2 = cx + Math.cos(angle2) * helixR;
+    const y = startY + frac * helixLen;
+
+    ctx.beginPath();
+    ctx.moveTo(x1, y);
+    ctx.lineTo(x2, y);
+    ctx.strokeStyle = 'rgba(201,209,217,0.08)';
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.3;
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawPrimitiveOrbitals(t) {
+  const orbitR = Math.min(W, H) * 0.25;
+
+  PRIMITIVES.forEach((p, idx) => {
+    const angle = p.angle + t * 0.3;
+    const x = cx + Math.cos(angle) * orbitR;
+    const y = cy + Math.sin(angle) * orbitR * 0.4;
+    const depth = Math.sin(angle);
+
+    const glow = ctx.createRadialGradient(x, y, 0, x, y, 20);
+    glow.addColorStop(0, p.color);
+    glow.addColorStop(1, 'transparent');
+    ctx.fillStyle = glow;
+    ctx.globalAlpha = 0.3 + 0.2 * Math.abs(depth);
+    ctx.beginPath();
+    ctx.arc(x, y, 8 + 4 * Math.abs(depth), 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = 0.6 + 0.4 * Math.abs(depth);
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = '9px monospace';
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = 0.5 + 0.3 * Math.abs(depth);
+    ctx.textAlign = 'center';
+    ctx.fillText(p.name, x, y - 12);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function drawResidues(t) {
+  RESIDUES.forEach(r => {
+    const angle = r.offset + t * r.speed;
+    const radius = Math.min(W, H) * r.radius;
+    const x = cx + Math.cos(angle) * radius;
+    const y = cy + Math.sin(angle) * radius * 0.6;
+
+    ctx.fillStyle = '#3fb950';
+    ctx.globalAlpha = 0.08 + 0.04 * Math.sin(t * 2 + r.offset);
+    ctx.font = `${r.size}px monospace`;
+    ctx.textAlign = 'center';
+    ctx.fillText(r.aa, x, y);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function drawEvoformerFlow(t) {
+  const steps = ['MSA', 'EVOFORMER', 'STRUCTURE', 'CONFIDENCE'];
+  const stepY = 30;
+  const stepW = 100;
+  const startX = cx - (steps.length * stepW) / 2;
+
+  steps.forEach((s, i) => {
+    const x = startX + i * stepW + stepW / 2;
+    const pulse = 0.5 + 0.5 * Math.sin(t * 2 - i * 0.8);
+
+    ctx.fillStyle = `rgba(88,166,255,${0.05 + 0.08 * pulse})`;
+    ctx.beginPath();
+    ctx.arc(x, stepY, 14, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#58a6ff';
+    ctx.globalAlpha = 0.3 + 0.3 * pulse;
+    ctx.font = '8px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(s, x, stepY + 3);
+
+    if (i < steps.length - 1) {
+      const progress = (t * 0.5 + i * 0.3) % 1;
+      const ax = x + stepW / 2;
+      const bx = ax + stepW * progress - stepW / 2;
+      ctx.beginPath();
+      ctx.arc(lerp(x + 20, x + stepW - 20, progress), stepY, 2, 0, Math.PI * 2);
+      ctx.fillStyle = '#f0883e';
+      ctx.globalAlpha = 0.4;
+      ctx.fill();
+    }
+  });
+  ctx.globalAlpha = 1;
+}
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function drawGoogleArc(t) {
+  const googleColors = ['#4285f4', '#ea4335', '#fbbc05', '#34a853'];
+  const arcR = Math.min(W, H) * 0.38;
+
+  for (let i = 0; i < 4; i++) {
+    const startAngle = (i / 4) * Math.PI * 2 + t * 0.15;
+    const endAngle = startAngle + Math.PI / 3;
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, arcR, startAngle, endAngle);
+    ctx.strokeStyle = googleColors[i];
+    ctx.lineWidth = 2;
+    ctx.globalAlpha = 0.08 + 0.05 * Math.sin(t + i);
+    ctx.stroke();
+  }
+
+  const particleCount = 8;
+  for (let i = 0; i < particleCount; i++) {
+    const angle = (i / particleCount) * Math.PI * 2 + t * 0.4;
+    const r = arcR + Math.sin(t * 2 + i * 1.5) * 10;
+    const x = cx + Math.cos(angle) * r;
+    const y = cy + Math.sin(angle) * r;
+    const ci = i % 4;
+
+    ctx.beginPath();
+    ctx.arc(x, y, 2, 0, Math.PI * 2);
+    ctx.fillStyle = googleColors[ci];
+    ctx.globalAlpha = 0.15 + 0.1 * Math.sin(t * 3 + i);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawBenchmarkWave(t) {
+  const benchmarks = [
+    { name: 'pairformer', speedup: 8.6, color: '#a371f7' },
+    { name: 'tri_mul', speedup: 8.0, color: '#f0883e' },
+    { name: 'ipa', speedup: 7.6, color: '#58a6ff' },
+    { name: 'tri_attn', speedup: 5.0, color: '#3fb950' },
+    { name: 'sdpa', speedup: 4.3, color: '#d29922' }
+  ];
+
+  const barW = 60;
+  const barMaxH = 50;
+  const startX = W - 20 - benchmarks.length * (barW + 8);
+  const baseY = H - 200;
+
+  benchmarks.forEach((b, i) => {
+    const x = startX + i * (barW + 8);
+    const h = (b.speedup / 10) * barMaxH;
+    const pulse = 1 + 0.1 * Math.sin(t * 2 + i * 0.7);
+    const ah = h * pulse;
+
+    ctx.fillStyle = b.color;
+    ctx.globalAlpha = 0.15;
+    ctx.fillRect(x, baseY - ah, barW, ah);
+
+    ctx.globalAlpha = 0.4;
+    ctx.font = '9px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = b.color;
+    ctx.fillText(b.name, x + barW / 2, baseY + 14);
+    ctx.fillText(b.speedup + '×', x + barW / 2, baseY - ah - 6);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function draw() {
+  ctx.fillStyle = '#010409';
+  ctx.fillRect(0, 0, W, H);
+
+  const t = frame * 0.008;
+  helixPhase += 0.012;
+
+  drawResidues(t);
+  drawGoogleArc(t);
+  drawHelix(helixPhase);
+  drawPrimitiveOrbitals(t);
+  drawEvoformerFlow(t);
+  drawBenchmarkWave(t);
+
+  frame++;
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+</body>
+</html>

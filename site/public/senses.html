@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-face="gis" data-klein="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>gaia · GIS + SENSES · Dual Totality · HUD</title>
+<meta name="description" content="Earth HUD Dual Totality — GIS · SENSES · membrane. Free-float UI & interaction space.">
+<link rel="canonical" href="https://hud.primals.eco/senses.html">
+<link rel="stylesheet" href="/static/css/senses-redox.css?v=12">
+<link rel="stylesheet" href="/css/senses-redox.css?v=12">
+<script>
+window.GAIA_MESH_V = 12;
+(function () {
+  try {
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (/^(gaia|mesh|hud)\b/i.test(n)) document.cookie = n + '=;Max-Age=0;Path=/';
+    });
+    if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (r) {
+      r.forEach(function (x) { x.unregister(); });
+    });
+    if (window.caches) caches.keys().then(function (k) {
+      k.forEach(function (x) { caches.delete(x); });
+    });
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="sn-pane">
+<div class="sn-angle" title="P acute · D dextro · cw · desktop">P</div>
+<aside class="sn-left" aria-label="acute left">
+  <a href="/" class="hot">HUD · interact</a>
+  <a href="/chipmunk.html">chipmunk · membrane</a>
+  <a href="/ide.html">IDE · desk</a>
+  <a href="/senses-classic.html">classic · fossil</a>
+  <a href="https://nestgate.io/" rel="noopener">nest · tube</a>
+  <a href="https://sporeprint.primals.eco/" rel="noopener">spore · science</a>
+</aside>
+<div class="sn-sw" title="−90 = −i">−90</div>
+<div class="sn-obtuse" title="NP obtuse · A levo · ccw · mobile">NP</div>
+<div class="sn-ne" title="+90 = +i">+90</div>
+<div class="sn-horizon" aria-hidden="true"></div>
+<aside class="sn-right" aria-label="obtuse right">
+  <button type="button" data-sky="sun">sun · is</button>
+  <button type="button" data-sky="moon">moon · is</button>
+  <button type="button" data-sky="aurora">aurora · will</button>
+  <a href="/campfire.html">campfire</a>
+  <a href="/easel.html">easel</a>
+</aside>
+<footer class="sn-bottom" data-stereo="A" aria-label="A levo · counterclockwise · mobile">
+  <a href="/chipmunk.html" title="sort · is">membrane · is</a>
+  <a href="/gis.html" title="map · is">GIS · is</a>
+  <a href="/play.html" title="play · will">play · will</a>
+  <a href="/from/earth/to/tube" title="tube · visit">tube · visit</a>
+</footer>
+
+<header class="sn-top" data-stereo="D">
+  <div class="sn-brand">
+    <strong>⊞ HUD · Dual Totality · drag the globe</strong>
+    <nav class="sn-links" data-sort="lossy" aria-label="HUD panes">
+      <a href="/senses.html">⊞ GIS · oral</a>
+      <a href="/senses.html#senses">SENSES · oral</a>
+      <a href="/senses.html#mesh">mesh · leak</a>
+      <a href="/senses.html#membrane">membrane · i</a>
+      <a href="/chipmunk.html">chipmunk · i</a>
+      <a href="/ide.html">IDE · desk</a>
+      <a href="https://nestgate.io/" rel="noopener">nestgate · oral</a>
+    </nav>
+  </div>
+  <div class="sn-pulse">
+    <span id="sn-primals" class="sn-pill">🦀 globe + mercator · D in · HUD out</span>
+    <span id="sn-heart">♥ …</span>
+    <span id="sn-utc">LIVE</span>
+  </div>
+</header>
+<nav id="sn-self-sort" class="sn-self-wide" aria-label="self sort"></nav>
+
+<main id="hud-one" class="sn-wrap">
+  <div id="hud-tabs" class="sn-tabs" role="tablist">
+    <button class="sn-tab active" data-tab="ouroboros" data-channel="oral" type="button">⊞ GIS · oral</button>
+    <button class="sn-tab" data-tab="layers" data-channel="oral" type="button">SENSES · oral</button>
+    <button class="sn-tab" data-tab="mesh" data-channel="oral" type="button">⬡ mesh · leak</button>
+    <button class="sn-tab" data-tab="maze" data-channel="oral" type="button">🐂 maze · NP</button>
+    <button class="sn-tab" data-tab="watering" data-channel="oral" type="button">💧 water · leak</button>
+    <button class="sn-tab" data-tab="clutch" data-channel="written" type="button">⚙ clutch · written</button>
+    <button class="sn-tab" data-tab="hypothesis" data-channel="i" type="button">H₁ · i</button>
+    <button class="sn-tab" data-tab="resume" data-channel="i" type="button">me · i</button>
+    <button class="sn-tab" data-tab="membrane" data-channel="i" type="button">🧬 membrane · i</button>
+  </div>
+  <div id="hud-klein-split">
+    <section id="hud-cis">
+      <section id="hud-ouroboros"></section>
+      <section id="hud-stage"></section>
+    </section>
+    <div id="hud-klein-fold" title="Klein face · fold · split open"></div>
+    <section id="hud-trans"></section>
+    <aside id="sn-bounty"></aside>
+  </div>
+</main>
+
+<script src="/static/js/stereo-chiasm.js?v=12"></script>
+<script src="/static/js/redox/bus.js?v=12"></script>
+<script src="/static/sky.js?v=12"></script>
+<script src="/static/js/ouroboros-orthogonal-hud.js?v=12"></script>
+<script src="/static/js/redox/vine-gossip-deck.js?v=12"></script>
+<script src="/static/js/redox/pi-senses-globe.js?v=12"></script>
+<script src="/static/js/redox/desks-eyes.js?v=12"></script>
+<script src="/static/js/redox/mesh-crosstalk-ide.js?v=12"></script>
+<script src="/static/js/redox/ide-tri.js?v=12"></script>
+<script src="/static/js/redox/watering-hole.js?v=12"></script>
+<script src="/static/js/redox/membrane-earth.js?v=12"></script>
+<script src="/static/js/redox/layers-data.js?v=12"></script>
+<script src="/static/js/redox/tube-board.js?v=12"></script>
+<script src="/static/js/redox/earth-amalgam.js?v=12"></script>
+<script src="/static/js/redox/resume-phi.js?v=12"></script>
+<script src="/static/js/redox/resume-trace.js?v=12"></script>
+<script src="/static/js/redox/cogen-facets.js?v=12"></script>
+<script src="/static/js/redox/senses-shell.js?v=12"></script>
+<script src="/static/js/redox/senses-boot.js?v=12"></script>
+<script src="/static/js/redox/campfire-stories.js?v=12"></script>
+<script src="/static/js/redox/gis-vcad.js?v=12"></script>
+<script src="/static/js/redox/cad-osint.js?v=12"></script>
+<script src="/static/js/redox/planet-water.js?v=12"></script>
+<script src="/static/js/redox/tetra-knn.js?v=12"></script>
+<script src="/static/js/redox/rustscript-suck.js?v=12"></script>
+<script src="/static/js/redox/street-town.js?v=12"></script>
+<script src="/static/js/redox/hud-head.js?v=12"></script>
+<script src="/static/js/redox/tube-feet.js?v=12"></script>
+<script src="/js/squirrel-agent-bridge.js" defer></script>
+</body>
+</html>
