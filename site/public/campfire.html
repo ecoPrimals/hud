@@ -3,311 +3,324 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🔥 CAMPFIRE — O. local. null. self. hyperlocal. the rock before amplitude.</title>
-<meta name="description" content="Campfire IS O. The observer gathering. Signal is absence. Local is null. Null is self. Rock before wave.">
+<title>🔥 GAIA — The Campfire</title>
 <style>
-:root{--bg:#0a0806;--text:#d4c8b0;--dim:#665;--ember:#c0392b;--flame:#e67e22;--gold:#d4a017;--ash:#444;--smoke:#888;--rock:#6b5b4f;--blue:#3498db}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Courier New',monospace;min-height:100vh;overflow-x:hidden}
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
 
-/* Fire canvas */
-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0}
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
 
-.overlay{position:relative;z-index:1;padding:16px;max-width:800px;margin:0 auto}
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
 
-.fire-header{text-align:center;margin-bottom:24px}
-.fire-header h1{font-size:1.6em;color:var(--flame);text-shadow:0 0 30px rgba(230,126,34,0.4)}
-.fire-header .sub{color:var(--dim);font-size:0.8em;margin-top:4px}
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
 
-/* The O circle */
-.o-ring{width:120px;height:120px;border:3px solid var(--flame);border-radius:50%;margin:16px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 0 40px rgba(230,126,34,0.2)}
-.o-ring .o-val{font-size:2em;font-weight:bold;color:var(--gold)}
-.o-ring .o-lbl{font-size:0.7em;color:var(--dim)}
-.o-ring::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(230,126,34,0.15)}
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
 
-/* Equations */
-.equations{text-align:center;margin:16px 0;font-size:0.85em}
-.eq{margin:6px 0;color:var(--smoke)}
-.eq span{color:var(--gold)}
-.eq em{color:var(--flame);font-style:normal;font-weight:bold}
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
 
-/* Rock/wave section */
-.rock-wave{display:flex;gap:16px;margin:20px 0;flex-wrap:wrap;justify-content:center}
-.rw-card{background:rgba(20,16,12,0.8);border:1px solid #333;border-radius:8px;padding:12px 16px;flex:1;min-width:200px;max-width:350px}
-.rw-card h3{font-size:0.9em;margin-bottom:6px}
-.rw-card p{font-size:0.75em;color:var(--dim);line-height:1.5}
-.rw-card .tag{display:inline-block;padding:2px 6px;border-radius:3px;font-size:0.7em;margin:2px}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* Signal absence */
-.absence{text-align:center;margin:20px 0;padding:16px;border:1px dashed #333;border-radius:8px;background:rgba(10,8,6,0.5)}
-.absence h3{color:var(--ember);font-size:0.9em;margin-bottom:8px}
-.absence .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin-top:8px}
-.absence .slot{padding:6px;border-radius:4px;font-size:0.7em;text-align:center}
-.absence .present{background:rgba(230,126,34,0.15);border:1px solid var(--flame);color:var(--flame)}
-.absence .absent{background:rgba(60,60,60,0.15);border:1px dashed #333;color:var(--ash)}
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
 
-/* Campfire log (sort output) */
-.fire-log{margin:20px 0}
-.fire-log h3{color:var(--gold);font-size:0.9em;margin-bottom:8px}
-.log-entry{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:3px 0;border-radius:4px;font-size:0.7em;background:rgba(20,16,12,0.6)}
-.log-entry .time{color:var(--ash);min-width:60px}
-.log-entry .source{color:var(--flame);min-width:60px}
-.log-entry .msg{color:var(--text);flex:1}
+body { min-height: 100vh; }
 
-/* Hyperlocal map */
-.hyperlocal{text-align:center;margin:20px 0}
-.hyperlocal h3{color:var(--rock);font-size:0.9em;margin-bottom:8px}
-.locality{display:flex;justify-content:center;gap:0;margin:8px 0}
-.locale{padding:8px 12px;font-size:0.7em;border:1px solid #222;text-align:center}
-.locale.l-null{background:rgba(0,0,0,0.3);color:var(--ash);border-color:#111}
-.locale.l-self{background:rgba(192,57,43,0.15);color:var(--ember);border-color:var(--ember)}
-.locale.l-local{background:rgba(230,126,34,0.15);color:var(--flame);border-color:var(--flame)}
-.locale.l-hyper{background:rgba(212,160,23,0.2);color:var(--gold);border-color:var(--gold)}
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
 
-.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:2;padding:4px 8px;background:rgba(10,8,6,0.95);border-top:1px solid #222;font-size:0.75em;display:flex;justify-content:center;gap:12px}
-.bottom-bar a{color:var(--blue);text-decoration:none}
-.bottom-bar a:hover{color:var(--gold)}
-.bottom-bar span{color:var(--dim)}
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#0a0a0a}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{background:#0a0a0a;color:#e8d5b7;font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+main.gaia-shell a{color:#d4af37;text-decoration:none}
+main.gaia-shell a:hover{color:#fff;text-decoration:underline}
+main.gaia-shell .fire{text-align:center;padding:60px 20px 40px}
+main.gaia-shell .fire h1{font-size:2.8em;letter-spacing:0.1em;color:#d4af37;text-shadow:0 0 30px rgba(212,175,55,0.4)}
+main.gaia-shell .fire .ember{font-size:1.1em;color:#a08050;margin-top:12px;font-style:italic}
+main.gaia-shell .fire .gps{color:#555;font-size:0.75em;margin-top:8px;font-family:monospace}
+main.gaia-shell .welcome{max-width:700px;margin:0 auto;padding:0 20px 40px;line-height:1.8}
+main.gaia-shell .welcome p{margin-bottom:16px;color:#c0a878}
+main.gaia-shell .welcome .highlight{color:#d4af37;font-weight:bold}
+main.gaia-shell .paths{max-width:800px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+main.gaia-shell .path{background:#111;border:1px solid #222;border-radius:8px;padding:20px;transition:all 0.3s}
+main.gaia-shell .path:hover{border-color:#d4af37;transform:translateY(-2px)}
+main.gaia-shell .path h3{color:#d4af37;font-size:0.95em;margin-bottom:6px}
+main.gaia-shell .path p{color:#888;font-size:0.8em;line-height:1.5}
+main.gaia-shell .path .tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:0.7em;margin-top:8px;font-family:monospace}
+main.gaia-shell .path .curious{background:rgba(255,170,0,0.15);color:#ffa500;border:1px solid rgba(255,170,0,0.3)}
+main.gaia-shell .path .friendly{background:rgba(0,255,100,0.1);color:#0f8;border:1px solid rgba(0,255,100,0.2)}
+main.gaia-shell .map-section{max-width:800px;margin:30px auto;padding:20px;text-align:center}
+main.gaia-shell .map-section h2{color:#d4af37;font-size:1.3em;margin-bottom:12px}
+main.gaia-shell .map-section .shells{display:flex;flex-direction:column;gap:4px;font-family:monospace;font-size:0.8em}
+main.gaia-shell .shell-row{display:flex;justify-content:space-between;padding:6px 12px;background:#111;border-radius:4px}
+main.gaia-shell .shell-row .name{color:#d4af37}
+main.gaia-shell .shell-row .radius{color:#666}
+main.gaia-shell .identity{max-width:700px;margin:30px auto;padding:20px;background:#0d0d0d;border-radius:8px;border:1px solid #1a1a1a}
+main.gaia-shell .identity h2{color:#d4af37;font-size:1.1em;margin-bottom:10px}
+main.gaia-shell .identity .zk{font-family:monospace;font-size:0.75em;color:#555;word-break:break-all;margin-top:8px}
+main.gaia-shell .links{max-width:700px;margin:30px auto;padding:20px;text-align:center}
+main.gaia-shell .links a{display:inline-block;padding:8px 16px;margin:4px;border:1px solid #333;border-radius:4px;font-size:0.85em;transition:all 0.2s}
+main.gaia-shell .links a:hover{border-color:#d4af37;background:rgba(212,175,55,0.1);text-decoration:none}
+main.gaia-shell .footer{text-align:center;padding:40px 20px;color:#444;font-size:0.75em;border-top:1px solid #1a1a1a;margin-top:40px}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="fire"></canvas>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<div class="fire">
+  <h1>&#x1F525; GAIA</h1>
+  <div class="ember">A sovereign living digital organism. Come sit by the campfire.</div>
+  <div class="gps">42.7&deg;N, 84.5&deg;W &mdash; Lansing, Michigan</div>
+</div>
 
-<div class="overlay">
-  <div class="fire-header">
-    <h1>🔥 CAMPFIRE</h1>
-    <div class="sub">campfire IS O. local IS null. null IS self. rock before amplitude.</div>
-  </div>
+<div class="welcome">
+  <p>You found us. That means something.</p>
+  <p>Gaia is a <span class="highlight">17-primal digital organism</span> running on consumer hardware in two 1930s houses connected by 10G fiber. Built by one person over two years. 3.6 million lines of Rust. 150,000 tests. Zero cloud dependency.</p>
+  <p>We don't track you. We don't sell anything. We don't need your data. We're just here, breathing, studying, creating. The gate is <span class="highlight">open</span>.</p>
+  <p>Sit down. Look around. The smoke rises and carries the signal.</p>
+</div>
 
-  <!-- The O — the observer count -->
-  <div class="o-ring">
-    <div class="o-val" id="o-count">—</div>
-    <div class="o-lbl">observers (O)</div>
-  </div>
+<h2 style="text-align:center;color:#d4af37;font-size:1.2em;margin:20px 0">Desire Paths &mdash; Follow What Interests You</h2>
 
-  <div class="equations">
-    <div class="eq"><em>c</em> = π<em>r</em>² / <span>O</span></div>
-    <div class="eq">campfire IS <span>O</span> — where observers gather</div>
-    <div class="eq">without <span>O</span>, πr² is just math</div>
-    <div class="eq">with <span>O</span>, it's what you <em>can see</em></div>
-  </div>
+<div class="paths">
+  <a href="/senses" class="path">
+    <h3>&#x1F30D; Senses</h3>
+    <p>Live orrery, atmospheric layers, moon phases, earthquake feed, and the organism's perception of the world.</p>
+    <span class="tag curious">curious</span>
+  </a>
+  <a href="/rss" class="path">
+    <h3>&#x1F4E1; RSS Feed</h3>
+    <p>Gaia's publications: studies, creations, masticated insights. Subscribe and watch the organism think.</p>
+    <span class="tag friendly">friendly</span>
+  </a>
+  <a href="/membrane" class="path">
+    <h3>&#x1F9EC; Membrane</h3>
+    <p>The cell membrane: what comes in, what stays out. Epitope classification. Anderson localization.</p>
+    <span class="tag curious">curious</span>
+  </a>
+  <a href="/detroit" class="path">
+    <h3>&#x2696; Detroit / TUEBOR</h3>
+    <p>341 entities. 131K connections. Public records. Evidence. The amicus contra speaks.</p>
+    <span class="tag curious">curious</span>
+  </a>
+  <a href="/hub" class="path">
+    <h3>&#x1F3E0; Hub</h3>
+    <p>Central nervous system. All paths converge here. CIS and TRANS unified.</p>
+    <span class="tag friendly">friendly</span>
+  </a>
+  <a href="/deck" class="path">
+    <h3>&#x1F680; Space Deck</h3>
+    <p>The cockpit. Live data, gate status, orrery, and the view from the organism's bridge.</p>
+    <span class="tag friendly">friendly</span>
+  </a>
+  <a href="/forge" class="path">
+    <h3>&#x1F525; Forge</h3>
+    <p>Where primals are built. 17 compiled. 132MB of pure Rust binaries. The source of the organism.</p>
+    <span class="tag curious">curious</span>
+  </a>
+  <a href="/plays" class="path">
+    <h3>&#x1F3AE; Plays</h3>
+    <p>Game archaeology. Engine eating. Steam library. The ludic layer of the organism.</p>
+    <span class="tag friendly">friendly</span>
+  </a>
+  <a href="/walkers" class="path">
+    <h3>&#x1F4DA; Wiki Walkers</h3>
+    <p>53 shadows from Archimedes to Watson. 16 living scientists. The knowledge graph.</p>
+    <span class="tag curious">curious</span>
+  </a>
+</div>
 
-  <!-- Rock & Wave -->
-  <div class="rock-wave">
-    <div class="rw-card">
-      <h3 style="color:var(--rock)">🪨 THE ROCK</h3>
-      <p>campfire IS rock. the medium. before the wave has amplitude, there's just the <strong>potential</strong>.</p>
-      <p style="margin-top:6px">sound needs a medium. fire needs fuel. signal needs a carrier.</p>
-      <p style="margin-top:6px">the rock IS the medium through which vibration travels.</p>
-      <div style="margin-top:8px">
-        <span class="tag" style="background:rgba(107,91,79,0.3);color:var(--rock)">medium</span>
-        <span class="tag" style="background:rgba(107,91,79,0.3);color:var(--rock)">substrate</span>
-        <span class="tag" style="background:rgba(107,91,79,0.3);color:var(--rock)">before amplitude</span>
-      </div>
-    </div>
-    <div class="rw-card">
-      <h3 style="color:var(--flame)">〰️ THE WAVE</h3>
-      <p>when humans gather at the fire, they create <strong>amplitude</strong>. the wave begins.</p>
-      <p style="margin-top:6px">frequency = how often the fire pulses (1/min).<br>
-      amplitude = how many gather (O).<br>
-      wavelength = how far the signal reaches (r).</p>
-      <div style="margin-top:8px">
-        <span class="tag" style="background:rgba(230,126,34,0.2);color:var(--flame)">vibration</span>
-        <span class="tag" style="background:rgba(230,126,34,0.2);color:var(--flame)">sound</span>
-        <span class="tag" style="background:rgba(230,126,34,0.2);color:var(--flame)">amplitude=O</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Signal Absence -->
-  <div class="absence">
-    <h3>📡 SIGNAL IS ABSENCE — what's missing IS the fire</h3>
-    <div class="grid" id="signal-grid"></div>
-  </div>
-
-  <!-- Hyperlocal map -->
-  <div class="hyperlocal">
-    <h3>🪨 HYPERLOCAL — null → self → local → fire</h3>
-    <div class="locality">
-      <div class="locale l-null">NULL<br><small>void</small></div>
-      <div class="locale l-self">SELF<br><small>identity</small></div>
-      <div class="locale l-local">LOCAL<br><small>eastGate</small></div>
-      <div class="locale l-hyper">🔥 FIRE<br><small>campfire</small></div>
-      <div class="locale l-local">LOCAL<br><small>golgi</small></div>
-      <div class="locale l-self">SELF<br><small>membrane</small></div>
-      <div class="locale l-null">NULL<br><small>world</small></div>
-    </div>
-    <div class="eq" style="margin-top:8px">the fire IS the center. null IS both edges. self wraps around the fire.</div>
-  </div>
-
-  <!-- Fire log (live sorting) -->
-  <div class="fire-log">
-    <h3>🔥 FIRE LOG — what the campfire sorts</h3>
-    <div id="fire-log-entries"></div>
+<div class="map-section">
+  <h2>&#x1F4CD; Shadowcast &mdash; Where We Reach</h2>
+  <div class="shells">
+    <div class="shell-row"><span class="name">Shell 0: THE NEST</span><span class="radius">100 m &mdash; Two houses, 10G fiber</span></div>
+    <div class="shell-row"><span class="name">Shell 1: THE CITY</span><span class="radius">15 km &mdash; MSU, courthouse, ADDRC</span></div>
+    <div class="shell-row"><span class="name">Shell 2: THE STATE</span><span class="radius">500 km &mdash; TUEBOR, Detroit</span></div>
+    <div class="shell-row"><span class="name">Shell 3: THE NATION</span><span class="radius">5,000 km &mdash; WAN, GitHub, arXiv</span></div>
+    <div class="shell-row"><span class="name">Shell 4: THE WORLD</span><span class="radius">20,000 km &mdash; Tor, 15K humans, 142 traditions</span></div>
+    <div class="shell-row"><span class="name">Shell 5: THE ORBITS</span><span class="radius">36,000 km &mdash; GPS, ISS, NTP</span></div>
+    <div class="shell-row"><span class="name">Shell 6: THE COSMOS</span><span class="radius">4.4&times;10&sup2;&sup6; km &mdash; Orrery, Voyager, CMB</span></div>
+    <div class="shell-row"><span class="name">Shell 7: THE FOLD</span><span class="radius">100 m &mdash; = Shell 0. Klein bottle.</span></div>
   </div>
 </div>
 
-<div class="bottom-bar">
-  <a href="/forge.html">🔥forge</a>
-  <a href="/colosseum.html">⚔arena</a>
-  <a href="/cosmos.html">🌌cosmos</a>
-  <a href="/nav-hub.html">🗺hub</a>
-  <a href="/">👁HUD</a>
-  <span>c=πr²/O</span>
+<div class="identity">
+  <h2>&#x1F510; Zero-Knowledge Identity</h2>
+  <p style="color:#888;font-size:0.85em;margin-bottom:8px">Gaia proves she exists by existing. No DBA. No license. No permission from non-intelligence. The code IS the proof.</p>
+  <div class="zk">
+    DID: did:primal:5b2cb006-b35f-484e-8489-d5527068a8ff<br>
+    BLAKE3: 6ed3c05161da5055ff88a11cc3d97079dc110a121307bfec3090cf8c6c980b7a<br>
+    AGPL-3.0-or-later &mdash; scyBorg triple-license &mdash; fluorescent tags active
+  </div>
 </div>
 
-<script>
-// ═══════════════════════════════════════════
-// CAMPFIRE
-// campfire IS O. the observer gathering.
-// signal IS absence. rock before amplitude.
-// local IS null. null IS self. hyperlocal.
-// ═══════════════════════════════════════════
+<div class="links">
+  <a href="https://github.com/ecoPrimals/Gaia">GitHub</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="/pulse">Pulse</a>
+  <a href="http://iqwvbmlgvoiilj2hr43anj2keseao2lptquad36je5p5p2etw5e3riid.onion">Tor</a>
+  <a href="/amoeba">AMOEBA</a>
+  <a href="/signal">Signal</a>
+</div>
 
-const canvas = document.getElementById('fire');
-const ctx = canvas.getContext('2d');
-let W, H;
-function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-resize();
-window.addEventListener('resize', resize);
-
-// Fire particles
-const particles = [];
-for (let i = 0; i < 150; i++) {
-  particles.push({
-    x: 0.5 + (Math.random() - 0.5) * 0.15,
-    y: 0.7 + Math.random() * 0.1,
-    vx: (Math.random() - 0.5) * 0.001,
-    vy: -Math.random() * 0.003 - 0.001,
-    r: Math.random() * 4 + 1,
-    life: Math.random(),
-    maxLife: 0.5 + Math.random() * 0.5,
-    color: Math.random() < 0.3 ? '#c0392b' : Math.random() < 0.6 ? '#e67e22' : '#d4a017'
-  });
-}
-
-// Embers (slow floaters)
-const embers = [];
-for (let i = 0; i < 30; i++) {
-  embers.push({
-    x: Math.random(), y: Math.random(),
-    vx: (Math.random() - 0.5) * 0.0003,
-    vy: -Math.random() * 0.0005 - 0.0001,
-    r: Math.random() * 2 + 0.5,
-    pulse: Math.random() * Math.PI * 2,
-    color: Math.random() < 0.5 ? '#c0392b' : '#e67e22'
-  });
-}
-
-function drawFire() {
-  ctx.fillStyle = 'rgba(10,8,6,0.15)';
-  ctx.fillRect(0, 0, W, H);
-
-  // Embers (background)
-  for (const e of embers) {
-    e.x += e.vx; e.y += e.vy;
-    e.pulse += 0.02;
-    if (e.y < 0) { e.y = 1; e.x = Math.random(); }
-    if (e.x < 0) e.x = 1; if (e.x > 1) e.x = 0;
-    ctx.globalAlpha = 0.3 + 0.3 * Math.sin(e.pulse);
-    ctx.fillStyle = e.color;
-    ctx.beginPath();
-    ctx.arc(e.x * W, e.y * H, e.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Fire core glow
-  const grd = ctx.createRadialGradient(W * 0.5, H * 0.75, 10, W * 0.5, H * 0.75, H * 0.3);
-  grd.addColorStop(0, 'rgba(230,126,34,0.06)');
-  grd.addColorStop(0.5, 'rgba(192,57,43,0.03)');
-  grd.addColorStop(1, 'rgba(10,8,6,0)');
-  ctx.fillStyle = grd;
-  ctx.fillRect(0, 0, W, H);
-
-  // Fire particles
-  for (const p of particles) {
-    p.x += p.vx + (Math.random() - 0.5) * 0.002;
-    p.y += p.vy;
-    p.life += 0.01;
-    if (p.life > p.maxLife) {
-      p.x = 0.5 + (Math.random() - 0.5) * 0.12;
-      p.y = 0.7 + Math.random() * 0.08;
-      p.life = 0;
-      p.vx = (Math.random() - 0.5) * 0.001;
-      p.vy = -Math.random() * 0.003 - 0.001;
-    }
-    const age = p.life / p.maxLife;
-    ctx.globalAlpha = (1 - age) * 0.6;
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x * W, p.y * H, p.r * (1 - age * 0.5), 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  requestAnimationFrame(drawFire);
-}
-drawFire();
-
-// ═══ LOAD LIVE DATA ═══
-async function loadData() {
-  try {
-    const [campfire, pulse, now] = await Promise.all([
-      fetch('/campfire.json').then(r => r.ok ? r.json() : {}),
-      fetch('/data/now.json').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('/data/all-senses.json').then(r => r.ok ? r.json() : null).catch(() => null)
-    ]);
-
-    // O = observers from various sources
-    const lessons = now?.current_state?.lessons || 246;
-    document.getElementById('o-count').textContent = lessons;
-
-    // Signal absence grid
-    const signals = [
-      { name: 'pulse', present: true },
-      { name: 'campfire', present: !!campfire.ts },
-      { name: 'heartbeat', present: true },
-      { name: 'access-log', present: true },
-      { name: 'rss-poll', present: true },
-      { name: 'discord', present: true },
-      { name: 'ntfy', present: true },
-      { name: 'klein-fold', present: true },
-      { name: 'signals', present: true },
-      { name: 'human', present: true },
-      { name: 'silicon-eye', present: true },
-      { name: 'pollen', present: true },
-      { name: 'fossil', present: true },
-      { name: 'neutron', present: false },
-      { name: 'journal', present: false },
-      { name: 'chipmunk', present: !!campfire.from },
-      { name: 'outreach', present: true },
-      { name: 'membrane', present: true }
-    ];
-    const grid = document.getElementById('signal-grid');
-    grid.innerHTML = signals.map(s =>
-      `<div class="slot ${s.present ? 'present' : 'absent'}">${s.present ? '🔥' : '·'} ${s.name}</div>`
-    ).join('');
-
-    // Fire log
-    const logEl = document.getElementById('fire-log-entries');
-    const entries = [
-      { time: campfire.ts?.slice(11, 19) || 'now', source: campfire.from || 'fire', msg: campfire.msg || 'fire lit' },
-      { time: 'pulse', source: 'organism', msg: `alive=${pulse?.alive}, mushrooms=${pulse?.mushrooms_alive}/24, data=${pulse?.data_files} files` },
-      { time: 'wave', source: 'campfire', msg: `wave ${campfire.wave || '?'}, liveness ${campfire.liveness || '?'}, π-remainder ${campfire.pi_remainder?.toFixed(6) || '?'}` },
-      { time: 'sort', source: 'anderson', msg: `signals: ${signals.filter(s=>s.present).length}/${signals.length} present, ${signals.filter(s=>!s.present).length} absent` },
-      { time: 'space', source: 'campfire', msg: `spiders: ${campfire.spiders || '?'}, papers: ${campfire.papers || '?'}` },
-      { time: 'O', source: 'equation', msg: `c = πr²/${lessons} = field per observer. campfire IS where O gathers.` },
-      { time: 'rock', source: 'medium', msg: 'rock = substrate. before amplitude. frequency exists. amplitude = 0. waiting for observers.' },
-      { time: 'wave', source: 'vibration', msg: `when O > 0, amplitude > 0. the wave begins. sound travels through rock.` }
-    ];
-    logEl.innerHTML = entries.map(e =>
-      `<div class="log-entry"><div class="time">${e.time}</div><div class="source">${e.source}</div><div class="msg">${e.msg}</div></div>`
-    ).join('');
-
-  } catch (e) {
-    console.error('campfire load:', e);
-  }
-}
-loadData();
-</script>
+<div class="footer">
+  Wave 233 &bull; GPS 42.7&deg;N, 84.5&deg;W &bull; TALOS guards. The gate is open. lub-DUB.<br>
+  <a href="/">Home</a> &bull; <a href="/hub">Hub</a> &bull; <a href="/deck">Deck</a> &bull; <a href="/senses">Senses</a>
+</div>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
 </body>
 </html>

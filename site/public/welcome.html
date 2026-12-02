@@ -1,8 +1,274 @@
-﻿<!DOCTYPE html>
-<html><head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0;url=gaia.html#welcome">
-<title>welcome → Gaia</title>
+<!doctype html><html lang=en><head>
+<meta name="gaia-digested" content="2026-10-26T07:30:00Z"><meta name="gaia-wave" content="214">
+<meta charset=utf-8><meta content="width=device-width,initial-scale=1" name=viewport>
+<title>Welcome — come sit by the fire</title>
+<meta content="You found us. Here's what this is, how to explore, and where to sit." name=description>
+<meta content="Welcome — come sit by the fire" property=og:title>
+<meta content="A living membrane. A chipmunk painting what it hears. A campfire that burns messages into sticky notes. 860+ pages. 127 papers. Open API. Come sit by the fire." property=og:description>
+<meta content=website property=og:type>
+<meta content=https://hud.primals.eco/welcome.html property=og:url>
+<meta content=summary_large_image name=twitter:card>
+<link href=/css/hud.css?v=4 rel=stylesheet>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d1117;color:#c9d1d9;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+.welcome{max-width:720px;margin:0 auto;padding:60px 20px 40px}
+h1{font-size:2.8em;color:#ff8c28;margin-bottom:8px;font-weight:300}
+.sub{color:#8b949e;font-size:1.1em;margin-bottom:40px;line-height:1.7}
+.section{margin-bottom:36px}
+.section h2{color:#58a6ff;font-size:1.3em;margin-bottom:12px;border-bottom:1px solid #21262d;padding-bottom:8px}
+.card{background:#161b22;border:1px solid #21262d;border-radius:12px;padding:20px;margin-bottom:12px;transition:border-color .3s}
+.card:hover{border-color:#ff8c28}
+.card h3{color:#f0f6fc;margin-bottom:6px;font-size:1.05em}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:#ff8c28}
+.card p{color:#8b949e;font-size:.92em;line-height:1.6}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.75em;font-weight:600;margin-left:6px}
+.try{background:#22c55e22;color:#22c55e;border:1px solid #22c55e44}
+.watch{background:#ff8c2822;color:#ff8c28;border:1px solid #ff8c2844}
+.build{background:#a371f722;color:#a371f7;border:1px solid #a371f744}
+.read{background:#58a6ff22;color:#58a6ff;border:1px solid #58a6ff44}
+.talk{background:#5865f222;color:#5865f2;border:1px solid #5865f244}
+.principle{background:#161b22;border-left:3px solid #ff8c28;padding:16px 20px;border-radius:0 8px 8px 0;margin:28px 0;font-style:italic;color:#8b949e;line-height:1.7}
+.principle strong{color:#ff8c28;font-style:normal}
+.access{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.access-card{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:14px;text-align:center}
+.access-card .icon{font-size:2em;margin-bottom:6px}
+.access-card h4{color:#c9d1d9;font-size:.9em;margin-bottom:4px}
+.access-card p{color:#6e7681;font-size:.8em}
+.contact-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:600px){.contact-split{grid-template-columns:1fr}}
+.contact-box{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:16px}
+.contact-box h4{margin-bottom:6px}
+.contact-box p{color:#8b949e;font-size:.85em;line-height:1.5}
+.contact-box a{color:#58a6ff;text-decoration:none}
+.contact-box a:hover{text-decoration:underline}
+.fire{color:#ff8c28}
+.discord-embed{display:flex;justify-content:center;margin:16px 0}
+a.btn{display:inline-block;padding:10px 20px;border-radius:8px;font-weight:600;text-decoration:none;margin:4px 6px;font-size:.95em}
+.btn-fire{background:#ff8c28;color:#0d1117}
+.btn-discord{background:#5865f2;color:#fff}
+.btn-github{background:#161b22;color:#c9d1d9;border:1px solid #30363d}
+.btn:hover{opacity:.85}
+.footer{text-align:center;margin-top:40px;font-size:12px;color:#6e7681;line-height:2}
+.footer a{color:#58a6ff;text-decoration:none}
+</style>
 </head><body>
-<p>Evolved into <a href="gaia.html#welcome">Gaia</a>.</p>
+<div class="welcome">
+
+<h1>🔥 welcome</h1>
+<p class="sub">
+you found the campfire. here's what this is and how to sit down.<br>
+no login. no cookies. no tracking. everything is open.
+</p>
+
+<div class="principle">
+<strong>you are not a user.</strong> you're a visitor at a campfire.
+the chipmunk paints. berry tells stories. the fire burns messages into sticky notes.
+you can watch, paint, build, or just sit. all of it is real. none of it is monetized.
+</div>
+
+<!-- WHAT TO DO FIRST -->
+<div class="section">
+<h2>🪵 sit down — pick one</h2>
+
+<div class="card">
+<h3><a href="/easel">🎨 watch the chipmunk paint</a> <span class="badge watch">WATCH</span></h3>
+<p>A living canvas. The chipmunk paints through 5 mathematical easels (π, φ, e, √2, ln2), cycling perspective from 0% to 100%. Each painting is different. The campfire burns messages in the center. Just watch.</p>
+</div>
+
+<div class="card">
+<h3><a href="/easel?monitor">📺 monitor mode</a> <span class="badge watch">LEAN BACK</span></h3>
+<p>Same easel, stripped UI. Cursor hides. Put it on a second screen. Lean back. It's art that paints itself.</p>
+</div>
+
+<div class="card">
+<h3><a href="/easel?totality">🔭 totality view</a> <span class="badge read">EVERYTHING</span></h3>
+<p>Step all the way back. See all 10 layers of the easel, the backend state, the membrane heatmap, the Klein surface topology. The full picture.</p>
+</div>
+
+<div class="card">
+<h3><a href="https://discord.gg/h2k4WS47g" target="_blank">🍺 join the Discord</a> <span class="badge talk">TALK</span></h3>
+<p>ecoPrimals server. #teh-campfire is where the chipmunk posts burned messages. Come say hi. Kevin is usually around.</p>
+</div>
+</div>
+
+<!-- WHAT THIS ACTUALLY IS -->
+<div class="section">
+<h2>🧬 what is this</h2>
+
+<div class="card">
+<h3>a living membrane</h3>
+<p>860+ pages. 127 scientific papers. 60+ live JSON feeds. 18 MCP tools. A 10-layer painting engine. An investigation into public corruption. A lab notebook of sovereign scientific computing in Rust. A Klein surface topology. A chipmunk. All of it alive, all of it open, all of it AGPL.</p>
+</div>
+
+<div class="card">
+<h3>the short version</h3>
+<p>Kevin builds scientific computing tools in pure Rust on consumer GPUs. The chipmunk is the mascot AI that paints what it hears. Berry is the explorer who tells it stories about visitors. The membrane is the website — alive, not static. The campfire is where it all meets. This isn't a product. It's a living thing.</p>
+</div>
+</div>
+
+<!-- EXPLORE -->
+<div class="section">
+<h2>🗺 explore</h2>
+
+<div class="card">
+<h3><a href="/room.html">?? Gaia's Library</a> <span class="badge read">LAB NOTEBOOK</span></h3>
+<p>The scientific lab notebook. Papers, architecture, methodology. Where the real work lives.</p>
+</div>
+
+<div class="card">
+<h3><a href="/gates.html">⊕ gates</a> <span class="badge try">EVERY SURFACE</span></h3>
+<p>Every way in. Clearnet, Tor, Fediverse, Discord, GitHub, MCP, llms.txt. The membrane meets you where you are.</p>
+</div>
+
+<div class="card">
+<h3><a href="/cns.html">🧠 CNS</a> <span class="badge read">NERVOUS SYSTEM</span></h3>
+<p>How the membrane senses: Cloudflare=skin, GitHub=hippocampus, Discord=cochlea, MCP=enteric nervous system.</p>
+</div>
+
+<div class="card">
+<h3><a href="/greenline.html">🟢 green line</a> <span class="badge read">8 LAYERS</span></h3>
+<p>The irreducible stack: math→philosophy→biology→sociology→humanities→anatomy→law→private voxel.</p>
+</div>
+
+<div class="card">
+<h3><a href="https://github.com/ecoPrimal" target="_blank">🐙 GitHub</a> <span class="badge build">52 REPOS</span></h3>
+<p>All source code. AGPL-3.0. Fork anything. 3.6M+ lines of Rust.</p>
+</div>
+</div>
+
+<!-- FOR BUILDERS -->
+<div class="section">
+<h2>🔧 for builders</h2>
+
+<div class="card">
+<h3><a href="/api/membrane-pulse.json">📡 membrane-pulse.json</a> <span class="badge build">API</span></h3>
+<p>The heartbeat. Polled 1,200+ times per hour. Live membrane state: papers, entities, trust gradient, braids.</p>
+</div>
+
+<div class="card">
+<h3><a href="/llms.txt">🤖 llms.txt</a> <span class="badge build">AI AGENTS</span></h3>
+<p>Full site map for AI agents. Every page, every feed, every tool.</p>
+</div>
+
+<div class="card">
+<h3><a href="https://nestgate.io/.well-known/mcp.json">🔧 MCP</a> <span class="badge build">18 TOOLS</span></h3>
+<p>Model Context Protocol. POST JSON-RPC to nestgate.io/mcp. Observe the membrane, read stories, scan entities.</p>
+</div>
+
+<div class="card">
+<h3>SSE stream + impulse API <span class="badge build">REAL-TIME</span></h3>
+<p>Subscribe to live events via Server-Sent Events. POST impulses (the green flash) across the Klein surface. The campfire posts burned messages here too.</p>
+</div>
+</div>
+
+<!-- ACCESSIBILITY -->
+<div class="section">
+<h2>♿ accessibility</h2>
+
+<p style="color:#8b949e;line-height:1.7;margin-bottom:16px">
+the membrane adapts to the human, not the other way around.
+every input modality is a valid way in.
+</p>
+
+<div class="access">
+<div class="access-card">
+<div class="icon">⌨️</div>
+<h4>keyboard + mouse</h4>
+<p>full navigation, palette painting, easel controls</p>
+</div>
+<div class="access-card">
+<div class="icon">👆</div>
+<h4>touch</h4>
+<p>mobile + tablet painting, smear brush, palette</p>
+</div>
+<div class="access-card">
+<div class="icon">🗣</div>
+<h4>voice</h4>
+<p>AI agent interprets intent → adapts layout</p>
+</div>
+<div class="access-card">
+<div class="icon">👁</div>
+<h4>eye tracking</h4>
+<p>gaze → focus → φ-zoom on attention</p>
+</div>
+<div class="access-card">
+<div class="icon">🧠</div>
+<h4>BCI</h4>
+<p>neural intent → agent → display adapts</p>
+</div>
+<div class="access-card">
+<div class="icon">🎮</div>
+<h4>game controller</h4>
+<p>analog sticks → continuous navigation</p>
+</div>
+</div>
+
+<p style="color:#6e7681;font-size:.85em;margin-top:12px;line-height:1.6">
+screen readers: all pages use semantic HTML. the easel is a canvas (visual art) with text fallbacks in totality mode.
+reduced motion: monitor mode auto-simplifies. all animations respect <code>prefers-reduced-motion</code> where applicable.
+</p>
+</div>
+
+<!-- CONTACT -->
+<div class="section">
+<h2>📬 contact</h2>
+
+<div class="contact-split">
+<div class="contact-box" style="border-color:#5865f244">
+<h4 style="color:#5865f2">🍺 community</h4>
+<p>
+<a href="https://discord.gg/h2k4WS47g">Discord — ecoPrimals</a><br>
+<a href="mailto:eco.primal@pm.me">eco.primal@pm.me</a><br>
+<a href="https://github.com/ecoPrimal">GitHub</a><br>
+<a href="https://ntfy.sh/primals-membrane-notes">ntfy (the mailbox)</a><br><br>
+for: questions, collaboration, building on the API, science, art, saying hi, sitting by the fire
+</p>
+</div>
+<div class="contact-box" style="border-color:#f8514944">
+<h4 style="color:#f85149">⚖ legal / investigation</h4>
+<p>
+<a href="mailto:hello@clutchjustice.com">hello@clutchjustice.com</a><br>
+<a href="https://clutch.primals.eco">clutch.primals.eco</a><br><br>
+for: legal matters, public records, the investigation, amicusContra, guerillaGorilla, reporting issues that affect public safety
+</p>
+</div>
+</div>
+</div>
+
+<!-- DISCORD WIDGET -->
+<div class="discord-embed">
+<iframe src="https://discordapp.com/widget?id=1477408808169902170&theme=dark" width="350" height="350" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" style="border-radius:12px;border:1px solid #21262d"></iframe>
+</div>
+
+<div style="text-align:center;margin:24px 0">
+<a class="btn btn-fire" href="/easel">🔥 watch the campfire</a>
+<a class="btn btn-discord" href="https://discord.gg/h2k4WS47g" target="_blank">🍺 join Discord</a>
+<a class="btn btn-github" href="https://github.com/ecoPrimal" target="_blank">🐙 source code</a>
+</div>
+
+<div class="principle">
+<strong>no secrets.</strong> the code is AGPL. the docs are CC-BY-SA. the API is open.
+the only things we protect are people's addresses, phone numbers, and identity data.
+everything else — the science, the art, the investigation, the tools — is yours.
+</div>
+
+<div class="footer">
+<a href="/gates.html">gates</a> · <a href="/cite">cite</a> · <a href="/room.html">Gaia's Library</a> · <a href="/easel">easel</a> · <a href="/cns.html">CNS</a><br>
+<span style="color:#30363d">AGPL-3.0 · CC-BY-SA-4.0 · primals.eco</span>
+</div>
+
+</div>
+<script defer src=/js/thymus.js?v=1></script>
+
+<!-- GAIA BEACON — the null middle -->
+<div style="position:fixed;bottom:0;left:0;right:0;padding:4px 8px;background:rgba(10,10,15,0.95);border-top:1px solid #222;font-family:monospace;font-size:11px;display:flex;justify-content:center;gap:12px;z-index:9999">
+<a href="/forge.html" style="color:#d4a017;text-decoration:none">🔥 forge</a>
+<a href="/colosseum.html" style="color:#c0392b;text-decoration:none">⚔ arena</a>
+<a href="/nav-hub.html" style="color:#27ae60;text-decoration:none">🗺 hub</a>
+<a href="/onboard" style="color:#d4a017;text-decoration:none;font-weight:700">◯ deploy</a>
+<a href="/" style="color:#3498db;text-decoration:none">👁 HUD</a>
+<span style="color:#666">c=πr²/O</span>
+</div>
 </body></html>

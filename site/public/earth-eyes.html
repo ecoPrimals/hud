@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gaia · RIGHT Pi-eye (HUD)</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0a0e14; color: #e8e0d4; font-family: ui-monospace, monospace; }
+    .bar {
+      height: 28px; display: flex; align-items: center; gap: 12px;
+      padding: 0 12px; background: #121820; border-bottom: 1px solid #3498db;
+      font-size: 11px; letter-spacing: 0.06em;
+    }
+    .bar a { color: #f2c85a; }
+    iframe { border: 0; width: 100%; height: calc(100% - 28px); }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <span>RIGHT PI-EYE · HUD · Michigan body</span>
+    <a href="http://127.0.0.1:3002/footprint/?eye=center" target="_blank" rel="noopener">center CAD</a>
+    <a href="/senses" target="_blank" rel="noopener">senses</a>
+    <a id="eyes-api" href="http://127.0.0.1:3002/api/eyes" target="_blank" rel="noopener">/api/eyes</a>
+  </div>
+  <iframe
+    title="FootPrint RIGHT eye"
+    src="http://127.0.0.1:3002/footprint/?eye=right&eyesHub=http://127.0.0.1:3002"
+    allow="fullscreen"
+  ></iframe>
+</body>
+</html>

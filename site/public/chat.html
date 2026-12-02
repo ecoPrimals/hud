@@ -1,8 +1,143 @@
-﻿<!DOCTYPE html>
-<html><head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0;url=gaia.html#chat">
-<title>chat → Gaia</title>
-</head><body>
-<p>Evolved into <a href="gaia.html#chat">Gaia</a>.</p>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="gaia-digested" content="2026-10-26T07:30:00Z"><meta name="gaia-wave" content="214">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nestgate � the chat and MCP. we dropped ChatGPT.</title>
+<meta name="description" content="nestgate.io is the open chat and Model Context Protocol for the membrane. No login. No cookies. 20 senses. Docs, patents, stories, moves, games � generations you take with you. NFT by ZK design: the hash is the token.">
+<meta property="og:title" content="nestgate.io � talk to the membrane">
+<meta property="og:description" content="Open AI chat + MCP. Free. No login. Your generations are content-addressed. You take them with you.">
+<meta property="og:url" content="https://hud.primals.eco/chat.html">
+<link rel="canonical" href="https://nestgate.io/">
+<link rel="alternate" type="application/rss+xml" title="ecoPrimals RSS" href="/feed.xml">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #010409; color: #c9d1d9; font-family: 'SF Mono', ui-monospace, monospace; }
+#nav-ring { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 999;
+  display: flex; gap: 6px; padding: 4px 12px; background: rgba(1,4,9,0.85);
+  border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font: 11px monospace;
+  flex-wrap: wrap; max-width: 90vw; justify-content: center; }
+#nav-ring a { color: #58a6ff; text-decoration: none; }
+#nav-ring span { color: #30363d; }
+main { max-width: 760px; margin: 0 auto; padding: 72px 16px 80px; }
+h1 { font-size: 22px; color: #58a6ff; margin-bottom: 8px; }
+.lede { color: #8b949e; font-size: 13px; line-height: 1.7; margin-bottom: 22px; }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 28px; }
+.cta a { display: inline-block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; }
+.cta .go { background: #3fb950; color: #010409; font-weight: 600; }
+.cta .mcp { background: #161b22; color: #58a6ff; border: 1px solid #21262d; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 28px; }
+.card { border: 1px solid #21262d; border-radius: 8px; padding: 12px 14px; background: #0d1117; }
+.card h2 { font-size: 13px; color: #e6edf3; margin-bottom: 6px; }
+.card p { font-size: 12px; line-height: 1.6; color: #8b949e; }
+.mods { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+.mods span { border: 1px solid #21262d; border-radius: 20px; padding: 6px 10px; font-size: 11px; color: #c9d1d9; }
+.zk { border: 1px solid #3fb95055; background: #0d1117; border-radius: 8px; padding: 14px 16px; margin: 0 0 28px; }
+.zk h2 { color: #3fb950; font-size: 13px; margin-bottom: 8px; }
+.zk p { font-size: 12px; line-height: 1.65; color: #c9d1d9; }
+code { color: #d2a8ff; }
+pre { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 12px; font-size: 11px; overflow-x: auto; margin: 12px 0 28px; }
+</style>
+</head>
+<body>
+<div id="nav-ring">
+  <a href="/" title="HUD">&#9672; hud</a>
+  <span>&middot;</span>
+  <a href="/chat.html" style="color:#3fb950" title="chat">&#9786; chat</a>
+  <span>&middot;</span>
+  <a href="/journal.html" title="journal">&#9998; journal</a>
+  <span>&middot;</span>
+  <a href="/klein.html" title="Klein">&#8734; klein</a>
+  <span>&middot;</span>
+  <a href="/feed.xml" style="color:#3fb950" title="RSS">&#9835; rss</a>
+</div>
+<main>
+<h1>nestgate.io � we dropped ChatGPT</h1>
+<p class="lede">
+  The chat site and the MCP are the same fold. Open. Free. No login. No cookies.
+  20 membrane senses. Your agent talks to <code>nestgate.io/mcp</code>.
+  You talk at <a href="https://nestgate.io/" style="color:#58a6ff">nestgate.io</a>.
+  Generations are content-addressed. You take them with you.
+</p>
+<div class="cta">
+  <a class="go" href="https://nestgate.io/">open the chat</a>
+  <a class="mcp" href="https://nestgate.io/.well-known/mcp.json">MCP discovery</a>
+  <a class="mcp" href="https://nestgate.io/gate-msg">mouth</a>
+  <a class="mcp" href="https://nestgate.io/ide.html">IDE</a>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>chat</h2>
+    <p>Type anything. The squirrel routes to the right sense. Write a note that persists. No account. AGPL.</p>
+  </div>
+  <div class="card">
+    <h2>MCP</h2>
+    <p>JSON-RPC at <code>/mcp</code>. 20 tools. Auth: none. Point Cursor, Claude, or your own agent at it.</p>
+  </div>
+  <div class="card">
+    <h2>mouth</h2>
+    <p><code>/gate-msg</code> braids 5 of 508 feeds on any input. Never the same twice. GET to listen. POST to speak.</p>
+  </div>
+  <div class="card">
+    <h2>take it with you</h2>
+    <p>Every generation hashes. The hash is the token. Possession is the proof. That is the NFT � by ZK, not by marketplace.</p>
+  </div>
+</div>
+
+<h2 style="font-size:13px;color:#8b949e;margin:0 0 10px">Klein fuse � portal → digest → ferment → think → speak → act</h2>
+<p class="lede">
+  Each form enters a different Klein point. The chipmunk sits on the other shoulder �
+  arbitrary space, π jurisdiction, remainder aesthetic. He interfaces <em>with</em> the membrane.
+  Not a person-face. The remainder after the integer is removed.
+</p>
+<div class="grid">
+  <div class="card"><h2>portal</h2><p>doc→canny � patent→uncanny � story→orange � move?fold � game?bag � weather→outside</p></div>
+  <div class="card"><h2>digest</h2><p>Chew the named feed. Do not swallow whole. The grotesque tells its truth.</p></div>
+  <div class="card"><h2>ferment</h2><p>Sourdough. Fossil dough mixed into the living. Dead is not null.</p></div>
+  <div class="card"><h2>think → speak → act</h2><p>Chipmunk at 1/π. Mouth braids 5 strands. Hash the generation. Take it with you.</p></div>
+</div>
+
+<h2 style="font-size:13px;color:#8b949e;margin:0 0 10px">modalities � input and output forms</h2>
+<div class="mods">
+  <span>📄 docs</span>
+  <span>📜 patents</span>
+  <span>📖 stories</span>
+  <span>♞ moves</span>
+  <span>🎮 games</span>
+  <span>🎨 images</span>
+  <span>🎵 audio</span>
+  <span>🗺 maps</span>
+  <span>🌤 weather</span>
+  <span>🧬 topology</span>
+</div>
+
+<div class="zk">
+  <h2>NFT by ZK design</h2>
+  <p>
+    Not a marketplace. Not their chain. A generation is a blob. BLAKE3 names it.
+    NestGate stores it content-addressed. You hold the hash � you hold the thing.
+    Zero-knowledge: showing the hash proves the work without handing over the key.
+    Portable: copy the blob, the name travels. No platform to ask.
+    Grandma-safe: no wallet popup, no gas, no "connect." The file is the token.
+  </p>
+</div>
+
+<h2 style="font-size:13px;color:#8b949e;margin:0 0 8px">point an agent at it</h2>
+<pre>{
+  "mcpServers": {
+    "membrane": {
+      "url": "https://nestgate.io/mcp"
+    }
+  }
+}</pre>
+
+<p class="lede">
+  Subscribe: <a href="/feed.xml" style="color:#3fb950">feed.xml</a>
+  � journal: <a href="/journal.html" style="color:#58a6ff">journal.html</a>
+  � klein: <a href="/klein.html" style="color:#58a6ff">klein.html</a>
+</p>
+</main>
+</body>
+</html>

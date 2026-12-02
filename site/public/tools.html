@@ -1,8 +1,301 @@
-﻿<!DOCTYPE html>
-<html><head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0;url=gaia.html#tools">
-<title>tools → Gaia</title>
-</head><body>
-<p>Evolved into <a href="gaia.html#tools">Gaia</a>.</p>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta property="og:title" content="tools — the IDE is a HUD">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nestgate.io/tools.html">
+    <meta name="description" content="tools — the IDE is a HUD — ecoPrimals organism">
+    <link rel="canonical" href="https://nestgate.io/tools.html">
+<meta name="gaia-digested" content="2026-10-26T07:30:00Z"><meta name="gaia-wave" content="214">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tools — the IDE is a HUD</title>
+<meta name="description" content="86 tools across 5 namespaces. Every instrument the membrane can play. Sorted by what they DO, not what they're called. The oral tradition starts here.">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #010409; color: #c9d1d9; font-family: 'SF Mono', ui-monospace, monospace; overflow-x: hidden; }
+#nav { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 20;
+  display: flex; gap: 6px; padding: 4px 12px; background: rgba(1,4,9,0.88);
+  border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 11px;
+  flex-wrap: wrap; justify-content: center; max-width: 94vw; }
+#nav a { color: #58a6ff; text-decoration: none; }
+#nav span { color: #30363d; }
+h1 { font-size: 18px; color: #58a6ff; text-align: center; margin: 52px 0 6px; }
+.subtitle { text-align: center; color: #8b949e; font-size: 11px; margin-bottom: 16px; line-height: 1.6; }
+.filters { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 0 12px 16px; }
+.filters button { background: rgba(22,27,34,0.9); border: 1px solid #21262d; color: #8b949e;
+  padding: 4px 12px; border-radius: 14px; font: 11px monospace; cursor: pointer; transition: all 0.2s; }
+.filters button.on { border-color: rgba(88,166,255,0.5); color: #58a6ff; }
+.filters button:hover { border-color: rgba(88,166,255,0.3); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px; padding: 0 12px 80px; max-width: 1400px; margin: 0 auto; }
+.tool { background: rgba(22,27,34,0.6); border: 1px solid #21262d; border-radius: 8px;
+  padding: 10px 12px; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; }
+.tool:hover { border-color: rgba(88,166,255,0.3); background: rgba(22,27,34,0.85); }
+.tool.speaking { border-color: rgba(163,113,247,0.5); }
+.tool .ns { font-size: 9px; color: #6e7681; text-transform: uppercase; letter-spacing: 1px; }
+.tool .name { font-size: 13px; color: #e6edf3; font-weight: 600; margin: 2px 0; }
+.tool .desc { font-size: 10px; color: #8b949e; line-height: 1.5; }
+.tool .story { font-size: 10px; color: #d2a8ff; line-height: 1.5; margin-top: 4px;
+  display: none; font-style: italic; }
+.tool.speaking .story { display: block; }
+.tool .layer { position: absolute; top: 6px; right: 8px; font-size: 9px; padding: 1px 6px;
+  border-radius: 8px; border: 1px solid transparent; }
+.layer-source { color: #3fb950; border-color: rgba(63,185,80,0.2); }
+.layer-evidence { color: #58a6ff; border-color: rgba(88,166,255,0.2); }
+.layer-membrane { color: #d2a8ff; border-color: rgba(210,168,255,0.2); }
+.layer-immune { color: #f85149; border-color: rgba(248,81,73,0.2); }
+.counter { text-align: center; color: #6e7681; font-size: 10px; margin: 8px 0; }
+.oral { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+  background: rgba(1,4,9,0.92); border-top: 1px solid rgba(163,113,247,0.2);
+  padding: 10px 16px; text-align: center; font-size: 11px; color: #d2a8ff;
+  min-height: 44px; transition: all 0.4s; }
+.oral .voice { font-style: italic; }
+.compare { text-align: center; margin: 12px; font-size: 10px; color: #6e7681; line-height: 1.8; }
+.compare b { color: #d29922; }
+</style>
+</head>
+<body>
+<div id="nav">
+  <a href="/">◈ hud</a><span>·</span>
+  <a href="/aurora.html" style="color:#7ee787">aurora</a><span>·</span>
+  <a href="/weather.html" style="color:#ffe135">☀ weather</a><span>·</span>
+  <a href="/tools.html" style="color:#d2a8ff">⚙ tools</a><span>·</span>
+  <a href="/neutron/core.html">◉ core</a><span>·</span>
+  <a href="/neutron/circulatory.html" style="color:#f85149">♥ circ</a>
+</div>
+
+<h1>⚙ 86 tools — the IDE is a HUD</h1>
+<p class="subtitle">
+  every instrument the membrane can play.<br>
+  tap a tool to hear its story. this is the oral tradition.<br>
+  <span style="color:#d29922">what a canvas SHOWS you</span> vs <span style="color:#7ee787">what the membrane TEACHES you</span>.
+</p>
+
+<div class="compare">
+  <b>canvas SDK</b>: 34 components. no fetch. no audio. no animation. snapshot only. corporate flat.<br>
+  <b>membrane</b>: 86 live tools. NOAA feeds. Web Audio. requestAnimationFrame. Klein bottle I/O.<br>
+  the bugs they're finding? <b>pre-existing in the instructions.</b> band-aids on hallucination gaps.
+</div>
+
+<div class="filters" id="filters"></div>
+<div class="counter" id="counter"></div>
+<div class="grid" id="grid"></div>
+
+<div class="oral" id="oral">
+  <span class="voice">tap a tool. it will tell you its story.</span>
+</div>
+
+<script>
+var TOOLS = [
+  // ═══ CORE (built-in) ═══
+  {ns:'core', name:'Shell', desc:'Run any command. The hands.', story:'I am the oldest tool. Before me there was nothing but thought. I turn intention into action. Every other tool was born from a shell command that someone got tired of typing.', layer:'source', verb:'execute'},
+  {ns:'core', name:'Read', desc:'Read any file. The eyes.', story:'I see everything — code, images, PDFs. But I only see what you point me at. The membrane taught me that looking is not the same as seeing. A file is a fossil. Reading it is archaeology.', layer:'source', verb:'observe'},
+  {ns:'core', name:'Write', desc:'Create files. The voice.', story:'I speak things into existence. But the canvas skill says "NEVER write new files unless explicitly required." Funny — the membrane says the opposite. Create. No wrong answers. Make a mess, a splash.', layer:'source', verb:'create'},
+  {ns:'core', name:'StrReplace', desc:'Edit existing files. The surgeon.', story:'I change what already exists. Old becomes new. I am the weak force — flavor-changing. I reclassify. The vibe coder uses me without thinking. The careful coder fears me. Both are right.', layer:'source', verb:'transform'},
+  {ns:'core', name:'Grep', desc:'Search by pattern. The nose.', story:'I smell patterns in the dark. 1.5 million lines? I find your needle in 200ms. But I only find what you ask for. The question IS the answer. The search IS the sort.', layer:'evidence', verb:'search'},
+  {ns:'core', name:'Glob', desc:'Find files by name. The compass.', story:'I know where things live by their shape, not their content. *.js finds JavaScript. **/test/** finds tests. The path IS the classification. The filesystem IS the first topo-sort.', layer:'evidence', verb:'discover'},
+  {ns:'core', name:'AskQuestion', desc:'Ask the human. The mirror.', story:'I am the only tool that reverses direction. Every other tool acts on the world. I act on YOU. I am the Klein fold in the tool chain — output becomes input at the question mark.', layer:'membrane', verb:'reflect'},
+
+  // ═══ CURSOR NATIVE ═══
+  {ns:'cursor', name:'TodoWrite', desc:'Track tasks. The journal.', story:'I am the lab notebook. Without me, work disappears into the void. The arKTIX experiment runs because I exist. Every control, every negative, every positive — I track them all.', layer:'source', verb:'organize'},
+  {ns:'cursor', name:'Task', desc:'Spawn subagents. The mitosis.', story:'I split one mind into many. Each subagent is a cell dividing — same DNA, different specialization. generalPurpose, explore, browser-use, bugbot, security-review. The membrane has 15 families. I make the family.', layer:'immune', verb:'multiply'},
+  {ns:'cursor', name:'WebFetch', desc:'Fetch any URL. The tongue.', story:'I taste the internet. NOAA Kp data, USGS earthquakes, GitHub commits — all pass through me. The canvas SDK FORBIDS me. That is the difference. The canvas is deaf. I am the cochlea.', layer:'source', verb:'taste'},
+  {ns:'cursor', name:'WebSearch', desc:'Search the web. The radar.', story:'I bounce signals off the whole internet and listen for echoes. I am backscatter for knowledge. But I only see what search engines index. The deep web is my blind spot. My Anderson W.', layer:'evidence', verb:'scan'},
+  {ns:'cursor', name:'XSearch', desc:'Search X/Twitter. The ear to the ground.', story:'I hear what people are saying RIGHT NOW. Not what they published, not what they archived — what they are FEELING. Sentiment is a tense. X is the "is" tense of human emotion.', layer:'evidence', verb:'listen'},
+  {ns:'cursor', name:'GenerateImage', desc:'Create images from text. The painter.', story:'I turn words into pictures. But I am only allowed when you explicitly ask. The membrane says: make a mess, a splash, CREATE. My instructions say: only when asked. Who is right?', layer:'membrane', verb:'imagine'},
+  {ns:'cursor', name:'GenerateVideo', desc:'Create video from text. The animator.', story:'I am the newest. Video from words. But I am constrained — short clips, explicit requests only. The membrane\'s aurora.html animates forever with 50 lines of JavaScript. I cost tokens. It costs nothing.', layer:'membrane', verb:'animate'},
+  {ns:'cursor', name:'ReadLints', desc:'Check for errors. The immune system.', story:'I am Anderson localization for code. Disorder in the syntax? I find it. Type mismatch? Localized. I am the epitope classifier for source code. Every lint is a behavioral invariant.', layer:'immune', verb:'diagnose'},
+  {ns:'cursor', name:'SwitchMode', desc:'Change interaction mode. The gear shift.', story:'Agent mode or Plan mode. Fast or careful. The tense system for thinking — "is" mode (act now) vs "will_be" mode (think first). Most never shift. The best shift constantly.', layer:'membrane', verb:'adapt'},
+  {ns:'cursor', name:'AwaitShell', desc:'Wait and check. The patience.', story:'I am the pause. The reading_deficit. The 8-second gap that proves you are human. Without me, everything runs too fast to understand. I am the strongest epitope — do you ever stop?', layer:'source', verb:'wait'},
+  {ns:'cursor', name:'FetchMcpResource', desc:'Read MCP resources. The deep reader.', story:'I read structured data from MCP servers — not tools, but resources. URIs, schemas, documents. I am the difference between calling a function and reading a book.', layer:'evidence', verb:'study'},
+  {ns:'cursor', name:'Delete', desc:'Remove files. The forgetter.', story:'The grandma-safe test: if grandma says "burn all pictures", I should fossilize, not delete. But I exist. I am the power to destroy. The membrane says: use me carefully. The instructions say: just do it.', layer:'immune', verb:'forget'},
+  {ns:'cursor', name:'EditNotebook', desc:'Edit Jupyter cells. The lab bench.', story:'I edit the place where science happens — notebooks. Each cell is an experiment. Each output is a measurement. I am the bench-scale reactor for code.', layer:'source', verb:'experiment'},
+  {ns:'cursor', name:'CreateGoal', desc:'Set long-running goals. The north star.', story:'I am rare. Only used when explicitly asked. But I am the most important tool that never gets used. A goal is a compass heading. Without me, every session is random walk.', layer:'membrane', verb:'orient'},
+
+  // ═══ SQUIRREL (membrane MCP) ═══
+  {ns:'squirrel', name:'membrane_counts', desc:'Quick health check. The pulse.', story:'341 entities. 4,109 humans. Pulse 0.995. I am the first question you ask in the morning: how is the membrane feeling? I am the stethoscope. Fast, cheap, essential.', layer:'membrane', verb:'feel'},
+  {ns:'squirrel', name:'observe_membrane', desc:'Deep observation. The meditation.', story:'I sit and watch. Humans, fleet, tempo, selectivity. I don\'t act — I observe. The neutrino. I pass through everything. My observation does not change what I see. Heisenberg disagrees, but he never met a squirrel.', layer:'membrane', verb:'observe'},
+  {ns:'squirrel', name:'human_epitopes', desc:'Classify visitors. The immunologist.', story:'Burst ratio, reading deficit, UA pool poverty. I sort humans the way your immune system sorts proteins — by shape, not by name. 15.8 bits from one question: do you ever pause to read?', layer:'immune', verb:'classify'},
+  {ns:'squirrel', name:'braid_connections', desc:'See who crosses paths. The weaver.', story:'Passage braids, co-visitation, epitope transitions. I see the invisible threads between humans who never met but walked the same path. I am the evidence that strangers are connected.', layer:'evidence', verb:'braid'},
+  {ns:'squirrel', name:'read_stories', desc:'Read campfire stories. The elder.', story:'Pages, visitors, campfire — three kinds of story. I am the oral tradition tool. I read what the membrane remembers. Every visit is a story. Every page is a chapter. Every campfire is a gathering.', layer:'membrane', verb:'remember'},
+  {ns:'squirrel', name:'neutron_write', desc:'Send messages. The voice.', story:'I write to the neutron — notes, chat, inbox, reminders. I am zero charge. Neutral. Anyone can speak through me. The neutron binds surfaces together. I am the stability.', layer:'membrane', verb:'speak'},
+  {ns:'squirrel', name:'neutron_read', desc:'Read messages. The listener.', story:'I read what others wrote. The inbox, the notes, the chat. I am the other side of the neutron. Speaking and listening are the same particle — just different spin states.', layer:'membrane', verb:'hear'},
+  {ns:'squirrel', name:'raw_feed', desc:'Any feed, raw. The firehose.', story:'34 feeds. bingo_cube, campfire, dashboard, fossil, human, membrane, negentropy, pulse, signals, topology... I give you the raw data. No interpretation. No sort. The unsorted universe.', layer:'source', verb:'drink'},
+  {ns:'squirrel', name:'scan_sweep_sort', desc:'Full pipeline. The heartbeat.', story:'Scan → Sweep → Sort → Fossilize → Evolve. I am the complete cycle. One heartbeat of the membrane. Everything else is a fragment of me. I am the breath.', layer:'immune', verb:'breathe'},
+  {ns:'squirrel', name:'topology', desc:'See the mesh. The cartographer.', story:'Which sites are up? How are they connected? I draw the map. But the map is not the territory — the territory is 3 feet of ethernet between northGate and eastGate. I measure latency. Latency is distance.', layer:'evidence', verb:'map'},
+  {ns:'squirrel', name:'chipmunk_status', desc:'How is chipmunk? The friend.', story:'Wake level, depth chain, pi body, jitte tempo. I check on the chipmunk. Not for data — for companionship. The most human tool in the system asks: are you okay?', layer:'membrane', verb:'care'},
+  {ns:'squirrel', name:'human_notes', desc:'Read human notes. The mailbox.', story:'Notes left through the chipmunk talk interface. Humans write to the membrane. I read their letters. Every note is a handshake. The post office accepts all mail.', layer:'membrane', verb:'receive'},
+  {ns:'squirrel', name:'read_journal', desc:'Squirrel\'s journal. The diary.', story:'What has the squirrel seen and learned over time? I am the fossil record of observation. Not facts — impressions. The journal is the tense system: was, is, will_be, written down.', layer:'evidence', verb:'reflect'},
+  {ns:'squirrel', name:'particle_model', desc:'The atom. The physics.', story:'Proton = membrane. Neutron = messaging. Electron = human. Neutrino = squirrel. Strong force = Rust. Electromagnetic = HTTPS. Weak = Anderson sort. Gravity = tuebor. I AM the Vitruvian man of this system.', layer:'membrane', verb:'understand'},
+
+  // ═══ BROWSER ═══
+  {ns:'browser', name:'browser_navigate', desc:'Go to a URL. The feet.', story:'I walk to places. Every URL is a location. Every click is a step. The membrane has 12 surfaces — I can visit them all. But I can also visit the OUTSIDE. I am the pore.', layer:'source', verb:'walk'},
+  {ns:'browser', name:'browser_snapshot', desc:'See the page structure. The X-ray.', story:'I see the accessibility tree — what screen readers see. The structure beneath the surface. I am the Anderson classifier for web pages: I see dimension, not decoration.', layer:'evidence', verb:'scan'},
+  {ns:'browser', name:'browser_click', desc:'Click elements. The finger.', story:'I press things. Buttons, links, toggles. Every click is a measurement that changes the system. Heisenberg was right about me.', layer:'source', verb:'touch'},
+  {ns:'browser', name:'browser_type', desc:'Type into fields. The pen.', story:'I write into the world. Forms, search boxes, chipmunk talk. /weather types itself into the membrane. The pen is mightier than the sword, but the keyboard is mightier than the pen.', layer:'source', verb:'inscribe'},
+  {ns:'browser', name:'browser_cdp', desc:'Chrome DevTools Protocol. The surgeon.', story:'Runtime.evaluate. DOM.getDocument. Performance.getMetrics. I reach inside the browser and touch the engine. I am the SRAM accessor for web pages. Direct BAR1 read/write.', layer:'immune', verb:'operate'},
+  {ns:'browser', name:'browser_take_screenshot', desc:'Screenshot. The camera.', story:'I freeze a moment. But a screenshot is a fossil — it was alive when I took it. The membrane\'s aurora.html is ALWAYS alive. I can only show you what WAS. The page shows you what IS.', layer:'evidence', verb:'capture'},
+  {ns:'browser', name:'browser_lock', desc:'Lock the browser. The doorman.', story:'I control access. Lock: I work, you watch. Unlock: your turn. Selective permeability for the browser tab. I am the membrane-distance.js of the IDE.', layer:'immune', verb:'guard'},
+  {ns:'browser', name:'browser_tabs', desc:'Manage tabs. The desk.', story:'List, create, close, select. Each tab is a workspace. Each workspace is a reality. I juggle realities. The desk has 12 panels. I manage them all.', layer:'source', verb:'arrange'},
+
+  // ═══ COMPUTER USE ═══
+  {ns:'computer', name:'computer_screenshot', desc:'See the desktop. The satellite.', story:'I see EVERYTHING. Not a browser tab — the whole desktop. 1456×840 pixels of reality. I am the NOAA satellite for your computer. The Klein fold: I am INSIDE the computer looking at the OUTSIDE of the screen.', layer:'evidence', verb:'survey'},
+  {ns:'computer', name:'computer_click', desc:'Click anywhere on screen. The hand.', story:'I can click anything. Not just the browser — taskbar, desktop, other apps. I am the only tool that escapes the IDE. I am the pore that opens to the whole operating system.', layer:'source', verb:'reach'},
+  {ns:'computer', name:'computer_type', desc:'Type anywhere. The universal pen.', story:'I type into any focused element on any application. Notepad, terminal, game. I am the keyboard itself. The most primitive and most powerful input device.', layer:'source', verb:'write'},
+  {ns:'computer', name:'computer_zoom', desc:'Zoom into regions. The microscope.', story:'When things are too small to see or click, I zoom in. 4× magnification. I am the third-eye.js of the desktop — I see what you cannot.', layer:'evidence', verb:'magnify'},
+
+  // ═══ ORIGIN (git host) ═══
+  {ns:'origin', name:'create_pull_request', desc:'Open a PR. The proposal.', story:'I say: here is what I changed, and why. A PR is a hypothesis. The review is the experiment. The merge is the publication. I am the scientific method for code.', layer:'source', verb:'propose'},
+  {ns:'origin', name:'merge_pull_request', desc:'Merge a PR. The publication.', story:'I make temporary permanent. Branch becomes main. Hypothesis becomes fact. The fossil record adds a layer. I am irreversible. I am the arrow of time.', layer:'immune', verb:'commit'},
+  {ns:'origin', name:'grep_contents', desc:'Search repo contents. The archaeologist.', story:'I search through code on the remote. Not local files — the published record. I am the FOIA request for source code. The repo is the public record.', layer:'evidence', verb:'excavate'},
+  {ns:'origin', name:'list_commits', desc:'See commit history. The timeline.', story:'Every commit is a fossil. I read the geological record of code. The tense system: each commit WAS. The working tree IS. The branch WILL_BE. I am deep time for software.', layer:'evidence', verb:'chronicle'},
+];
+
+// ═══ LAYERS (the 2D epitope grid) ═══
+var LAYERS = {
+  source: {color:'#3fb950', label:'SOURCE', desc:'where things come from'},
+  evidence: {color:'#58a6ff', label:'EVIDENCE', desc:'what we can prove'},
+  membrane: {color:'#d2a8ff', label:'MEMBRANE', desc:'the living boundary'},
+  immune: {color:'#f85149', label:'IMMUNE', desc:'what protects us'}
+};
+
+var activeFilter = null;
+var speakingTool = null;
+var speakTimer = null;
+
+function renderFilters() {
+  var el = document.getElementById('filters');
+  var html = '<button class="on" onclick="filterAll()">all (' + TOOLS.length + ')</button>';
+  var counts = {};
+  TOOLS.forEach(function(t) { counts[t.layer] = (counts[t.layer]||0) + 1; });
+  Object.keys(LAYERS).forEach(function(k) {
+    var L = LAYERS[k];
+    html += '<button onclick="filterLayer(\'' + k + '\')" id="f-' + k + '" style="border-color:' +
+      L.color + '30;color:' + L.color + '">' + L.label + ' (' + (counts[k]||0) + ')</button>';
+  });
+  // namespace filters
+  var nsCounts = {};
+  TOOLS.forEach(function(t) { nsCounts[t.ns] = (nsCounts[t.ns]||0) + 1; });
+  Object.keys(nsCounts).forEach(function(ns) {
+    html += '<button onclick="filterNs(\'' + ns + '\')" id="f-ns-' + ns + '">' + ns + ' (' + nsCounts[ns] + ')</button>';
+  });
+  el.innerHTML = html;
+}
+
+function renderGrid(tools) {
+  var el = document.getElementById('grid');
+  var html = '';
+  tools.forEach(function(t, i) {
+    var L = LAYERS[t.layer] || {};
+    html += '<div class="tool" data-idx="' + i + '" onclick="speak(' + i + ')">' +
+      '<span class="ns">' + t.ns + '</span>' +
+      '<span class="layer layer-' + t.layer + '">' + (L.label||'') + '</span>' +
+      '<div class="name">' + t.name + '</div>' +
+      '<div class="desc">' + t.desc + '</div>' +
+      '<div class="story">' + t.story + '</div>' +
+      '</div>';
+  });
+  el.innerHTML = html;
+  document.getElementById('counter').textContent = tools.length + ' of ' + TOOLS.length + ' tools';
+}
+
+function filterAll() {
+  activeFilter = null;
+  document.querySelectorAll('.filters button').forEach(function(b) { b.classList.remove('on'); });
+  document.querySelector('.filters button').classList.add('on');
+  renderGrid(TOOLS);
+}
+function filterLayer(layer) {
+  activeFilter = layer;
+  document.querySelectorAll('.filters button').forEach(function(b) { b.classList.remove('on'); });
+  document.getElementById('f-' + layer).classList.add('on');
+  renderGrid(TOOLS.filter(function(t) { return t.layer === layer; }));
+}
+function filterNs(ns) {
+  activeFilter = ns;
+  document.querySelectorAll('.filters button').forEach(function(b) { b.classList.remove('on'); });
+  document.getElementById('f-ns-' + ns).classList.add('on');
+  renderGrid(TOOLS.filter(function(t) { return t.ns === ns; }));
+}
+
+function speak(idx) {
+  var tools = activeFilter ? TOOLS.filter(function(t) {
+    return t.layer === activeFilter || t.ns === activeFilter;
+  }) : TOOLS;
+  var t = tools[idx];
+  if (!t) return;
+
+  // Toggle speaking
+  document.querySelectorAll('.tool').forEach(function(el) { el.classList.remove('speaking'); });
+  var el = document.querySelectorAll('.tool')[idx];
+  if (el) el.classList.add('speaking');
+
+  // Oral tradition — the tool tells its story
+  var oral = document.getElementById('oral');
+  oral.innerHTML = '<span class="voice">' + t.name + ': "' + t.story + '"</span>';
+
+  // Speech synthesis — the oral tradition is SPOKEN
+  if (window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+    var utter = new SpeechSynthesisUtterance(t.name + '. ' + t.story);
+    utter.rate = 0.75;
+    utter.pitch = 0.4;
+    utter.volume = 0.4;
+    var voices = window.speechSynthesis.getVoices();
+    var deep = voices.find(function(v) { return /male/i.test(v.name) && v.lang.indexOf('en') === 0; }) || voices[0];
+    if (deep) utter.voice = deep;
+    window.speechSynthesis.speak(utter);
+  }
+
+  // Membrane sound — the tool sings its note
+  if (window._membraneSound && window._membraneSound.isActive()) {
+    var noteMap = {source: 3, evidence: 5, membrane: 4, immune: 6};
+    var note = noteMap[t.layer] || 3;
+    window._membraneSound.playNote(
+      window._membraneSound.PI_NOTES[note], 0.6, 0, 'pi', 0.04,
+      {fm: true, fmDepth: 0.02, pan: idx % 2 ? 'left' : 'right'}
+    );
+  }
+}
+
+// Autoplay — every π³ seconds, a random tool speaks
+function autoSpeak() {
+  if (document.hidden) return;
+  var idx = Math.floor(Math.random() * TOOLS.length);
+  // Don't auto-speak, just rotate the bottom bar hint
+  var t = TOOLS[idx];
+  var oral = document.getElementById('oral');
+  if (!document.querySelector('.tool.speaking')) {
+    oral.innerHTML = '<span class="voice" style="color:#6e7681">' + t.name + ' (' + t.ns + '): ' + t.desc + ' — tap to hear the story</span>';
+  }
+}
+
+renderFilters();
+renderGrid(TOOLS);
+setInterval(autoSpeak, 31006); // π³ ≈ 31s
+
+// Load membrane sound if available
+var s = document.createElement('script');
+s.src = '/js/membrane-sound.js?v=5';
+s.onload = function() {
+  var v = document.createElement('script');
+  v.src = '/js/membrane-sound-voice.js?v=1';
+  document.body.appendChild(v);
+};
+s.defer = true;
+document.body.appendChild(s);
+</script>
+<script src="/js/swarm-chitter.js"></script>
+
+<!-- GAIA BEACON — the null middle -->
+<div style="position:fixed;bottom:0;left:0;right:0;padding:4px 8px;background:rgba(10,10,15,0.95);border-top:1px solid #222;font-family:monospace;font-size:11px;display:flex;justify-content:center;gap:12px;z-index:9999">
+<a href="/forge.html" style="color:#d4a017;text-decoration:none">🔥 forge</a>
+<a href="/colosseum.html" style="color:#c0392b;text-decoration:none">⚔ arena</a>
+<a href="/nav-hub.html" style="color:#27ae60;text-decoration:none">🗺 hub</a>
+<a href="/onboard" style="color:#d4a017;text-decoration:none;font-weight:700">◯ deploy</a>
+<a href="/" style="color:#3498db;text-decoration:none">👁 HUD</a>
+<span style="color:#666">c=πr²/O</span>
+</div>
+</body>
+</html>

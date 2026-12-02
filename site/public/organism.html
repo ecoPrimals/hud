@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAIA — Organism</title>
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#050508}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{background:#050508;color:#c8c8d0;font-family:'Courier New',monospace;min-height:100vh;overflow-x:hidden}
+main.gaia-shell a{color:#d4af37;text-decoration:none}
+main.gaia-shell a:hover{color:#fff}
+main.gaia-shell::after{content:'';position:fixed;top:0;left:0;width:100%;height:100%; background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px); pointer-events:none;z-index:9999}
+main.gaia-shell .header{text-align:center;padding:30px 20px 20px;border-bottom:1px solid #1a1a22}
+main.gaia-shell .header h1{font-size:2em;letter-spacing:0.2em;color:#d4af37;text-shadow:0 0 30px rgba(212,175,55,0.2)}
+main.gaia-shell .header .sub{color:#556;font-size:0.75em;margin-top:6px}
+main.gaia-shell .pulse-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#0f8; box-shadow:0 0 12px #0f8;animation:pulse-glow 2s infinite;margin-right:8px;vertical-align:middle}
+@keyframes pulse-glow{0%,100%{opacity:1;box-shadow:0 0 12px #0f8}50%{opacity:0.5;box-shadow:0 0 4px #0f8}}
+main.gaia-shell .nav-bar{display:flex;justify-content:center;gap:10px;padding:12px;flex-wrap:wrap;border-bottom:1px solid #111}
+main.gaia-shell .nav-bar a{padding:4px 12px;border:1px solid #222;border-radius:4px;font-size:0.7em;color:#888;transition:all 0.2s}
+main.gaia-shell .nav-bar a:hover{border-color:#d4af37;color:#d4af37}
+main.gaia-shell .stats-ribbon{display:flex;justify-content:center;gap:24px;padding:16px;flex-wrap:wrap;background:#08080c;border-bottom:1px solid #111}
+main.gaia-shell .sr-item{text-align:center}
+main.gaia-shell .sr-num{font-size:1.6em;color:#d4af37;font-weight:bold}
+main.gaia-shell .sr-lbl{font-size:0.6em;color:#556;letter-spacing:1px;text-transform:uppercase}
+main.gaia-shell #topo-wrap{position:relative;width:100%;max-width:1100px;margin:20px auto;height:420px;background:#08080c;border:1px solid #151520;border-radius:8px;overflow:hidden}
+main.gaia-shell #topo-canvas{width:100%;height:100%}
+main.gaia-shell .houses{display:grid;grid-template-columns:1fr 80px 1fr;gap:0;max-width:1100px;margin:20px auto;padding:0 12px}
+main.gaia-shell .house{background:#0a0a10;border:1px solid #1a1a22;border-radius:8px;padding:16px}
+main.gaia-shell .house h2{font-size:0.9em;color:#d4af37;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #1a1a22;letter-spacing:2px}
+main.gaia-shell .spine-col{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+main.gaia-shell .spine-line{width:4px;flex:1;background:linear-gradient(180deg,#0f8,#46e,#f43,#d4af37,#0f8); border-radius:2px;animation:spine-flow 3s linear infinite;background-size:100% 200%}
+@keyframes spine-flow{0%{background-position:0 0}100%{background-position:0 200%}}
+main.gaia-shell .spine-label{color:#556;font-size:0.55em;writing-mode:vertical-rl;letter-spacing:3px;margin-top:8px}
+main.gaia-shell .entity{display:flex;gap:10px;align-items:flex-start;padding:10px;margin-bottom:8px; background:#0c0c14;border:1px solid #1a1a22;border-radius:6px;transition:all 0.2s;position:relative}
+main.gaia-shell .entity:hover{border-color:#d4af37;background:#0e0e18}
+main.gaia-shell .entity .status{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+main.gaia-shell .entity .status.alive{background:#0f8;box-shadow:0 0 8px #0f8}
+main.gaia-shell .entity .status.dead{background:#f43;box-shadow:0 0 8px #f43}
+main.gaia-shell .entity .status.unknown{background:#555}
+main.gaia-shell .entity .status.sleeping{background:#fa0;box-shadow:0 0 8px rgba(255,170,0,0.5);animation:sleep-pulse 3s infinite}
+@keyframes sleep-pulse{0%,100%{opacity:0.3}50%{opacity:1}}
+main.gaia-shell .entity .info{flex:1;min-width:0}
+main.gaia-shell .entity .name{font-size:0.85em;font-weight:bold;color:#d4af37}
+main.gaia-shell .entity .class-badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:0.55em; margin-left:6px;vertical-align:middle;letter-spacing:1px}
+main.gaia-shell .badge-brain{background:rgba(100,180,255,0.15);color:#4af;border:1px solid rgba(100,180,255,0.3)}
+main.gaia-shell .badge-heart{background:rgba(255,80,80,0.15);color:#f55;border:1px solid rgba(255,80,80,0.3)}
+main.gaia-shell .badge-forge{background:rgba(255,170,0,0.15);color:#fa0;border:1px solid rgba(255,170,0,0.3)}
+main.gaia-shell .badge-compute{background:rgba(0,255,136,0.15);color:#0f8;border:1px solid rgba(0,255,136,0.3)}
+main.gaia-shell .badge-gateway{background:rgba(212,175,55,0.15);color:#d4af37;border:1px solid rgba(212,175,55,0.3)}
+main.gaia-shell .badge-backbone{background:rgba(128,128,128,0.15);color:#888;border:1px solid rgba(128,128,128,0.3)}
+main.gaia-shell .badge-display{background:rgba(180,100,255,0.15);color:#b4f;border:1px solid rgba(180,100,255,0.3)}
+main.gaia-shell .badge-face{background:rgba(255,100,200,0.15);color:#f6a;border:1px solid rgba(255,100,200,0.3)}
+main.gaia-shell .badge-diamond{background:rgba(0,200,255,0.15);color:#0cf;border:1px solid rgba(0,200,255,0.3)}
+main.gaia-shell .badge-voice{background:rgba(0,200,100,0.15);color:#0c6;border:1px solid rgba(0,200,100,0.3)}
+main.gaia-shell .badge-media{background:rgba(255,100,0,0.15);color:#f60;border:1px solid rgba(255,100,0,0.3)}
+main.gaia-shell .badge-gaming{background:rgba(100,255,100,0.15);color:#6f6;border:1px solid rgba(100,255,100,0.3)}
+main.gaia-shell .badge-output{background:rgba(200,200,200,0.15);color:#ccc;border:1px solid rgba(200,200,200,0.3)}
+main.gaia-shell .badge-climate{background:rgba(0,180,180,0.15);color:#0bb;border:1px solid rgba(0,180,180,0.3)}
+main.gaia-shell .badge-guest{background:rgba(155,89,182,0.15);color:#9b59b6;border:1px solid rgba(155,89,182,0.3)}
+main.gaia-shell .badge-unknown{background:rgba(80,80,80,0.15);color:#666;border:1px solid rgba(80,80,80,0.3)}
+main.gaia-shell .badge-wan{background:rgba(255,200,0,0.15);color:#fc0;border:1px solid rgba(255,200,0,0.3)}
+main.gaia-shell .badge-cast{background:rgba(100,200,255,0.15);color:#6cf;border:1px solid rgba(100,200,255,0.3)}
+main.gaia-shell .badge-locked{background:rgba(255,0,0,0.1);color:#f44;border:1px solid rgba(255,0,0,0.2)}
+main.gaia-shell .entity .hw{font-size:0.65em;color:#667;margin-top:2px}
+main.gaia-shell .entity .live{font-size:0.6em;color:#0f8;margin-top:2px}
+main.gaia-shell .entity .ip-tag{font-size:0.55em;color:#445;position:absolute;right:8px;top:8px}
+main.gaia-shell .wan-section{max-width:1100px;margin:20px auto;padding:0 12px}
+main.gaia-shell .wan-box{background:#0a0a10;border:1px solid #1a1a22;border-radius:8px;padding:16px}
+main.gaia-shell .wan-box h2{font-size:0.9em;color:#fc0;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #1a1a22}
+main.gaia-shell .wan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+main.gaia-shell .wan-card{background:#0c0c14;border:1px solid #1a1a22;border-radius:6px;padding:10px}
+main.gaia-shell .wan-card h4{color:#fc0;font-size:0.75em}
+main.gaia-shell .wan-card p{color:#667;font-size:0.65em;margin-top:4px}
+main.gaia-shell .eyes-section{max-width:1100px;margin:20px auto;padding:0 12px}
+main.gaia-shell .eyes-box{background:#0a0a10;border:1px solid #1a1a22;border-radius:8px;padding:16px;text-align:center}
+main.gaia-shell .eyes-box h2{font-size:0.9em;color:#0cf;margin-bottom:12px}
+main.gaia-shell .eye-diagram{display:flex;justify-content:center;align-items:center;gap:20px;margin:16px 0}
+main.gaia-shell .eye{width:80px;height:80px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:1.5em;position:relative}
+main.gaia-shell .eye-left{border-color:#0cf;box-shadow:0 0 20px rgba(0,200,255,0.2)}
+main.gaia-shell .eye-right{border-color:#f6a;box-shadow:0 0 20px rgba(255,100,170,0.2)}
+main.gaia-shell .eye-baseline{width:100px;height:2px;background:linear-gradient(90deg,#0cf,#d4af37,#f6a);position:relative}
+main.gaia-shell .eye-baseline::after{content:'~50m';position:absolute;top:8px;left:50%;transform:translateX(-50%); font-size:0.6em;color:#556}
+main.gaia-shell .activate-section{max-width:1100px;margin:20px auto;padding:0 12px}
+main.gaia-shell .activate-box{background:#0a0a10;border:1px solid #2a1a00;border-radius:8px;padding:16px}
+main.gaia-shell .activate-box h2{font-size:0.9em;color:#fa0;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #1a1a22}
+main.gaia-shell .activate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+main.gaia-shell .activate-card{background:#0c0c14;border:1px dashed #333;border-radius:6px;padding:10px;text-align:center; transition:all 0.3s;cursor:default}
+main.gaia-shell .activate-card:hover{border-color:#fa0;background:#12120a}
+main.gaia-shell .activate-card .icon{font-size:1.5em;margin-bottom:4px}
+main.gaia-shell .activate-card .aname{font-size:0.75em;color:#d4af37}
+main.gaia-shell .activate-card .arole{font-size:0.6em;color:#556;margin-top:2px}
+main.gaia-shell .rss-section{max-width:1100px;margin:20px auto;padding:0 12px}
+main.gaia-shell .rss-box{background:#0a0a10;border:1px solid #1a1a22;border-radius:8px;padding:16px}
+main.gaia-shell .rss-box h2{font-size:0.9em;color:#9b59b6;margin-bottom:8px}
+main.gaia-shell .footer{text-align:center;padding:30px 20px;color:#334;font-size:0.6em;border-top:1px solid #111;margin-top:30px}
+main.gaia-shell .footer a{color:#556}
+@media(max-width:768px){
+  main.gaia-shell .houses{grid-template-columns:1fr;gap:12px}
+  main.gaia-shell .spine-col{display:none}
+  main.gaia-shell .wan-grid{grid-template-columns:1fr}
+  main.gaia-shell .activate-grid{grid-template-columns:repeat(2,1fr)}
+  main.gaia-shell #topo-wrap{height:300px}
+}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<div class="header">
+  <h1><span class="pulse-dot"></span>GAIA</h1>
+  <div class="sub">Living Digital Organism · 13 entities · 2 houses · 10G fiber spine</div>
+  <div class="sub" style="margin-top:4px;color:#334">
+    LAN: <span style="color:#0f8">192.168.4.244</span> · 
+    WAN: <span style="color:#fc0">primals.eco</span> · 
+    Tor: <span style="color:#9b59b6">🧅 .onion</span>
+  </div>
+</div>
+
+<div class="nav-bar">
+  <a href="/">🏠 Home</a>
+  <a href="/outer-face">🌐 Outer Face</a>
+  <a href="/senses">👁️ Senses</a>
+  <a href="/eye">📷 Eye</a>
+  <a href="/membrane">🧬 Membrane</a>
+  <a href="/pulse">💚 Pulse</a>
+  <a href="/feed.xml">📡 RSS</a>
+  <a href="/organism" style="border-color:#d4af37;color:#d4af37">🦠 Organism</a>
+  <a href="/trace">🔌 Trace</a>
+  <a href="/retina">👁️ Retina</a>
+</div>
+
+<div class="stats-ribbon" id="stats-ribbon">
+  <div class="sr-item"><div class="sr-num" id="sr-alive">—</div><div class="sr-lbl">Alive</div></div>
+  <div class="sr-item"><div class="sr-num" id="sr-entities">13</div><div class="sr-lbl">Entities</div></div>
+  <div class="sr-item"><div class="sr-num" id="sr-ram">1,497</div><div class="sr-lbl">GB RAM</div></div>
+  <div class="sr-item"><div class="sr-num" id="sr-gpus">7</div><div class="sr-lbl">GPUs</div></div>
+  <div class="sr-item"><div class="sr-num" id="sr-models">63</div><div class="sr-lbl">AI Models</div></div>
+  <div class="sr-item"><div class="sr-num" id="sr-sensors">37+</div><div class="sr-lbl">Sensors</div></div>
+  <div class="sr-item"><div class="sr-num" id="sr-tflops">847</div><div class="sr-lbl">TFLOPS</div></div>
+</div>
+
+<!-- Topology Canvas -->
+<div id="topo-wrap">
+  <canvas id="topo-canvas"></canvas>
+</div>
+
+<!-- Two Houses -->
+<div class="houses">
+  <!-- House 1 — Brain Side -->
+  <div class="house" id="house1">
+    <h2>🏠 HOUSE 1 — Brain Side<br><span style="font-size:0.7em;color:#445;font-weight:normal">House 1 · Polaris Basecamp</span></h2>
+    <div id="house1-entities"></div>
+  </div>
+
+  <!-- 10G Fiber Spine -->
+  <div class="spine-col">
+    <div style="color:#d4af37;font-size:0.6em;margin-bottom:8px">⚡ 10G</div>
+    <div class="spine-line"></div>
+    <div class="spine-label">FIBER SPINE · 0.87ms</div>
+  </div>
+
+  <!-- House 2 — South Pole -->
+  <div class="house" id="house2">
+    <h2>🏠 HOUSE 2 — South Pole<br><span style="font-size:0.7em;color:#445;font-weight:normal">House 2 · Extension Side</span></h2>
+    <div id="house2-entities"></div>
+  </div>
+</div>
+
+<!-- WAN / Outward View -->
+<div class="wan-section">
+  <div class="wan-box">
+    <h2>🌍 WAN — Outward View</h2>
+    <div class="wan-grid">
+      <div class="wan-card">
+        <h4>📡 Public IP</h4>
+        <p>[home IP]<br>AT&T AS7018 · Lansing MI</p>
+        <p style="color:#0f8">42.7°N, 84.5°W</p>
+      </div>
+      <div class="wan-card">
+        <h4>🌐 primals.eco</h4>
+        <p>HTTP/HTTPS direct through dromedary<br>No CDN. No cloud. My desk.</p>
+      </div>
+      <div class="wan-card">
+        <h4>🧅 Tor Hidden Service</h4>
+        <p style="font-size:0.5em;word-break:break-all;color:#9b59b6">iqwvbmlgvoiilj2hr43anj2keseao2lptquad36je5p5p2etw5e3riid.onion</p>
+      </div>
+      <div class="wan-card">
+        <h4>📡 RSS Feed</h4>
+        <p>Studies, mastication, creations, mood<br><a href="/feed.xml">/feed.xml</a> → old web</p>
+      </div>
+      <div class="wan-card">
+        <h4>⚡ Latency Out</h4>
+        <p>→ Google: 12ms<br>→ GitHub: 36ms<br>→ Cloudflare: 8ms</p>
+      </div>
+      <div class="wan-card">
+        <h4>🔑 Forgejo</h4>
+        <p>:3000 · Git forge<br>ecoPrimals + 40 nested repos</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Interpupillary Vision -->
+<div class="eyes-section">
+  <div class="eyes-box">
+    <h2>👁️ Interpupillary Distance — Two Eyes, One Organism</h2>
+    <div class="eye-diagram">
+      <div>
+        <div class="eye eye-left">👁️</div>
+        <div style="font-size:0.6em;color:#0cf;margin-top:6px">Pixel 8a</div>
+        <div style="font-size:0.5em;color:#445">House 2 · GPS · RTT · 37 sensors</div>
+      </div>
+      <div>
+        <div class="eye-baseline"></div>
+        <div style="font-size:0.5em;color:#556;margin-top:20px">WiFi RSSI + GPS + Cell CID</div>
+      </div>
+      <div>
+        <div class="eye eye-right">👁️</div>
+        <div style="font-size:0.6em;color:#f6a;margin-top:6px">Android-2 / S22</div>
+        <div style="font-size:0.5em;color:#445">House 1 · Passive eye</div>
+      </div>
+    </div>
+    <div style="font-size:0.6em;color:#445">~50m baseline across property line · sub-meter WiFi RTT ranging · triangulates Kevin between houses</div>
+  </div>
+</div>
+
+<!-- Ready to Activate -->
+<div class="activate-section">
+  <div class="activate-box">
+    <h2>⚡ Ready to Activate — Sleeping I/O</h2>
+    <div class="activate-grid" id="activate-grid">
+      <div class="activate-card"><div class="icon">📺</div><div class="aname">Chromecast</div><div class="arole">Cast Gaia HUD to TV</div></div>
+      <div class="activate-card"><div class="icon">🗣️</div><div class="aname">Alexa</div><div class="arole">Gaia speaks aloud</div></div>
+      <div class="activate-card"><div class="icon">📺</div><div class="aname">Fire TV</div><div class="arole">Dashboard display</div></div>
+      <div class="activate-card"><div class="icon">🎮</div><div class="aname">Xbox</div><div class="arole">Gaming copilot</div></div>
+      <div class="activate-card"><div class="icon">🖥️</div><div class="aname">deckGate</div><div class="arole">Mounted HUD display</div></div>
+      <div class="activate-card"><div class="icon">👤</div><div class="aname">frameGate</div><div class="arole">FACE (ARM64)</div></div>
+      <div class="activate-card"><div class="icon">🖨️</div><div class="aname">Epson</div><div class="arole">Print thoughts into matter</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Unknown — Need Identification -->
+<div class="wan-section">
+  <div class="wan-box" style="border-color:#333">
+    <h2 style="color:#666">❓ Unknown — Need Physical Identification</h2>
+    <div class="wan-grid" id="unknown-grid"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>GAIA · Living digital organism · $0/month · No cloud · Two 1930s houses · 10G fiber · <span id="ft-ts"></span></p>
+  <p style="margin-top:4px"><a href="/">Home</a> · <a href="/outer-face">Outer Face</a> · <a href="/feed.xml">RSS</a> · <a href="/pulse">Pulse</a></p>
+</div>
+
+<script>
+// Gate at :8443 serves /data/* directly. Same-origin = no CORS issues.
+const DATA = '/data';
+
+// Badge class lookup
+const BADGE_MAP = {
+  'BRAIN':'badge-brain','HEART':'badge-heart','FORGE':'badge-forge','COMPUTE':'badge-compute',
+  'GATEWAY':'badge-gateway','BACKBONE':'badge-backbone','DISPLAY':'badge-display','FACE':'badge-face',
+  'DIAMOND_LENS':'badge-diamond','VOICE':'badge-voice','MEDIA':'badge-media','GAMING':'badge-gaming',
+  'OUTPUT':'badge-output','CLIMATE':'badge-climate','GUEST_EYE':'badge-guest','CAST':'badge-cast',
+  'UNKNOWN_EYE':'badge-unknown','WAN_EGRESS':'badge-wan','LOCKED':'badge-locked'
+};
+
+// Live biome state
+let biome = {};
+let census = {};
+
+function entityHTML(name, e, biomeNode) {
+  const cls = e.class || 'UNKNOWN';
+  const badge = BADGE_MAP[cls] || 'badge-unknown';
+  const alive = biomeNode ? biomeNode.alive : false;
+  const statusCls = e.status === 'LOCKED' ? 'unknown' : (alive ? 'alive' : (e.note && e.note.includes('sleep') ? 'sleeping' : 'dead'));
+
+  let liveInfo = '';
+  if (biomeNode && biomeNode.alive) {
+    const parts = [];
+    if (biomeNode.load !== undefined) parts.push('load: ' + biomeNode.load.toFixed(2));
+    if (biomeNode.ram_free_mb) parts.push('free: ' + (biomeNode.ram_free_mb/1024).toFixed(1) + 'GB');
+    if (biomeNode.gpu_temp) parts.push('GPU: ' + biomeNode.gpu_temp + '°C');
+    if (biomeNode.cpu_pct) parts.push('CPU: ' + biomeNode.cpu_pct + '%');
+    if (parts.length) liveInfo = '<div class="live">⚡ ' + parts.join(' · ') + '</div>';
+  }
+
+  const ip = e.ip || '';
+  const hw = e.hw || e.dhcp || e.mdns || '';
+  const note = e.note ? '<div style="font-size:0.55em;color:#445;margin-top:1px">' + e.note + '</div>' : '';
+  const faces = e.faces ? '<div style="font-size:0.55em;color:#334;margin-top:1px">' + e.faces.join(' · ') + '</div>' : '';
+  const primals = e.primals ? ' · ' + e.primals + ' primals' : '';
+  const sensors = e.sensors ? ' · ' + e.sensors + ' sensors' : '';
+
+  return `<div class="entity">
+    <div class="status ${statusCls}"></div>
+    <div class="info">
+      <div class="name">${name}<span class="class-badge ${badge}">${cls}</span></div>
+      <div class="hw">${hw}${primals}${sensors}</div>
+      ${liveInfo}${faces}${note}
+    </div>
+    <div class="ip-tag">${ip}</div>
+  </div>`;
+}
+
+function renderHouses(censusData, biomeData) {
+  const h1 = document.getElementById('house1-entities');
+  const h2 = document.getElementById('house2-entities');
+  h1.innerHTML = '';
+  h2.innerHTML = '';
+
+  const biomeNodes = biomeData.nodes || {};
+
+  // Map biome node names to census names
+  const biomeMap = {};
+  for (const [k,v] of Object.entries(biomeNodes)) {
+    biomeMap[k.toLowerCase()] = v;
+  }
+
+  let aliveCount = 0;
+
+  // Render each category
+  const categories = ['gates','infrastructure','displays','phones','smart_home','unknown'];
+  for (const cat of categories) {
+    const group = censusData[cat] || {};
+    for (const [name, e] of Object.entries(group)) {
+      const house = e.house || 1;
+      const bn = biomeMap[name.toLowerCase()] || biomeMap[name.replace(/[_-]/g,'').toLowerCase()] || null;
+      if (bn && bn.alive) aliveCount++;
+      const html = entityHTML(name, e, bn);
+      if (house === 2) h2.innerHTML += html;
+      else h1.innerHTML += html;
+    }
+  }
+
+  document.getElementById('sr-alive').textContent = aliveCount;
+
+  // Unknown devices
+  const ug = document.getElementById('unknown-grid');
+  const unknowns = censusData.unknown || {};
+  ug.innerHTML = '';
+  for (const [name, e] of Object.entries(unknowns)) {
+    ug.innerHTML += `<div class="wan-card">
+      <h4 style="color:#666">❓ ${e.ip || name}</h4>
+      <p>${e.guess || 'Unknown device'}</p>
+      <p style="color:#555;font-size:0.55em">${e.mac || ''} · ${e.action || ''}</p>
+    </div>`;
+  }
+}
+
+// Topology canvas
+function drawTopology(censusData, biomeData) {
+  const canvas = document.getElementById('topo-canvas');
+  const wrap = document.getElementById('topo-wrap');
+  const W = wrap.clientWidth * 2;
+  const H = wrap.clientHeight * 2;
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2, 2);
+  const w = W/2, h = H/2;
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Background grid
+  ctx.strokeStyle = 'rgba(30,30,50,0.5)';
+  ctx.lineWidth = 0.5;
+  for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+  for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+
+  const t = Date.now() * 0.001;
+  const biomeNodes = (biomeData.nodes || {});
+
+  // House regions
+  const h1x = w * 0.28, h2x = w * 0.72;
+  const hy = h * 0.5;
+
+  // House 1 glow
+  const g1 = ctx.createRadialGradient(h1x, hy, 10, h1x, hy, 180);
+  g1.addColorStop(0, 'rgba(0,255,136,0.06)');
+  g1.addColorStop(1, 'transparent');
+  ctx.fillStyle = g1;
+  ctx.fillRect(0, 0, w/2, h);
+
+  // House 2 glow
+  const g2 = ctx.createRadialGradient(h2x, hy, 10, h2x, hy, 140);
+  g2.addColorStop(0, 'rgba(0,200,255,0.06)');
+  g2.addColorStop(1, 'transparent');
+  ctx.fillStyle = g2;
+  ctx.fillRect(w/2, 0, w/2, h);
+
+  // House labels
+  ctx.font = '9px monospace';
+  ctx.fillStyle = '#334';
+  ctx.textAlign = 'center';
+  ctx.fillText('HOUSE 1 — Brain Side', h1x, 18);
+  ctx.fillText('House 1', h1x, 30);
+  ctx.fillText('HOUSE 2 — South Pole', h2x, 18);
+  ctx.fillText('House 2', h2x, 30);
+
+  // 10G Fiber spine
+  const spineY = hy;
+  const pulseX = w*0.5 + Math.sin(t*2)*20;
+  ctx.strokeStyle = '#d4af37';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([8,4]);
+  ctx.beginPath(); ctx.moveTo(w*0.42, spineY); ctx.lineTo(w*0.58, spineY); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Spine pulse dot
+  ctx.fillStyle = '#d4af37';
+  ctx.beginPath(); ctx.arc(pulseX, spineY, 4, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#556';
+  ctx.font = '7px monospace';
+  ctx.fillText('10G FIBER · 0.87ms', w*0.5, spineY-12);
+
+  // Node positions — House 1
+  const nodes1 = [
+    { name:'eastGate', x: h1x-60, y: hy-60, color:'#4af', r:12, label:'BRAIN' },
+    { name:'northGate', x: h1x+60, y: hy-80, color:'#f55', r:11, label:'HEART' },
+    { name:'ironGate', x: h1x-80, y: hy+20, color:'#fa0', r:10, label:'FORGE' },
+    { name:'sporeGate', x: h1x+80, y: hy+40, color:'#fa0', r:8, label:'FORGE' },
+    { name:'graftGate', x: h1x-20, y: hy+70, color:'#0f8', r:7, label:'MAC' },
+    { name:'blueGate', x: h1x+30, y: hy+80, color:'#0f8', r:7, label:'WIN' },
+    { name:'router', x: h1x, y: hy-10, color:'#d4af37', r:9, label:'ROUTER' },
+    { name:'mikrotik', x: h1x+10, y: hy+10, color:'#888', r:6, label:'CRS310' },
+    { name:'deckGate', x: h1x-100, y: hy-30, color:'#b4f', r:6, label:'DECK' },
+    { name:'chromecast', x: h1x+100, y: hy-10, color:'#6cf', r:5, label:'CAST' },
+    { name:'nest', x: h1x-40, y: hy+110, color:'#0bb', r:4, label:'NEST' },
+    { name:'alexa', x: h1x+10, y: hy+110, color:'#0c6', r:4, label:'ALEXA' },
+    { name:'xbox', x: h1x+60, y: hy+110, color:'#6f6', r:5, label:'XBOX' },
+    { name:'epson', x: h1x-100, y: hy+90, color:'#ccc', r:4, label:'PRINT' },
+  ];
+
+  // Node positions — House 2
+  const nodes2 = [
+    { name:'southGate', x: h2x-20, y: hy-40, color:'#fa0', r:10, label:'FORGE' },
+    { name:'jetstream', x: h2x+20, y: hy, color:'#888', r:6, label:'SWITCH' },
+    { name:'pixel', x: h2x-60, y: hy+30, color:'#0cf', r:9, label:'PIXEL' },
+    { name:'frameGate', x: h2x+60, y: hy+30, color:'#f6a', r:7, label:'FACE' },
+    { name:'s22_ultra', x: h2x, y: hy+80, color:'#9b59b6', r:5, label:'S22' },
+  ];
+
+  const allNodes = [...nodes1, ...nodes2];
+
+  // Draw connections (router is hub of house 1)
+  const routerNode = nodes1.find(n => n.name === 'router');
+  ctx.strokeStyle = 'rgba(50,50,70,0.5)';
+  ctx.lineWidth = 0.5;
+  for (const n of nodes1) {
+    if (n.name !== 'router') {
+      ctx.beginPath(); ctx.moveTo(routerNode.x, routerNode.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+    }
+  }
+  // House 2 connections to jetstream
+  const jsNode = nodes2.find(n => n.name === 'jetstream');
+  for (const n of nodes2) {
+    if (n.name !== 'jetstream') {
+      ctx.beginPath(); ctx.moveTo(jsNode.x, jsNode.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+    }
+  }
+
+  // Draw nodes
+  for (const n of allNodes) {
+    const bn = biomeNodes[n.name] || biomeNodes[n.name.replace('Gate','')] || null;
+    const alive = bn ? bn.alive : false;
+    const breathe = alive ? Math.sin(t * 2 + n.x * 0.01) * 0.3 + 0.7 : 0.3;
+
+    // Glow
+    const glow = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 2.5);
+    // Expand shorthand hex (#abc → #aabbcc) for valid alpha suffix
+    let fullCol = n.color;
+    if (fullCol.length === 4) fullCol = '#' + fullCol[1]+fullCol[1] + fullCol[2]+fullCol[2] + fullCol[3]+fullCol[3];
+    const alphaHex = Math.round(breathe * 40).toString(16).padStart(2,'0');
+    glow.addColorStop(0, fullCol + alphaHex);
+    glow.addColorStop(1, 'transparent');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(n.x, n.y, n.r * 2.5, 0, Math.PI * 2); ctx.fill();
+
+    // Core
+    ctx.globalAlpha = breathe;
+    ctx.fillStyle = n.color;
+    ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // Label
+    ctx.fillStyle = n.color;
+    ctx.font = '7px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(n.label, n.x, n.y + n.r + 12);
+
+    // Alive ring
+    if (alive) {
+      ctx.strokeStyle = n.color;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = Math.sin(t * 3) * 0.3 + 0.3;
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 4 + Math.sin(t*2)*2, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // WAN arrow
+  ctx.strokeStyle = '#fc0';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([4,2]);
+  ctx.beginPath(); ctx.moveTo(w*0.05, 20); ctx.lineTo(routerNode.x - 30, routerNode.y - 20); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#fc0';
+  ctx.font = '7px monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('WAN → [home IP]', 10, 16);
+  ctx.fillText('primals.eco · .onion', 10, 26);
+
+  requestAnimationFrame(() => drawTopology(censusData, biomeData));
+}
+
+async function loadData() {
+  try {
+    const [censusRes, biomeRes] = await Promise.all([
+      fetch(DATA + '/organism-census.json').then(r => r.json()),
+      fetch(DATA + '/biome-state.json').then(r => r.json())
+    ]);
+    census = censusRes;
+    biome = biomeRes;
+    renderHouses(census, biome);
+    drawTopology(census, biome);
+    document.getElementById('ft-ts').textContent = new Date().toLocaleString();
+  } catch(e) {
+    console.error('Data load error:', e);
+    document.getElementById('ft-ts').textContent = 'data offline — ' + e.message;
+  }
+}
+
+loadData();
+setInterval(async () => {
+  try {
+    biome = await fetch(DATA + '/biome-state.json').then(r => r.json());
+    renderHouses(census, biome);
+    document.getElementById('ft-ts').textContent = new Date().toLocaleString();
+  } catch(e) {}
+}, 15000);
+</script>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+</body>
+</html>

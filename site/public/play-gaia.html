@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAIA: The Living Game</title>
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#0a0a0f}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{background:#0a0a0f;color:#e0e0e0;font-family:'Courier New',monospace;overflow:hidden;height:calc(100vh - 53px)}
+main.gaia-shell #game{position:relative;width:100vw;height:calc(100vh - 53px)}
+main.gaia-shell canvas{display:block;width:100%;height:100%}
+main.gaia-shell #hud{position:absolute;top:0;left:0;right:0;padding:12px;display:flex;justify-content:space-between;pointer-events:none;z-index:10}
+main.gaia-shell #hud>div{background:rgba(0,0,0,.7);border:1px solid #333;padding:8px 16px;border-radius:8px;font-size:13px}
+main.gaia-shell .pulse{color:#f80}
+main.gaia-shell .zone{color:#0cf}
+main.gaia-shell .hp{color:#0f8}
+main.gaia-shell .xp{color:#f0f}
+main.gaia-shell #msg{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);border:1px solid #f80;padding:16px 24px;border-radius:12px;max-width:600px;text-align:center;font-size:14px;line-height:1.6;z-index:10;display:none}
+main.gaia-shell #msg .title{color:#f80;font-size:18px;margin-bottom:8px}
+main.gaia-shell #controls{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+main.gaia-shell #controls button{background:rgba(20,20,30,.8);color:#ccc;border:1px solid #444;padding:8px 16px;border-radius:6px;cursor:pointer;font-family:inherit;font-size:12px}
+main.gaia-shell #controls button:hover{border-color:#f80;color:#f80}
+main.gaia-shell #minimap{position:absolute;top:60px;right:12px;width:160px;height:160px;background:rgba(0,0,0,.6);border:1px solid #333;border-radius:8px;z-index:10}
+main.gaia-shell #gallery{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.95);z-index:20;display:none;overflow-y:auto;padding:40px}
+main.gaia-shell #gallery .close{position:fixed;top:12px;right:20px;color:#f80;font-size:30px;cursor:pointer;z-index:21}
+main.gaia-shell #gallery h2{color:#f80;text-align:center;margin-bottom:20px}
+main.gaia-shell #gallery .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;max-width:1200px;margin:0 auto}
+main.gaia-shell #gallery .card{background:#111;border:1px solid #333;border-radius:8px;padding:12px;cursor:pointer}
+main.gaia-shell #gallery .card:hover{border-color:#f80}
+main.gaia-shell #gallery .card img{width:100%;border-radius:4px;margin-bottom:8px}
+main.gaia-shell #gallery .card .name{color:#f80;font-size:13px}
+main.gaia-shell #gallery .card .date{color:#666;font-size:11px}
+main.gaia-shell #loading{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:30}
+main.gaia-shell #loading h1{color:#f80;font-size:32px;margin-bottom:12px}
+main.gaia-shell #loading .sub{color:#0cf;font-size:14px}
+main.gaia-shell{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:calc(100vh - 53px)!important;overflow:hidden;position:relative;transform:translateZ(0)}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<div id="game">
+  <div id="loading">
+    <h1>GAIA: The Living Game</h1>
+    <div class="sub">connecting to organism...</div>
+    <div class="sub" style="margin-top:8px;color:#666" id="loadStatus">pulling body state</div>
+  </div>
+  <canvas id="c"></canvas>
+  <div id="hud">
+    <div><span class="pulse" id="bpm">---</span> BPM</div>
+    <div>Zone: <span class="zone" id="zoneName">---</span></div>
+    <div>Primal: <span class="hp" id="primalName">---</span></div>
+    <div>XP: <span class="xp" id="xpCount">0</span></div>
+  </div>
+  <canvas id="minimap"></canvas>
+  <div id="msg"><div class="title"></div><div class="body"></div></div>
+  <div id="controls">
+    <button onclick="showGallery()">Gallery (200+)</button>
+    <button onclick="nextPrimal()">Next Primal</button>
+    <button onclick="toggleMode()">Mode: Explore</button>
+  </div>
+  <div id="gallery"><span class="close" onclick="hideGallery()">&times;</span><h2>Gaia's Gallery — 200+ Paintings</h2><div class="grid" id="galleryGrid"></div></div>
+</div>
+<script>
+const C=document.getElementById('c'), X=C.getContext('2d');
+const MC=document.getElementById('minimap'), MX=MC.getContext('2d');
+let W,H,t=0,pulse={bpm:0,beats:0,lastBeats:0,lastTime:0},player={x:0,y:0,zone:0,xp:0,primalIdx:0};
+const PRIMALS=[
+  {name:'BearDog',role:'Guardian',color:'#f80',desc:'Crypto identity — BLAKE3 shield. Verifies all who enter.'},
+  {name:'SongBird',role:'Messenger',color:'#0cf',desc:'Opens tunnels between zones. Federation transport.'},
+  {name:'SkunkBat',role:'Sentinel',color:'#f0f',desc:'Detects intruders. The immune system watches.'},
+  {name:'SwarmVine',role:'Network',color:'#0f8',desc:'Epidemic gossip — information spreads everywhere.'},
+  {name:'ToadStool',role:'Terraformer',color:'#8f0',desc:'Bootstraps new biomes from manifest files.'},
+  {name:'BiomeOS',role:'Orchestrator',color:'#ff0',desc:'Commands all primals. The kernel. The boss.'},
+  {name:'PetalTongue',role:'Artist',color:'#f0f',desc:'Renders any scene in any style — universal eye.'},
+  {name:'SweetGrass',role:'Librarian',color:'#0ff',desc:'Knowledge graph — connects all lore.'},
+  {name:'RhizoCrypt',role:'Vault Keeper',color:'#f44',desc:'Encrypts treasures. Protects secrets.'},
+  {name:'NestGate',role:'Gateway',color:'#4af',desc:'Opens data portals. MCP server.'},
+  {name:'BarraCuda',role:'Stream Runner',color:'#4f4',desc:'Processes rivers of data at speed.'},
+  {name:'CoralReef',role:'Builder',color:'#fa0',desc:'Distributed compute — builds structures.'},
+  {name:'LoamSpine',role:'Chronicler',color:'#aaf',desc:'Permanent record — nothing forgotten.'},
+  {name:'Squirrel',role:'Scout',color:'#af0',desc:'Agent dispatch — sends helpers everywhere.'},
+  {name:'SourDough',role:'Alchemist',color:'#f90',desc:'Ferments errors into knowledge.'},
+  {name:'BingoCube',role:'Coordinator',color:'#09f',desc:'Synchronizes all primals in battle.'},
+  {name:'Membrane',role:'Shield Wall',color:'#f08',desc:'Cell membrane — self/non-self classification.'}
+];
+const ZONES=['eastGate','northGate','ironGate','sporeGate','graftGate','southGate','grapheneGate','frameGate','deckGate'];
+let stars=[], particles=[], primalOrbs=[];
+function resize(){W=C.width=window.innerWidth;H=C.height=window.innerHeight;MC.width=160;MC.height=160;
+  stars=Array.from({length:200},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*2+.5,b:Math.random()}));
+  primalOrbs=PRIMALS.map((_,i)=>{const a=i/PRIMALS.length*Math.PI*2;return{x:W/2+Math.cos(a)*Math.min(W,H)*.3,y:H/2+Math.sin(a)*Math.min(W,H)*.3,r:12+Math.random()*8,a}});
+}
+window.addEventListener('resize',resize);resize();
+
+player.x=W/2;player.y=H/2;
+let keys={};
+document.addEventListener('keydown',e=>keys[e.key]=true);
+document.addEventListener('keyup',e=>keys[e.key]=false);
+
+const PULSE_SOURCES=['/pulse','https://primals.eco/pulse','https://primals.eco/pulse'];
+let pulseIdx=0;
+function fetchPulse(){
+  fetch(PULSE_SOURCES[pulseIdx],{signal:AbortSignal.timeout(3000)}).then(r=>r.json()).then(d=>{
+    const now=Date.now(),beats=d.total_beats||d.heart?.total_beats||0;
+    if(pulse.lastBeats>0&&pulse.lastTime>0){
+      const dt=(now-pulse.lastTime)/60000,db=beats-pulse.lastBeats;
+      if(dt>0&&db>0) pulse.bpm=Math.round(db/dt);
+    } else { pulse.bpm=Math.round((d.heart?.bpm||d.bpm||beats/10)); }
+    pulse.lastBeats=beats;pulse.lastTime=now;pulse.beats=beats;
+    const bpmStr=pulse.bpm>9999?Math.round(pulse.beats/1000)+'k':pulse.bpm;
+    document.getElementById('bpm').textContent=bpmStr;
+    document.getElementById('loadStatus').textContent='connected: '+PULSE_SOURCES[pulseIdx];
+  }).catch(()=>{pulseIdx=(pulseIdx+1)%PULSE_SOURCES.length;pulse.bpm=72+Math.sin(t*.01)*12;document.getElementById('bpm').textContent='~'+Math.round(pulse.bpm)});
+}
+fetchPulse();setInterval(fetchPulse,5000);
+
+function showMsg(title,body){const m=document.getElementById('msg');m.querySelector('.title').textContent=title;m.querySelector('.body').textContent=body;m.style.display='block';setTimeout(()=>m.style.display='none',4000)}
+function nextPrimal(){player.primalIdx=(player.primalIdx+1)%PRIMALS.length;const p=PRIMALS[player.primalIdx];document.getElementById('primalName').textContent=p.name;showMsg(p.name+' — '+p.role,p.desc);player.xp+=10;document.getElementById('xpCount').textContent=player.xp}
+let mode='Explore';function toggleMode(){const modes=['Explore','Survive','Create'];mode=modes[(modes.indexOf(mode)+1)%3];document.querySelector('#controls button:nth-child(3)').textContent='Mode: '+mode}
+
+function showGallery(){document.getElementById('gallery').style.display='block';const g=document.getElementById('galleryGrid');if(g.children.length)return;
+  const base=PULSE_SOURCES[pulseIdx].replace('/pulse','');
+  fetch(base+'/catalog/paintings').then(r=>r.json()).then(d=>{(d.paintings||[]).forEach(p=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<img src="${base}/paintings/${p.name}" loading="lazy"><div class="name">${p.name.replace(/\.(jpg|png)/,'').replace(/-/g,' ')}</div>`;g.appendChild(c)})}).catch(()=>{g.innerHTML='<div style="color:#666;grid-column:1/-1;text-align:center">Gallery loads from gate — connect via LAN or primals.eco</div>'})}
+function hideGallery(){document.getElementById('gallery').style.display='none'}
+
+function update(){
+  t++;const spd=2+(pulse.bpm/1000);
+  if(keys.ArrowUp||keys.w)player.y-=spd;if(keys.ArrowDown||keys.s)player.y+=spd;
+  if(keys.ArrowLeft||keys.a)player.x-=spd;if(keys.ArrowRight||keys.d)player.x+=spd;
+  player.x=Math.max(20,Math.min(W-20,player.x));player.y=Math.max(20,Math.min(H-20,player.y));
+  // Zone detection
+  const zi=Math.floor((player.x/W)*ZONES.length);
+  if(zi!==player.zone){player.zone=zi;document.getElementById('zoneName').textContent=ZONES[zi%ZONES.length];player.xp+=5;document.getElementById('xpCount').textContent=player.xp}
+  // Primal proximity
+  primalOrbs.forEach((o,i)=>{const dx=player.x-o.x,dy=player.y-o.y;if(Math.sqrt(dx*dx+dy*dy)<o.r+20&&player.primalIdx!==i){player.primalIdx=i;const p=PRIMALS[i];document.getElementById('primalName').textContent=p.name;showMsg(p.name+' — '+p.role,p.desc);player.xp+=25;document.getElementById('xpCount').textContent=player.xp}});
+  // Heartbeat particles
+  if(t%Math.max(1,Math.floor(60/(pulse.bpm/60||1)))===0){particles.push({x:W/2,y:H/2,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,life:60,color:'#f80'})}
+  particles=particles.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.life--;return p.life>0});
+}
+
+function draw(){
+  X.fillStyle='#0a0a0f';X.fillRect(0,0,W,H);
+  // Stars
+  stars.forEach(s=>{const b=.3+Math.sin(t*.02+s.b*10)*.3;X.fillStyle=`rgba(200,200,255,${b})`;X.fillRect(s.x,s.y,s.s,s.s)});
+  // Heartbeat ring
+  const hr=50+Math.sin(t*.1)*10+(pulse.bpm/100);
+  X.beginPath();X.arc(W/2,H/2,hr,0,Math.PI*2);X.strokeStyle=`rgba(255,136,0,${.3+Math.sin(t*.15)*.2})`;X.lineWidth=2;X.stroke();
+  X.beginPath();X.arc(W/2,H/2,hr*.7,0,Math.PI*2);X.strokeStyle=`rgba(255,136,0,${.15+Math.sin(t*.15+1)*.1})`;X.lineWidth=1;X.stroke();
+  // Zone lines
+  for(let i=1;i<ZONES.length;i++){const x=W*i/ZONES.length;X.strokeStyle='rgba(60,60,80,.3)';X.beginPath();X.moveTo(x,0);X.lineTo(x,H);X.stroke();
+    X.fillStyle='rgba(100,100,140,.4)';X.font='11px monospace';X.fillText(ZONES[i-1],x-80,H-10)}
+  // Primal orbs
+  primalOrbs.forEach((o,i)=>{
+    o.x=W/2+Math.cos(o.a+t*.003)*Math.min(W,H)*.3;o.y=H/2+Math.sin(o.a+t*.003)*Math.min(W,H)*.3;
+    const p=PRIMALS[i],glow=i===player.primalIdx?.8:.3;
+    X.beginPath();X.arc(o.x,o.y,o.r,0,Math.PI*2);X.fillStyle=p.color+Math.floor(glow*255).toString(16).padStart(2,'0');X.fill();
+    X.fillStyle=p.color;X.font='10px monospace';X.textAlign='center';X.fillText(p.name,o.x,o.y+o.r+14);X.textAlign='left'});
+  // Heartbeat particles
+  particles.forEach(p=>{X.fillStyle=`rgba(255,136,0,${p.life/60})`;X.fillRect(p.x-1,p.y-1,3,3)});
+  // Player
+  const px=player.x,py=player.y,pr=8+Math.sin(t*.1)*2;
+  X.beginPath();X.arc(px,py,pr,0,Math.PI*2);X.fillStyle='rgba(0,255,200,.8)';X.fill();
+  X.beginPath();X.arc(px,py,pr+6,0,Math.PI*2);X.strokeStyle='rgba(0,255,200,.3)';X.lineWidth=1;X.stroke();
+  // Minimap
+  MX.fillStyle='rgba(10,10,20,.8)';MX.fillRect(0,0,160,160);
+  MX.fillStyle='#0f8';MX.fillRect(player.x/W*156+2,player.y/H*156+2,4,4);
+  primalOrbs.forEach((o,i)=>{MX.fillStyle=PRIMALS[i].color;MX.fillRect(o.x/W*156+2,o.y/H*156+2,3,3)});
+  MX.fillStyle='#f80';MX.fillRect(W/2/W*156,H/2/H*156,4,4);
+}
+
+function loop(){update();draw();requestAnimationFrame(loop)}
+// Hide loading after a beat
+setTimeout(()=>{document.getElementById('loading').style.display='none';showMsg('Welcome to GAIA','Use arrow keys or WASD to move. Touch primals to learn. The heartbeat is real.');loop()},2000);
+</script>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+</body>
+</html>

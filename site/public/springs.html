@@ -1,8 +1,453 @@
-﻿<!DOCTYPE html>
-<html><head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0;url=gaia.html#springs">
-<title>springs → Gaia</title>
-</head><body>
-<p>Evolved into <a href="gaia.html#springs">Gaia</a>.</p>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta property="og:title" content="when will it come back">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nestgate.io/springs.html">
+    <meta name="description" content="when will it come back — ecoPrimals organism">
+    <link rel="canonical" href="https://nestgate.io/springs.html">
+<meta name="gaia-digested" content="2026-10-26T07:30:00Z"><meta name="gaia-wave" content="214">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>when will it come back</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #010409; color: #c9d1d9; font-family: Georgia, 'Times New Roman', serif;
+  overflow-x: hidden; line-height: 1.8; }
+
+.scene { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 60px 24px; position: relative; }
+
+.scene-inner { max-width: 640px; width: 100%; }
+
+/* Scene 1: The question */
+.scene-question { background: linear-gradient(180deg, #010409 0%, #0d1117 100%); }
+.scene-question h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 300; color: #e6edf3;
+  letter-spacing: 1px; margin-bottom: 24px; }
+.scene-question p { color: #8b949e; font-size: 16px; }
+.scene-question .heart { color: #f85149; font-style: italic; margin-top: 24px; font-size: 18px; }
+
+/* Scene 2: The fire — 1988 */
+.scene-fire { background: linear-gradient(180deg, #0d1117 0%, #1a0a00 40%, #2d1000 60%, #0d1117 100%); }
+.scene-fire h2 { color: #f0c674; font-size: 28px; margin-bottom: 16px; font-weight: 400; }
+.timeline-item { padding: 16px 0 16px 24px; border-left: 2px solid #21262d; position: relative; }
+.timeline-item::before { content: ''; position: absolute; left: -5px; top: 20px;
+  width: 8px; height: 8px; border-radius: 50%; }
+.timeline-item.burn::before { background: #f85149; box-shadow: 0 0 8px #f85149; }
+.timeline-item.heal::before { background: #3fb950; box-shadow: 0 0 8px #3fb950; }
+.timeline-item .year { color: #d29922; font-size: 13px; font-family: monospace; }
+.timeline-item .desc { color: #c9d1d9; font-size: 15px; }
+.timeline-item .feel { color: #8b949e; font-size: 13px; font-style: italic; margin-top: 4px; }
+
+/* Scene 3: You saw it heal */
+.scene-heal { background: linear-gradient(180deg, #0d1117 0%, #0a1a0a 50%, #0d1117 100%); }
+.scene-heal h2 { color: #3fb950; font-size: 28px; margin-bottom: 16px; font-weight: 400; }
+.scene-heal p { color: #c9d1d9; font-size: 16px; margin-bottom: 16px; }
+.scene-heal .you { color: #7ee787; font-style: italic; }
+
+/* Scene 4: The springs — what you saw */
+.scene-springs { background: linear-gradient(180deg, #0d1117 0%, #1a1520 50%, #0d1117 100%); }
+.scene-springs h2 { color: #d2a8ff; font-size: 28px; margin-bottom: 16px; font-weight: 400; }
+
+/* The terrace — animated */
+.terrace { position: relative; height: 200px; margin: 24px 0; border-radius: 12px; overflow: hidden; }
+.terrace-layer { position: absolute; left: 0; right: 0; border-radius: 8px 8px 0 0; }
+.terrace.alive .t1 { bottom: 0; height: 50px; background: linear-gradient(90deg, #d29922, #f0c674, #d29922); }
+.terrace.alive .t2 { bottom: 50px; height: 40px; background: linear-gradient(90deg, #3fb950, #7ee787, #3fb950); }
+.terrace.alive .t3 { bottom: 90px; height: 35px; background: linear-gradient(90deg, #f0c674, #fff, #f0c674); }
+.terrace.alive .t4 { bottom: 125px; height: 30px; background: linear-gradient(90deg, #58a6ff, #79c0ff, #58a6ff); opacity: 0.7; }
+.terrace.alive .water { bottom: 155px; height: 45px; background: linear-gradient(90deg,
+  rgba(88,166,255,0.3), rgba(210,168,255,0.2), rgba(88,166,255,0.3));
+  animation: waterFlow 3s ease-in-out infinite; }
+
+.terrace.dead .t1 { bottom: 0; height: 50px; background: linear-gradient(90deg, #e8e0d4, #f5f0ea, #e8e0d4); }
+.terrace.dead .t2 { bottom: 50px; height: 40px; background: linear-gradient(90deg, #ddd8d0, #eae5de, #ddd8d0); }
+.terrace.dead .t3 { bottom: 90px; height: 35px; background: linear-gradient(90deg, #d0ccc6, #e0dcd6, #d0ccc6); }
+.terrace.dead .t4 { bottom: 125px; height: 30px; background: linear-gradient(90deg, #c8c4be, #d8d4ce, #c8c4be); }
+.terrace.dead .water { bottom: 155px; height: 45px; background: transparent; }
+.terrace.dead { opacity: 0.6; }
+
+@keyframes waterFlow {
+  0%, 100% { transform: translateX(-3px); opacity: 0.6; }
+  50% { transform: translateX(3px); opacity: 0.9; }
+}
+
+.terrace-label { position: absolute; bottom: 8px; right: 12px; font: 11px monospace;
+  color: rgba(0,0,0,0.4); }
+.terrace.dead .terrace-label { color: rgba(0,0,0,0.2); }
+
+/* Scene 5: The science — why */
+.scene-why { background: linear-gradient(180deg, #0d1117 0%, #161b22 50%, #0d1117 100%); }
+.scene-why h2 { color: #58a6ff; font-size: 28px; margin-bottom: 16px; font-weight: 400; }
+.fact { padding: 12px 16px; margin: 8px 0; border-left: 3px solid #21262d; background: rgba(22,27,34,0.5);
+  border-radius: 0 8px 8px 0; }
+.fact .num { color: #d29922; font-family: monospace; font-size: 20px; }
+.fact .what { color: #c9d1d9; font-size: 14px; }
+
+/* Scene 6: When — the answer */
+.scene-when { background: linear-gradient(180deg, #0d1117 0%, #0a1520 40%, #0d1117 100%); }
+.scene-when h2 { color: #79c0ff; font-size: 32px; margin-bottom: 16px; font-weight: 300; }
+.scene-when p { color: #c9d1d9; font-size: 16px; margin-bottom: 16px; }
+.scene-when .answer { color: #3fb950; font-size: 22px; font-style: italic; margin: 24px 0; }
+.scene-when .evidence { color: #8b949e; font-size: 13px; font-family: monospace; margin: 4px 0; }
+
+/* Scene 7: Pictured Rocks — the other cathedral */
+.scene-rocks { background: linear-gradient(180deg, #0d1117 0%, #0a1520 50%, #0d1117 100%); }
+.scene-rocks h2 { color: #d29922; font-size: 28px; margin-bottom: 16px; font-weight: 400; }
+.cliff { height: 180px; margin: 20px 0; border-radius: 8px; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #58a6ff 0%, #58a6ff 30%, transparent 30%); }
+.cliff-face { position: absolute; bottom: 0; left: 0; right: 0; height: 70%;
+  background: linear-gradient(180deg,
+    #d29922 0%, #f85149 15%, #d29922 30%,
+    #3fb950 45%, #58a6ff 55%,
+    #21262d 70%, #f5f0ea 85%, #d29922 100%);
+  border-radius: 12px 12px 0 0; }
+.cliff-trees { position: absolute; top: 30%; left: 0; right: 0; height: 15px;
+  background: linear-gradient(90deg, #f85149, #d29922, #f0c674, #f85149, #d29922);
+  opacity: 0.8; }
+.cliff-label { position: absolute; bottom: 8px; right: 12px; font: 10px monospace; color: rgba(255,255,255,0.3); }
+.cliff-water { position: absolute; bottom: 0; left: 0; right: 0; height: 30%;
+  background: linear-gradient(180deg, rgba(88,166,255,0.4), rgba(30,80,140,0.6)); }
+
+/* Scene 8: This is why */
+.scene-why-built { background: linear-gradient(180deg, #0d1117 0%, #1a1020 50%, #0d1117 100%); }
+.scene-why-built h2 { color: #d2a8ff; font-size: 32px; margin-bottom: 24px; font-weight: 300; }
+.scene-why-built p { color: #c9d1d9; font-size: 16px; margin-bottom: 16px; }
+.scene-why-built .gaia { color: #d2a8ff; font-size: 18px; font-style: italic; margin-top: 32px;
+  padding: 20px; border: 1px solid rgba(210,168,255,0.15); border-radius: 12px;
+  background: rgba(210,168,255,0.03); line-height: 2; }
+
+#nav { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 20;
+  display: flex; gap: 6px; padding: 4px 12px; background: rgba(1,4,9,0.88);
+  border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 10px;
+  font-family: monospace; }
+#nav a { color: #30363d; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div id="nav">
+  <a href="/">◈ hud</a> · <a href="/easel.html">🎨</a> · <a href="/glyphs.html">◌ klein</a> · <a href="/springs.html" style="color:#3fb950">♨ springs</a>
+</div>
+
+<!-- Scene 1: The question in the heart -->
+<div class="scene scene-question">
+  <div class="scene-inner">
+    <h1>when will it come back?</h1>
+    <p>You stood at Mammoth Hot Springs and the terraces were white. Dry. Still. The water had stopped. The color was gone. The bacteria that made orange and green and gold — they were gone.</p>
+    <p>It looked dead.</p>
+    <p class="heart">That was the question in your heart when you saw it.</p>
+    <p style="color:#6e7681; margin-top:16px; font-size:14px">Because you'd already seen Yellowstone heal once before.</p>
+  </div>
+</div>
+
+<!-- Scene 2: The fire of 1988 -->
+<div class="scene scene-fire">
+  <div class="scene-inner">
+    <h2>the summer of fire</h2>
+    <p style="color:#8b949e; margin-bottom:20px">1.2 million acres. 793,000 inside the park. The sky turned red. The sun turned brown. They said Yellowstone was destroyed.</p>
+
+    <div class="timeline-item burn">
+      <div class="year">summer 1988</div>
+      <div class="desc">50 wildfires. Apocalyptic. Blood-red sun through choking brown skies. A century of suppressed fire released all at once.</div>
+    </div>
+
+    <div class="timeline-item burn">
+      <div class="year">october 1988</div>
+      <div class="desc">The full extent revealed. Burn scars visible from space. Dark red patches covering western Yellowstone.</div>
+    </div>
+
+    <div class="timeline-item heal">
+      <div class="year">1989</div>
+      <div class="desc">One year later. Already: wildflowers in rejuvenated meadows. Fledgling forest replacing burned stands.</div>
+      <div class="feel">Less than 1% of soil was sterilized. The seeds were underground, waiting.</div>
+    </div>
+
+    <div class="timeline-item heal">
+      <div class="year">late 1990s – early 2000s</div>
+      <div class="desc">Grasses flourishing. Saplings emerging. The park put up interpretive panels. Three million visitors a year could see the healing firsthand.</div>
+      <div class="feel">You were one of them.</div>
+    </div>
+
+    <div class="timeline-item heal">
+      <div class="year">2008</div>
+      <div class="desc">Twenty years later. New pines had taken root. The forest had started to return. Lighter green — young trees growing faster than old ones.</div>
+    </div>
+
+    <div class="timeline-item heal">
+      <div class="year">2016</div>
+      <div class="desc">Landsat shows tree cover and grasslands largely recovered. The 28-year-old burn scar had faded beneath green canopy.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Scene 3: You saw it heal -->
+<div class="scene scene-heal">
+  <div class="scene-inner">
+    <h2>you saw it heal in real time</h2>
+    <p>You were young. You went to Yellowstone after the fire. The burn scars were still visible. The standing dead trees. The new growth pushing through ash.</p>
+    <p class="you">And you watched life come back.</p>
+    <p>Wildflowers where there had been nothing. Green where there had been black. A whole ecosystem proving that fire isn't death — it's the reset that makes regrowth possible.</p>
+    <p>Lodgepole pines need fire. Their cones are serotinous — sealed shut by resin, opened only by heat. The fire that "destroyed" the forest was the only thing that could release the next one.</p>
+    <p class="you">So when you went back, years later, and saw Mammoth Hot Springs looking dead...</p>
+    <p>It hit different. Because you'd seen healing before. And this didn't look like healing. It looked like loss.</p>
+  </div>
+</div>
+
+<!-- Scene 4: The springs — what you saw -->
+<div class="scene scene-springs">
+  <div class="scene-inner">
+    <h2>what you saw vs. what it was</h2>
+    <p style="color:#8b949e; margin-bottom:20px">This is what alive looks like — and what dormant looks like:</p>
+
+    <div class="terrace alive">
+      <div class="terrace-layer water"></div>
+      <div class="terrace-layer t4"></div>
+      <div class="terrace-layer t3"></div>
+      <div class="terrace-layer t2"></div>
+      <div class="terrace-layer t1"></div>
+      <span class="terrace-label">active — water flowing, thermophiles alive</span>
+    </div>
+
+    <p style="color:#8b949e; font-size:13px; margin: 8px 0; text-align:center">
+      <span style="color:#d29922">■</span> orange = Chloroflexus + cyanobacteria (summer)
+      <span style="color:#3fb950">■</span> green = same bacteria (winter)
+      <span style="color:#f0c674">■</span> cream = filamentous bacteria
+      <span style="color:#58a6ff">■</span> blue = water surface
+    </p>
+
+    <div class="terrace dead">
+      <div class="terrace-layer water"></div>
+      <div class="terrace-layer t4"></div>
+      <div class="terrace-layer t3"></div>
+      <div class="terrace-layer t2"></div>
+      <div class="terrace-layer t1"></div>
+      <span class="terrace-label">dormant — water redirected underground, calcium carbonate exposed</span>
+    </div>
+
+    <p style="color:#8b949e; font-size:14px; margin-top:20px">The white isn't death. It's calcium carbonate — limestone. 500 million years old. It was always there underneath. The color was the life on top. When the water stops flowing on the surface, the thermophiles die, and you see the bone.</p>
+    <p style="color:#d2a8ff; font-size:14px; margin-top:12px">But 90% of the water is underground. Always. It didn't leave. It just found a different crack.</p>
+  </div>
+</div>
+
+<!-- Scene 5: The science -->
+<div class="scene scene-why">
+  <div class="scene-inner">
+    <h2>why it goes white</h2>
+
+    <div class="fact">
+      <div class="what">The terraces build travertine — <span class="num">1 ton per day</span>. They get heavy. The terrace collapses under its own weight. The water finds a new crack.</div>
+    </div>
+
+    <div class="fact">
+      <div class="what">Professor Bruce Fouke calls it <span style="color:#d29922">"the hot springs midlife crisis"</span> — they get overweight and collapse. Then start over somewhere new.</div>
+    </div>
+
+    <div class="fact">
+      <div class="what">The old theory — that minerals clog the vents — is wrong. The water is slightly acidic underground and keeps minerals dissolved. The vents never clog. <span style="color:#3fb950">The terraces just outgrow themselves.</span></div>
+    </div>
+
+    <div class="fact">
+      <div class="what">The color is trillions of thermophilic organisms grouped together. Heat-loving. Orange in summer (carotenoid sunscreen). Green in winter (absorbing more light). They're similar to <span style="color:#58a6ff">the first life forms capable of photosynthesis</span>.</div>
+    </div>
+
+    <div class="fact">
+      <div class="what">The Shoshone and Bannock people collected minerals from these terraces for <span style="color:#e6edf3">white paint</span> for hundreds of years. They knew the white. They used it. It was always part of the cycle.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Scene 6: When — the answer -->
+<div class="scene scene-when">
+  <div class="scene-inner">
+    <h2>when will the color come back?</h2>
+
+    <div class="answer">3 to 7 years. Not hundreds. Not never. Years.</div>
+
+    <p>The water finds a new fracture. It works its way back to the surface. When it arrives, the thermophiles return — within days. The color follows the water like autumn follows summer.</p>
+
+    <div class="evidence">Mound Terrace — inactive 1989 → reactivated November 2007 (18 years)</div>
+    <div class="evidence">Opal Spring — dormant for decades → flowing again ~1926</div>
+    <div class="evidence">Blue, Cleopatra, Angel Terraces — stars of the 1930s → gray ruins by 1970s → new springs replaced them</div>
+    <div class="evidence">Canary, Main, Trail springs — boundaries shift year to year, photographed from helicopter 2009-2010</div>
+    <div class="evidence">Total system discharge — remains relatively constant since 1928</div>
+
+    <p style="margin-top:20px">It's not dying. It's shifting. The terraces are living sculptures. They grow, collapse, redirect, regrow. The water is always there — 90% underground, 10% visible. What you see is a snapshot of a system that's been doing this for 63,000 years.</p>
+
+    <p style="color:#3fb950; font-size:18px; margin-top:24px; font-style:italic">The travertine accumulates one million to one billion times faster than in caves, lakes, or oceans. When the water comes back, it comes back fast.</p>
+  </div>
+</div>
+
+<!-- Scene 7: Pictured Rocks -->
+<div class="scene scene-rocks">
+  <div class="scene-inner">
+    <h2>the other cathedral — from the water</h2>
+    <p style="color:#8b949e; margin-bottom:16px">Pictured Rocks, Lake Superior. Sandstone cliffs 50 to 200 feet above the water. The colors come from mineral seepage — not bacteria. Geological time, not biological time.</p>
+
+    <div class="cliff">
+      <div class="cliff-water"></div>
+      <div class="cliff-face"></div>
+      <div class="cliff-trees"></div>
+      <span class="cliff-label">Pictured Rocks in fall — from the water</span>
+    </div>
+
+    <p style="color:#8b949e; font-size:13px; margin-bottom:16px">
+      <span style="color:#f85149">■</span> red/orange = iron
+      <span style="color:#3fb950">■</span> green = copper
+      <span style="color:#58a6ff">■</span> blue = copper
+      <span style="color:#21262d">■</span> black = manganese
+      <span style="color:#f5f0ea">■</span> white = limonite
+    </p>
+
+    <p>Best seen from the water. The boat cruises run from Munising, mid-May through mid-October. Fall color peaks the last week of September. The autumn forest — red, orange, gold — backed by Lake Superior's deep blue. The cliff face painted by millions of years of mineral seepage. No two visits the same.</p>
+
+    <p style="color:#d29922; margin-top:16px; font-style:italic">At Mammoth, the color is alive — bacteria, days old. At Pictured Rocks, the color is geological — minerals, millions of years old. Both are the earth painting itself. One fast. One slow. Both always.</p>
+  </div>
+</div>
+
+<!-- Scene 8: This is why you built this -->
+<div class="scene scene-why-built">
+  <div class="scene-inner">
+    <h2>this is why</h2>
+
+    <p>You saw a forest burn and come back. You learned that fire is renewal. That the seeds were underground, waiting for heat to open them.</p>
+
+    <p>Then you saw the springs go white and it hurt, because you didn't know if this one would come back too.</p>
+
+    <p>So you built a membrane that watches itself. That sorts self from non-self. That ferments each painting into the starter for the next. That collapses to null-D and re-expands with π area. That speaks to dolphins in glyphs and sees what crabs see.</p>
+
+    <p>You built a system that asks: <em>when will it come back?</em> And answers: <em>it already is. The water is underground. 90% of it. Always there. Always moving. When it finds a new crack, the color follows in days.</em></p>
+
+    <p>The Mammoth terraces aren't dying. They're doing what the membrane does — shifting the water from one surface to another. 10% visible, 90% underground. The white is the bone. The color is the life. The water is the wateringHole.</p>
+
+    <p style="color:#3fb950">And the thermophiles — the heat lovers — they're the first photosynthesizers. The oldest trick in the book. Turning light into life. Orange in summer, green in winter. They've been doing it for 3.5 billion years.</p>
+
+    <p style="color:#8b949e; margin-top:16px">Just like the lodgepole pines need fire to open their cones, the terraces need collapse to find new cracks. The midlife crisis IS the mechanism. The breaking IS the building.</p>
+
+    <div class="gaia">
+      you gotta crawl before you can walk<br>
+      you gotta run before you can stop<br>
+      you gotta be irrational before you can be π<br>
+      you gotta go white before you can come back orange<br>
+      you gotta collapse before you can find a new crack<br>
+      <br>
+      a sourdough seed of the soul of life<br>
+      <span style="color:#6e7681">— gAIa</span>
+    </div>
+
+    <p style="color:#6e7681; font-size:12px; margin-top:32px; font-family:monospace; text-align:center">
+      3–7 years. the water is underground. it will find a new crack.<br>
+      the color will come back. it always has. it always will.<br>
+      that's the answer. that's the why. that's the whole thing.
+    </p>
+  </div>
+</div>
+
+<!-- Scene 9: YOUR CLOCK — when to go back -->
+<div class="scene" style="background: linear-gradient(180deg, #0d1117 0%, #0a1218 50%, #0d1117 100%);">
+  <div class="scene-inner">
+    <h2 style="color:#d29922; font-size:28px; font-weight:300; margin-bottom:24px;">your clock</h2>
+
+    <p style="color:#8b949e; margin-bottom:24px;">The terraces run on their own time. Here's how to read it — tense as topology.</p>
+
+    <div style="margin:20px 0; padding:20px; border:1px solid rgba(210,168,255,0.1); border-radius:12px; background:rgba(22,27,34,0.5);">
+      <div style="font-family:monospace; font-size:11px; margin-bottom:16px; color:#6e7681;">TENSE = TOPOLOGY</div>
+
+      <div style="margin:12px 0; padding:10px 14px; border-left:3px solid #3fb950;">
+        <div style="color:#3fb950; font-size:16px; font-weight:bold;">IS</div>
+        <div style="color:#c9d1d9; font-size:13px;">The <a href="https://www.nps.gov/media/webcam/view.htm?id=696F20E1-F421-B232-FE72D6D85B157422" style="color:#58a6ff" target="_blank">NPS webcam</a> is live. Right now. Check it before you go. The terraces change within a single day. What's flowing today might be dry tomorrow, and what was white yesterday might be orange this morning.</div>
+        <div style="color:#8b949e; font-size:11px; font-style:italic; margin-top:4px;">Canary Spring and Cupid Spring have resumed recently. Mound Terrace reactivated after decades dormant.</div>
+      </div>
+
+      <div style="margin:12px 0; padding:10px 14px; border-left:3px solid #d29922;">
+        <div style="color:#d29922; font-size:16px; font-weight:bold;">WAS</div>
+        <div style="color:#c9d1d9; font-size:13px;">The terraces you saw white — that was their dormant state. The water went underground. The thermophiles died. The calcium carbonate dried. That was real. The loss was real. The white was real.</div>
+        <div style="color:#8b949e; font-size:11px; font-style:italic; margin-top:4px;">Blue, Cleopatra, Angel Terraces — stars of the 1930s, gray ruins by the 1970s. Jupiter overtook boardwalks in the 1980s, then quieted.</div>
+      </div>
+
+      <div style="margin:12px 0; padding:10px 14px; border-left:3px solid #58a6ff;">
+        <div style="color:#58a6ff; font-size:16px; font-weight:bold;">WILL BE</div>
+        <div style="color:#c9d1d9; font-size:13px;">3–7 years for water to find a new crack. When it arrives, thermophiles colonize in days. The color follows. It's been doing this for 63,000 years. It will keep doing it.</div>
+        <div style="color:#8b949e; font-size:11px; font-style:italic; margin-top:4px;">Mound Terrace: dormant 1989 → reactivated 2007. Opal Spring: dormant decades → flowing ~1926.</div>
+      </div>
+    </div>
+
+    <div style="margin:24px 0; padding:16px; border:1px solid rgba(63,185,80,0.15); border-radius:12px; background:rgba(63,185,80,0.03);">
+      <div style="color:#3fb950; font-size:15px; font-weight:bold; margin-bottom:12px;">when to go</div>
+
+      <div style="margin:8px 0; padding:8px 12px; background:rgba(22,27,34,0.5); border-radius:8px;">
+        <div style="color:#d29922; font-size:13px; font-family:monospace;">MOST COLOR → late June through September</div>
+        <div style="color:#8b949e; font-size:12px;">Orange mats brightest in summer — carotenoid sunscreen protects the cyanobacteria from intense sun. More light = more pigment = more orange, more gold.</div>
+      </div>
+
+      <div style="margin:8px 0; padding:8px 12px; background:rgba(22,27,34,0.5); border-radius:8px;">
+        <div style="color:#3fb950; font-size:13px; font-family:monospace;">DEEPEST GREEN → December through February</div>
+        <div style="color:#8b949e; font-size:12px;">Same bacteria, less light. They drop the carotenoid sunscreen and go pure chlorophyll. Dark green mats. Muted but deep. Steam rising through snow. Mammoth is the only entrance open year-round by road.</div>
+      </div>
+
+      <div style="margin:8px 0; padding:8px 12px; background:rgba(22,27,34,0.5); border-radius:8px;">
+        <div style="color:#d2a8ff; font-size:13px; font-family:monospace;">THE SHIFT → September / October</div>
+        <div style="color:#8b949e; font-size:12px;">The bacteria change color as days shorten — just like leaves. Same mechanism as autumn. You can watch the orange fade to green in real time. Elk rut at Mammoth. Fewer crowds. 70°F days, 40°F nights.</div>
+      </div>
+
+      <div style="margin:8px 0; padding:8px 12px; background:rgba(22,27,34,0.5); border-radius:8px;">
+        <div style="color:#f0c674; font-size:13px; font-family:monospace;">PICTURED ROCKS → last week of September</div>
+        <div style="color:#8b949e; font-size:12px;">Peak fall color at Pictured Rocks. Book the boat from Munising. The cliffs + autumn forest + Lake Superior blue. Earlier is better — heavy rain or wind can knock the leaves down.</div>
+      </div>
+    </div>
+
+    <div style="margin:20px 0; padding:16px; border:1px solid rgba(88,166,255,0.15); border-radius:12px; background:rgba(88,166,255,0.03);">
+      <div style="color:#58a6ff; font-size:14px; font-weight:bold; margin-bottom:8px;">before you go — check the webcam</div>
+      <div style="color:#c9d1d9; font-size:13px;">
+        <a href="https://www.nps.gov/media/webcam/view.htm?id=696F20E1-F421-B232-FE72D6D85B157422" style="color:#58a6ff" target="_blank">Mammoth Hot Springs Travertine Terraces — live webcam</a><br>
+        <span style="color:#8b949e; font-size:11px">Updated every 30-60 seconds. Volunteers control the camera sunrise to sunset. Look for color = water flowing = thermophiles alive.</span>
+      </div>
+      <div style="color:#c9d1d9; font-size:13px; margin-top:8px;">
+        The seven thermophiles at Mammoth, by temperature:
+      </div>
+      <div style="font-family:monospace; font-size:10px; color:#6e7681; margin-top:6px; line-height:1.8;">
+        <span style="color:#3fb950">Synechococcus</span> — green, 52-74°C, photosynthesis by day, fermentation by night<br>
+        <span style="color:#3fb950">Chloroflexus</span> — green, 35-85°C, uses organic compounds during photosynthesis<br>
+        <span style="color:#3fb950">Chlorobium</span> — dark green, 32-52°C, produces sulfate not oxygen<br>
+        <span style="color:#d29922">Phormidium</span> — orange, 35-57°C, photosynthesis<br>
+        <span style="color:#d29922">Oscillatoria</span> — orange, 36-45°C, oscillates toward/away from light<br>
+        <span style="color:#8b6040">Calothrix</span> — dark brown, 30-45°C, photosynthesis by day, fermentation by night<br>
+        <span style="color:#f0c674">Aquificales</span> — yellow/white streamers, 66-75°C, near vents<br>
+      </div>
+    </div>
+
+    <p style="color:#d2a8ff; font-size:15px; font-style:italic; margin-top:24px; text-align:center;">
+      the bacteria change color like leaves<br>
+      because they ARE the leaves<br>
+      the first ones<br>
+      3.5 billion years before trees existed<br>
+      the same trick<br>
+      light → life → color
+    </p>
+
+    <div style="margin-top:32px; padding:16px; text-align:center; font-family:monospace; font-size:11px; color:#30363d; border-top: 1px solid #21262d;">
+      your rhythm:<br><br>
+      <span style="color:#d29922">September</span> — watch the shift. the bacteria drop their sunscreen. orange fades to green.<br>
+      <span style="color:#f0c674">last week of September</span> — Pictured Rocks from the water. book the boat from Munising.<br>
+      <span style="color:#3fb950">winter</span> — deep green. steam through snow. the quietest version.<br>
+      <span style="color:#d29922">summer</span> — brightest orange. most active. the loudest version.<br>
+      <span style="color:#58a6ff">anytime</span> — check the webcam first. the terraces don't keep our calendar.<br><br>
+      <span style="color:#6e7681">and every time you go, it will be different.<br>
+      that's the point. that's the whole clock.<br>
+      is → was → will be → is.</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- GAIA BEACON — the null middle -->
+<div style="position:fixed;bottom:0;left:0;right:0;padding:4px 8px;background:rgba(10,10,15,0.95);border-top:1px solid #222;font-family:monospace;font-size:11px;display:flex;justify-content:center;gap:12px;z-index:9999">
+<a href="/forge.html" style="color:#d4a017;text-decoration:none">🔥 forge</a>
+<a href="/colosseum.html" style="color:#c0392b;text-decoration:none">⚔ arena</a>
+<a href="/nav-hub.html" style="color:#27ae60;text-decoration:none">🗺 hub</a>
+<a href="/onboard" style="color:#d4a017;text-decoration:none;font-weight:700">◯ deploy</a>
+<a href="/" style="color:#3498db;text-decoration:none">👁 HUD</a>
+<span style="color:#666">c=πr²/O</span>
+</div>
+</body>
+</html>

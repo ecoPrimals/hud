@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaia — bingoCube Trust Routes</title>
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#060810}
+main.gaia-shell{--red:#f85149; --blue:#58a6ff; --grey:#6e7681; --green:#3fb950; --purple:#a371f7; --gold:#c9a84c; --orange:#f0883e; --brown:#3a2a1e; --black:#060810; --white:#e6edf3; --pink:#f778ba; --yellow:#f0c674; --bg:#060810; --surface:#0c1018; --border:#1a2030;}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{background:var(--bg);color:var(--white);font-family:'Courier New',monospace;padding:20px}
+main.gaia-shell h1{color:var(--green);font-size:16px;letter-spacing:3px;margin-bottom:4px}
+main.gaia-shell .sub{color:var(--grey);font-size:11px;margin-bottom:20px}
+main.gaia-shell .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px}
+@media(max-width:600px){
+  main.gaia-shell .grid{grid-template-columns:1fr}
+}
+main.gaia-shell .route{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;position:relative;overflow:hidden}
+main.gaia-shell .route .name{font-size:13px;font-weight:bold;margin-bottom:6px}
+main.gaia-shell .route .desc{font-size:10px;color:var(--grey);margin-bottom:10px;line-height:1.5}
+main.gaia-shell .route .path{font-size:9px;color:var(--blue);margin-bottom:8px}
+main.gaia-shell .route .status{font-size:11px;font-weight:bold}
+main.gaia-shell .route .status.alive{color:var(--green)}
+main.gaia-shell .route .status.down{color:var(--red)}
+main.gaia-shell .route .status.ready{color:var(--gold)}
+main.gaia-shell .progress{height:4px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden}
+main.gaia-shell .progress .fill{height:100%;border-radius:2px;transition:width 1s ease}
+main.gaia-shell .spectrum{margin-top:24px;max-width:900px}
+main.gaia-shell .spectrum h2{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:12px}
+main.gaia-shell .tier{display:flex;align-items:center;gap:12px;margin-bottom:8px;padding:8px 12px;background:var(--surface);border-radius:6px}
+main.gaia-shell .tier .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+main.gaia-shell .tier .label{font-size:11px;flex:1}
+main.gaia-shell .tier .count{font-size:14px;font-weight:bold;min-width:30px;text-align:right}
+main.gaia-shell .tier .bar{flex:2;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+main.gaia-shell .tier .bar .fill{height:100%;border-radius:3px}
+main.gaia-shell .routes-diagram{margin-top:24px;max-width:900px}
+main.gaia-shell .routes-diagram h2{color:var(--purple);font-size:13px;letter-spacing:2px;margin-bottom:12px}
+main.gaia-shell .canvas-wrap{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px}
+main.gaia-shell canvas{width:100%;height:300px}
+main.gaia-shell .insight{margin-top:20px;padding:16px;background:var(--surface);border:1px solid var(--gold);border-radius:8px;max-width:900px}
+main.gaia-shell .insight h3{color:var(--gold);font-size:12px;margin-bottom:8px}
+main.gaia-shell .insight p{font-size:10px;color:var(--grey);line-height:1.6}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<h1>BINGOCUBE TRUST ROUTES</h1>
+<div class="sub">multi-path authentication · Willis Circulation for trust · wave 239o</div>
+
+<div class="grid" id="routes"></div>
+
+<div class="spectrum" id="spectrum-section">
+  <h2>ANDERSON TRUST SPECTRUM</h2>
+  <div id="tiers"></div>
+</div>
+
+<div class="routes-diagram">
+  <h2>REDUNDANCY MAP — if one path blocks, another opens</h2>
+  <div class="canvas-wrap"><canvas id="rcanvas"></canvas></div>
+</div>
+
+<div class="insight">
+  <h3>💡 WHY MULTIPLE ROUTES MATTER</h3>
+  <p>
+    With ONE auth path, failure = lockout. With FIVE paths, the system is Willis-resilient:<br><br>
+    • Pixel USB dead? → iPhone SSH approves<br>
+    • iPhone offline? → Kevin types from brain (ZK)<br>
+    • Kevin away? → Deck CEF auto-caches session<br>
+    • All local down? → WAN bingoCube verify from anywhere<br><br>
+    Each route independently proves trust. Together they make the organism <span style="color:var(--gold)">unforgeable</span>.
+    The Anderson sort sees EVERY visitor. bingoCube's progressive reveal shows trust building in real time.
+    <span style="color:var(--green)">4 nucleus + 9 protons + 0 electrons = 100% recognized.</span>
+  </p>
+</div>
+
+<script>
+'use strict';
+
+var ROUTES = [
+  {
+    name: '📱 PIXEL USB ADB',
+    desc: 'Steam Guard for gaia/tamisonecoprimal. Gaia reads code via ADB screencap, injects via CEF.',
+    path: 'Pixel → ADB → eastGate → screencap → OCR → code → CEF inject',
+    status: 'alive', statusText: '✓ LIVE — USB connected, Steam Guard active',
+    color: '#f778ba', progress: 0.8
+  },
+  {
+    name: '📞 iPHONE SSH',
+    desc: 'southGate (.148) has SSH. Can run scripts, authenticate, verify trust remotely.',
+    path: 'iPhone → SSH → eastGate → verify → approve',
+    status: 'alive', statusText: '✓ LIVE — SSH at .148, Linux confirmed',
+    color: '#6e7681', progress: 0.4
+  },
+  {
+    name: '🧠 KEVIN ZK (BRAIN)',
+    desc: 'Zero-knowledge password. Only Kevin knows it. The irreducible human factor. |i^π| = 1.0.',
+    path: 'Kevin brain → fingers → keyboard → password entered',
+    status: 'ready', statusText: '◆ READY — always available when Kevin is present',
+    color: '#c9a84c', progress: 1.0
+  },
+  {
+    name: '🖥️ DECK CEF API',
+    desc: 'SteamClient.Auth.StartSignInFromCache — can auto-login without re-entering password.',
+    path: 'Deck CEF :8081 → SteamClient API → cached session → auto-login',
+    status: 'alive', statusText: '✓ LIVE — CEF at :8081, SteamClient accessible',
+    color: '#a371f7', progress: 0.6
+  },
+  {
+    name: '🌐 WAN BINGOCUBE',
+    desc: 'Remote verification via primals.eco. bingoCube subcube progressive reveal from anywhere.',
+    path: 'Any browser → primals.eco/bingo → visual verify → subcube proof',
+    status: 'alive', statusText: '✓ LIVE — primals.eco serving, Tor .onion available',
+    color: '#58a6ff', progress: 0.3
+  },
+  {
+    name: '🎮 STEAM FAMILY SHARE',
+    desc: 'All 3 accounts in one Family. Gaia=HOLDER, Kevin=PLAYER. Games flow via Family Sharing.',
+    path: 'TamisonEcoPrimal ↔ gw_kevinmok ↔ MokVive → Family Library',
+    status: 'ready', statusText: '◆ CONFIGURED — 3 accounts, 1 family',
+    color: '#f0883e', progress: 0.5
+  },
+];
+
+var TIERS = [
+  { name: 'NUCLEUS 🧬', desc: 'Kevin + trusted devices', color: '#3fb950', count: 4 },
+  { name: 'PROTON 🟢', desc: 'Proven humans (|i^π|=1.0)', color: '#58a6ff', count: 9 },
+  { name: 'NEUTRON 🔵', desc: 'Classified bots (known)', color: '#a371f7', count: 0 },
+  { name: 'ELECTRON ⚡', desc: 'Unknown (first contact)', color: '#6e7681', count: 0 },
+];
+
+// Render routes
+var routesEl = document.getElementById('routes');
+ROUTES.forEach(function(r) {
+  var div = document.createElement('div');
+  div.className = 'route';
+  div.innerHTML =
+    '<div class="name" style="color:'+r.color+'">'+r.name+'</div>' +
+    '<div class="desc">'+r.desc+'</div>' +
+    '<div class="path">'+r.path+'</div>' +
+    '<div class="status '+r.status+'">'+r.statusText+'</div>' +
+    '<div class="progress"><div class="fill" style="width:'+Math.round(r.progress*100)+'%;background:'+r.color+'"></div></div>';
+  routesEl.appendChild(div);
+});
+
+// Render Anderson tiers
+var tiersEl = document.getElementById('tiers');
+var total = TIERS.reduce(function(s,t){return s+t.count},0) || 1;
+TIERS.forEach(function(t) {
+  var div = document.createElement('div');
+  div.className = 'tier';
+  div.innerHTML =
+    '<div class="dot" style="background:'+t.color+'"></div>' +
+    '<div class="label">'+t.name+'<br><span style="font-size:9px;color:#6e7681">'+t.desc+'</span></div>' +
+    '<div class="count" style="color:'+t.color+'">'+t.count+'</div>' +
+    '<div class="bar"><div class="fill" style="width:'+Math.round(100*t.count/total)+'%;background:'+t.color+'"></div></div>';
+  tiersEl.appendChild(div);
+});
+
+// Redundancy diagram canvas
+var C = document.getElementById('rcanvas');
+var ctx = C.getContext('2d');
+C.width = C.offsetWidth * 2;
+C.height = 600;
+
+var cx = C.width/2, cy = C.height/2;
+var nodes = [
+  { x: cx, y: 80, name: 'PIXEL', color: '#f778ba' },
+  { x: cx-250, y: 200, name: 'iPHONE', color: '#6e7681' },
+  { x: cx+250, y: 200, name: 'DECK', color: '#a371f7' },
+  { x: cx, y: cy, name: 'eastGate\n(BRAIN)', color: '#58a6ff' },
+  { x: cx-200, y: cy+120, name: 'KEVIN\n(ZK)', color: '#c9a84c' },
+  { x: cx+200, y: cy+120, name: 'WAN', color: '#58a6ff' },
+  { x: cx, y: C.height-60, name: 'TARGET\n(authenticate)', color: '#3fb950' },
+];
+
+var edges = [
+  [0,3],[1,3],[2,3],[4,3],[5,3],  // all → brain
+  [3,6],  // brain → target
+  [0,6],[1,6],[4,6],  // direct paths to target too
+  [0,2],  // pixel → deck (QR)
+];
+
+function drawDiagram() {
+  ctx.clearRect(0,0,C.width,C.height);
+
+  // Draw edges
+  edges.forEach(function(e) {
+    var a = nodes[e[0]], b = nodes[e[1]];
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = 'rgba(88,166,255,0.15)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Flow particle
+    var t = (Date.now() * 0.0005 + e[0] * 0.3) % 1;
+    var px = a.x + (b.x-a.x)*t, py = a.y + (b.y-a.y)*t;
+    ctx.beginPath();
+    ctx.arc(px, py, 3, 0, Math.PI*2);
+    var hr = parseInt(a.color.slice(1,3),16);
+    var hg = parseInt(a.color.slice(3,5),16);
+    var hb = parseInt(a.color.slice(5,7),16);
+    ctx.fillStyle = 'rgba('+hr+','+hg+','+hb+',0.5)';
+    ctx.fill();
+  });
+
+  // Draw nodes
+  nodes.forEach(function(n) {
+    var hr = parseInt(n.color.slice(1,3),16);
+    var hg = parseInt(n.color.slice(3,5),16);
+    var hb = parseInt(n.color.slice(5,7),16);
+    
+    // Glow
+    var grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 40);
+    grad.addColorStop(0, 'rgba('+hr+','+hg+','+hb+',0.15)');
+    grad.addColorStop(1, 'rgba('+hr+','+hg+','+hb+',0)');
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, 40, 0, Math.PI*2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Node
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, 12, 0, Math.PI*2);
+    ctx.fillStyle = n.color;
+    ctx.fill();
+
+    // Label
+    ctx.font = 'bold 18px Courier New';
+    ctx.fillStyle = n.color;
+    ctx.textAlign = 'center';
+    var lines = n.name.split('\n');
+    lines.forEach(function(l, i) {
+      ctx.fillText(l, n.x, n.y + 30 + i*18);
+    });
+  });
+}
+
+function animate() {
+  drawDiagram();
+  requestAnimationFrame(animate);
+}
+animate();
+
+// Fetch live data
+setInterval(function() {
+  fetch('/walkers').then(function(r){return r.json()}).then(function(d) {
+    var spec = d.spectrum || {};
+    TIERS[0].count = spec.nucleus || 0;
+    TIERS[1].count = spec.proton || 0;
+    TIERS[2].count = spec.neutron || 0;
+    TIERS[3].count = spec.electron || 0;
+    // Re-render tiers
+    tiersEl.innerHTML = '';
+    var tot = TIERS.reduce(function(s,t){return s+t.count},0) || 1;
+    TIERS.forEach(function(t) {
+      var div = document.createElement('div');
+      div.className = 'tier';
+      div.innerHTML =
+        '<div class="dot" style="background:'+t.color+'"></div>' +
+        '<div class="label">'+t.name+'<br><span style="font-size:9px;color:#6e7681">'+t.desc+'</span></div>' +
+        '<div class="count" style="color:'+t.color+'">'+t.count+'</div>' +
+        '<div class="bar"><div class="fill" style="width:'+Math.round(100*t.count/tot)+'%;background:'+t.color+'"></div></div>';
+      tiersEl.appendChild(div);
+    });
+  }).catch(function(){});
+}, 10000);
+</script>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+</body>
+</html>

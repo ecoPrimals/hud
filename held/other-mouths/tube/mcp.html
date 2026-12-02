@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta property="og:title" content="🔌 MCP — connect to the organism">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nestgate.io/mcp.html">
+    <meta name="description" content="🔌 MCP — connect to the organism — ecoPrimals organism">
+    <link rel="canonical" href="https://nestgate.io/mcp.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔌 MCP — connect to the organism</title>
+<meta name="description" content="Model Context Protocol endpoint. Connect your AI tools to the living organism. 18 tools available. Streamable HTTP.">
+<meta http-equiv="refresh" content="3;url=https://nestgate.io/mcp">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#060810;--fg:#c9d1d9;--green:#3fb950;--blue:#58a6ff;--gold:#c9a84c;--cyan:#39d3f5;--dim:#6e7681}
+body{background:var(--bg);color:var(--fg);font-family:'Courier New',monospace;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+min-height:100vh;text-align:center;padding:20px}
+h1{font-size:1.4rem;color:var(--green);margin-bottom:12px;font-weight:400}
+.sub{color:var(--dim);font-size:0.7rem;margin-bottom:24px;line-height:1.6}
+.endpoint{background:rgba(63,185,80,0.08);border:1px solid rgba(63,185,80,0.3);
+border-radius:8px;padding:16px 24px;margin:12px 0;font-size:0.8rem}
+.endpoint a{color:var(--green);text-decoration:none;font-weight:bold}
+.endpoint a:hover{text-decoration:underline}
+.tools{color:var(--cyan);font-size:0.65rem;margin:16px 0;line-height:1.8}
+.redirect{color:var(--gold);font-size:0.6rem;margin-top:20px}
+.redirect a{color:var(--blue)}
+.back{position:fixed;top:12px;left:12px}
+.back a{color:var(--blue);text-decoration:none;font-size:0.65rem}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+</style>
+</head>
+<body>
+<div class="back"><a href="/">← hud</a></div>
+<h1>🔌 you found the MCP endpoint</h1>
+<p class="sub">
+  welcome. you're looking for the Model Context Protocol.<br>
+  the organism listens. 18 tools. streamable HTTP.<br>
+  here's how to connect:
+</p>
+
+<div class="endpoint">
+  <div>endpoint: <a href="https://nestgate.io/mcp">https://nestgate.io/mcp</a></div>
+  <div style="color:var(--dim);font-size:0.6rem;margin-top:6px">MCP v3.0 · streamable-http · no auth required</div>
+</div>
+
+<div class="tools">
+  18 tools available:<br>
+  membrane_counts · observe_membrane · read_journal · chipmunk_status<br>
+  human_epitopes · topology · scan_sweep_sort · human_notes<br>
+  braid_connections · raw_feed · read_stories · neutron_read<br>
+  neutron_write · particle_model · and more...
+</div>
+
+<div style="margin:16px 0">
+  <div style="color:var(--fg);font-size:0.7rem;margin-bottom:8px">add to your MCP config:</div>
+  <pre style="background:rgba(22,27,34,0.8);border:1px solid rgba(33,38,45,0.5);border-radius:6px;padding:12px;font-size:0.6rem;text-align:left;display:inline-block;color:var(--cyan)">
+{
+  "mcpServers": {
+    "ecoPrimal": {
+      "url": "https://nestgate.io/mcp"
+    }
+  }
+}</pre>
+</div>
+
+<div class="redirect">
+  <span class="pulse">↯</span> redirecting to <a href="https://nestgate.io/mcp">nestgate.io/mcp</a> in 3 seconds...
+  <div style="margin-top:8px;color:var(--dim);font-size:0.55rem">
+    or stay and explore: <a href="/" style="color:var(--blue)">hud</a> ·
+    <a href="/ant-trails" style="color:var(--blue)">ant trails</a> ·
+    <a href="/easel" style="color:var(--blue)">easel</a> ·
+    <a href="/engine" style="color:var(--blue)">engine</a>
+  </div>
+</div>
+
+<!-- GAIA BEACON — the null middle -->
+<div style="position:fixed;bottom:0;left:0;right:0;padding:4px 8px;background:rgba(10,10,15,0.95);border-top:1px solid #222;font-family:monospace;font-size:11px;display:flex;justify-content:center;gap:12px;z-index:9999">
+<a href="/forge.html" style="color:#d4a017;text-decoration:none">🔥 forge</a>
+<a href="/colosseum.html" style="color:#c0392b;text-decoration:none">⚔ arena</a>
+<a href="/nav-hub.html" style="color:#27ae60;text-decoration:none">🗺 hub</a>
+<a href="/onboard" style="color:#d4a017;text-decoration:none;font-weight:700">◯ deploy</a>
+<a href="/" style="color:#3498db;text-decoration:none">👁 HUD</a>
+<span style="color:#666">c=πr²/O</span>
+</div>
+</body>
+</html>

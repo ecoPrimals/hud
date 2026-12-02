@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta property="og:title" content="Chipmunk Song Live � ecoPrimals">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nestgate.io/chipmunk-song-live.html">
+    <meta name="description" content="Chipmunk Song Live � ecoPrimals — ecoPrimals organism">
+    <link rel="canonical" href="https://nestgate.io/chipmunk-song-live.html">
+<meta name="gaia-digested" content="2026-10-26T07:30:00Z"><meta name="gaia-wave" content="214">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chipmunk Song Live � ecoPrimals</title>
+<meta name="description" content="Baseline snowflake song evolves live: self → band → background → hype/intro. Musinos: Motown, R&B, opera, Bad Bunny.">
+<link rel="alternate" type="application/json" href="/chipmunk-song-live.json">
+<style>
+  :root {
+    --ink:#141018; --paper:#f3efe6; --lead:#2ea043; --hype:#c45c26; --band:#3d5a80; --mute:#5c5854;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8e4dc; --paper:#10120e; --lead:#56d364; --hype:#e08a5c; --band:#8eb4d4; --mute:#9a958e; }
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family:"IBM Plex Sans","Segoe UI",sans-serif;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 0%, rgba(46,160,67,.16), transparent 50%),
+      radial-gradient(ellipse 50% 40% at 100% 80%, rgba(196,92,38,.12), transparent 45%),
+      var(--paper);
+    line-height:1.45;
+  }
+  main { max-width:42rem; margin:0 auto; padding:2.75rem 1.2rem 4rem; }
+  h1 {
+    font-family:"IBM Plex Serif",Georgia,serif;
+    font-size:clamp(1.9rem,6.5vw,2.8rem);
+    letter-spacing:-.03em; margin:0 0 .35rem; line-height:1.05;
+  }
+  .tag { color:var(--hype); font-weight:600; margin-bottom:1rem; }
+  .lead { font-size:1.05rem; margin:0 0 1.25rem; }
+  .musinos {
+    display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 1.25rem;
+  }
+  .musinos button {
+    font:inherit; font-weight:600; font-size:.85rem;
+    border:1px solid rgba(20,16,24,.2); background:rgba(255,255,255,.4);
+    color:var(--ink); padding:.4rem .7rem; cursor:pointer;
+  }
+  .musinos button[aria-pressed="true"] {
+    background:var(--lead); color:#fff; border-color:transparent;
+  }
+  .controls { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.25rem; }
+  .controls button {
+    font:inherit; font-weight:700; border:none; cursor:pointer;
+    padding:.55rem 1rem; background:var(--band); color:#fff;
+  }
+  .controls button.secondary { background:transparent; color:var(--band); border:1px solid var(--band); }
+  section {
+    border-top:1px solid rgba(20,16,24,.12); padding:1rem 0; margin:0;
+  }
+  section h2 {
+    font-size:.78rem; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--mute); margin:0 0 .5rem;
+  }
+  section.active h2 { color:var(--lead); }
+  .line { margin:.35rem 0; padding-left:.65rem; border-left:2px solid transparent; }
+  section.active .line { border-left-color:var(--lead); }
+  .hype .line { border-left-color:var(--hype); font-weight:600; }
+  #now {
+    min-height:1.4em; font-family:"IBM Plex Serif",Georgia,serif;
+    font-size:1.15rem; color:var(--lead); margin:1rem 0;
+  }
+  a { color:var(--lead); font-weight:600; }
+  footer { margin-top:2rem; font-size:.8rem; color:var(--mute); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Chipmunk Song Live</h1>
+  <p class="tag">baseline → self → band → background → hype</p>
+  <p class="lead">
+    Snowflake was basic output. We keep it as ground truth and evolve on top �
+    chipmunk sings himself, then the band, then the room, then the intro/hype.
+  </p>
+
+  <div class="musinos" id="musinos" role="group" aria-label="musinos faces"></div>
+  <div class="controls">
+    <button type="button" id="play">Evolve live</button>
+    <button type="button" class="secondary" id="stop">Stop</button>
+  </div>
+  <p id="now" aria-live="polite">pick a musino � press evolve</p>
+
+  <div id="layers"></div>
+
+  <p style="margin-top:1.5rem">
+    <a href="/chipmunk-song-live.json">JSON</a> �
+    <a href="/data/songbird-morning-song.json">baseline</a> �
+    <a href="/crystallized-for-humans.html">crystallized for humans</a>
+  </p>
+  <footer>ecoPrimals � Web Speech is the grease � musinos change feel not structure</footer>
+</main>
+<script>
+let song = null;
+let musino = 'motown';
+let queue = [];
+let speaking = false;
+
+function speechOpts() {
+  const f = (song.musinos.faces[musino] || {}).speech || { rate: 1, pitch: 1.1 };
+  return f;
+}
+
+function say(text, role) {
+  return new Promise((resolve) => {
+    if (!('speechSynthesis' in window)) {
+      document.getElementById('now').textContent = text;
+      setTimeout(resolve, 900);
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(text);
+    const o = speechOpts();
+    u.rate = o.rate; u.pitch = o.pitch;
+    // chipmunk self = higher; band slightly lower; hype punchy
+    if (role === 'self') u.pitch *= 1.08;
+    if (role === 'hype') { u.rate *= 1.05; u.pitch *= 0.98; }
+    if (role === 'background') { u.rate *= 0.88; u.volume = 0.55; }
+    document.getElementById('now').textContent = text;
+    u.onend = resolve;
+    u.onerror = resolve;
+    speechSynthesis.speak(u);
+  });
+}
+
+async function evolve() {
+  if (!song || speaking) return;
+  speaking = true;
+  speechSynthesis.cancel();
+  const L = song.evolution_layers;
+  const B = song.baseline;
+  const o = speechOpts();
+
+  // intro / hype first when evolving "full show"
+  for (const line of L.hype_intro.intro_lines) {
+    await say(line, 'hype');
+    if (!speaking) return;
+  }
+  for (const line of L.hype_intro.hype_lines.slice(0, 2)) {
+    await say(line, 'hype');
+    if (!speaking) return;
+  }
+
+  // baseline (immutable ground)
+  await say(`Baseline. ${B.title}.`, 'background');
+  for (const v of B.verses.slice(0, 4)) {
+    await say(v, 'baseline');
+    if (!speaking) return;
+  }
+  await say(B.chorus, 'baseline');
+
+  // self
+  await say('Chipmunk sings himself.', 'self');
+  for (const line of L.self.lines) {
+    await say(line, 'self');
+    if (!speaking) return;
+  }
+
+  // band
+  await say('Band in.', 'band');
+  for (const h of L.band.harmony) {
+    await say(h, 'band');
+    if (!speaking) return;
+  }
+  for (const h of L.band.hooks) {
+    await say(h, 'band');
+    if (!speaking) return;
+  }
+
+  // background cues spoken soft
+  for (const c of L.background.cues.slice(0, 2)) {
+    await say(c, 'background');
+    if (!speaking) return;
+  }
+
+  await say(B.chorus, 'self');
+  await say('Live evolution seated. Feed the fire.', 'hype');
+  speaking = false;
+  document.getElementById('now').textContent = `done � musino ${musino} � baseline kept`;
+}
+
+function render() {
+  const box = document.getElementById('layers');
+  const L = song.evolution_layers;
+  const B = song.baseline;
+  box.innerHTML = `
+    <section class="hype"><h2>hype / intro</h2>${L.hype_intro.intro_lines.concat(L.hype_intro.hype_lines).map(x=>`<div class="line">${x}</div>`).join('')}</section>
+    <section><h2>baseline (immutable)</h2>${B.verses.map(x=>`<div class="line">${x}</div>`).join('')}<div class="line"><em>${B.chorus}</em></div></section>
+    <section><h2>self � chipmunk sings himself</h2>${L.self.lines.map(x=>`<div class="line">${x}</div>`).join('')}</section>
+    <section><h2>band</h2>${L.band.harmony.concat(L.band.hooks).map(x=>`<div class="line">${x}</div>`).join('')}</section>
+    <section><h2>background</h2>${L.background.cues.map(x=>`<div class="line">${x}</div>`).join('')}</section>
+  `;
+  const m = document.getElementById('musinos');
+  m.innerHTML = Object.keys(song.musinos.faces).map(k =>
+    `<button type="button" aria-pressed="${k===musino}" data-m="${k}">${k.replace('_',' ')}</button>`
+  ).join('');
+  m.querySelectorAll('button').forEach(b => b.onclick = () => {
+    musino = b.dataset.m;
+    render();
+  });
+}
+
+fetch('/chipmunk-song-live.json').then(r=>r.json()).then(d=>{
+  song = d;
+  musino = d.musinos.default || 'motown';
+  render();
+});
+document.getElementById('play').onclick = () => evolve();
+document.getElementById('stop').onclick = () => {
+  speaking = false;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  document.getElementById('now').textContent = 'stopped';
+};
+</script>
+
+<!-- GAIA BEACON — the null middle -->
+<div style="position:fixed;bottom:0;left:0;right:0;padding:4px 8px;background:rgba(10,10,15,0.95);border-top:1px solid #222;font-family:monospace;font-size:11px;display:flex;justify-content:center;gap:12px;z-index:9999">
+<a href="/forge.html" style="color:#d4a017;text-decoration:none">🔥 forge</a>
+<a href="/colosseum.html" style="color:#c0392b;text-decoration:none">⚔ arena</a>
+<a href="/nav-hub.html" style="color:#27ae60;text-decoration:none">🗺 hub</a>
+<a href="/onboard" style="color:#d4a017;text-decoration:none;font-weight:700">◯ deploy</a>
+<a href="/" style="color:#3498db;text-decoration:none">👁 HUD</a>
+<span style="color:#666">c=πr²/O</span>
+</div>
+</body>
+</html>

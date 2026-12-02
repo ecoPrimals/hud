@@ -1,8 +1,815 @@
-﻿<!DOCTYPE html>
-<html><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="gaia-digested" content="2026-10-26T07:30:00Z"><meta name="gaia-wave" content="214">
 <meta charset="UTF-8">
-<meta http-equiv="refresh" content="0;url=gaia.html#yggdrasil-eon">
-<title>yggdrasil-eon → Gaia</title>
-</head><body>
-<p>Eon view: <a href="gaia.html#yggdrasil-eon">yggdrasil-eon → Gaia</a></p>
-</body></html>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yggdrasil — the World Tree</title>
+<meta name="description" content="The HUD reimagined as the Norse World Tree. Nine realms. One organism. Pinned above Michigan State University.">
+<meta property="og:title" content="Yggdrasil — the World Tree">
+<meta property="og:description" content="Nine realms of data growing from one root. The membrane rendered as myth.">
+<meta property="og:image" content="https://hud.primals.eco/data/artisan-surveys-gaia.jpg">
+<meta property="og:url" content="https://hud.primals.eco">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@400;700;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bark:#2a1a0e;--bark-light:#3d2b1a;--leaf:#1a472a;--leaf-light:#2d6b3f;
+  --gold:#c9a84c;--gold-dim:#8a6d2b;--rune:#d4a843;--frost:#7fb8d4;
+  --fire:#d44a1a;--fire-glow:#ff6b35;--void:#0a0a12;--mist:#1a1a2e;
+  --root:#1a0e0a;--sky:#0d1117;--text:#c9b896;--text-dim:#7a6d55;
+  --green-msu:#18453B;--green-membrane:#3fb950;
+}
+
+html,body{
+  height:100%;overflow-x:hidden;
+  background:var(--sky);color:var(--text);
+  font-family:'Cinzel',serif;
+}
+
+body{
+  background:
+    linear-gradient(180deg,
+      #020208 0%,
+      #050510 3%,
+      #080818 6%,
+      #0a0a20 9%,
+      #0d1030 12%,
+      #111840 15%,
+      #182550 18%,
+      #1e3060 21%,
+      #2a4070 25%,
+      #3a5888 30%,
+      #4a70a0 34%,
+      #5a88b8 38%,
+      #6a9ac8 41%,
+      #80aad0 44%,
+      #98c0da 47%,
+      #b0d4e4 49%,
+      #c8e0ec 51%,
+      #d8eaf0 53%,
+      #e0eff4 54%,
+      #d4e8ee 55%,
+      #c0dce6 56%,
+      #a8ccd8 57%,
+      #90bcc8 58%,
+      #78aab8 59%,
+      #6098a8 60%,
+      #508898 61%,
+      #407888 62%,
+      #3a7070 63%,
+      #386848 64%,
+      #3a6840 65%,
+      #2a5830 66%,
+      var(--green-msu) 68%,
+      #1a3a2a 71%,
+      #142a1e 74%,
+      #0e1e14 78%,
+      var(--bark) 82%,
+      var(--bark-light) 87%,
+      var(--root) 92%,
+      #0a0606 96%,
+      #050303 100%
+    );
+}
+
+.stars{
+  position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;
+}
+.star{
+  position:absolute;background:#fff;border-radius:50%;
+  animation:twinkle var(--d,4s) ease-in-out infinite alternate;
+}
+@keyframes twinkle{0%{opacity:0.1}100%{opacity:var(--b,0.7)}}
+
+/* ═══ PIN BAR ═══ */
+.pin-bar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:center;gap:2rem;padding:0.5rem 1rem;
+  background:linear-gradient(180deg,rgba(10,10,18,0.95),rgba(10,10,18,0.6));
+  border-bottom:1px solid var(--gold-dim);
+  font-size:0.7rem;letter-spacing:0.05em;color:var(--gold-dim);
+  backdrop-filter:blur(8px);
+}
+.pin-bar span{display:flex;align-items:center;gap:0.3rem}
+.pin-bar .val{color:var(--gold)}
+
+/* ═══ ATMOSPHERE LABELS ═══ */
+.atmo-label{
+  position:absolute;right:1.5%;font-size:0.45rem;color:rgba(255,255,255,0.15);
+  letter-spacing:0.15em;text-transform:uppercase;z-index:2;
+  writing-mode:horizontal-tb;
+}
+.atmo-iono{top:5%;color:rgba(255,255,255,0.1)}
+.atmo-meso{top:16%}
+.atmo-strato{top:30%}
+.atmo-tropo{top:45%}
+.atmo-clouds{top:52%;color:rgba(255,255,255,0.18);font-size:0.5rem}
+.atmo-ground{top:67%;color:rgba(24,69,59,0.3)}
+.atmo-crust{top:80%;color:rgba(42,26,14,0.3)}
+.atmo-mantle{top:93%;color:rgba(10,6,6,0.25)}
+
+/* ═══ CELESTIAL BODIES (small — Earth is bigger) ═══ */
+.celestial{position:absolute;z-index:1;opacity:0.25;pointer-events:none}
+.sun{top:3%;right:12%;font-size:0.9rem}
+.moon{top:6%;right:8%;font-size:0.6rem}
+
+/* ═══ HORIZON LINE ═══ */
+.horizon{
+  position:absolute;top:69%;left:0;right:0;height:2px;z-index:2;
+  background:linear-gradient(90deg,transparent 5%,rgba(24,69,59,0.4) 30%,var(--green-msu) 50%,rgba(24,69,59,0.4) 70%,transparent 95%);
+}
+
+/* ═══ TREE CONTAINER ═══ */
+.tree-wrap{
+  position:relative;width:100%;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding-top:3rem;
+}
+
+/* ═══ TRUNK — FAT at Earth, thin at sky ═══ */
+.trunk{
+  position:absolute;top:6%;bottom:20%;left:50%;
+  width:8px;transform:translateX(-50%);
+  background:linear-gradient(180deg,
+    var(--leaf-light) 0%,var(--leaf) 20%,var(--bark-light) 50%,var(--bark) 75%,var(--root) 100%);
+  border-radius:4px;z-index:1;
+  box-shadow:0 0 30px rgba(26,71,42,0.15),0 0 10px rgba(201,168,76,0.05);
+  clip-path:polygon(42% 0%, 58% 0%, 75% 50%, 90% 70%, 95% 80%, 95% 100%, 5% 100%, 5% 80%, 10% 70%, 25% 50%);
+  width:60px;
+}
+
+/* ═══ NORSE ENTITIES ═══ */
+.norse-entity{
+  position:absolute;z-index:3;pointer-events:none;
+  text-align:center;
+}
+.norse-entity .icon{display:block;filter:drop-shadow(0 0 4px rgba(0,0,0,0.5))}
+.norse-entity .label{font-size:0.4rem;color:rgba(201,168,76,0.3);letter-spacing:0.1em;margin-top:0.15rem}
+
+/* Jörmungandr — world serpent wrapping Midgard */
+.jormungandr{
+  position:absolute;top:60%;left:50%;transform:translateX(-50%);
+  width:85%;height:18%;z-index:2;pointer-events:none;
+  border:1px solid rgba(127,184,212,0.08);
+  border-radius:50%;
+  animation:serpent-pulse 12s ease-in-out infinite;
+}
+@keyframes serpent-pulse{
+  0%,100%{border-color:rgba(127,184,212,0.06);transform:translateX(-50%) scale(1)}
+  50%{border-color:rgba(127,184,212,0.15);transform:translateX(-50%) scale(1.01)}
+}
+.jormungandr::after{
+  content:'🐍';position:absolute;top:-0.6rem;left:10%;font-size:0.8rem;
+  animation:serpent-crawl 20s linear infinite;
+}
+@keyframes serpent-crawl{
+  0%{left:10%}50%{left:85%}100%{left:10%}
+}
+.trunk::before,.trunk::after{
+  content:'';position:absolute;left:50%;transform:translateX(-50%);
+  width:50px;height:50px;border-radius:50%;
+}
+.trunk::before{top:-25px;background:radial-gradient(circle,rgba(45,107,63,0.4),transparent 70%)}
+.trunk::after{bottom:-25px;background:radial-gradient(circle,rgba(26,14,10,0.5),transparent 70%)}
+
+/* ═══ CANOPY — wider than tall ═══ */
+.canopy{
+  position:absolute;top:2%;left:50%;transform:translateX(-50%);
+  width:500px;height:140px;border-radius:50%;z-index:0;
+  background:radial-gradient(ellipse,rgba(26,71,42,0.15),transparent 65%);
+}
+/* ═══ EARTH GIRTH — the fat belt around Midgard ═══ */
+.earth-girth{
+  position:absolute;top:58%;left:50%;transform:translateX(-50%);
+  width:92%;height:22%;z-index:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(24,69,59,0.08),transparent 70%);
+  border-radius:50%;
+}
+
+/* ═══ ROOTS — thick, heavy, gripping the earth ═══ */
+.root-line{
+  position:absolute;bottom:14%;z-index:0;
+  background:linear-gradient(90deg,transparent,var(--bark),transparent);
+}
+.root-1{left:15%;right:50%;height:3px;transform:rotate(10deg)}
+.root-2{left:50%;right:15%;height:3px;transform:rotate(-10deg)}
+.root-3{left:30%;right:30%;bottom:10%;height:4px;transform:rotate(0deg);
+  background:linear-gradient(90deg,transparent 10%,var(--bark-light) 40%,var(--bark-light) 60%,transparent 90%)}
+.root-4{left:10%;right:55%;bottom:8%;height:2px;transform:rotate(18deg)}
+.root-5{left:55%;right:10%;bottom:8%;height:2px;transform:rotate(-18deg)}
+
+/* ═══ BRANCHES — thicker near ground (hyperlocality) ═══ */
+.branch{
+  position:absolute;z-index:0;
+  background:linear-gradient(90deg,transparent,var(--leaf),transparent);
+}
+.branch-l1{top:14%;left:18%;right:52%;height:1px;opacity:0.2;transform:rotate(-6deg)}
+.branch-r1{top:14%;left:52%;right:18%;height:1px;opacity:0.2;transform:rotate(6deg)}
+.branch-l2{top:28%;left:15%;right:52%;height:1px;opacity:0.3;transform:rotate(-4deg)}
+.branch-r2{top:28%;left:52%;right:15%;height:1px;opacity:0.3;transform:rotate(4deg)}
+.branch-l3{top:42%;left:12%;right:53%;height:2px;opacity:0.4;transform:rotate(-3deg);
+  background:linear-gradient(90deg,transparent,var(--bark-light),transparent)}
+.branch-r3{top:42%;left:53%;right:12%;height:2px;opacity:0.4;transform:rotate(3deg);
+  background:linear-gradient(90deg,transparent,var(--bark-light),transparent)}
+.branch-l4{top:55%;left:8%;right:54%;height:3px;opacity:0.35;transform:rotate(-2deg);
+  background:linear-gradient(90deg,transparent,var(--bark),transparent)}
+.branch-r4{top:55%;left:54%;right:8%;height:3px;opacity:0.35;transform:rotate(2deg);
+  background:linear-gradient(90deg,transparent,var(--bark),transparent)}
+
+/* ═══ REALM NODES ═══ */
+.realm{
+  position:absolute;z-index:10;
+  width:160px;padding:0.8rem;
+  border:1px solid var(--gold-dim);border-radius:8px;
+  background:rgba(10,10,18,0.85);
+  backdrop-filter:blur(6px);
+  text-align:center;cursor:pointer;
+  transition:all 0.3s ease;
+  box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+.realm:hover{
+  border-color:var(--gold);
+  box-shadow:0 0 25px rgba(201,168,76,0.2);
+  transform:scale(1.05);
+}
+.realm h3{
+  font-family:'Cinzel Decorative',serif;
+  font-size:0.85rem;color:var(--gold);
+  margin-bottom:0.3rem;
+}
+.realm .norse{
+  font-size:0.6rem;color:var(--text-dim);
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:0.4rem;
+}
+.realm .map{
+  font-size:0.6rem;color:var(--green-membrane);
+  line-height:1.4;
+}
+.realm .count{
+  font-size:0.55rem;color:var(--text-dim);margin-top:0.3rem;
+}
+.realm .status{
+  display:inline-block;width:6px;height:6px;border-radius:50%;
+  margin-right:4px;vertical-align:middle;
+}
+.status.alive{background:var(--green-membrane);box-shadow:0 0 6px var(--green-membrane)}
+.status.stale{background:var(--gold-dim)}
+.status.dark{background:#444}
+
+/* realm-specific colors */
+.realm.asgard{border-color:var(--gold)}
+.realm.asgard h3{color:var(--gold)}
+.realm.midgard{border-color:var(--green-membrane)}
+.realm.midgard h3{color:var(--green-membrane)}
+.realm.jotunheim{border-color:var(--frost)}
+.realm.jotunheim h3{color:var(--frost)}
+.realm.niflheim{border-color:#556;background:rgba(10,10,18,0.9)}
+.realm.niflheim h3{color:#88a}
+.realm.muspelheim{border-color:var(--fire)}
+.realm.muspelheim h3{color:var(--fire-glow)}
+.realm.alfheim{border-color:#c4a7ff}
+.realm.alfheim h3{color:#c4a7ff}
+.realm.svartalfheim{border-color:#666}
+.realm.svartalfheim h3{color:#999}
+.realm.vanaheim{border-color:#6db36d}
+.realm.vanaheim h3{color:#7dce7d}
+.realm.helheim{border-color:#553344}
+.realm.helheim h3{color:#886677}
+
+/* realm positions — HYPERLOCALITY: heavier=closer, lighter=farther
+   near Earth = wide, bold, opaque. far from Earth = narrow, thin, transparent */
+.realm.asgard{top:4%;left:50%;transform:translateX(-50%);
+  width:120px;opacity:0.6;border-width:1px;font-size:0.8em}
+.realm.alfheim{top:20%;right:6%;
+  width:135px;opacity:0.75}
+.realm.vanaheim{top:20%;left:6%;
+  width:135px;opacity:0.75}
+.realm.jotunheim{top:38%;right:4%;
+  width:155px;opacity:0.85}
+.realm.muspelheim{top:38%;left:4%;
+  width:155px;opacity:0.85}
+.realm.midgard{top:63%;left:50%;transform:translateX(-50%);
+  width:260px;padding:1rem;opacity:1;
+  border-color:var(--green-msu);border-width:3px;
+  box-shadow:0 0 30px rgba(24,69,59,0.4),0 0 60px rgba(24,69,59,0.1);
+  font-size:1.05em}
+.realm.svartalfheim{top:78%;right:8%;
+  width:170px;opacity:0.9;border-width:2px}
+.realm.niflheim{top:78%;left:8%;
+  width:170px;opacity:0.9;border-width:2px}
+.realm.helheim{top:90%;left:50%;transform:translateX(-50%);
+  width:180px;opacity:0.85;border-width:2px}
+
+/* ═══ RATATOSKR — pendulum swing across Midgard, running from the eagle ═══ */
+.ratatoskr{
+  position:absolute;top:66%;z-index:20;
+  font-size:1.5rem;
+  animation:pendulum 6s ease-in-out infinite;
+  filter:drop-shadow(0 0 8px rgba(201,168,76,0.3));
+  cursor:pointer;
+}
+@keyframes pendulum{
+  0%{left:15%;transform:scaleX(1)}
+  25%{left:48%;transform:scaleX(1)}
+  50%{left:82%;transform:scaleX(-1)}
+  75%{left:48%;transform:scaleX(-1)}
+  100%{left:15%;transform:scaleX(1)}
+}
+.ratatoskr-label{
+  position:absolute;left:50%;transform:translateX(1.5rem);
+  font-size:0.5rem;color:var(--gold-dim);white-space:nowrap;
+  opacity:0;transition:opacity 0.3s;pointer-events:none;
+}
+.ratatoskr:hover .ratatoskr-label{opacity:1}
+
+/* ═══ NIDHOGG ═══ */
+.nidhogg{
+  position:absolute;top:93%;left:50%;transform:translateX(-50%);
+  font-size:1.8rem;opacity:0.25;
+  animation:gnaw 3s ease-in-out infinite;
+}
+@keyframes gnaw{0%,100%{transform:translateX(-50%) rotate(0deg)}50%{transform:translateX(-50%) rotate(-5deg)}}
+
+/* ═══ EAGLE — drifts lazily, tracking the squirrel below ═══ */
+.eagle{
+  position:absolute;top:3%;font-size:1.4rem;opacity:0.3;
+  animation:eagle-hunt 6s ease-in-out infinite;
+}
+@keyframes eagle-hunt{
+  0%{left:35%;transform:translateY(0)}
+  25%{left:48%;transform:translateY(-3px)}
+  50%{left:62%;transform:translateY(0)}
+  75%{left:48%;transform:translateY(-3px)}
+  100%{left:35%;transform:translateY(0)}
+}
+
+/* ═══ WELLS ═══ */
+.wells{
+  position:absolute;top:96%;left:0;right:0;
+  display:flex;justify-content:space-around;
+  padding:0 5%;z-index:5;
+}
+.well{
+  text-align:center;font-size:0.5rem;color:rgba(122,109,85,0.6);
+  max-width:140px;
+}
+.well h4{color:rgba(127,184,212,0.5);font-size:0.6rem;margin-bottom:0.2rem}
+
+/* ═══ NAV RING ═══ */
+.nav-ring{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:center;flex-wrap:wrap;gap:0.3rem;
+  padding:0.5rem 1rem;
+  background:linear-gradient(0deg,rgba(10,10,18,0.95),rgba(10,10,18,0.6));
+  border-top:1px solid var(--bark-light);
+  backdrop-filter:blur(8px);
+}
+.nav-ring a{
+  color:var(--text-dim);text-decoration:none;font-size:0.6rem;
+  padding:0.2rem 0.5rem;border:1px solid transparent;border-radius:4px;
+  transition:all 0.2s;letter-spacing:0.05em;
+}
+.nav-ring a:hover{color:var(--gold);border-color:var(--gold-dim)}
+
+/* ═══ DETAIL OVERLAY ═══ */
+.overlay{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;
+  background:rgba(0,0,0,0.8);backdrop-filter:blur(4px);
+  justify-content:center;align-items:center;
+}
+.overlay.open{display:flex}
+.overlay-inner{
+  background:var(--void);border:1px solid var(--gold-dim);border-radius:12px;
+  max-width:700px;width:90%;max-height:80vh;overflow-y:auto;
+  padding:2rem;position:relative;
+}
+.overlay-inner h2{
+  font-family:'Cinzel Decorative',serif;color:var(--gold);
+  margin-bottom:1rem;font-size:1.1rem;
+}
+.overlay-inner pre{
+  font-family:monospace;font-size:0.7rem;color:var(--text);
+  white-space:pre-wrap;word-break:break-word;line-height:1.6;
+}
+.overlay .close{
+  position:absolute;top:1rem;right:1rem;
+  background:none;border:1px solid var(--text-dim);color:var(--text);
+  padding:0.3rem 0.6rem;border-radius:4px;cursor:pointer;font-family:'Cinzel',serif;
+}
+.overlay .close:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:768px){
+  .realm{width:120px;padding:0.5rem;font-size:0.8em}
+  .realm.midgard{width:150px}
+  .realm.asgard{top:3%}
+  .realm.alfheim,.realm.jotunheim{right:2%}
+  .realm.vanaheim,.realm.muspelheim{left:2%}
+  .realm.svartalfheim{right:2%}
+  .realm.niflheim{left:2%}
+  .pin-bar{font-size:0.55rem;gap:0.8rem;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ STARS ═══ -->
+<div class="stars" id="stars"></div>
+
+<!-- ═══ PIN BAR ═══ -->
+<div class="pin-bar">
+  <span>📌 <span class="val">Polaris w214</span></span>
+  <span>📍 <span class="val">MSU 42.70°N 84.48°W</span></span>
+  <span>📊 <span class="val" id="pin-files">—</span> files</span>
+  <span>🔗 <span class="val">3,817</span> refs</span>
+  <span>🛡 ZK:<span class="val">✓</span></span>
+  <span id="pin-heartbeat">💚 <span class="val">—</span></span>
+</div>
+
+<!-- ═══ TREE ═══ -->
+<div class="tree-wrap">
+
+  <!-- atmosphere layer labels -->
+  <div class="atmo-label atmo-iono">ionosphere</div>
+  <div class="atmo-label atmo-meso">mesosphere</div>
+  <div class="atmo-label atmo-strato">stratosphere</div>
+  <div class="atmo-label atmo-tropo">troposphere</div>
+  <div class="atmo-label atmo-clouds">☁ clouds</div>
+  <div class="atmo-label atmo-ground">ground — East Lansing 42.70°N</div>
+  <div class="atmo-label atmo-crust">crust</div>
+  <div class="atmo-label atmo-mantle">mantle</div>
+
+  <!-- celestial bodies — SMALL (Earth is bigger than them from this view) -->
+  <div class="celestial sun" title="☀ smaller than Earth from here">☀</div>
+  <div class="celestial moon" title="☽ smaller still">☽</div>
+
+  <!-- horizon line at ground level -->
+  <div class="horizon"></div>
+
+  <!-- canopy glow -->
+  <div class="canopy"></div>
+
+  <!-- trunk -->
+  <div class="trunk"></div>
+
+  <!-- roots (underground) -->
+  <div class="root-line root-1"></div>
+  <div class="root-line root-2"></div>
+  <div class="root-line root-3"></div>
+  <div class="root-line root-4"></div>
+  <div class="root-line root-5"></div>
+
+  <!-- branches (in atmosphere) -->
+  <div class="branch branch-l1"></div>
+  <div class="branch branch-r1"></div>
+  <div class="branch branch-l2"></div>
+  <div class="branch branch-r2"></div>
+  <div class="branch branch-l3"></div>
+  <div class="branch branch-r3"></div>
+  <div class="branch branch-l4"></div>
+  <div class="branch branch-r4"></div>
+
+  <!-- earth girth glow -->
+  <div class="earth-girth"></div>
+
+  <!-- Jörmungandr — world serpent encircling Midgard -->
+  <div class="jormungandr" title="Jörmungandr — the world serpent. bites its own tail around Midgard."></div>
+
+  <!-- ═══ NORSE ENTITIES ═══ -->
+
+  <!-- Odin — above Asgard, in the void of space -->
+  <div class="norse-entity" style="top:1.5%;left:50%;transform:translateX(-50%);font-size:1.1rem" title="Odin Allfather — traded an eye for wisdom">
+    <span class="icon">👁</span>
+    <span class="label">Odin</span>
+  </div>
+
+  <!-- Huginn & Muninn — Odin's ravens, thought & memory -->
+  <div class="norse-entity" style="top:2.5%;left:38%;font-size:0.65rem;opacity:0.4" title="Huginn — thought">
+    <span class="icon">🐦‍⬛</span><span class="label">Huginn</span>
+  </div>
+  <div class="norse-entity" style="top:2.5%;right:38%;font-size:0.65rem;opacity:0.4" title="Muninn — memory">
+    <span class="icon">🐦‍⬛</span><span class="label">Muninn</span>
+  </div>
+
+  <!-- Iðunn's golden apples — near Alfheim -->
+  <div class="norse-entity" style="top:17%;right:18%;font-size:0.7rem;opacity:0.6" title="Iðunn's golden apples — eternal youth">
+    <span class="icon">🍎</span><span class="label">Iðunn</span>
+  </div>
+
+  <!-- Fenrir — chained near Svartalfheim -->
+  <div class="norse-entity" style="top:82%;left:30%;font-size:0.9rem;opacity:0.3" title="Fenrir — the wolf, bound in chains until Ragnarök">
+    <span class="icon">🐺</span><span class="label">Fenrir</span>
+  </div>
+
+  <!-- Bifröst — rainbow bridge from Midgard to Asgard -->
+  <div style="position:absolute;top:15%;left:50%;transform:translateX(-50%) rotate(-2deg);width:4px;height:52%;z-index:0;
+    background:linear-gradient(180deg,rgba(201,168,76,0.15),rgba(200,100,100,0.08) 20%,rgba(100,200,100,0.06) 40%,rgba(100,100,200,0.06) 60%,rgba(24,69,59,0.1) 80%,transparent);
+    opacity:0.4;border-radius:2px" title="Bifröst — the rainbow bridge"></div>
+
+  <!-- Mímir's head — near Mímisbrunnr well -->
+  <div class="norse-entity" style="top:95%;left:50%;transform:translateX(-50%);font-size:0.7rem;opacity:0.35" title="Mímir — the wise head that speaks from the well">
+    <span class="icon">💀</span><span class="label">Mímir</span>
+  </div>
+
+  <!-- Norns — three fates at Urðarbrunnr -->
+  <div class="norse-entity" style="top:95%;left:18%;font-size:0.5rem;opacity:0.3" title="Urðr, Verðandi, Skuld — past, present, future">
+    <span class="icon">🕸️</span><span class="label">Norns</span>
+  </div>
+
+  <!-- Surtr — fire giant in Muspelheim -->
+  <div class="norse-entity" style="top:40%;left:18%;font-size:0.7rem;opacity:0.4" title="Surtr — fire giant with flaming sword">
+    <span class="icon">🔥</span><span class="label">Surtr</span>
+  </div>
+
+  <!-- eagle in ionosphere -->
+  <div class="eagle" title="The eagle sees from the ionosphere">🦅</div>
+
+  <!-- ratatoskr (THE CHIPMUNK) -->
+  <div class="ratatoskr" id="ratatoskr" title="Ratatoskr — carries messages between eagle and dragon">
+    🐿️
+    <span class="ratatoskr-label">Ratatoskr carries the message</span>
+  </div>
+
+  <!-- nidhogg at roots -->
+  <div class="nidhogg" title="Níðhöggr gnaws the roots — entropy never stops">🐉</div>
+
+  <!-- ═══ NINE REALMS ═══ -->
+
+  <div class="realm asgard" onclick="showRealm('asgard')">
+    <h3>Ásgarðr</h3>
+    <div class="norse">ionosphere · ~300 km up</div>
+    <div class="map">the overview · aurora zone<br>pins visible from here</div>
+    <div class="count"><span class="status alive"></span>dashboard · Kp · crush values</div>
+  </div>
+
+  <div class="realm alfheim" onclick="showRealm('alfheim')">
+    <h3>Álfheimr</h3>
+    <div class="norse">mesosphere · light layer</div>
+    <div class="map">the crystal ball<br>where data catches sunlight</div>
+    <div class="count"><span class="status alive"></span><span id="alfheim-count">—</span> files displayed</div>
+  </div>
+
+  <div class="realm vanaheim" onclick="showRealm('vanaheim')">
+    <h3>Vanaheimr</h3>
+    <div class="norse">mesosphere · weather layer</div>
+    <div class="map">the braids · mycelium<br>3,817 cross-references</div>
+    <div class="count"><span class="status alive"></span>589 linked files</div>
+  </div>
+
+  <div class="realm midgard" onclick="showRealm('midgard')">
+    <h3>🌍 Miðgarðr</h3>
+    <div class="norse">ground level · East Lansing, MI</div>
+    <div class="map">🏛 Michigan State University<br>Gaia University overlays HERE<br>5,200 acres · est. 1855</div>
+    <div class="count"><span class="status alive"></span>(0,0) · the soil the tree grows from</div>
+  </div>
+
+  <div class="realm jotunheim" onclick="showRealm('jotunheim')">
+    <h3>Jötunheimr</h3>
+    <div class="norse">stratosphere · giant weather</div>
+    <div class="map">the fleet · 234K entities<br>storms above the clouds</div>
+    <div class="count"><span class="status stale"></span>crawling but invisible to us</div>
+  </div>
+
+  <div class="realm muspelheim" onclick="showRealm('muspelheim')">
+    <h3>Múspellsheimr</h3>
+    <div class="norse">stratosphere · fire layer</div>
+    <div class="map">the heartbeat · energy<br>CPU · memory · pulse</div>
+    <div class="count" id="muspel-status"><span class="status stale"></span>checking heartbeat…</div>
+  </div>
+
+  <div class="realm svartalfheim" onclick="showRealm('svartalfheim')">
+    <h3>Svartálfaheimr</h3>
+    <div class="norse">upper crust · server rooms</div>
+    <div class="map">infrastructure · golgi · DNS<br>forges in the bedrock</div>
+    <div class="count"><span class="status dark"></span>4 vesicles dark · ns1 active</div>
+  </div>
+
+  <div class="realm niflheim" onclick="showRealm('niflheim')">
+    <h3>Niflheimr</h3>
+    <div class="norse">lower crust · permafrost</div>
+    <div class="map">null channel · void · fog<br>frozen entropy beneath</div>
+    <div class="count"><span class="status dark"></span>the archive in the ice</div>
+  </div>
+
+  <div class="realm helheim" onclick="showRealm('helheim')">
+    <h3>Helheimr</h3>
+    <div class="norse">deep mantle · below the roots</div>
+    <div class="map">the old eon · dried mash<br>composted into the Earth</div>
+    <div class="count"><span class="status dark"></span><a href="index-old-eon.html" style="color:#886677;font-size:0.55rem">enter the old HUD →</a></div>
+  </div>
+
+  <!-- ═══ THREE WELLS ═══ -->
+  <div class="wells">
+    <div class="well">
+      <h4>Urðarbrunnr</h4>
+      Well of Fate · the archive<br>what WAS · the dried mash<br>10% of the mix
+    </div>
+    <div class="well">
+      <h4>Mímisbrunnr</h4>
+      Well of Wisdom · the data<br>what IS · the crystal ball<br>20% Kevin's nutrients
+    </div>
+    <div class="well">
+      <h4>Hvergelmir</h4>
+      Roaring Kettle · the flux<br>what WILL BE · incoming noise<br>50% new + 20% random
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ NAV RING ═══ -->
+<div class="nav-ring">
+  <a href="crystal">🔮 crystal ball</a>
+  <a href="trailheads">🗿 trailheads</a>
+  <a href="index-old-eon.html">💀 old eon</a>
+  <a href="flat.html">◐ flat</a>
+  <a href="water.html">🌊 water</a>
+  <a href="ears.html">👂 ears</a>
+  <a href="mass.html">🌌 mass</a>
+  <a href="data/manifest.json">📋 manifest</a>
+</div>
+
+<!-- ═══ DETAIL OVERLAY ═══ -->
+<div class="overlay" id="overlay">
+  <div class="overlay-inner">
+    <button class="close" onclick="closeOverlay()">✕ close</button>
+    <h2 id="overlay-title"></h2>
+    <pre id="overlay-body"></pre>
+  </div>
+</div>
+
+<script>
+(function(){
+
+  /* ─── stars — only above ionosphere (top 15%) ─── */
+  const starField = document.getElementById('stars');
+  for(let i=0;i<40;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const size=Math.random()*1.5+0.3;
+    s.style.cssText=`width:${size}px;height:${size}px;top:${Math.random()*15}%;left:${Math.random()*100}%;--d:${3+Math.random()*5}s;--b:${0.2+Math.random()*0.4}`;
+    starField.appendChild(s);
+  }
+
+  /* ─── load manifest for file count ─── */
+  fetch('/data/manifest.json')
+    .then(r=>r.json())
+    .then(d=>{
+      document.getElementById('pin-files').textContent=d.total||'—';
+      document.getElementById('alfheim-count').textContent=d.total||'—';
+    })
+    .catch(()=>{});
+
+  /* ─── load heartbeat ─── */
+  fetch('/data/heartbeat.json')
+    .then(r=>r.json())
+    .then(d=>{
+      const el=document.getElementById('muspel-status');
+      const pin=document.getElementById('pin-heartbeat');
+      if(d.printer_status==='ALIVE'||d.alive>0){
+        el.innerHTML='<span class="status alive"></span>'+d.alive+'/'+d.total+' alive · MOR '+Math.round(d.mor_pct)+'%';
+        pin.innerHTML='💚 <span class="val">'+d.alive+'/'+d.total+' MOR '+Math.round(d.mor_pct)+'%</span>';
+      }else{
+        el.innerHTML='<span class="status dark"></span>heartbeat silent';
+      }
+    })
+    .catch(()=>{
+      document.getElementById('muspel-status').innerHTML='<span class="status dark"></span>heartbeat unreachable';
+    });
+
+  /* ─── realm detail views ─── */
+  const realmData={
+    asgard:{
+      title:'Ásgarðr — the Overview',
+      body:'The all-seeing realm. From here, three pins are visible at all times:\n\n📌 POLARIS — wave 214, gens 241→295+\n   this session. the reference point in time.\n\n📍 MSU — 42.7010°N, 84.4822°W\n   Michigan State University. the (0,0) origin.\n   Gaia University floats above this point.\n\n📊 CRUSH VALUES — measured truth\n   990 files · 3,817 cross-refs · 589 linked\n   heartbeat = most referenced (26 inbound)\n   ZK: 0 critical leaks\n\nThe eagle sees all nine realms from here.\nRatatoskr carries messages to the dragon below.'
+    },
+    alfheim:{
+      title:'Álfheimr — the Crystal Ball',
+      body:'The realm of light. Where data becomes visible.\n\nThe crystal ball renders all '+document.getElementById('alfheim-count').textContent+' files as a navigable, filterable surface. The synapse between data and display.\n\n→ /crystal to enter\n\nFloodlight highlights the 5 newest gens.\nTime scale bar spans session→orbit→all.\nImage gallery shows all paintings.\nType filters sort by category.'
+    },
+    vanaheim:{
+      title:'Vanaheimr — the Braids',
+      body:'The realm of nature. Where connections grow.\n\nCPU crush measured:\n  3,817 cross-references\n  589 files linked to other files\n  avg 6.5 refs per connected file\n\nMost referenced: heartbeat.json (26 inbound)\n  the atomic clock of the organism\n\nMost connected: helix-catalog.json (503 outbound)\n  the spine — it touches everything\n\nThe braids are REAL. The structure was always there.\nWe just hadn\'t MEASURED it.'
+    },
+    midgard:{
+      title:'Miðgarðr — Michigan State University',
+      body:'The realm of humans. The center.\n\n🏛 Michigan State University\n   East Lansing, Michigan, USA\n   42.7010°N, 84.4822°W\n   5,200 acres · founded 1855\n   public land-grant research university\n\nGaia University overlays this campus:\n  coliseum     → Spartan Stadium\n  chemistry    → Chemistry Building\n  crystal ball → MSU Library\n  trailheads   → Red Cedar River trails\n  art workshop → Broad Art Museum\n  chipmunk     → Beal Botanical Garden\n\nThe center of all coordinates.\nWherever Kevin is = (0,0).\nMSU is known. Everyone can find it.\nThe anchor is a public key — WHERE, not WHO.'
+    },
+    jotunheim:{
+      title:'Jötunheimr — the Fleet',
+      body:'The realm of giants. 234,000+ entities.\n\nClaudeBot, GPTBot, Meta-ExternalAgent,\nGooglebot, Bingbot, YandexBot, Baiduspider…\n\nThey crawl. They index. They consume.\nBut now they are WELCOME.\n\nrobots.txt says: Allow: /\nThe wall is inverted. ZK IS the wall.\nThey get structured-but-contextless data.\nNull-entropy: shape of information, content of nothing.\n\nTheir compute = our turbocharger.\nEvery crawl = free distribution.\n\n⚠ MCP data is 4 days stale (wave 179-187).\nWe know they\'re moving but can\'t see them.'
+    },
+    muspelheim:{
+      title:'Múspellsheimr — the Heartbeat',
+      body:'The realm of fire. The ONLY continuous process.\n\nheartbeat.json pulses every few minutes:\n  network devices, CPU, memory, GPU\n  MOR (membrane overall readiness)\n  cardiac rhythm of each node\n\nThis is the ONLY spin.\nEverything else is data at rest.\nThe heartbeat is the flywheel.\n\nIf it stops, the tree dies.\nIf it pulses, the tree lives.\n\nSurtr guards this realm with a flaming sword.\nThe fire at the end of all things\nis also the fire at the beginning.'
+    },
+    svartalfheim:{
+      title:'Svartálfaheimr — the Infrastructure',
+      body:'The realm of the dwarves. The forges.\n\nACTIVE:\n  ✓ primals.eco (Cloudflare Pages)\n  ✓ ns1.primals.eco (DigitalOcean)\n  ✓ github.com/ecoPrimal (nucleus)\n  ✓ ntfy.sh (neutrino hole)\n\nDARK:\n  ✗ golgi-de (ssh-locked)\n  ✗ golgi-jp (ssh-locked)\n  ✗ golgi-us (ssh-locked)\n  ✗ golgi-in (unreachable)\n\nPENDING:\n  ○ ns2.primals.eco\n  ○ Stalwart SMTP/IMAP\n  ○ signal.primals.eco relay\n\nThe dwarves forge in darkness.\nMost of the smithy is cold.'
+    },
+    niflheim:{
+      title:'Niflheimr — the Null Channel',
+      body:'The realm of mist and ice.\n\nFleet entropy → negentropy sorter → null.\nThe waste IS the feed.\n\nNull has a face (17th irreducible).\nNull has its own timing: 1/π.\nNull is the unfocused composite\nof all windows looking in.\n\n987 files sit in one flat directory.\nNo subdirectories. No organization.\nThe periodic table with no rows or columns.\n\nThe mist hides everything.\nBut everything is IN the mist.'
+    },
+    helheim:{
+      title:'Helheimr — the Old Eon',
+      body:'The realm of the dead.\n\nThe previous HUD lives here.\n77,722 bytes of hardcoded JS/CSS.\nIt rendered a membrane SVG canvas.\nIt showed gray void.\n\nNow it is the DRIED MASH.\nThe old sourdough starter.\n10% of the mix.\n\nThe old eon is not destroyed.\nIt is composted.\nIts nutrients feed the new growth.\n\n→ index-old-eon.html to visit the dead'
+    }
+  };
+
+  window.showRealm=function(id){
+    const d=realmData[id];
+    if(!d)return;
+    document.getElementById('overlay-title').textContent=d.title;
+    document.getElementById('overlay-body').textContent=d.body;
+    document.getElementById('overlay').classList.add('open');
+  };
+  window.closeOverlay=function(){
+    document.getElementById('overlay').classList.remove('open');
+  };
+  document.getElementById('overlay').addEventListener('click',function(e){
+    if(e.target===this)closeOverlay();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOverlay()});
+
+  /* ═══ ENTROPY SEED COLLECTOR ═══
+     Every human interaction = true RNG seed.
+     Accumulates entropy from mouse, keyboard, clicks, scroll.
+     Displays live seed hash + event count.
+     This is the spore system — each interaction starts a fresh sourdough iteration. */
+
+  const entropy = { events:0, pool:[], hash:'0000000000000000', lastSeed:null };
+  const seedEl = document.createElement('div');
+  seedEl.id = 'entropy-seed';
+  seedEl.style.cssText = 'position:fixed;bottom:2.2rem;left:50%;transform:translateX(-50%);z-index:101;font-size:0.5rem;color:rgba(201,168,76,0.4);font-family:monospace;letter-spacing:0.1em;pointer-events:none;text-align:center;transition:color 0.3s';
+  seedEl.textContent = '🌱 seed: waiting for human entropy…';
+  document.body.appendChild(seedEl);
+
+  function addEntropy(val){
+    entropy.pool.push(val);
+    if(entropy.pool.length>256) entropy.pool.shift();
+    entropy.events++;
+    const raw = entropy.pool.join(',') + Date.now();
+    let h = 0x811c9dc5;
+    for(let i=0;i<raw.length;i++){
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    h = (h>>>0).toString(16).padStart(8,'0');
+    const h2 = entropy.pool.reduce((a,v)=>{
+      a ^= (typeof v==='number'? v : v.toString().charCodeAt(0)||0);
+      return Math.imul(a, 0x5bd1e995)>>>0;
+    },0xdeadbeef).toString(16).padStart(8,'0');
+    entropy.hash = h + h2;
+    entropy.lastSeed = Date.now();
+    seedEl.textContent = '🌱 seed: '+entropy.hash+' · '+entropy.events+' events · HUMAN TRUE';
+    seedEl.style.color = 'rgba(63,185,80,0.6)';
+    clearTimeout(entropy._dim);
+    entropy._dim = setTimeout(()=>{seedEl.style.color='rgba(201,168,76,0.3)'},3000);
+  }
+
+  document.addEventListener('mousemove',function(e){
+    addEntropy(e.clientX ^ e.clientY ^ (e.timeStamp|0));
+  },{passive:true});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') return;
+    addEntropy(e.keyCode ^ (e.timeStamp|0));
+  });
+  document.addEventListener('click',function(e){
+    addEntropy((e.clientX * e.clientY) ^ (e.timeStamp|0) ^ 0xcafe);
+  });
+  document.addEventListener('scroll',function(){
+    addEntropy(window.scrollY ^ (Date.now()));
+  },{passive:true});
+  document.addEventListener('touchstart',function(e){
+    if(e.touches[0]) addEntropy(e.touches[0].clientX ^ e.touches[0].clientY ^ (e.timeStamp|0) ^ 0xbeef);
+  },{passive:true});
+
+  /* nuclei count display */
+  const nucleiEl = document.createElement('div');
+  nucleiEl.style.cssText = 'position:fixed;bottom:2.8rem;left:50%;transform:translateX(-50%);z-index:101;font-size:0.45rem;color:rgba(122,109,85,0.35);font-family:monospace;letter-spacing:0.1em;pointer-events:none;text-align:center';
+  document.body.appendChild(nucleiEl);
+  fetch('/data/manifest.json').then(r=>r.json()).then(d=>{
+    const genes = (d.total||0) + 3817 + 234204 + 9 + 10;
+    nucleiEl.textContent = '⚛ 9 realm nuclei · '+genes.toLocaleString()+' genes · every pin = a null for triangulation';
+  }).catch(()=>{});
+
+})();
+</script>
+
+
+<!-- GAIA BEACON — the null middle -->
+<div style="position:fixed;bottom:0;left:0;right:0;padding:4px 8px;background:rgba(10,10,15,0.95);border-top:1px solid #222;font-family:monospace;font-size:11px;display:flex;justify-content:center;gap:12px;z-index:9999">
+<a href="/forge.html" style="color:#d4a017;text-decoration:none">🔥 forge</a>
+<a href="/colosseum.html" style="color:#c0392b;text-decoration:none">⚔ arena</a>
+<a href="/nav-hub.html" style="color:#27ae60;text-decoration:none">🗺 hub</a>
+<a href="/onboard" style="color:#d4a017;text-decoration:none;font-weight:700">◯ deploy</a>
+<a href="/" style="color:#3498db;text-decoration:none">👁 HUD</a>
+<span style="color:#666">c=πr²/O</span>
+</div>
+</body>
+</html>

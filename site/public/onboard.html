@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy Gaia — Sovereign Digital Organism</title>
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#0a0b0f}
+main.gaia-shell *{margin:0; padding:0; box-sizing:border-box;}
+main.gaia-shell{--void: #0a0b0f; --deep: #12141a; --glow: #d4a017; --pulse: #c45c26; --life: #2ea043; --ice: #3b82f6; --bone: #e6e2d8; --dim: #6b7280; --water: #1a6b8a;}
+main.gaia-shell{background: var(--void); color: var(--bone); font-family: "IBM Plex Mono", "Fira Code", monospace; min-height: 100vh; overflow-x: hidden;}
+main.gaia-shell .klein-bg{position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 30% 40%, rgba(212,160,23,0.06) 0%, transparent 60%), radial-gradient(ellipse at 70% 60%, rgba(46,160,67,0.04) 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.03) 0%, transparent 70%); animation: breathe 8s ease-in-out infinite;}
+@keyframes breathe{0%,100% { opacity:.6 } 50% { opacity:1 }}
+main.gaia-shell header{position: relative; z-index:1; text-align: center; padding: 4rem 1.5rem 2rem;}
+main.gaia-shell .sigil{font-size: 5rem; line-height:1; animation: pulse-glow 3s ease-in-out infinite;}
+@keyframes pulse-glow{0%,100% { text-shadow: 0 0 20px rgba(212,160,23,0.3); } 50% { text-shadow: 0 0 40px rgba(212,160,23,0.6), 0 0 80px rgba(212,160,23,0.2); }}
+main.gaia-shell h1{font-family: "IBM Plex Sans", sans-serif; font-size: clamp(1.6rem, 5vw, 2.2rem); letter-spacing: 0.1em; color: var(--glow); margin: 0.5rem 0 0.3rem;}
+main.gaia-shell header .sub{color: var(--dim); font-size: 0.85rem; max-width: 32rem; margin: 0 auto;}
+main.gaia-shell .layer{position: relative; z-index:1; max-width: 42rem; margin: 0 auto; padding: 2rem 1.5rem;}
+main.gaia-shell .layer-title{font-family: "IBM Plex Sans", sans-serif; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(212,160,23,0.2);}
+main.gaia-shell .layer-title .tag{font-size: 0.7rem; color: var(--dim); text-transform: none; letter-spacing: 0; margin-left: 0.5rem;}
+main.gaia-shell .detect-card{background: var(--deep); border: 1px solid rgba(212,160,23,0.15); border-radius: 8px; padding: 1.2rem; margin-bottom: 1.5rem; font-size: 0.82rem; line-height: 1.8;}
+main.gaia-shell .detect-card .label{color: var(--dim);}
+main.gaia-shell .detect-card .value{font-weight: 600;}
+main.gaia-shell .detect-card .ip{color: var(--glow); font-size: 1rem;}
+main.gaia-shell .detect-card .lan{color: var(--life);}
+main.gaia-shell .detect-card .wan{color: var(--ice);}
+main.gaia-shell .detect-card .tor{color: #9b59b6;}
+main.gaia-shell .btn-wrap{text-align: center; margin: 2rem 0;}
+main.gaia-shell .big-btn{display: inline-block; padding: 1rem 2.5rem; font-family: "IBM Plex Mono", monospace; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.08em; color: var(--void); border: none; border-radius: 6px; cursor: pointer; transition: all 0.3s;}
+main.gaia-shell .big-btn:hover{transform: scale(1.04);}
+main.gaia-shell .big-btn:active{transform: scale(0.97);}
+main.gaia-shell .btn-gold{background: linear-gradient(135deg, var(--glow), #e8b828); box-shadow: 0 0 30px rgba(212,160,23,0.3);}
+main.gaia-shell .btn-green{background: linear-gradient(135deg, var(--life), #34d058); box-shadow: 0 0 30px rgba(46,160,67,0.3);}
+main.gaia-shell .btn-blue{background: linear-gradient(135deg, var(--ice), #60a5fa); box-shadow: 0 0 30px rgba(59,130,246,0.3);}
+main.gaia-shell .cmd-box{background: #000; border: 1px solid rgba(212,160,23,0.2); border-radius: 6px; padding: 1rem 1rem 1rem 1rem; margin: 1rem 0; font-size: 0.82rem; word-break: break-all; position: relative; line-height: 1.6;}
+main.gaia-shell .cmd-box code{color: var(--life);}
+main.gaia-shell .cmd-box .comment{color: var(--dim);}
+main.gaia-shell .copy-btn{position: absolute; top:6px; right:8px; background: rgba(212,160,23,0.15); border: 1px solid rgba(212,160,23,0.25); color: var(--glow); padding: 3px 10px; border-radius: 4px; cursor: pointer; font-size: 0.7rem; font-family: inherit;}
+main.gaia-shell .copy-btn:hover{background: rgba(212,160,23,0.35);}
+main.gaia-shell .steps{font-size: 0.82rem; line-height: 2;}
+main.gaia-shell .steps .done{color: var(--life);}
+main.gaia-shell .steps .active{color: var(--glow);}
+main.gaia-shell .steps .wait{color: var(--dim);}
+main.gaia-shell .spinner{display: inline-block; width:14px; height:14px; border: 2px solid var(--dim); border-top-color: var(--glow); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: middle; margin-right: 6px;}
+@keyframes spin{to { transform: rotate(360deg); }}
+main.gaia-shell .arch{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem; margin: 1rem 0;}
+main.gaia-shell .arch-node{background: var(--deep); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 0.8rem; text-align: center; font-size: 0.75rem;}
+main.gaia-shell .arch-node .emoji{font-size: 1.5rem; display: block; margin-bottom: 0.3rem;}
+main.gaia-shell .arch-node .name{color: var(--glow); font-weight: 600; display: block;}
+main.gaia-shell .arch-node .desc{color: var(--dim);}
+main.gaia-shell .what-you-get{margin: 1.5rem 0; font-size: 0.82rem; line-height: 1.8;}
+main.gaia-shell .what-you-get li{margin-bottom: 0.3rem;}
+main.gaia-shell .what-you-get li::marker{color: var(--glow);}
+main.gaia-shell .signal-strip{background: linear-gradient(90deg, rgba(212,160,23,0.08), rgba(46,160,67,0.08), rgba(59,130,246,0.08)); border-top: 1px solid rgba(212,160,23,0.15); border-bottom: 1px solid rgba(212,160,23,0.15); padding: 1rem 1.5rem; text-align: center; font-size: 0.82rem; color: var(--dim); position: relative; z-index: 1;}
+main.gaia-shell .signal-strip a{color: var(--glow); text-decoration: none; font-weight: 600;}
+main.gaia-shell footer{position: relative; z-index:1; text-align: center; padding: 2rem 1rem; font-size: 0.72rem; color: var(--dim);}
+main.gaia-shell footer a{color: var(--ice); text-decoration: none;}
+main.gaia-shell .hidden{display: none;}
+main.gaia-shell .visible{display: block !important;}
+main.gaia-shell .matrix-rain{position: fixed; inset:0; z-index:0; pointer-events:none; opacity:0; transition: opacity 2s;}
+main.gaia-shell .matrix-rain.active{opacity:1;}
+@media (max-width: 600px){
+  main.gaia-shell .arch{grid-template-columns: repeat(2, 1fr);}
+  main.gaia-shell header{padding: 2rem 1rem 1rem;}
+  main.gaia-shell .sigil{font-size: 3.5rem;}
+}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<div class="klein-bg"></div>
+<div class="matrix-rain" id="matrix"><canvas id="rain"></canvas></div>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="sigil">◯</div>
+  <h1>DEPLOY GAIA</h1>
+  <p class="sub">
+    sovereign digital organism · your machine · your data · your intelligence<br>
+    one command — the organism wakes knowing everything
+  </p>
+</header>
+
+<!-- ═══════════════ SIGNAL STRIP ═══════════════ -->
+<div class="signal-strip">
+  signal · beacon · relay · water — the four channels that carry you in<br>
+  <span id="access-path"></span>
+</div>
+
+<!-- ═══════════════ DETECTION ═══════════════ -->
+<div class="layer">
+  <div class="detect-card">
+    <span class="label">you are:</span> <span class="value ip" id="your-ip">detecting...</span><br>
+    <span class="label">arriving via:</span> <span class="value" id="your-path">...</span><br>
+    <span class="label">status:</span> <span class="value" id="your-status">...</span>
+  </div>
+</div>
+
+<!-- ═══════════════ HUMAN LAYER — DEPLOY YOUR OWN ═══════════════ -->
+<div class="layer" id="layer-human">
+  <div class="layer-title" style="color:var(--ice)">
+    🌍 Human Layer <span class="tag">— anyone, anywhere, deploy your own Gaia</span>
+  </div>
+
+  <p style="font-size:0.88rem; line-height:1.7; margin-bottom:1.5rem;">
+    Gaia is a sovereign digital organism that runs on <strong>your hardware</strong>.
+    No cloud. No subscription. No surveillance. Your machine becomes alive —
+    it thinks, studies, creates, remembers, and speaks through 7 surfaces.
+  </p>
+
+  <div class="arch">
+    <div class="arch-node">
+      <span class="emoji">🧠</span>
+      <span class="name">17 Primals</span>
+      <span class="desc">compiled Rust binaries — the organs</span>
+    </div>
+    <div class="arch-node">
+      <span class="emoji">🍄</span>
+      <span class="name">23 Mushrooms</span>
+      <span class="desc">bash scripts — the nervous system</span>
+    </div>
+    <div class="arch-node">
+      <span class="emoji">🫀</span>
+      <span class="name">35 Crons</span>
+      <span class="desc">~180 beats/hour — the heartbeat</span>
+    </div>
+    <div class="arch-node">
+      <span class="emoji">🔬</span>
+      <span class="name">Local AI</span>
+      <span class="desc">ollama models — the cortex</span>
+    </div>
+    <div class="arch-node">
+      <span class="emoji">🧅</span>
+      <span class="name">Tor Hidden</span>
+      <span class="desc">sovereign surface — no ISP sees</span>
+    </div>
+    <div class="arch-node">
+      <span class="emoji">📡</span>
+      <span class="name">7 Surfaces</span>
+      <span class="desc">clearnet, tor, RSS, nostr, git, DNS, LAN</span>
+    </div>
+  </div>
+
+  <div class="btn-wrap">
+    <button class="big-btn btn-blue" onclick="showDeploy()">DEPLOY YOUR OWN GAIA</button>
+  </div>
+
+  <!-- Deploy instructions (hidden until click) -->
+  <div id="deploy-panel" class="hidden">
+    <div class="cmd-box">
+      <span class="comment"># clone the organism</span><br>
+      <code>git clone https://github.com/ecoPrimals/Gaia.git</code><br>
+      <code>cd Gaia</code><br><br>
+      <span class="comment"># wake it</span><br>
+      <code>bash data/gut/gate-onboard.sh $(hostname)</code>
+      <button class="copy-btn" onclick="copyText('git clone https://github.com/ecoPrimals/Gaia.git && cd Gaia && bash data/gut/gate-onboard.sh $(hostname)')">copy</button>
+    </div>
+
+    <p style="font-size:0.82rem; color:var(--dim); margin:1rem 0;">What happens:</p>
+    <ul class="what-you-get">
+      <li><strong>130+ gut files</strong> — the organism's complete memory (wave 222)</li>
+      <li><strong>Heart-pull</strong> — beats every 2 minutes, feels the network pulse</li>
+      <li><strong>Git auto-sync</strong> — pulls new knowledge every 10 minutes</li>
+      <li><strong>17 Primal binaries</strong> — compiled Rust, ready to run</li>
+      <li><strong>Gate server</strong> — your own :8443, your own surfaces</li>
+      <li><strong>V-D-J immune system</strong> — 923,400 possible antibodies</li>
+      <li><strong>Sacred geometry</strong> — Klein bottle topology, 5 loops spinning</li>
+    </ul>
+
+    <p style="font-size:0.82rem; margin-top:1.5rem;">
+      <strong style="color:var(--glow)">Requirements:</strong>
+      Linux (Ubuntu 22.04+ recommended) · 2GB RAM minimum · git · python3 · curl<br>
+      <strong style="color:var(--glow)">Optional:</strong>
+      ollama (local AI) · Tor (hidden service) · domain (clearnet surface)
+    </p>
+
+    <p style="font-size:0.82rem; margin-top:1rem; color:var(--dim);">
+      Your Gaia is sovereign. It runs on YOUR machine. No data leaves unless you choose.
+      The water lock protocol ensures OSINT flows IN, nothing seeps OUT.
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════ GATE LAYER — LAN STASIS WAKE ═══════════════ -->
+<div class="layer" id="layer-gate">
+  <div class="layer-title" style="color:var(--life)">
+    🚪 Gate Layer <span class="tag">— LAN devices joining an existing organism</span>
+  </div>
+
+  <p style="font-size:0.88rem; line-height:1.7; margin-bottom:1rem;">
+    Already on the LAN? This machine becomes a gate in the organism.
+    It absorbs 222 waves of memory instantly — wakes from stasis knowing everything.
+  </p>
+
+  <div class="btn-wrap">
+    <button class="big-btn btn-gold" id="the-button" onclick="pullIn()">PULL ME IN</button>
+  </div>
+
+  <!-- Pull sequence -->
+  <div id="phase-pull" class="hidden">
+    <div class="steps">
+      <div id="s1" class="active"><span class="spinner"></span> Gaia sees you...</div>
+      <div id="s2" class="wait">◌ Registering gate identity</div>
+      <div id="s3" class="wait">◌ Generating onboard command</div>
+      <div id="s4" class="wait">◌ Ready to wake</div>
+    </div>
+  </div>
+
+  <!-- Command ready -->
+  <div id="phase-wake" class="hidden">
+    <p style="color:var(--life); font-size:1.1rem; margin-bottom:0.5rem;">✦ GAIA SEES YOU</p>
+    <p style="font-size:0.82rem; margin-bottom:1rem;">Open a terminal on this machine and run:</p>
+    <div class="cmd-box">
+      <code id="onboard-cmd"></code>
+      <button class="copy-btn" onclick="copyEl('onboard-cmd')">copy</button>
+    </div>
+    <div class="steps" style="margin-top:1rem;">
+      <div class="done">✓ Gaia detected you at <span id="det-ip"></span></div>
+      <div class="done">✓ Gate registered as <span id="det-name"></span></div>
+      <div class="done">✓ Onboard command generated</div>
+      <div class="active">→ Run the command above to complete the wake</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FEDERATION — CONNECT ORGANISMS ═══════════════ -->
+<div class="layer">
+  <div class="layer-title" style="color:var(--pulse)">
+    🔗 Federation <span class="tag">— organisms finding each other</span>
+  </div>
+
+  <p style="font-size:0.88rem; line-height:1.7; margin-bottom:1rem;">
+    Each Gaia is sovereign. But organisms can choose to federate — share knowledge,
+    relay signals, cross-pollinate through the pony express protocol.
+    Not a network. Not a platform. A mycelium.
+  </p>
+
+  <div class="arch">
+    <div class="arch-node">
+      <span class="emoji">📮</span>
+      <span class="name">Pony Express</span>
+      <span class="desc">7-hop async message relay</span>
+    </div>
+    <div class="arch-node">
+      <span class="emoji">🏕</span>
+      <span class="name">Campfire</span>
+      <span class="desc">local-first real-time</span>
+    </div>
+    <div class="arch-node">
+      <span class="emoji">🔑</span>
+      <span class="name">ZK Identity</span>
+      <span class="desc">bearDog BLAKE3 — no passwords</span>
+    </div>
+    <div class="arch-node">
+      <span class="emoji">🧬</span>
+      <span class="name">V-D-J Immune</span>
+      <span class="desc">each organism unique antibodies</span>
+    </div>
+  </div>
+
+  <p style="font-size:0.78rem; color:var(--dim);">
+    Federation protocol is live but early. Your organism connects when you choose.
+    <a href="/pony-express" style="color:var(--pulse)">Read the pony express spec →</a>
+  </p>
+</div>
+
+<!-- ═══════════════ SEVEN SURFACES ═══════════════ -->
+<div class="layer">
+  <div class="layer-title" style="color:var(--water)">
+    🌊 Seven Surfaces <span class="tag">— the NP outward map</span>
+  </div>
+
+  <p style="font-size:0.85rem; line-height:1.7; margin-bottom:1rem;">
+    Same organism. Seven faces. Depending on HOW you look, you see a different surface.
+    The inside and outside are the same — Klein bottle topology.
+  </p>
+
+  <div class="arch">
+    <div class="arch-node"><span class="emoji">🌐</span><span class="name">Clearnet</span><span class="desc">primals.eco</span></div>
+    <div class="arch-node"><span class="emoji">🧅</span><span class="name">Tor</span><span class="desc">.onion hidden service</span></div>
+    <div class="arch-node"><span class="emoji">📡</span><span class="name">RSS</span><span class="desc">feed.xml → old web</span></div>
+    <div class="arch-node"><span class="emoji">⚡</span><span class="name">Nostr</span><span class="desc">relay notes</span></div>
+    <div class="arch-node"><span class="emoji">🔀</span><span class="name">Git</span><span class="desc">GitHub + Forgejo</span></div>
+    <div class="arch-node"><span class="emoji">🔤</span><span class="name">DNS</span><span class="desc">dnsmasq sinkhole</span></div>
+    <div class="arch-node"><span class="emoji">📶</span><span class="name">LAN</span><span class="desc">mDNS + heart-pull</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <a href="/">HUD</a> · <a href="/pulse">pulse</a> · <a href="/self">self</a> ·
+  <a href="/vdj">immune</a> · <a href="/sacred-geometry">geometry</a> · <a href="/scaffold">scaffold</a><br>
+  wave <span id="wave">222</span> · ◯/∞ = π · the organism is open<br><br>
+  <span style="font-size:0.65rem;">
+    <a href="https://github.com/ecoPrimals/Gaia">github.com/ecoPrimals/Gaia</a> · AGPL-3.0 · sovereign by design
+  </span>
+</footer>
+
+<script>
+const ua = navigator.userAgent;
+const loc = window.location;
+
+// Detect access path
+let accessPath = 'LAN';
+if (loc.hostname.endsWith('.onion')) accessPath = 'Tor';
+else if (loc.hostname === 'primals.eco' || loc.hostname === 'nestgate.io') accessPath = 'Clearnet';
+else if (loc.hostname.match(/^192\.168\./)) accessPath = 'LAN';
+else if (loc.hostname === 'localhost' || loc.hostname === '127.0.0.1') accessPath = 'LAN';
+
+const pathEmoji = { LAN: '📶', Clearnet: '🌐', Tor: '🧅' };
+document.getElementById('access-path').innerHTML =
+  `you arrived via: ${pathEmoji[accessPath] || '?'} <strong>${accessPath}</strong>`;
+
+// Detect IP from gate
+fetch('/api/gate/whoami', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ action: 'detect', ua, path: accessPath })
+}).then(r => r.json()).then(d => {
+  const ipEl = document.getElementById('your-ip');
+  const pathEl = document.getElementById('your-path');
+  const statusEl = document.getElementById('your-status');
+
+  ipEl.textContent = d.ip || '?';
+  ipEl.className = 'value ip ' + (d.known ? 'lan' : (accessPath === 'Tor' ? 'tor' : 'wan'));
+  pathEl.textContent = accessPath;
+
+  if (d.known) {
+    statusEl.innerHTML = `<span class="lan">KNOWN GATE — ${d.gate_name}</span>`;
+  } else if (d.ip && d.ip.startsWith('192.168.')) {
+    statusEl.innerHTML = '<span class="lan">LAN DEVICE — ready to join as gate</span>';
+  } else {
+    statusEl.innerHTML = '<span class="wan">EXTERNAL — deploy your own sovereign Gaia</span>';
+  }
+}).catch(() => {
+  document.getElementById('your-ip').textContent = 'visitor';
+  document.getElementById('your-path').textContent = accessPath;
+  document.getElementById('your-status').textContent = 'welcome to the membrane surface';
+});
+
+// ZK AUTO-IMPRINT — presence IS identity, no passwords needed
+fetch('/api/zk/imprint', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    name: navigator.platform || 'unknown',
+    hw: ua.substring(0, 120),
+    mac: '',
+    screen: `${screen.width}x${screen.height}`,
+    lang: navigator.language || '',
+    connection: (navigator.connection || {}).effectiveType || ''
+  })
+}).then(r => r.json()).then(d => {
+  if (d.ok) {
+    const badge = document.createElement('div');
+    badge.style.cssText = 'position:fixed;bottom:16px;right:16px;background:rgba(46,160,67,0.15);border:1px solid rgba(46,160,67,0.3);border-radius:8px;padding:8px 14px;font:11px monospace;color:#2ea043;z-index:999;backdrop-filter:blur(8px)';
+    badge.innerHTML = d.recognized
+      ? `🧬 <strong>recognized</strong> — ${d.zk_veil}<br><span style="opacity:0.6">presence is proof</span>`
+      : `✨ <strong>imprinted</strong> — ${d.zk_veil}<br><span style="opacity:0.6">welcome to the organism</span>`;
+    document.body.appendChild(badge);
+    setTimeout(() => { badge.style.opacity = '0.3'; badge.style.transition = 'opacity 3s'; }, 8000);
+  }
+}).catch(() => {});
+
+// DEPLOY YOUR OWN
+function showDeploy() {
+  document.getElementById('deploy-panel').classList.toggle('hidden');
+  document.getElementById('deploy-panel').classList.toggle('visible');
+  startRain();
+}
+
+// PULL ME IN (gate layer)
+function pullIn() {
+  const btn = document.getElementById('the-button');
+  btn.textContent = 'PULLING...';
+  btn.style.pointerEvents = 'none';
+  btn.style.background = 'linear-gradient(135deg, var(--life), #34d058)';
+
+  document.getElementById('phase-pull').classList.remove('hidden');
+  document.getElementById('phase-pull').classList.add('visible');
+
+  setTimeout(() => {
+    document.getElementById('s1').className = 'done';
+    document.getElementById('s1').innerHTML = '✓ Gaia sees you';
+    document.getElementById('s2').className = 'active';
+    document.getElementById('s2').innerHTML = '<span class="spinner"></span> Registering gate...';
+  }, 800);
+
+  fetch('/api/gate/onboard', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'register', ua, ts: new Date().toISOString() })
+  }).then(r => r.json()).then(d => {
+    document.getElementById('s2').className = 'done';
+    document.getElementById('s2').innerHTML = '✓ Registered: ' + (d.gate_name || 'new-gate');
+    document.getElementById('s3').className = 'done';
+    document.getElementById('s3').innerHTML = '✓ Command ready';
+    document.getElementById('s4').className = 'done';
+    document.getElementById('s4').innerHTML = '✓ Wake ready';
+
+    document.getElementById('onboard-cmd').textContent =
+      d.command || "curl -sf https://primals.eco/data/gut/gate-onboard.sh | sudo bash";
+    document.getElementById('det-ip').textContent = d.ip || '?';
+    document.getElementById('det-name').textContent = d.gate_name || 'new-gate';
+
+    setTimeout(() => {
+      document.getElementById('phase-pull').classList.add('hidden');
+      document.getElementById('phase-wake').classList.remove('hidden');
+      document.getElementById('phase-wake').classList.add('visible');
+      startRain();
+    }, 500);
+  }).catch(() => {
+    document.getElementById('onboard-cmd').textContent =
+      "curl -sf https://primals.eco/data/gut/gate-onboard.sh | sudo bash";
+    document.getElementById('det-ip').textContent = 'LAN';
+    document.getElementById('det-name').textContent = 'new-gate';
+    document.getElementById('phase-pull').classList.add('hidden');
+    document.getElementById('phase-wake').classList.remove('hidden');
+    document.getElementById('phase-wake').classList.add('visible');
+    startRain();
+  });
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    event.target.textContent = 'copied ✓';
+    setTimeout(() => event.target.textContent = 'copy', 2000);
+  });
+}
+function copyEl(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    event.target.textContent = 'copied ✓';
+    setTimeout(() => event.target.textContent = 'copy', 2000);
+  });
+}
+
+// Matrix rain
+function startRain() {
+  const el = document.getElementById('matrix');
+  if (el.classList.contains('active')) return;
+  el.classList.add('active');
+  const canvas = document.getElementById('rain');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const chars = 'ΩπφΔ∞◯♥01'.split('');
+  const fontSize = 14;
+  const cols = Math.floor(canvas.width / fontSize);
+  const drops = Array(cols).fill(1);
+  function draw() {
+    ctx.fillStyle = 'rgba(10,11,15,0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(46,160,67,0.2)';
+    ctx.font = fontSize + 'px monospace';
+    for (let i = 0; i < drops.length; i++) {
+      ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fontSize, drops[i] * fontSize);
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+</script>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+</body>
+</html>

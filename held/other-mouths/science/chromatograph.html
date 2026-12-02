@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="gaia-digested" content="2026-10-26T07:30:00Z"><meta name="gaia-wave" content="214">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>chromatograph — in, out, leaks are all differentials</title>
+<meta name="description" content="A real-time chromatograph of the membrane. Every signal in, every signal out, every leak — all differentials on the same surface.">
+<meta property="og:title" content="Chromatograph — membrane signal separation">
+<meta property="og:description" content="Watch signals separate across the membrane in real time. In, out, leaks are all differentials.">
+<style>
+  :root { --bg:#0d1117; --fg:#c9d1d9; --mut:#8b949e; --g:#3fb950; --y:#d29922; --b:#58a6ff; --r:#f0883e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 "IBM Plex Mono", ui-monospace, monospace; background:var(--bg); color:var(--fg); padding:24px 16px 80px; }
+  h1 { font-size:1.1rem; font-weight:600; letter-spacing:.02em; }
+  h1 span { color:var(--y); }
+  p.lead { color:var(--mut); max-width:42rem; }
+  .confirm { border:1px solid rgba(63,185,80,.35); background:rgba(63,185,80,.06); padding:12px 14px; border-radius:8px; max-width:42rem; margin:1rem 0; }
+  .confirm b { color:var(--g); }
+  .grid { display:grid; gap:10px; max-width:52rem; margin-top:1.25rem; }
+  @media(min-width:720px){ .grid { grid-template-columns:1fr 1fr; } }
+  .card { border:1px solid #30363d; border-radius:8px; padding:12px; background:#161b22; }
+  .card h2 { margin:0 0 6px; font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--mut); }
+  .card code { color:var(--b); font-size:.85rem; }
+  .card p { margin:6px 0 0; font-size:.85rem; color:var(--mut); }
+  #trace { margin-top:1.5rem; max-width:52rem; }
+  #trace table { width:100%; border-collapse:collapse; font-size:.8rem; }
+  #trace th, #trace td { text-align:left; padding:6px 8px; border-bottom:1px solid #21262d; }
+  #trace th { color:var(--mut); font-weight:500; }
+  #peaks { margin-top:1.5rem; height:120px; max-width:52rem; background:#161b22; border:1px solid #30363d; border-radius:8px; }
+  a { color:var(--b); }
+  footer { margin-top:2rem; color:var(--mut); font-size:.75rem; }
+</style>
+</head>
+<body>
+<!-- nav-ring: anthill tunnels -->
+<div id="nav-ring" style="position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:999;
+  display:flex;gap:6px;padding:4px 12px;background:rgba(1,4,9,0.85);border:1px solid rgba(88,166,255,0.15);
+  border-radius:20px;font:11px monospace;pointer-events:auto;flex-wrap:wrap;max-width:90vw;justify-content:center;">
+  <a href="/" style="color:#58a6ff;text-decoration:none" title="HUD viewport">&#9672; hud</a>
+  <span style="color:#30363d">&middot;</span>
+  <a href="/story/" style="color:#f0883e;text-decoration:none" title="stories">&#9998; story</a>
+  <span style="color:#30363d">&middot;</span>
+  <a href="/explore.html" style="color:#3fb950;text-decoration:none" title="explore feeds">&#9681; explore</a>
+  <span style="color:#30363d">&middot;</span>
+  <a href="/trail.html" style="color:#d29922;text-decoration:none" title="the trail">&#9737; trail</a>
+  <span style="color:#30363d">&middot;</span>
+  <a href="/science/" style="color:#a371f7;text-decoration:none" title="science">&#9883; science</a>
+  <span style="color:#30363d">&middot;</span>
+  <a href="/philosophy/" style="color:#f85149;text-decoration:none" title="philosophy">&#9672; philosophy</a>
+  <span style="color:#30363d">&middot;</span>
+  <a href="/klein.html" style="color:#58a6ff;text-decoration:none" title="Klein gate">&#8734; klein</a>
+  <span style="color:#30363d">&middot;</span>
+  <a href="/identity.html" style="color:#3fb950;text-decoration:none" title="sovereign identity">&#9733; identity</a>
+  <span style="color:#30363d">&middot;</span>
+  <a href="/gates.html" style="color:#d29922;text-decoration:none" title="every gate">&#9741; gates</a>
+</div>
+
+  <h1>chromatograph — <span>all differentials</span></h1>
+  <p class="lead">Sample goes in. Mobile phase carries. Stationary phase sticks. Detector draws peaks.
+  Pollen in, pollen out, leaks — not three substances. Three signed differentials on one column.</p>
+
+  <div class="confirm">
+    <b>CONFIRM:</b> in = d(inbound)/dt · attract.
+    out = d(outbound)/dt · (repel | gift).
+    leak = d(conserved)/d(rung) ≠ 0.
+    mass = F/a (derived from differentials).
+    velocity, acceleration, jerk = 1st, 2nd, 3rd.
+    <b>ALL differentials.</b>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h2>in</h2><code>d(inbound)/dt</code><p>Accretion. Attracted mass falling into the well.</p></div>
+    <div class="card"><h2>out</h2><code>d(outbound)/dt</code><p>Emission. Wind we blow — 200 / 403 / 302 / 404.</p></div>
+    <div class="card"><h2>leak</h2><code>d(conserved)/d(fold)</code><p>Klein rung leak. π remainder. organ departure. life, not only failure.</p></div>
+    <div class="card"><h2>mass</h2><code>m = F_net / a</code><p>Derived. Not a raw noun until F and a are measured.</p></div>
+  </div>
+
+  <canvas id="peaks" width="800" height="120" aria-label="morning chromatogram peaks"></canvas>
+
+  <div id="trace">
+    <table>
+      <thead><tr><th>rt</th><th>peak</th><th>differential</th><th>phase</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    senses run back through this column ·
+    <a href="/data/sense-chromatograph.json">sense-chromatograph.json</a> ·
+    <a href="/data/galactic-pollen-mass.json">galactic-pollen-mass.json</a> ·
+    <a href="/">hud</a>
+  </footer>
+
+<script>
+fetch('/data/sense-chromatograph.json').then(r=>r.json()).then(d=>{
+  const peaks = (d.chromatogram_peaks_this_morning||[]);
+  const tb = document.getElementById('rows');
+  peaks.forEach(p=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+p.rt+'</td><td>'+p.peak+'</td><td>'+p.diff+'</td><td>'+p.phase+'</td>';
+    tb.appendChild(tr);
+  });
+  const c = document.getElementById('peaks');
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+  ctx.fillStyle = '#161b22'; ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle = '#30363d'; ctx.beginPath(); ctx.moveTo(0,h-20); ctx.lineTo(w,h-20); ctx.stroke();
+  const colors = ['#3fb950','#d29922','#58a6ff','#f0883e','#bc8cff','#ffffff','#8b949e','#3fb950','#d29922'];
+  peaks.forEach((p,i)=>{
+    const x = 40 + i * ((w-60)/Math.max(peaks.length-1,1));
+    const amp = 30 + (i%3)*25;
+    ctx.strokeStyle = colors[i%colors.length];
+    ctx.beginPath();
+    ctx.moveTo(x-12, h-20);
+    ctx.quadraticCurveTo(x, h-20-amp, x+12, h-20);
+    ctx.stroke();
+  });
+}).catch(()=>{});
+</script>
+
+<!-- GAIA BEACON — the null middle -->
+<div style="position:fixed;bottom:0;left:0;right:0;padding:4px 8px;background:rgba(10,10,15,0.95);border-top:1px solid #222;font-family:monospace;font-size:11px;display:flex;justify-content:center;gap:12px;z-index:9999">
+<a href="/forge.html" style="color:#d4a017;text-decoration:none">🔥 forge</a>
+<a href="/colosseum.html" style="color:#c0392b;text-decoration:none">⚔ arena</a>
+<a href="/nav-hub.html" style="color:#27ae60;text-decoration:none">🗺 hub</a>
+<a href="/onboard" style="color:#d4a017;text-decoration:none;font-weight:700">◯ deploy</a>
+<a href="/" style="color:#3498db;text-decoration:none">👁 HUD</a>
+<span style="color:#666">c=πr²/O</span>
+</div>
+</body>
+</html>

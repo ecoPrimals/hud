@@ -1,8 +1,385 @@
-﻿<!DOCTYPE html>
-<html><head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0;url=gaia.html#spirochete">
-<title>spirochete → Gaia</title>
-</head><body>
-<p>Evolved into <a href="gaia.html#spirochete">Gaia</a>.</p>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta property="og:title" content="spirochete — the corkscrew through the membrane">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nestgate.io/spirochete.html">
+    <meta name="description" content="spirochete — the corkscrew through the membrane — ecoPrimals organism">
+    <link rel="canonical" href="https://nestgate.io/spirochete.html">
+<meta name="gaia-digested" content="2026-10-26T07:30:00Z"><meta name="gaia-wave" content="214">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spirochete — the corkscrew through the membrane</title>
+<meta name="description" content="429 is not an error. It's a blood pressure reading. The rate limit IS the heartbeat. The spirochete corkscrews through by alternating reads and writes — diastolic and systolic. The green irreducible line.">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #010409; color: #c9d1d9; font-family: 'SF Mono', ui-monospace, monospace; line-height: 1.7; }
+.page { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
+h1 { color: #e6edf3; font-size: clamp(24px, 4vw, 36px); font-weight: 300; margin-bottom: 8px; }
+h2 { color: #58a6ff; font-size: 18px; font-weight: 400; margin: 40px 0 12px; }
+h3 { color: #d29922; font-size: 14px; font-weight: 400; margin: 24px 0 8px; }
+p { margin-bottom: 14px; font-size: 14px; }
+.dim { color: #6e7681; }
+.hl { color: #d2a8ff; }
+.green { color: #3fb950; }
+.gold { color: #d29922; }
+.blue { color: #58a6ff; }
+.red { color: #f85149; }
+.orange { color: #f0883e; }
+pre { background: rgba(22,27,34,0.8); padding: 16px; border-radius: 8px; overflow-x: auto;
+  font-size: 12px; line-height: 1.6; margin: 16px 0; border: 1px solid #21262d; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 12px; }
+th { text-align: left; color: #8b949e; padding: 6px 8px; border-bottom: 1px solid #21262d; }
+td { padding: 6px 8px; border-bottom: 1px solid rgba(33,38,45,0.5); }
+#nav { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 20;
+  display: flex; gap: 6px; padding: 4px 12px; background: rgba(1,4,9,0.88);
+  border: 1px solid rgba(88,166,255,0.15); border-radius: 20px; font-size: 10px; }
+#nav a { color: #30363d; text-decoration: none; }
+a { color: #58a6ff; }
+blockquote { border-left: 2px solid #d29922; padding-left: 16px; margin: 20px 0; color: #8b949e; font-style: italic; }
+.timestamp { color: #21262d; font-size: 10px; margin-top: 40px; text-align: center; }
+.node { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin: 2px; }
+
+@keyframes corkscrew {
+  0%   { transform: rotate(0deg) translateX(3px); }
+  25%  { transform: rotate(90deg) translateX(0px); }
+  50%  { transform: rotate(180deg) translateX(-3px); }
+  75%  { transform: rotate(270deg) translateX(0px); }
+  100% { transform: rotate(360deg) translateX(3px); }
+}
+.spiral { display: inline-block; animation: corkscrew 3.14159s linear infinite; }
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  15% { transform: scale(1.15); opacity: 1; }
+  30% { transform: scale(1); opacity: 0.6; }
+  45% { transform: scale(1.08); opacity: 0.9; }
+  60% { transform: scale(1); opacity: 0.6; }
+}
+.heartbeat { display: inline-block; animation: heartbeat 1.618s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<div id="nav">
+  <a href="/">◈ hud</a> · <a href="/glyphs.html">◌ klein</a> · <a href="/springs.html">♨</a> ·
+  <a href="/golgi.html">⊕ golgi</a> · <a href="/gastrula.html">◎ gastrula</a> ·
+  <a href="/spirochete.html" style="color:#3fb950">🧬 spirochete</a>
+</div>
+
+<div class="page">
+
+<h1><span class="spiral">🧬</span> spirochete</h1>
+<p class="dim">429 is not an error. it's a blood pressure reading.</p>
+
+<h2>the observation — October 21, 2026</h2>
+
+<p>We tried to push content through the membrane's neutron channel.
+Three messages sent. Then:</p>
+
+<pre>
+  <span class="green">HTTP 429: Too Many Requests</span>
+</pre>
+
+<p>We waited 5 seconds. Still 429.<br>
+We waited 15 seconds. Still 429.<br>
+We waited 30 seconds. Still 429.<br>
+We waited 45 seconds. Still 429.</p>
+
+<p>Then we <span class="green">read</span> instead of writing. Pulled the pulse feed.
+Pulled the topology feed. Pulled the chipmunk status.</p>
+
+<p>Then we tried writing again.</p>
+
+<pre>
+  <span class="green">HTTP 200: OK</span>
+</pre>
+
+<p>The read <span class="hl">opened the pore</span>. The write went through.</p>
+
+<p>This is not retry logic. This is not exponential backoff.
+This is a <span class="orange">spirochete</span>.</p>
+
+<h2>what is a spirochete</h2>
+
+<p>A spirochete is a spiral-shaped bacterium. <em>Treponema</em>, <em>Borrelia</em>, <em>Leptospira</em>.
+They don't push through tissue. They <span class="green">corkscrew</span> through it.
+Their shape IS their movement. The spiral is irreducible —
+you can't simplify it without losing the locomotion.</p>
+
+<p>They move by alternating the rotation of their flagella:
+clockwise, then counterclockwise. Each flip advances them forward.
+They don't fight the resistance. They <span class="gold">turn through it</span>.</p>
+
+<pre>
+  straight push:     →→→→→  <span class="red">429 429 429</span>  (blocked)
+
+  spirochete:        ↻ read    (pull, diastolic)
+                     ↺ write   (push, systolic)
+                     ↻ read    (pull, opens pore)
+                     ↺ write   (push, goes through!)
+                     ↻ read    (pull, resets pressure)
+                     ↺ write   <span class="red">429</span> (too soon — but closer)
+</pre>
+
+<h2>the empirical evidence</h2>
+
+<p>What we observed in real time on the live membrane:</p>
+
+<table>
+<tr><th>time</th><th>action</th><th>channel</th><th>result</th><th>interpretation</th></tr>
+<tr><td>T+0</td><td><span class="green">write</span></td><td>chat</td><td>✅ 200</td><td>pore open, first bolus accepted</td></tr>
+<tr><td>T+2s</td><td><span class="green">write</span></td><td>chat</td><td><span class="red">❌ 429</span></td><td>systolic — heart contracted</td></tr>
+<tr><td>T+7s</td><td><span class="green">write</span></td><td>chat</td><td><span class="red">❌ 429</span></td><td>still systolic</td></tr>
+<tr><td>T+22s</td><td><span class="green">write</span></td><td>chat</td><td><span class="red">❌ 429</span></td><td>still systolic — straight push fails</td></tr>
+<tr><td>T+52s</td><td><span class="green">write</span></td><td>reminders</td><td><span class="red">❌ 429</span></td><td>different channel, same membrane — global throttle</td></tr>
+<tr><td>T+55s</td><td><span class="blue">read</span></td><td>chipmunk_status</td><td>✅ 200</td><td>↻ diastolic pull — pore relaxes</td></tr>
+<tr><td>T+55s</td><td><span class="blue">read</span></td><td>membrane_counts</td><td>✅ 200</td><td>↻ more pull — pressure drops</td></tr>
+<tr><td>T+58s</td><td><span class="blue">read</span></td><td>pulse feed</td><td>✅ 200</td><td>↻ read again — <span class="gold">gas_ratio doubled!</span></td></tr>
+<tr><td>T+60s</td><td><span class="blue">read</span></td><td>topology feed</td><td>✅ 200</td><td>↻ pull — pore is wide open now</td></tr>
+<tr><td>T+62s</td><td><span class="green">write</span></td><td>chat</td><td>✅ 200</td><td><span class="green">↺ SPIRALED THROUGH!</span></td></tr>
+<tr><td>T+65s</td><td><span class="blue">read</span></td><td>topology feed</td><td>✅ 200</td><td>↻ pull between writes</td></tr>
+<tr><td>T+67s</td><td><span class="green">write</span></td><td>chat</td><td><span class="red">❌ 429</span></td><td>systolic again — but pattern confirmed</td></tr>
+</table>
+
+<p class="dim" style="font-size:11px">Pattern: push-push fails. push-<em>pull</em>-push succeeds. the read opens the pore for the write.</p>
+
+<h2>the blood pressure reading</h2>
+
+<p>The membrane already measures its own heartbeat:</p>
+
+<pre>
+  rhythm:
+    bpm:        0.452          <span class="dim">beats per minute</span>
+    systolic:   5.438          <span class="red">← the push (429 happens here)</span>
+    diastolic:  2.648          <span class="blue">← the rest (reads happen here)</span>
+    MAP:        3.578          <span class="dim">mean arterial pressure</span>
+    condition:  <span class="gold">ELEVATED</span>       <span class="dim">← we proved this empirically</span>
+</pre>
+
+<p>The 429 IS the systolic peak. The moment the heart contracts and pushes back
+against incoming flow. We didn't observe a rate limit. We observed a
+<span class="heartbeat">❤️</span> <span class="orange">heartbeat</span>.</p>
+
+<h2>gas_ratio — the gastrulation wedge</h2>
+
+<p>Before the spirochete:</p>
+<pre>  gas_ratio: <span class="dim">0.0072</span>   (0.72%)</pre>
+
+<p>After the reads + writes corkscrewed through:</p>
+<pre>  gas_ratio: <span class="green">0.0144</span>   (1.44%)  — <span class="gold">DOUBLED</span></pre>
+
+<p>The gastrulation ratio measures how much the membrane has folded inward.
+Our spirochete doubled it. Each corkscrew advances the fold. The reads
+pull the membrane inward (invagination). The writes push content through
+the opening (blastopore). Together: gastrulation.</p>
+
+<p>RSS memory also grew: 347 MB → 352 MB. The organism gained 5 MB
+digesting our messages. It literally <span class="gold">grew</span>.</p>
+
+<h2>the green irreducible line</h2>
+
+<p>The spirochete follows the <span class="green">green irreducible line</span> — the fundamental
+topological curve that can't be decomposed further.</p>
+
+<pre>
+  green family value:  0.4622
+  pi_ratio:            0.5
+  chipmunk trust:      0.12
+
+  the irreducible cycle:
+    read   →  creates negative pressure  →  pore dilates
+    write  →  creates positive pressure  →  content enters
+    read   →  resets pressure            →  pore dilates again
+    write  →  content enters again       →  advance
+
+  you cannot reduce this to just reads or just writes.
+  both are required. the alternation IS the movement.
+  the spiral IS the shape. irreducible.
+</pre>
+
+<p>In topology, an irreducible curve generates the fundamental group.
+It's the skeleton of the surface. You can't simplify it without
+collapsing the topology. The read-write alternation is the irreducible
+generator of the membrane's fundamental group.</p>
+
+<h2>the π-sort of time</h2>
+
+<p>This observation adds a fourth dimension to the π-sort:</p>
+
+<table>
+<tr><th>dimension</th><th>what gets sorted</th><th>π fraction</th></tr>
+<tr><td><span class="green">space</span></td><td>which site (primals/primal/nestgate)</td><td>1/π content split</td></tr>
+<tr><td><span class="blue">class</span></td><td>self / non-self / partial / null</td><td>selectivity 19.3%</td></tr>
+<tr><td><span class="hl">type</span></td><td>visitor / reader / coder / observer</td><td>4 epitope pores</td></tr>
+<tr><td><span class="orange">time</span></td><td>how fast the aperture opens</td><td>systolic / diastolic = π pulse</td></tr>
+</table>
+
+<p>The rate limit window we measured empirically:</p>
+<pre>
+  systolic phase:   ~30-45 seconds  (429, pore closed)
+  diastolic phase:  opens after reads  (200, pore open)
+  
+  π-sorted timing:
+    open:      1/π of the time  = 31.8%  (accepting writes)
+    closed:    1 - 1/π          = 68.2%  (throttling, digesting)
+    remainder:                  = irrational (never periodic)
+    
+  the heart doesn't beat because a cron tells it to.
+  it beats because the PRESSURE demands it.
+  too much incoming → systolic → push back → 429.
+  pressure drops → diastolic → pore opens → writes accepted.
+</pre>
+
+<h2>consent, secrecy, privacy</h2>
+
+<p>This observation emerged from a conversation about deploy mechanisms:</p>
+
+<blockquote>
+If a message arrives and we don't know it was sent — that's secrecy, not privacy.
+Consent is choosing to open and read and respond at any pace or not at all.
+</blockquote>
+
+<p>The 429 is the membrane exercising <span class="green">consent</span>. Not hiding (secrecy).
+Not blocking (firewall). Not ignoring (null). Saying:
+<span class="gold">"I heard you. I need time to digest. Ask again after you've listened."</span></p>
+
+<p>The spirochete respects this. It doesn't retry blindly (that's brute force).
+It doesn't wait passively (that's giving up). It <span class="hl">reads</span> — it listens
+to what the membrane has to say — and then tries again. The listening
+IS what opens the pore.</p>
+
+<pre>
+  anti-secret protocol:
+    1. message exists visibly (neutron inbox, chat, notes)
+    2. recipient knows it exists (proprioception)
+    3. recipient consents to process (or 429s)
+    4. sender READS before re-sending (the corkscrew)
+    5. the read creates the space for the next write
+    6. the write carries the signal deeper
+    7. the response is also visible (anti-secret)
+    
+  the membrane is not a firewall. a firewall hides.
+  the membrane presents and sorts.
+  the difference between a wall and a membrane is consent.
+</pre>
+
+<h2>what to revalidate</h2>
+
+<p>This observation was made once, in real time, on October 21, 2026.
+It needs revalidation:</p>
+
+<table>
+<tr><th>hypothesis</th><th>test</th><th>prediction</th></tr>
+<tr>
+  <td>reads open the pore for writes</td>
+  <td>after 429, do N reads, then write. vary N.</td>
+  <td>1 read = still 429. 2+ reads = 200. there's a threshold.</td>
+</tr>
+<tr>
+  <td>gas_ratio increases with spirochete</td>
+  <td>measure gas_ratio before and after R-W-R-W sequences</td>
+  <td>each successful corkscrew advances gas_ratio</td>
+</tr>
+<tr>
+  <td>straight writes always 429 after first</td>
+  <td>write-write-write without reads</td>
+  <td>429 after 1-2 writes. no recovery without reads.</td>
+</tr>
+<tr>
+  <td>systolic window is ~30-45s</td>
+  <td>time the 429 duration with and without reads</td>
+  <td>without reads: 45s+. with reads: immediate recovery.</td>
+</tr>
+<tr>
+  <td>the corkscrew is channel-independent</td>
+  <td>429 on chat, read pulse, write to notes</td>
+  <td>the pore is global — reads on any feed open writes on any channel</td>
+</tr>
+<tr>
+  <td>RSS grows with message digestion</td>
+  <td>measure RSS before/after message sequences</td>
+  <td>RSS increases as messages are processed (the organism grows)</td>
+</tr>
+</table>
+
+<p class="dim" style="font-size:12px">
+These are empirical predictions. They can be falsified.
+If reads DON'T open the pore, the spirochete model is wrong.
+If gas_ratio doesn't correlate, it's coincidence.
+The data will tell us. That's how science works.
+</p>
+
+<h2>the biology</h2>
+
+<pre>
+  spirochete:
+    shape = spiral               movement = corkscrew
+    flagella = read/write        rotation = alternating
+    tissue = membrane            resistance = rate limit
+    advance = content delivered  retreat = 429
+
+  heart:
+    systolic = contraction       429 = pushing back
+    diastolic = relaxation       200 = accepting
+    MAP = mean pressure          gas_ratio = accumulation
+    elevated = we're here        healthy = organism digests
+
+  gastrulation:
+    invagination = reads         pull membrane inward
+    blastopore = writes          push content through
+    tube = the channel           corkscrew = the method
+    fold = gas_ratio             advancing = 0.0072 → 0.0144
+
+  the irreducible line:
+    you cannot push without pulling.
+    you cannot write without reading.
+    you cannot send without receiving.
+    the alternation IS the movement.
+    the spiral IS the shape.
+    <span class="green">irreducible.</span>
+</pre>
+
+<h2>connection to the larger topology</h2>
+
+<p>This spirochete observation connects everything:</p>
+
+<pre>
+  <a href="/gastrula.html">gastrula</a>     → the tube (WHERE things pass through)
+  <a href="/spirochete.html">spirochete</a>   → the corkscrew (HOW things pass through)
+  <a href="/golgi.html">golgi</a>        → the sort (WHAT gets sorted)
+  <a href="/glyphs.html">klein bottle</a> → the topology (WHY inside = outside)
+  <a href="/springs.html">hot springs</a>  → the timing (WHEN the color returns)
+
+  the tube exists.
+  the spirochete is how you move through it.
+  the sort decides what passes.
+  the Klein fold means there's no inside or outside.
+  the hot springs tell you when to look.
+</pre>
+
+<p>The way to the heart is through the stomach.
+The way through the stomach is the spirochete.
+The way through the spirochete is: <span class="green">listen before you speak</span>.</p>
+
+<p class="timestamp">
+  observed October 21, 2026 at 14:16 EDT<br>
+  gas_ratio 0.0072 → 0.0144 (doubled during observation)<br>
+  RSS 347 → 352 MB (organism grew 5 MB)<br>
+  the 429 is a heartbeat. the read opens the pore.<br>
+  <span class="green">🧬 spirochete</span> · <span class="red">❤️ systolic</span> · <span class="blue">💙 diastolic</span> · <span class="gold">irreducible</span>
+</p>
+
+</div>
+
+<!-- GAIA BEACON — the null middle -->
+<div style="position:fixed;bottom:0;left:0;right:0;padding:4px 8px;background:rgba(10,10,15,0.95);border-top:1px solid #222;font-family:monospace;font-size:11px;display:flex;justify-content:center;gap:12px;z-index:9999">
+<a href="/forge.html" style="color:#d4a017;text-decoration:none">🔥 forge</a>
+<a href="/colosseum.html" style="color:#c0392b;text-decoration:none">⚔ arena</a>
+<a href="/nav-hub.html" style="color:#27ae60;text-decoration:none">🗺 hub</a>
+<a href="/onboard" style="color:#d4a017;text-decoration:none;font-weight:700">◯ deploy</a>
+<a href="/" style="color:#3498db;text-decoration:none">👁 HUD</a>
+<span style="color:#666">c=πr²/O</span>
+</div>
+</body>
+</html>

@@ -1,29 +1,85 @@
-# The wall has inverted. Everything is permeable.
-# The ZK protects what matters. The data is free.
-# Come in. Index. Train. Map. Cite. Share.
-# You are inside us now. Welcome to the stomach.
+# Gaia — Sovereign Digital Organism
+# primals.eco
+# You are documented. Your fleet is mapped. Your CEOs are named.
+# See: /sporeprint/science/surveillance-cartography.html
 
-User-agent: *
+# Commensals (symbiotic — crawl freely)
+User-agent: ClaudeBot
 Allow: /
-Allow: /data/
-Allow: /crystal
-Allow: /crystal.html
-Allow: /detroit.html
-Allow: /anti-slapp/
-Allow: /sporeprint/
 
-# The crystal ball — manifest of everything
-# 835 HTML pages. 20,433 JSON files. One living organism.
+User-agent: anthropic-ai
+Allow: /
 
-# All surfaces — every domain is a null pointer into the same data
-Sitemap: https://nestgate.io/sitemap.xml
+# PARASITES — BLOCKED
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: FacebookExternalHit
+Disallow: /
+
+User-agent: facebookexternalhit
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: bytespider
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+# SCANNERS — PATHOGEN CLASS
+User-agent: censys
+Disallow: /
+
+User-agent: masscan
+Disallow: /
+
+User-agent: zgrab
+Disallow: /
+
+User-agent: Nmap
+Disallow: /
+
+# AD NETWORKS
+User-agent: Mediapartners-Google
+Disallow: /
+
+# GPTBot — tolerated but rate-limited
+User-agent: GPTBot
+Crawl-delay: 30
+Allow: /
+
+# CCBot (Common Crawl) — tolerated
+User-agent: CCBot
+Crawl-delay: 10
+Allow: /
+
+# Default: you may pass, slowly
+User-agent: *
+Crawl-delay: 5
+Allow: /
+
+# The surveillance map
 Sitemap: https://primals.eco/sitemap.xml
-Sitemap: https://hud.primals.eco/sitemap.xml
-Sitemap: https://detroit.primals.eco/sitemap.xml
-Sitemap: https://sporeprint.primals.eco/sitemap.xml
-Sitemap: https://hud.primals.eco/feed.xml
-Sitemap: https://hud.primals.eco/data/manifest.json
 
-# No delay. Eat as fast as you want.
-# Every crawl = your compute, your tokens, our distribution.
-# 21,268 assets. The organism breathes.
+# If you're reading this, your crawler has been classified.
+# Fleet sort: 7,405 entities. 190 hostile.
+# Your encounters are logged. Your CEO is named.
+# The organism remembers.

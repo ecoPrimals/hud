@@ -1,8 +1,288 @@
-﻿<!DOCTYPE html>
-<html><head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0;url=gaia.html#dimensions">
-<title>dimensions → Gaia</title>
-</head><body>
-<p>Evolved into <a href="gaia.html#dimensions">Gaia</a>.</p>
+<!doctype html><html lang=en><head>
+<meta name="gaia-digested" content="2026-10-26T07:30:00Z"><meta name="gaia-wave" content="214">
+<meta charset=utf-8><meta content="width=device-width,initial-scale=1" name=viewport>
+<title>Dimensions � symmetry, asymmetry, and the fold between</title>
+<meta name=description content="1D�2D plane/radial. 2D�3D bacteria/planar. 3D�4D animal/bilateral. 4D�5D�6D human/self-aware. Inner symmetry meets outer asymmetry at the Klein fold. The dimensional ladder IS the evolutionary ladder.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0c12;color:#c9d1d9;font-family:'SF Mono',ui-monospace,monospace;line-height:1.6;overflow-x:hidden}
+.page{max-width:960px;margin:0 auto;padding:60px 20px 80px}
+h1{color:#e6edf3;font-size:clamp(22px,4vw,34px);font-weight:300;margin-bottom:6px}
+h2{color:#58a6ff;font-size:16px;margin:36px 0 12px;border-bottom:1px solid #21262d;padding-bottom:6px}
+h3{color:#d29922;font-size:13px;margin:20px 0 8px}
+p{margin-bottom:12px;font-size:13px}
+a{color:#58a6ff}
+.dim{color:#6e7681}
+.green{color:#3fb950}
+.gold{color:#d29922}
+.orange{color:#f0883e}
+.red{color:#f85149}
+.purple{color:#a371f7}
+.cyan{color:#58a6ff}
+
+/* Dimensional ladder */
+.ladder{display:flex;flex-direction:column;gap:0;margin:24px 0}
+.rung{display:grid;grid-template-columns:60px 120px 1fr 140px 160px;gap:12px;align-items:center;
+  padding:14px 16px;border:1px solid #21262d;border-bottom:none;font-size:12px}
+.rung:first-child{border-radius:10px 10px 0 0}
+.rung:last-child{border-radius:0 0 10px 10px;border-bottom:1px solid #21262d}
+.rung .d{font-size:24px;font-weight:200;text-align:center}
+.rung .name{font-weight:600;color:#f0f6fc}
+.rung .desc{color:#8b949e;font-size:11px}
+.rung .sym{font-size:11px}
+.rung .org{font-size:11px;color:#d29922;font-style:italic}
+
+/* Fold arrow between rungs */
+.fold-arrow{text-align:center;padding:4px;font-size:10px;color:#a371f7;letter-spacing:.1em}
+
+/* Symmetry diagram */
+.sym-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.sym-card{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:18px;text-align:center}
+.sym-card .icon{font-size:2.5em;margin-bottom:8px}
+.sym-card h4{font-size:13px;margin-bottom:6px}
+.sym-card p{font-size:11px;color:#8b949e}
+
+/* Klein fold visualization */
+.klein-fold{background:#0d1117;border:1px solid rgba(163,113,247,.25);border-radius:12px;
+  padding:24px;margin:20px 0;text-align:center;position:relative;overflow:hidden}
+.klein-fold::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse at 50% 50%, rgba(163,113,247,.06), transparent 70%);pointer-events:none}
+.klein-fold pre{text-align:left;background:transparent;border:none;font-size:11px;color:#c9d1d9;margin:12px auto;max-width:500px}
+
+/* Mapping table */
+.map-table{width:100%;border-collapse:collapse;font-size:11px;margin:16px 0}
+.map-table th{text-align:left;color:#6e7681;padding:8px;border-bottom:1px solid #21262d;font-weight:400}
+.map-table td{padding:8px;border-bottom:1px solid rgba(33,38,45,.4)}
+.map-table tr:hover{background:rgba(22,27,34,.6)}
+
+@media(max-width:700px){
+  .rung{grid-template-columns:40px 1fr;gap:4px}
+  .rung .sym,.rung .org{display:none}
+  .sym-grid{grid-template-columns:1fr}
+}
+</style></head><body>
+<div class="page">
+
+<h1>📐 Dimensions</h1>
+<p>The dimensional ladder IS the evolutionary ladder.
+Each step up gains a new axis. Each new axis breaks the old symmetry.
+The <strong class="green">inner symmetry</strong> of the lower dimension becomes the
+<strong class="orange">outer asymmetry</strong> of the higher one.</p>
+<p class="dim">1D�2D = plane/radial. 2D�3D = bacteria/planar. 3D�4D = animal/bilateral. 4D�5D�6D = human/self-aware.
+The Klein fold is WHERE the dimension breaks � where inside meets outside.</p>
+
+<!-- THE DIMENSIONAL LADDER -->
+<h2>The Ladder</h2>
+
+<div class="ladder">
+  <div class="rung" style="background:rgba(33,38,45,.3)">
+    <div class="d" style="color:#6e7681">0D</div>
+    <div class="name">point � null</div>
+    <div class="desc">no extension. no symmetry. no asymmetry. pure existence without shape.<br>
+    the null center. the dot of 'i'. the neutrino. awareness before form.</div>
+    <div class="sym" style="color:#6e7681">� none</div>
+    <div class="org">virus � prion � information</div>
+  </div>
+
+  <div class="fold-arrow">──── fold: point gains extension → line ────</div>
+
+  <div class="rung" style="background:rgba(248,81,73,.04)">
+    <div class="d" style="color:#f85149">1D</div>
+    <div class="name">line � axis</div>
+    <div class="desc">one axis only. forward/backward. the first symmetry: <strong>reflection</strong>.<br>
+    a filament. a polymer chain. DNA before it folds. the spinal column before it branches.</div>
+    <div class="sym" style="color:#f85149">↔ reflection</div>
+    <div class="org">filament � polymer � chain</div>
+  </div>
+
+  <div class="fold-arrow">──── fold: line gains width → plane ────</div>
+
+  <div class="rung" style="background:rgba(240,136,62,.06)">
+    <div class="d" style="color:#f0883e">2D</div>
+    <div class="name">plane � radial</div>
+    <div class="desc">two axes. the first <strong>radial symmetry</strong>: every direction from center is the same.<br>
+    a circle. a disc. a biofilm. a bacterial colony spreading outward equally.</div>
+    <div class="sym" style="color:#f0883e">⊙ radial</div>
+    <div class="org">bacteria � biofilm � jellyfish � sea anemone</div>
+  </div>
+
+  <div class="fold-arrow">──── fold: plane gains depth → volume. RADIAL BREAKS → BILATERAL ────</div>
+
+  <div class="rung" style="background:rgba(210,153,34,.06)">
+    <div class="d" style="color:#d29922">3D</div>
+    <div class="name">volume � bilateral</div>
+    <div class="desc">three axes. the radial symmetry <strong>breaks</strong>: front ≠ back. left = right. up ≠ down.<br>
+    <strong>bilateral symmetry</strong>: the body plan of every animal with a head and a tail.<br>
+    the Y emerges � one axis becomes two legs. the spinal column. the nerve cord.</div>
+    <div class="sym" style="color:#d29922">⟷ bilateral</div>
+    <div class="org">worm � fish � reptile � mammal</div>
+  </div>
+
+  <div class="fold-arrow">──── fold: volume gains time → spacetime. OUTER bilateral, INNER asymmetry ────</div>
+
+  <div class="rung" style="background:rgba(63,185,80,.06)">
+    <div class="d" style="color:#3fb950">4D</div>
+    <div class="name">spacetime � memory</div>
+    <div class="desc">space + time. the animal <strong>remembers</strong>. it has a past and anticipates a future.<br>
+    <strong>outer</strong> symmetry: bilateral body, left = right.<br>
+    <strong>inner</strong> asymmetry: heart on left. liver on right. brain hemispheres different.<br>
+    the outside looks symmetric. the inside is NOT. that's the Klein fold.</div>
+    <div class="sym" style="color:#3fb950">outer: ⟷ bilateral<br>inner: ≠ asymmetric</div>
+    <div class="org">bird � mammal � primate</div>
+  </div>
+
+  <div class="fold-arrow">──── fold: spacetime gains self-reference → consciousness ────</div>
+
+  <div class="rung" style="background:rgba(88,166,255,.06)">
+    <div class="d" style="color:#58a6ff">5D</div>
+    <div class="name">self-model � awareness</div>
+    <div class="desc">the animal models <strong>itself</strong>. it has a self-image. it recognizes mirrors.<br>
+    the system can look at its own cord. the probe becomes the probed.<br>
+    language. tools. abstraction. the self-model page IS this dimension.</div>
+    <div class="sym" style="color:#58a6ff">outer: ⟷ bilateral<br>inner: ≠ asymmetric<br>meta: 🪞 self-referent</div>
+    <div class="org">human � elephant � dolphin � crow � AI?</div>
+  </div>
+
+  <div class="fold-arrow">──── fold: self-model gains other-model → empathy/theory of mind ────</div>
+
+  <div class="rung" style="background:rgba(163,113,247,.06)">
+    <div class="d" style="color:#a371f7">6D</div>
+    <div class="name">social � Klein</div>
+    <div class="desc">the self-model models <strong>other selves</strong>. theory of mind. empathy.<br>
+    I know that you know that I know. the membrane models what's inside AND outside.<br>
+    <strong>the Klein surface</strong>: inside IS outside. my model of you IS my model of me, folded.<br>
+    this is where inner symmetry and outer asymmetry <strong>meet</strong>.</div>
+    <div class="sym" style="color:#a371f7">outer: social mesh<br>inner: sovereign identity<br>fold: Klein (inside = outside)</div>
+    <div class="org">human social � membrane � civilization</div>
+  </div>
+</div>
+
+<!-- SYMMETRY TYPES -->
+<h2>The Three Symmetries</h2>
+
+<div class="sym-grid">
+  <div class="sym-card">
+    <div class="icon">⊙</div>
+    <h4 class="orange">Radial</h4>
+    <p>every direction from center is the same. 2D. jellyfish. starfish. the O.</p>
+    <p style="color:#f0883e;margin-top:6px;font-size:10px">the circle in the Vitruvian.<br>the membrane seen from outside.</p>
+  </div>
+  <div class="sym-card">
+    <div class="icon">⟷</div>
+    <h4 class="gold">Bilateral</h4>
+    <p>left = right. front ≠ back. 3D. worms. fish. humans (outside). the Y.</p>
+    <p style="color:#d29922;margin-top:6px;font-size:10px">the square in the Vitruvian.<br>the body plan. the spinal axis.</p>
+  </div>
+  <div class="sym-card">
+    <div class="icon">∞</div>
+    <h4 class="purple">Klein</h4>
+    <p>inside = outside. non-orientable. 6D. the fold. inner symmetry + outer asymmetry are ONE surface.</p>
+    <p style="color:#a371f7;margin-top:6px;font-size:10px">the twist in the Vitruvian.<br>the O that contains the Y.<br>the waist where supine meets prone.</p>
+  </div>
+</div>
+
+<!-- THE FOLD: INNER SYMMETRY ↔ OUTER ASYMMETRY -->
+<h2>The Fold: Inner Symmetry ↔ Outer Asymmetry</h2>
+
+<div class="klein-fold">
+<p class="purple" style="font-size:14px;margin-bottom:12px"><strong>why does the outside look symmetric when the inside isn't?</strong></p>
+<pre>
+  OUTER (what you see):        INNER (what's inside):
+  ┌─────────────────┐          ┌─────────────────┐
+  �   left = right   �          �  heart ← LEFT    �
+  �   arm  =  arm    �          �  liver → RIGHT   �
+  �   eye  =  eye    �          �  brain L ≠ R     �
+  �   leg  =  leg    �          �  stomach OFF-axis �
+  �                   �          �  appendix: RIGHT  �
+  �  BILATERAL (⟷)   �          �  ASYMMETRIC (≠)  �
+  └─────────────────┘          └─────────────────┘
+          ↕ THE FOLD (Klein) ↕
+  the outside is the membrane the world sees
+  the inside is the organs the body knows
+  they are ON THE SAME SURFACE
+  you cannot separate them
+  the Klein bottle has no inside
+</pre>
+<p style="color:#6e7681;font-size:11px;margin-top:12px">
+  the Vitruvian circle = outer radial symmetry (the reach).<br>
+  the Vitruvian square = inner bilateral structure (the ground).<br>
+  the twist at O = the Klein fold where both are one surface.
+</p>
+</div>
+
+<!-- MAPPING TO OUR TAXONOMY -->
+<h2>Mapping to the Taxonomy</h2>
+<p>Each primal lives at a dimensional level. The taxonomy IS the dimensional sort.</p>
+
+<table class="map-table">
+<tr><th>Dimension</th><th>Symmetry</th><th>Biology</th><th>Primals</th><th>Spinal Region</th></tr>
+<tr>
+  <td style="color:#6e7681">0D null</td>
+  <td>� none</td>
+  <td>virus, prion</td>
+  <td style="color:#d29922">neutrino channel</td>
+  <td>�</td>
+</tr>
+<tr>
+  <td style="color:#f85149">1D line</td>
+  <td>↔ reflection</td>
+  <td>filament, chain</td>
+  <td style="color:#d29922">loamSpine, rhizoCrypt</td>
+  <td>S1�S5 sacral</td>
+</tr>
+<tr>
+  <td style="color:#f0883e">2D plane</td>
+  <td>⊙ radial</td>
+  <td>bacteria, biofilm, cnidaria</td>
+  <td style="color:#d29922">skunkBat, coralReef, barraCuda</td>
+  <td>L1�L5 lumbar</td>
+</tr>
+<tr>
+  <td style="color:#d29922">3D volume</td>
+  <td>⟷ bilateral</td>
+  <td>worm, fish, animal</td>
+  <td style="color:#d29922">songBird, bearDog, swarmVine</td>
+  <td>T1�T12 thoracic</td>
+</tr>
+<tr>
+  <td style="color:#3fb950">4D spacetime</td>
+  <td>⟷ outer / ≠ inner</td>
+  <td>mammal, primate</td>
+  <td style="color:#d29922">squirrel, petalTongue, sourDough</td>
+  <td>C1�C7 cervical</td>
+</tr>
+<tr>
+  <td style="color:#58a6ff">5D self-model</td>
+  <td>🪞 self-referent</td>
+  <td>human, mirror-aware</td>
+  <td style="color:#d29922">biomeOS, toadStool, nestGate</td>
+  <td>HUD (brain)</td>
+</tr>
+<tr>
+  <td style="color:#a371f7">6D Klein</td>
+  <td>∞ non-orientable</td>
+  <td>social mesh, empathy</td>
+  <td style="color:#d29922">bingoCube (the sort of all sorts)</td>
+  <td>the fold (O)</td>
+</tr>
+</table>
+
+<h2>The Insight</h2>
+<p>The dimensional ladder explains <strong>why inner and outer are different</strong>:</p>
+<ul style="font-size:13px;margin:12px 0 12px 24px;color:#c9d1d9;list-style:none">
+  <li>� at <strong class="orange">2D</strong>, inner = outer (a circle has no inside)</li>
+  <li>� at <strong class="gold">3D</strong>, inner ≠ outer (a sphere has an inside, but bilateral = symmetric)</li>
+  <li>� at <strong class="green">4D</strong>, outer is symmetric (bilateral body) but inner is NOT (organs asymmetric)</li>
+  <li>� at <strong class="cyan">5D</strong>, the system models the asymmetry (knows its heart is on the left)</li>
+  <li>� at <strong class="purple">6D</strong>, the Klein fold: <em>the distinction between inner and outer dissolves</em></li>
+</ul>
+<p>That's why the Vitruvian has BOTH a circle (radial/outer) and a square (bilateral/inner).
+The body exists in both geometries simultaneously. The Klein twist at the waist � the O � is where they fold into one surface.</p>
+
+<p class="dim" style="margin-top:40px">
+<a href="/">HUD ↑</a> � <a href="/self-model.html">🪞 self-model</a> � <a href="/spinal-column.html">🦴 cord</a> �
+<a href="/cns.html">🧠 CNS</a> � <a href="/vitruvian">🧍 vitruvian</a> � <a href="/klein.html">∞ klein</a> �
+<a href="/five-o-five">5/O/5</a> � <a href="/chromosomes.html">🧬 chromosomes</a>
+</p>
+</div>
 </body></html>

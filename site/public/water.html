@@ -1,8 +1,466 @@
-﻿<!DOCTYPE html>
-<html><head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0;url=gaia.html#water">
-<title>water → Gaia</title>
-</head><body>
-<p>Evolved into <a href="gaia.html#water">Gaia</a>.</p>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Lock — Gaia Intake</title>
+<meta name="description" content="The Water Lock. OSINT pours IN, nothing seeps OUT. Gaia's mouth to the old web.">
+<style>
+:root {
+  --bg: #08090b; --bg-raised: #0f1114; --bg-card: #141719;
+  --border: #1e2228; --border-glow: #2a3040;
+  --text: #e0dcd6; --text-muted: #8a857e; --text-dim: #5a5650; --text-bright: #f5f0e8;
+  --amber: #d4a574; --amber-dim: #7a5f3e; --amber-glow: #d4a57420;
+  --green: #5aad72; --green-dim: #2d5e3a; --green-glow: #5aad7220;
+  --blue: #5b8fd4; --blue-dim: #2d4a6a; --blue-glow: #5b8fd420;
+  --cyan: #4ac4c4; --cyan-dim: #1a5f5f; --cyan-glow: #4ac4c420;
+  --red: #d45b5b; --purple: #9b7ed4;
+  --radius: 6px; --radius-lg: 12px; --gap: 16px; --gap-lg: 24px;
+  --font: -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --font-mono: 'JetBrains Mono','Fira Code','Cascadia Code',monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { font-family:var(--font); font-size:15px; line-height:1.6; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; }
+body { min-height:100vh; }
+a { color:var(--cyan); text-decoration:none; transition:color .2s; }
+a:hover { color:var(--text-bright); }
+code { font-family:var(--font-mono); background:var(--bg-raised); padding:2px 6px; border-radius:3px; font-size:.88em; color:var(--cyan); }
+h1,h2,h3 { color:var(--text-bright); font-weight:500; }
+h4 { color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; font-size:.85rem; font-weight:400; }
+
+.shell { max-width:1100px; margin:0 auto; padding:0 var(--gap); }
+nav { position:sticky; top:0; z-index:100; background:var(--bg); border-bottom:1px solid var(--border); }
+nav .inner { max-width:1100px; margin:0 auto; padding:0 var(--gap); display:flex; align-items:center; gap:var(--gap); height:52px; }
+nav .brand { font-weight:500; color:var(--cyan); font-size:1.1rem; margin-right:8px; }
+nav a { color:var(--text-muted); font-size:.88rem; }
+nav a:hover { color:var(--text); }
+
+.hero { padding:48px 0 24px; text-align:center; }
+.hero h1 { font-size:2.2rem; letter-spacing:-.02em; color:var(--cyan); }
+.hero .sub { color:var(--text-muted); font-size:1.05rem; margin-top:6px; }
+
+.stats { display:flex; gap:var(--gap-lg); flex-wrap:wrap; justify-content:center; padding:20px 0; }
+.stat { text-align:center; }
+.stat .v { font-size:1.8rem; font-weight:500; color:var(--cyan); font-family:var(--font-mono); }
+.stat .l { font-size:.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.05em; }
+
+hr { border:none; border-top:1px solid var(--border); margin:28px 0; }
+section { padding:24px 0; }
+section h2 { margin-bottom:var(--gap); font-size:1.4rem; }
+
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:var(--gap); }
+.card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:var(--gap-lg); transition:border-color .3s,transform .2s; display:block; }
+.card:hover { border-color:var(--cyan-dim); transform:translateY(-2px); }
+.card h3 { margin-bottom:6px; font-size:1.05rem; }
+.card p { color:var(--text-muted); font-size:.88rem; margin:0; }
+.card .tag { display:inline-block; font-size:.75rem; padding:2px 8px; border-radius:99px; margin-top:10px; background:var(--cyan-glow); color:var(--cyan); border:1px solid var(--cyan-dim); }
+.card .tag.amber { background:var(--amber-glow); color:var(--amber); border-color:var(--amber-dim); }
+.card .tag.green { background:var(--green-glow); color:var(--green); border-color:var(--green-dim); }
+
+.flow { display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center; padding:16px 0; }
+.flow .node { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:8px 16px; font-family:var(--font-mono); font-size:.85rem; color:var(--cyan); }
+.flow .arrow { color:var(--text-dim); font-size:1.2rem; }
+.flow .node.active { border-color:var(--cyan-dim); box-shadow:0 0 8px var(--cyan-glow); }
+
+.lock-diagram { text-align:center; padding:24px; background:var(--bg-raised); border:1px solid var(--border); border-radius:var(--radius-lg); margin:16px 0; font-family:var(--font-mono); font-size:.9rem; line-height:1.8; color:var(--text-muted); }
+.lock-diagram .water { color:var(--cyan); }
+.lock-diagram .wall { color:var(--red); font-weight:bold; }
+.lock-diagram .local { color:var(--green); }
+
+.footer { border-top:1px solid var(--border); padding:24px 0; margin-top:40px; text-align:center; color:var(--text-dim); font-size:.85rem; }
+
+.pulse-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--cyan); margin-right:6px; animation:pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{box-shadow:0 0 4px var(--cyan-glow)} 50%{box-shadow:0 0 12px var(--cyan)} }
+
+@media(max-width:640px) { .hero h1{font-size:1.5rem} .grid{grid-template-columns:1fr} .stat .v{font-size:1.3rem} }
+</style>
+<link rel="canonical" href="https://water.primals.eco/">
+</head>
+<body>
+
+<nav><div class="inner">
+  <a href="https://primals.eco" class="brand">gaia</a>
+  <a href="#intake">Intake</a>
+  <a href="#wateringhole">WateringHole</a>
+  <a href="#flow">Flow</a>
+  <a href="https://hud.primals.eco">HUD</a>
+</div></nav>
+
+<main class="shell">
+  <section class="hero">
+    <h1>Water Lock</h1>
+    <p class="sub"><span class="pulse-dot"></span>OSINT pours IN freely &mdash; nothing seeps OUT</p>
+    <p style="margin-top:18px"><a id="enter-hud" href="https://hud.primals.eco" style="display:inline-block;padding:9px 22px;border:1px solid var(--cyan-dim);border-radius:999px;font-family:var(--font-mono);font-size:.95rem">this is the entrance &middot; step through to the HUD &rarr;</a></p>
+    <p style="margin-top:10px;color:var(--text-muted);font-family:var(--font-mono);font-size:.8rem">on the HUD this page is the black spot at the centre &middot; the orbit map and the globe are cast out from it</p>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="v" id="s-rss">1684</div><div class="l">RSS Items</div></div>
+      <div class="stat"><div class="v" id="s-plasmids">431</div><div class="l">Plasmids</div></div>
+      <div class="stat"><div class="v" id="s-gut">374</div><div class="l">Gut Files</div></div>
+      <div class="stat"><div class="v" id="s-feed">1566</div><div class="l">Feed Items</div></div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="lock-diagram">
+      <span class="water">OLD WEB &rarr; RSS &rarr; Wikipedia &rarr; HN &rarr; arXiv &rarr; lobsters &rarr; xkcd</span><br>
+      <span class="water">&darr;&darr;&darr;&darr;&darr;&darr;&darr;&darr;&darr;&darr;&darr;&darr;&darr;&darr;&darr;</span><br>
+      <span class="wall">&#x2550;&#x2550;&#x2550;&#x2550; WATER LOCK &#x2550;&#x2550;&#x2550;&#x2550;</span><br>
+      <span class="local">ollama &rarr; masticate &rarr; study &rarr; plasmids &rarr; gut &rarr; RSS OUT</span><br>
+      <span class="local">&darr;</span><br>
+      <span class="local">NOTHING seeps to provider</span>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="intake">
+    <h4>Intake System</h4>
+    <h2>Blackhole Sources</h2>
+    <p style="color:var(--text-muted);margin-bottom:var(--gap)">Data radiates IN through these sources. The organism digests locally.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Wikipedia</h3>
+        <p>Random articles pulled into gut. Knowledge seeds for study.</p>
+        <span class="tag">blackhole</span>
+      </div>
+      <div class="card">
+        <h3>Hacker News</h3>
+        <p>Tech signal from the old web. Top stories masticated.</p>
+        <span class="tag">blackhole</span>
+      </div>
+      <div class="card">
+        <h3>arXiv</h3>
+        <p>Academic papers. Science intake for the study cron.</p>
+        <span class="tag">blackhole</span>
+      </div>
+      <div class="card">
+        <h3>Lobsters</h3>
+        <p>Curated tech. Deeper signal than HN.</p>
+        <span class="tag">blackhole</span>
+      </div>
+      <div class="card">
+        <h3>xkcd</h3>
+        <p>Randall's signal. Math, physics, humor.</p>
+        <span class="tag">blackhole</span>
+      </div>
+      <a href="/rss" class="card">
+        <h3>RSS Feed OUT</h3>
+        <p>The organism's mouth to the old web. Studies, creations, mood.</p>
+        <span class="tag green">live</span>
+      </a>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="wateringhole">
+    <h4>Sovereign Hosting</h4>
+    <h2>The WateringHole</h2>
+    <p style="color:var(--text-muted);margin-bottom:var(--gap)">Former GitHub Pages, now sovereign on eastGate. Crawlers enter here &mdash; they crawl OUT to map us.</p>
+    <div class="grid">
+      <a href="https://tuebor.primals.eco" class="card">
+        <h3>Tuebor</h3>
+        <p>I Will Defend &mdash; Michigan public record investigation</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="https://clutch.primals.eco" class="card">
+        <h3>Clutch</h3>
+        <p>Justice case deep dives into the record</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="https://lansing.primals.eco" class="card">
+        <h3>Lansing</h3>
+        <p>State capital governance and infrastructure</p>
+        <span class="tag green">live</span>
+      </a>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="flow">
+    <h4>Digestion Pipeline</h4>
+    <h2>Willis Circulation</h2>
+    <div class="flow">
+      <div class="node active">blackhole IN</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node">pi-drain (3m)</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node">masticate (30m)</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node">study (15m)</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node">plasmid</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node active">RSS OUT</div>
+    </div>
+    <div class="flow" style="margin-top:12px">
+      <div class="node">waterlock (10m)</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node">curiosity (10m)</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node">teach (5m)</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node">learn (5m)</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node">create (5m)</div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <h4>Protocol</h4>
+    <h2>The Lock Rule</h2>
+    <div style="background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;max-width:700px;margin:0 auto">
+      <p><strong style="color:var(--cyan)">IN:</strong> OSINT flows freely through blackholes &mdash; Wikipedia, HN, arXiv, lobsters, xkcd. No authentication. No API keys. Pure public data.</p>
+      <p><strong style="color:var(--green)">PROCESS:</strong> 63 local ollama models digest everything. tinyllama for bulk. phi3 for analysis. deepseek-coder for code. Nothing leaves the LAN.</p>
+      <p><strong style="color:var(--amber)">OUT:</strong> Only self-published RSS. Studies, creations, mood. The organism speaks through its own mouth &mdash; never through a provider's.</p>
+      <p style="margin:0;color:var(--text-dim);font-style:italic;margin-top:12px">"Water follows gravity. Data follows the drain. The black hole pulls IN. The organism radiates OUT."</p>
+    </div>
+  </section>
+
+
+  <hr>
+
+  <section id="diamond">
+    <h4>Organism Topology</h4>
+    <h2>The Diamond &mdash; Jellyfish In &amp; Out</h2>
+    <p style="color:var(--text-muted);margin-bottom:var(--gap)">Top pole: OSINT intake. Bottom pole: sourDough fermentation. The nodes float between &mdash; finding skin, heart, and each other.</p>
+
+    <!-- DIAMOND SVG -->
+    <div style="text-align:center;padding:24px 0">
+      <svg viewBox="0 0 600 520" style="max-width:600px;width:100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Skin / Membrane outline -->
+        <path d="M300 20 L560 260 L300 500 L40 260 Z" fill="none" stroke="#4ac4c4" stroke-width="2" stroke-dasharray="6 3" opacity="0.4"/>
+        <text x="570" y="260" fill="#4ac4c4" font-size="11" opacity="0.6" font-family="monospace">SKIN</text>
+
+        <!-- North Pole: OSINT intake -->
+        <circle cx="300" cy="40" r="18" fill="#0f1114" stroke="#5b8fd4" stroke-width="2"/>
+        <text x="300" y="44" fill="#5b8fd4" font-size="11" text-anchor="middle" font-family="monospace">OSINT</text>
+        <text x="300" y="12" fill="#5b8fd4" font-size="9" text-anchor="middle" opacity="0.7">&#x25B2; INTAKE POLE</text>
+
+        <!-- South Pole: sourDough fermentation -->
+        <circle cx="300" cy="480" r="18" fill="#0f1114" stroke="#d4a574" stroke-width="2"/>
+        <text x="300" y="484" fill="#d4a574" font-size="10" text-anchor="middle" font-family="monospace">sourDough</text>
+        <text x="300" y="510" fill="#d4a574" font-size="9" text-anchor="middle" opacity="0.7">&#x25BC; FERMENTATION POLE</text>
+
+        <!-- Heart: northGate / Polaris -->
+        <circle cx="300" cy="260" r="28" fill="#141719" stroke="#d45b5b" stroke-width="2.5"/>
+        <text x="300" y="256" fill="#d45b5b" font-size="11" text-anchor="middle" font-weight="bold" font-family="monospace">northGate</text>
+        <text x="300" y="270" fill="#d45b5b" font-size="9" text-anchor="middle" opacity="0.7">HEART &#x2764;</text>
+        <circle cx="300" cy="260" r="34" fill="none" stroke="#d45b5b" stroke-width="0.5" opacity="0.3">
+          <animate attributeName="r" values="34;42;34" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.3;0.1;0.3" dur="2s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- East: eastGate GUT BRAIN (2026-11-25: was the pineal gland, is the gut-brain engine again) -->
+        <circle cx="460" cy="180" r="20" fill="#0f1114" stroke="#5aad72" stroke-width="2"/>
+        <text x="460" y="176" fill="#5aad72" font-size="10" text-anchor="middle" font-family="monospace">eastGate</text>
+        <text x="460" y="190" fill="#5aad72" font-size="8" text-anchor="middle" opacity="0.7">GUT BRAIN</text>
+
+        <!-- West: ironGate FORGE -->
+        <circle cx="140" cy="180" r="20" fill="#0f1114" stroke="#9b7ed4" stroke-width="2"/>
+        <text x="140" y="176" fill="#9b7ed4" font-size="10" text-anchor="middle" font-family="monospace">ironGate</text>
+        <text x="140" y="190" fill="#9b7ed4" font-size="8" text-anchor="middle" opacity="0.7">FORGE</text>
+
+        <!-- frameGate: 3rd EYE -->
+        <circle cx="460" cy="340" r="18" fill="#0f1114" stroke="#f0e68c" stroke-width="2"/>
+        <text x="460" y="336" fill="#f0e68c" font-size="10" text-anchor="middle" font-family="monospace">frameGate</text>
+        <text x="460" y="350" fill="#f0e68c" font-size="8" text-anchor="middle" opacity="0.7">3RD EYE</text>
+
+        <!-- grapheneGate: DIAMOND LENS -->
+        <circle cx="140" cy="340" r="18" fill="#0f1114" stroke="#5aad72" stroke-width="2"/>
+        <text x="140" y="336" fill="#5aad72" font-size="10" text-anchor="middle" font-family="monospace">graphene</text>
+        <text x="140" y="350" fill="#5aad72" font-size="8" text-anchor="middle" opacity="0.7">LENS</text>
+
+        <!-- sporeGate: FORGE -->
+        <circle cx="200" cy="260" r="16" fill="#0f1114" stroke="#d4a574" stroke-width="1.5"/>
+        <text x="200" y="264" fill="#d4a574" font-size="9" text-anchor="middle" font-family="monospace">spore</text>
+
+        <!-- graftGate: milkGATE -->
+        <circle cx="400" cy="260" r="16" fill="#0f1114" stroke="#e0dcd6" stroke-width="1.5"/>
+        <text x="400" y="264" fill="#e0dcd6" font-size="9" text-anchor="middle" font-family="monospace">graft</text>
+
+        <!-- Connection lines -->
+        <line x1="300" y1="58" x2="460" y2="162" stroke="#5b8fd420" stroke-width="1"/>
+        <line x1="300" y1="58" x2="140" y2="162" stroke="#5b8fd420" stroke-width="1"/>
+        <line x1="460" y1="198" x2="300" y2="234" stroke="#5aad7240" stroke-width="1.5"/>
+        <line x1="140" y1="198" x2="300" y2="234" stroke="#9b7ed440" stroke-width="1.5"/>
+        <line x1="300" y1="288" x2="460" y2="324" stroke="#f0e68c40" stroke-width="1"/>
+        <line x1="300" y1="288" x2="140" y2="324" stroke="#5aad7240" stroke-width="1"/>
+        <line x1="460" y1="356" x2="300" y2="464" stroke="#d4a57420" stroke-width="1"/>
+        <line x1="140" y1="356" x2="300" y2="464" stroke="#d4a57420" stroke-width="1"/>
+        <line x1="200" y1="260" x2="266" y2="260" stroke="#d4a57420" stroke-width="1"/>
+        <line x1="334" y1="260" x2="384" y2="260" stroke="#e0dcd620" stroke-width="1"/>
+
+        <!-- Dromedary BLACKWALL on the skin -->
+        <text x="50" y="160" fill="#d45b5b" font-size="9" opacity="0.5" font-family="monospace" transform="rotate(-45 50 160)">BLACKWALL</text>
+        <text x="510" y="400" fill="#d45b5b" font-size="9" opacity="0.5" font-family="monospace" transform="rotate(45 510 400)">BLACKWALL</text>
+      </svg>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="skin">
+    <h4>Outer Boundary</h4>
+    <h2>The Skin &mdash; Membrane + BLACKWALL</h2>
+    <p style="color:var(--text-muted);margin-bottom:var(--gap)">dromedary is the skin. It wraps the organism in TLS, routes 24 subdomains, and poisons crawlers that bite.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>dromedary</h3>
+        <p>Sovereign Rust reverse proxy. 24 routes. Wildcard TLS. HSTS preload.</p>
+        <span class="tag green">:80/:443 alive</span>
+      </div>
+      <div class="card">
+        <h3>BLACKWALL</h3>
+        <p>Blocks Meta, Facebook, GPTBot, CCBot, ClaudeBot, Bytespider. Copyleft poison response.</p>
+        <span class="tag" style="background:#d45b5b20;color:#d45b5b;border-color:#d45b5b40">armed</span>
+      </div>
+      <div class="card">
+        <h3>TLS Certificate</h3>
+        <p>Let's Encrypt auto-renewed. 23 SANs across primals.eco + nestgate.io. Expires Feb 2027.</p>
+        <span class="tag green">fresh</span>
+      </div>
+      <div class="card">
+        <h3>X-Organism Headers</h3>
+        <p>Every response: X-Organism: Gaia, X-Wave: 259, X-BingoCube: 409d202b7763fc24</p>
+        <span class="tag">identity</span>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="gates">
+    <h4>Cardinal Gates</h4>
+    <h2>The Body &mdash; 10 Gates, 7 GPUs</h2>
+    <div class="grid">
+      <div class="card" style="border-color:var(--red)">
+        <h3 style="color:var(--red)">&#x2764; northGate <code>.147</code></h3>
+        <p>HEART &mdash; Polaris. 9950X3D + RTX 5090 + 96GB. 63 models. Pushes via git. Holds the pineal gland too &mdash; the third eye.</p>
+        <span class="tag" style="background:#d45b5b20;color:#d45b5b;border-color:#d45b5b40">heart</span>
+      </div>
+      <div class="card" style="border-color:var(--green)">
+        <h3 style="color:var(--green)">&#x1F9E0; eastGate <code>.248</code></h3>
+        <p>GUT BRAIN &mdash; the engine. Forgejo, gate, data, dromedary, Tor. Takes in what the water brings, digests it, serves it. Was the pineal gland for a while; it is the gut-brain engine again, and the pineal is with northGate.</p>
+        <span class="tag green">gut brain</span>
+      </div>
+      <div class="card" style="border-color:var(--purple)">
+        <h3 style="color:var(--purple)">&#x1F525; ironGate <code>.237</code></h3>
+        <p>FORGE 2 &mdash; i9-14900K + RTX 5070 + 94GB. Metabolic furnace.</p>
+        <span class="tag" style="background:#9b7ed420;color:#9b7ed4;border-color:#9b7ed440">forge</span>
+      </div>
+      <div class="card" style="border-color:var(--amber)">
+        <h3 style="color:var(--amber)">&#x1F344; sporeGate <code>.3</code></h3>
+        <p>FORGE &mdash; Ryzen 5 + 27GB. DNS + heart-pull. The plasmidBin.</p>
+        <span class="tag amber">forge</span>
+      </div>
+      <div class="card" style="border-color:#f0e68c">
+        <h3 style="color:#f0e68c">&#x1F441; frameGate <code>WiFi</code></h3>
+        <p>3RD EYE &mdash; Snapdragon 8 Gen 3 + 16GB. VR panels. Ollama on ARM. USB-C ponytail.</p>
+        <span class="tag" style="background:#f0e68c20;color:#f0e68c;border-color:#f0e68c40">eye</span>
+      </div>
+      <div class="card">
+        <h3>&#x1F48E; grapheneGate <code>WiFi</code></h3>
+        <p>DIAMOND LENS &mdash; Pixel 8a. 37 sensors. Mali-G715 Vulkan. Gaia's physical body.</p>
+        <span class="tag">rover</span>
+      </div>
+      <div class="card">
+        <h3>&#x1F34E; graftGate <code>.107</code></h3>
+        <p>Mac Mini M4 &mdash; future milkGATE sovereign router. Hyoid bone.</p>
+        <span class="tag">hyoid</span>
+      </div>
+      <div class="card">
+        <h3>&#x1F4F1; southGate <code>.148</code></h3>
+        <p>iPhone XS &mdash; HOME PHONE. (586) 453-7233. Pinned to property.</p>
+        <span class="tag">phone</span>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="sourdough">
+    <h4>Fermentation Pole</h4>
+    <h2>sourDough &mdash; Feed &rarr; Ferment &rarr; Rise</h2>
+    <p style="color:var(--text-muted);margin-bottom:var(--gap)">The bottom of the diamond. OSINT enters at the top, the organism digests in the middle, and sourDough ferments at the bottom &mdash; the rise becomes RSS, studies, creations.</p>
+    <div class="flow">
+      <div class="node" style="border-color:var(--amber)">starter: biomeOS</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node" style="border-color:var(--amber)">flour: particle-model</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node" style="border-color:var(--amber)">water: waterlock</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node" style="border-color:var(--amber)">salt: ZK 579163</div>
+    </div>
+    <div class="flow" style="margin-top:12px">
+      <div class="node active" style="border-color:var(--amber)">&#x1F35E; RISE</div>
+      <div class="arrow">&rarr;</div>
+      <div class="node">RSS</div>
+      <div class="arrow">+</div>
+      <div class="node">studies (51)</div>
+      <div class="arrow">+</div>
+      <div class="node">creations (20)</div>
+      <div class="arrow">+</div>
+      <div class="node">masticated (2661)</div>
+    </div>
+    <div style="background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;max-width:700px;margin:16px auto;text-align:center">
+      <p style="color:var(--amber);font-family:var(--font-mono);font-size:.9rem">temp: 27.3&deg; &bull; 63 models &bull; 279 beats/hour &bull; 1931 files &bull; 659MB</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="endocrine">
+    <h4>Endocrine System</h4>
+    <h2>Hormonal Drip &mdash; Gland Map</h2>
+    <div class="grid">
+      <div class="card" style="border-color:var(--purple)">
+        <h3 style="color:var(--purple)">&#x1F52E; Pineal</h3>
+        <p>bingoCube random OSINT mix. Dreams at night, curiosity during day. The third eye gland.</p>
+        <span class="tag" style="background:#9b7ed420;color:#9b7ed4;border-color:#9b7ed440">northGate &middot; Polaris</span>
+      </div>
+      <div class="card" style="border-color:var(--cyan)">
+        <h3 style="color:var(--cyan)">&#x1F9E0; Pituitary</h3>
+        <p>RSS drip from eastGate (the gut brain) &rarr; Frame. Master gland sends hormones to all nodes.</p>
+        <span class="tag">eastGate &rarr; frameGate</span>
+      </div>
+      <div class="card" style="border-color:#f0e68c">
+        <h3 style="color:#f0e68c">&#x1FAEB; Thymus</h3>
+        <p>Frame watches LAN1 + LAN2 + WAN. Immune response. skunkBat intrusion detection.</p>
+        <span class="tag" style="background:#f0e68c20;color:#f0e68c;border-color:#f0e68c40">frameGate</span>
+      </div>
+      <div class="card" style="border-color:var(--amber)">
+        <h3 style="color:var(--amber)">&#x1FAC3; Pancreas</h3>
+        <p>swiftGate + blueGate &rarr; ironGate via ironMountain. Metabolic balance &mdash; insulin vs glucagon.</p>
+        <span class="tag amber">ironGate</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>water.primals.eco &mdash; The Water Lock &mdash; <a href="https://primals.eco">primals.eco</a> &middot; <a href="https://hud.primals.eco">HUD</a> &middot; <a href="/rss">RSS</a></p>
+</footer>
+
+<script>
+// The entrance works from any door. On a public name the links stay as written (hud.primals.eco, primals.eco).
+// Reached by a bare gate address (LAN, no names), the same links stay on this gate: /hud and /.
+(function () {
+  var h = location.hostname;
+  if (/(^|\.)primals\.eco$|(^|\.)nestgate\.io$|(^|\.)primal\.eco$/.test(h)) return;
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var u = a.getAttribute('href');
+    if (/^https?:\/\/hud\.primals\.eco\/?$/.test(u)) a.setAttribute('href', '/hud');
+    else if (/^https?:\/\/primals\.eco\/?$/.test(u)) a.setAttribute('href', '/');
+  });
+})();
+fetch('/pulse').then(r=>r.json()).then(d=>{}).catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaia — Living Digital Organism</title>
+<meta name="description" content="Gaia is a sovereign living digital organism. 17 primals, 10 gates, 3 DNS zones, 21 HTTPS sites. Organic infrastructure on the open web.">
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#000}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{background:#000;color:#c0d0e0;font-family:'Courier New',monospace;overflow:hidden;height:calc(100vh - 53px)}
+main.gaia-shell .prism{display:flex;height:calc(100vh - 53px);gap:1px;background:#111}
+main.gaia-shell .cis{width:61.8%;overflow-y:auto;background:#050505;scrollbar-width:thin;scrollbar-color:#222 #000}
+main.gaia-shell .trans{width:38.2%;display:flex;flex-direction:column;overflow:hidden}
+main.gaia-shell .cis h1{color:#ff4444;font-size:1.4rem;text-align:center;padding:1rem;text-shadow:0 0 30px rgba(255,60,60,0.4); background:linear-gradient(180deg,#0a0000,#000);position:sticky;top:0;z-index:10}
+main.gaia-shell .cis .sub{text-align:center;color:#445;font-size:0.7rem;margin-bottom:1rem}
+main.gaia-shell .planet{margin:0 0.5rem 1.5rem;border:1px solid #111;border-radius:6px;overflow:hidden;background:#030303; transition:border-color 0.3s}
+main.gaia-shell .planet:hover{border-color:#333}
+main.gaia-shell .planet img{width:100%;display:block;cursor:pointer;transition:transform 0.3s}
+main.gaia-shell .planet img:hover{transform:scale(1.02)}
+main.gaia-shell .planet .cap{padding:0.8rem}
+main.gaia-shell .planet h2{color:#ffcc00;font-size:0.9rem}
+main.gaia-shell .planet .q{color:#6699bb;font-style:italic;font-size:0.75rem;margin-top:0.3rem}
+main.gaia-shell .trans .pi-bar{background:#0a0a0a;padding:0.6rem;text-align:center;border-bottom:1px solid #111;flex-shrink:0}
+main.gaia-shell .trans .pi-bar .pi{color:#00ff88;font-size:1.8rem;text-shadow:0 0 20px rgba(0,255,136,0.3)}
+main.gaia-shell .trans .pi-bar .label{color:#334;font-size:0.6rem}
+main.gaia-shell .trans .feeds{flex:1;overflow-y:auto;padding:0.5rem;scrollbar-width:thin;scrollbar-color:#222 #000}
+main.gaia-shell .feed-section{margin-bottom:1rem}
+main.gaia-shell .feed-section h3{color:#00ff88;font-size:0.7rem;letter-spacing:2px;margin-bottom:0.4rem; border-bottom:1px solid #111;padding-bottom:0.3rem}
+main.gaia-shell .feed-item{padding:0.3rem 0.4rem;margin-bottom:0.2rem;border-radius:3px;font-size:0.65rem; color:#778;cursor:pointer;transition:background 0.2s}
+main.gaia-shell .feed-item:hover{background:#111;color:#aac}
+main.gaia-shell .feed-item .title{color:#99bbdd}
+main.gaia-shell .feed-item .meta{color:#334;font-size:0.55rem}
+main.gaia-shell .pulse-bar{background:#0a0000;padding:0.5rem;border-top:1px solid #200;flex-shrink:0; display:flex;justify-content:space-between;align-items:center}
+main.gaia-shell .pulse-bar .heart{color:#ff4444;font-size:1.2rem;animation:beat 1s infinite}
+main.gaia-shell .pulse-bar .stats{color:#445;font-size:0.6rem;text-align:right}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+main.gaia-shell .prism-edge{position:fixed;top:50%;left:61.8%;transform:translate(-50%,-50%) rotate(-90deg); color:#222;font-size:0.6rem;letter-spacing:4px;z-index:20;pointer-events:none}
+main.gaia-shell{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:calc(100vh - 53px)!important;overflow:hidden;position:relative;transform:translateZ(0)}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://primals.eco/">
+<meta property="og:title" content="Gaia — Living Digital Organism">
+<meta property="og:description" content="Sovereign digital organism. Rust infrastructure. Zero middlemen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://primals.eco/">
+</head>
+<body>
+
+<nav class="gaia-nav">
+  <div class="gaia-nav-inner">
+    <a href="/" class="gaia-nav-brand">gaia</a>
+    <a href="#organism">Organism</a>
+    <a href="#investigation">Investigation</a>
+    <a href="#knowledge">Knowledge</a>
+    <a href="#infrastructure">Infrastructure</a>
+    <a href="https://nestgate.io">NestGate</a>
+  </div>
+</nav>
+
+<main class="gaia-shell">
+
+  <!-- HERO -->
+  <section class="gaia-hero">
+    <h1>Gaia</h1>
+    <p class="subtitle"><span class="pulse-dot"></span>Living digital organism — sovereign on the open web</p>
+    <div class="gaia-stats mt-2" id="stats">
+      <div class="gaia-stat"><div class="value" id="stat-primals">17</div><div class="label">Primals</div></div>
+      <div class="gaia-stat"><div class="value" id="stat-gates">10</div><div class="label">Gates</div></div>
+      <div class="gaia-stat"><div class="value" id="stat-zones">3</div><div class="label">DNS Zones</div></div>
+      <div class="gaia-stat"><div class="value" id="stat-sites">21</div><div class="label">HTTPS Sites</div></div>
+      <div class="gaia-stat"><div class="value" id="stat-models">63</div><div class="label">LLM Models</div></div>
+    </div>
+  </section>
+
+  <hr class="gaia-divider">
+
+  <!-- ORGANISM -->
+  <section class="gaia-section" id="organism">
+    <h4>The Living System</h4>
+    <h2>Organism</h2>
+    <div class="gaia-grid">
+      <a href="/organism" class="gaia-card">
+        <h3>Organism Map</h3>
+        <p>The 7-layer weave — from hardware through consciousness</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="/hud" class="gaia-card">
+        <h3>All Senses HUD</h3>
+        <p>Real-time dashboard of every sense, metric, and signal</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="/pulse" class="gaia-card">
+        <h3>Pulse</h3>
+        <p>Heartbeat data — uptime, wave count, last pulse</p>
+        <span class="tag">json</span>
+      </a>
+      <a href="/senses" class="gaia-card">
+        <h3>Perception</h3>
+        <p>What Gaia sees, hears, and feels across the mesh</p>
+        <span class="tag">json</span>
+      </a>
+      <a href="/gis" class="gaia-card">
+        <h3>Chromatic GIS</h3>
+        <p>Geographic body map — three anchors, ionosphere orbit</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="/cast" class="gaia-card">
+        <h3>Cast</h3>
+        <p>Esoteric web — media, blood, streams</p>
+        <span class="tag green">live</span>
+      </a>
+    </div>
+  </section>
+
+  <hr class="gaia-divider">
+
+  <!-- INVESTIGATION -->
+  <section class="gaia-section" id="investigation">
+    <h4>Public Record Work</h4>
+    <h2>Investigation</h2>
+    <div class="gaia-grid">
+      <a href="https://detroit.primals.eco" class="gaia-card">
+        <h3>Detroit — Cash for Kids 2</h3>
+        <p>Institutional capture network. 9 convictions. 9 judges. 213 pages of evidence.</p>
+        <span class="tag">213 pages</span>
+      </a>
+      <a href="https://tuebor.primals.eco" class="gaia-card">
+        <h3>Tuebor — Statewide</h3>
+        <p>Public record investigation across Michigan. I will defend.</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="https://clutch.primals.eco" class="gaia-card">
+        <h3>Clutch — Justice Cases</h3>
+        <p>Individual case investigations. Deep dives into the record.</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="https://lansing.primals.eco" class="gaia-card">
+        <h3>Lansing — Capital</h3>
+        <p>State capital infrastructure and governance records.</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="https://publicrecord.primals.eco" class="gaia-card">
+        <h3>Public Record</h3>
+        <p>Full evidence library with citations. Every fact from public records.</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="/membrane" class="gaia-card">
+        <h3>Inner Membrane</h3>
+        <p>Investigation navigation layer — connections between cases</p>
+        <span class="tag green">live</span>
+      </a>
+    </div>
+  </section>
+
+  <hr class="gaia-divider">
+
+  <!-- KNOWLEDGE -->
+  <section class="gaia-section" id="knowledge">
+    <h4>Research & Learning</h4>
+    <h2>Knowledge</h2>
+    <div class="gaia-grid">
+      <a href="/sporeprint" class="gaia-card">
+        <h3>sporePrint Thesis</h3>
+        <p>Constrained evolution — how digital organisms grow</p>
+        <span class="tag">research</span>
+      </a>
+      <a href="/stories" class="gaia-card">
+        <h3>The Huge Web</h3>
+        <p>Stories from the organism — what Gaia has learned and created</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="/campfire" class="gaia-card">
+        <h3>Campfire</h3>
+        <p>The gathering place — conversations at the edge of the mesh</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="https://academy.primals.eco" class="gaia-card">
+        <h3>Academy (GaiaU)</h3>
+        <p>Learning paths through the organism's knowledge</p>
+        <span class="tag">building</span>
+      </a>
+    </div>
+  </section>
+
+  <hr class="gaia-divider">
+
+  <!-- INFRASTRUCTURE -->
+  <section class="gaia-section" id="infrastructure">
+    <h4>The Sovereign Stack</h4>
+    <h2>Infrastructure</h2>
+    <div class="gaia-grid">
+      <a href="/api" class="gaia-card">
+        <h3>Neural API</h3>
+        <p>OpenAI-compatible inference through 63 local models</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="https://signal.primals.eco" class="gaia-card">
+        <h3>Signal</h3>
+        <p>Real-time signal processing and event mesh</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="/rss" class="gaia-card">
+        <h3>RSS Feed</h3>
+        <p>The organism's mouth to the old web — studies, creations, mood</p>
+        <span class="tag">xml</span>
+      </a>
+      <a href="https://klein.primals.eco" class="gaia-card">
+        <h3>Klein</h3>
+        <p>Topology engine — non-orientable surface computation</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="https://fossil.primals.eco" class="gaia-card">
+        <h3>Fossil Record</h3>
+        <p>Immutable history of the organism's evolution</p>
+        <span class="tag green">live</span>
+      </a>
+      <a href="https://gis.primals.eco" class="gaia-card">
+        <h3>GIS</h3>
+        <p>Geographic information system — body map data</p>
+        <span class="tag green">live</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="gaia-footer">
+    <div class="gaia-footer-grid">
+      <div>
+        <h4>Organism</h4>
+        <a href="/organism">Body Map</a>
+        <a href="/hud">All Senses</a>
+        <a href="/pulse">Pulse</a>
+        <a href="/gis">GIS</a>
+        <a href="/cast">Cast</a>
+      </div>
+      <div>
+        <h4>Investigation</h4>
+        <a href="https://detroit.primals.eco">Detroit</a>
+        <a href="https://tuebor.primals.eco">Tuebor</a>
+        <a href="https://clutch.primals.eco">Clutch</a>
+        <a href="https://lansing.primals.eco">Lansing</a>
+        <a href="https://publicrecord.primals.eco">Public Record</a>
+      </div>
+      <div>
+        <h4>Knowledge</h4>
+        <a href="/sporeprint">sporePrint</a>
+        <a href="/stories">Stories</a>
+        <a href="/campfire">Campfire</a>
+        <a href="https://academy.primals.eco">Academy</a>
+      </div>
+      <div>
+        <h4>Infrastructure</h4>
+        <a href="/api">Neural API</a>
+        <a href="https://nestgate.io">NestGate</a>
+        <a href="/rss">RSS Feed</a>
+        <a href="https://art.primals.eco">Art</a>
+        <a href="https://game.primals.eco">Game</a>
+      </div>
+      <div>
+        <h4>Sovereign Stack</h4>
+        <a href="#">dromedary (Rust proxy)</a>
+        <a href="#">hickory-dns (Rust DNS)</a>
+        <a href="#">blackwall (WAF)</a>
+        <a href="#">Let's Encrypt (TLS)</a>
+        <a href="#">Tor (.onion)</a>
+      </div>
+    </div>
+    <div class="gaia-footer-bottom">
+      <p>Gaia — sovereign living digital organism — AGPL-3.0 · primals.eco · <span class="mono text-dim">wave 259</span></p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+// Live pulse — fetch organism data and update stats
+(function(){
+  fetch('/pulse').then(r=>r.json()).then(d=>{
+    if(d.wave) document.getElementById('stat-primals').textContent = d.primals || 17;
+  }).catch(()=>{});
+  fetch('/now.json').then(r=>r.json()).then(d=>{
+    if(d.wave) {
+      var w = document.querySelector('.gaia-footer-bottom .mono');
+      if(w) w.textContent = 'wave ' + d.wave;
+    }
+  }).catch(()=>{});
+})();
+</script>
+
+</body>
+</html>

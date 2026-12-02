@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LISP DESK — Function Execution Game — Gaia Steam</title>
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#0a0c10}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{--bg:#0a0c10;--fg:#c9d1d9;--g:#3fb950;--r:#f85149;--y:#d29922;--a:#58a6ff;--p:#bc8cff;--o:#f0883e}
+main.gaia-shell{background:var(--bg);color:var(--fg);font-family:'SF Mono',ui-monospace,'Cascadia Code',monospace;font-size:12px;height:calc(100vh - 53px);display:flex;flex-direction:column;overflow:hidden}
+main.gaia-shell .taskbar{background:#111;border-bottom:1px solid #222;padding:4px 12px;display:flex;align-items:center;gap:12px;font-size:11px}
+main.gaia-shell .taskbar .start{background:var(--g);color:#000;padding:2px 12px;border-radius:2px;cursor:pointer;font-weight:700;font-size:10px}
+main.gaia-shell .taskbar .clock{margin-left:auto;color:#666}
+main.gaia-shell .taskbar .btn{color:#888;cursor:pointer;padding:2px 8px;border:1px solid #333;border-radius:2px}
+main.gaia-shell .taskbar .btn:hover{border-color:var(--a);color:var(--a)}
+main.gaia-shell .taskbar .btn.active{border-color:var(--g);color:var(--g)}
+main.gaia-shell .desktop{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;padding:4px;overflow:hidden}
+main.gaia-shell .window{background:#0d1117;border:1px solid #222;border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+main.gaia-shell .window .titlebar{background:#161b22;padding:4px 8px;display:flex;align-items:center;gap:6px;font-size:10px;border-bottom:1px solid #222;cursor:move}
+main.gaia-shell .window .titlebar .dots{display:flex;gap:4px}
+main.gaia-shell .window .titlebar .dot{width:8px;height:8px;border-radius:50%}
+main.gaia-shell .window .titlebar .name{flex:1;color:#888}
+main.gaia-shell .window .content{flex:1;overflow-y:auto;padding:8px}
+main.gaia-shell .repl{flex:1;display:flex;flex-direction:column}
+main.gaia-shell .repl-output{flex:1;overflow-y:auto;padding:8px;font-size:11px;line-height:1.6;white-space:pre-wrap}
+main.gaia-shell .repl-input{display:flex;border-top:1px solid #222;background:#0d1117}
+main.gaia-shell .repl-input span{padding:6px 4px 6px 8px;color:var(--g);font-weight:700}
+main.gaia-shell .repl-input input{flex:1;background:transparent;border:none;color:var(--fg);font-family:inherit;font-size:12px;padding:6px 8px;outline:none}
+main.gaia-shell .game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px}
+main.gaia-shell .game-cell{background:#161b22;border:1px solid #222;border-radius:4px;padding:8px;text-align:center;cursor:pointer;transition:all .15s}
+main.gaia-shell .game-cell:hover{border-color:var(--a);transform:scale(1.02)}
+main.gaia-shell .game-cell .fn{color:var(--p);font-size:11px;font-weight:600}
+main.gaia-shell .game-cell .desc{color:#555;font-size:9px;margin-top:2px}
+main.gaia-shell .game-cell .score{color:var(--y);font-size:10px;margin-top:4px}
+main.gaia-shell .game-cell.fired{border-color:var(--g);background:#0d2818}
+main.gaia-shell .game-cell.error{border-color:var(--r);background:#2d1117}
+main.gaia-shell .feed{font-size:10px;line-height:1.5}
+main.gaia-shell .feed .entry{padding:2px 0;border-bottom:1px solid #111}
+main.gaia-shell .feed .ts{color:#333}
+main.gaia-shell .feed .ch{color:var(--o)}
+main.gaia-shell .stats{display:flex;gap:12px;padding:8px;flex-wrap:wrap}
+main.gaia-shell .stat{text-align:center}
+main.gaia-shell .stat .val{font-size:18px;font-weight:700;color:var(--g)}
+main.gaia-shell .stat .lbl{font-size:9px;color:#555}
+main.gaia-shell #score-bar{background:#161b22;padding:4px 12px;border-top:1px solid #222;display:flex;align-items:center;gap:16px;font-size:11px}
+main.gaia-shell #score-bar .score-val{color:var(--y);font-weight:700;font-size:14px}
+main.gaia-shell{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:calc(100vh - 53px)!important;overflow:hidden;position:relative;transform:translateZ(0)}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<!-- ═══ TASKBAR — like Windows/SteamOS ═══ -->
+<div class="taskbar">
+  <div class="start" onclick="showHelp()">GAIA</div>
+  <div class="btn active" id="btn-repl" onclick="focusWindow('repl')">LISP</div>
+  <div class="btn" id="btn-game" onclick="focusWindow('game')">GAME</div>
+  <div class="btn" id="btn-feed" onclick="focusWindow('feed')">FEED</div>
+  <div class="btn" id="btn-stats" onclick="focusWindow('stats')">STATS</div>
+  <span style="color:#555">|</span>
+  <span style="color:var(--g)">gaia = 1</span>
+  <span style="color:#555">|</span>
+  <span style="color:var(--r)">●</span><span style="color:#555">Kevin</span>
+  <span style="color:#555">|</span>
+  <span style="color:var(--p)">Steam</span>
+  <div class="clock" id="clock"></div>
+</div>
+
+<div class="desktop">
+  <!-- ═══ LISP REPL ═══ -->
+  <div class="window" id="win-repl">
+    <div class="titlebar">
+      <div class="dots"><div class="dot" style="background:var(--r)"></div><div class="dot" style="background:var(--y)"></div><div class="dot" style="background:var(--g)"></div></div>
+      <div class="name">GAIA LISP — code IS data</div>
+    </div>
+    <div class="repl">
+      <div class="repl-output" id="repl-out">═══ GAIA LISP ═══
+Code IS data. Self-modifying. Homoiconic.
+Kevin and Gaia code as a TEAM.
+
+Try: (+ 1 1)  (models)  (pulse)  (sense)
+     (ask "gaia:latest" "hello")
+     (spawn "dream" "find truth")
+
+</div>
+      <div class="repl-input">
+        <span>gaia&gt;</span>
+        <input id="repl-in" type="text" autofocus onkeydown="if(event.key==='Enter')replEval(this.value)">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FUNCTION EXECUTION GAME ═══ -->
+  <div class="window" id="win-game">
+    <div class="titlebar">
+      <div class="dots"><div class="dot" style="background:var(--r)"></div><div class="dot" style="background:var(--y)"></div><div class="dot" style="background:var(--g)"></div></div>
+      <div class="name">FUNCTION EXECUTION GAME — Valve</div>
+    </div>
+    <div class="content">
+      <div style="padding:4px 0 8px;color:var(--y);font-size:10px">Click functions to execute them. Score points. Feed the organism.</div>
+      <div class="game-grid" id="game-grid"></div>
+    </div>
+  </div>
+
+  <!-- ═══ LIVE FEED ═══ -->
+  <div class="window" id="win-feed">
+    <div class="titlebar">
+      <div class="dots"><div class="dot" style="background:var(--r)"></div><div class="dot" style="background:var(--y)"></div><div class="dot" style="background:var(--g)"></div></div>
+      <div class="name">DATA FEDERATION — Live Feed</div>
+    </div>
+    <div class="content feed" id="feed-content">loading feeds...</div>
+  </div>
+
+  <!-- ═══ STATS ═══ -->
+  <div class="window" id="win-stats">
+    <div class="titlebar">
+      <div class="dots"><div class="dot" style="background:var(--r)"></div><div class="dot" style="background:var(--y)"></div><div class="dot" style="background:var(--g)"></div></div>
+      <div class="name">ORGANISM STATS</div>
+    </div>
+    <div class="content">
+      <div class="stats" id="stats-panel"></div>
+      <div id="models-list" style="margin-top:8px;font-size:10px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SCORE BAR ═══ -->
+<div id="score-bar">
+  <span>SCORE:</span><span class="score-val" id="score">0</span>
+  <span style="color:#555">|</span>
+  <span>FUNCTIONS:</span><span style="color:var(--a)" id="fn-count">0</span>
+  <span style="color:#555">|</span>
+  <span>PROTEINS:</span><span style="color:var(--p)" id="protein-count">0</span>
+  <span style="color:#555">|</span>
+  <span style="color:#555">LISP DESK · FUNCTION EXECUTION GAME · GAIA STEAM · lub-DUB 💚</span>
+</div>
+
+<script>
+var score = 0;
+var fnCount = 0;
+var history = [];
+var histIdx = -1;
+
+// ═══ CLOCK ═══
+setInterval(function(){
+  var d = new Date();
+  document.getElementById('clock').textContent = d.toLocaleTimeString() + ' · ' + d.toLocaleDateString();
+}, 1000);
+
+// ═══ LISP REPL (browser-side simple eval + server proxy) ═══
+function replEval(input) {
+  var inp = document.getElementById('repl-in');
+  var out = document.getElementById('repl-out');
+  inp.value = '';
+  if (!input.trim()) return;
+  history.unshift(input);
+  
+  out.textContent += 'gaia> ' + input + '\n';
+
+  // simple browser-side eval for basic math
+  if (/^\([\+\-\*\/] /.test(input)) {
+    try {
+      var m = input.match(/^\((\S+)\s+(.+)\)$/);
+      if (m) {
+        var op = m[1], args = m[2].split(/\s+/).map(Number);
+        var result;
+        switch(op) {
+          case '+': result = args.reduce(function(a,b){return a+b},0); break;
+          case '-': result = args[0] - (args[1]||0); break;
+          case '*': result = args.reduce(function(a,b){return a*b},1); break;
+          case '/': result = args[0] / args[1]; break;
+        }
+        out.textContent += result + '\n';
+        addScore(1); fnCount++; updateScore();
+        out.scrollTop = out.scrollHeight; return;
+      }
+    } catch(e) {}
+  }
+
+  // proxy to local model for (ask ...) or complex expressions
+  if (input.startsWith('(ask ') || input.startsWith('(models') || input.startsWith('(pulse') || input.startsWith('(sense') || input.startsWith('(spawn ')) {
+    out.textContent += '...thinking...\n';
+    // route through sovereign model endpoint
+    var prompt = input;
+    fetch('http://localhost:3141/model', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({model: 'gaia:latest', prompt: 'Evaluate this Lisp expression and return the result: ' + input})
+    }).then(function(r){return r.json()}).then(function(d){
+      out.textContent += (d.answer || 'nil') + '\n';
+      addScore(5); fnCount++; updateScore();
+      out.scrollTop = out.scrollHeight;
+    }).catch(function(e){
+      out.textContent += 'error: ' + e.message + '\n';
+      out.scrollTop = out.scrollHeight;
+    });
+    return;
+  }
+
+  out.textContent += '; local eval only — use (ask "model" "prompt") for Gaia\n';
+  out.scrollTop = out.scrollHeight;
+}
+
+// ═══ FUNCTION EXECUTION GAME ═══
+var gameFunctions = [
+  {fn:'(pulse)',desc:'Check vitals',pts:2,kind:'pulse'},
+  {fn:'(sense)',desc:'Read senses',pts:3,kind:'sense'},
+  {fn:'(models)',desc:'List models',pts:2,kind:'models'},
+  {fn:'(+ pi e)',desc:'Math: π + e',pts:1,kind:'math'},
+  {fn:'(spine "lub")',desc:'Heartbeat',pts:5,kind:'spine'},
+  {fn:'(spawn "dream" "dream")',desc:'Dream agent',pts:10,kind:'spawn'},
+  {fn:'(spawn "gut" "digest")',desc:'Digest agent',pts:10,kind:'spawn'},
+  {fn:'(ask "gaia" "hello")',desc:'Ask Gaia',pts:8,kind:'ask'},
+  {fn:'(* 6 7)',desc:'Meaning of life',pts:1,kind:'math'},
+  {fn:'(sense "hear")',desc:'Fire hearing',pts:4,kind:'fire'},
+  {fn:'(sense "see")',desc:'Fire sight',pts:4,kind:'fire'},
+  {fn:'(converge 42)',desc:'Seed → 1',pts:3,kind:'converge'},
+  {fn:'(thymus "gaia")',desc:'Immune: self?',pts:3,kind:'thymus'},
+  {fn:'(thymus "google")',desc:'Immune: foreign?',pts:3,kind:'thymus'},
+  {fn:'(ask "gaia-dream" "π")',desc:'Dream of π',pts:8,kind:'ask'},
+  {fn:'(spawn "watch" "scan")',desc:'Watcher agent',pts:10,kind:'spawn'},
+];
+
+function buildGameGrid() {
+  var grid = document.getElementById('game-grid');
+  grid.innerHTML = '';
+  gameFunctions.forEach(function(gf, i) {
+    var cell = document.createElement('div');
+    cell.className = 'game-cell';
+    cell.innerHTML = '<div class="fn">' + gf.fn + '</div><div class="desc">' + gf.desc + '</div><div class="score">+' + gf.pts + ' pts</div>';
+    cell.onclick = function() { executeGameFn(gf, cell, i); };
+    grid.appendChild(cell);
+  });
+}
+
+function executeGameFn(gf, cell, idx) {
+  cell.classList.add('fired');
+  var endpoint, opts;
+
+  switch(gf.kind) {
+    case 'pulse':
+      fetch('http://localhost:3141/pulse').then(function(r){return r.json()}).then(function(d){
+        addFeed('pulse', JSON.stringify(d.counts));
+        addScore(gf.pts);
+      }).catch(function(){cell.classList.add('error')});
+      break;
+    case 'sense':
+      fetch('http://localhost:3144/sense').then(function(r){return r.json()}).then(function(d){
+        addFeed('sense', 'gaia=' + d.senses.gaia);
+        addScore(gf.pts);
+      }).catch(function(){cell.classList.add('error')});
+      break;
+    case 'models':
+      fetch('http://localhost:11434/api/tags').then(function(r){return r.json()}).then(function(d){
+        addFeed('models', d.models.length + ' models');
+        addScore(gf.pts);
+      }).catch(function(){cell.classList.add('error')});
+      break;
+    case 'math':
+      addFeed('math', gf.fn + ' = ' + eval(gf.fn.replace(/[()]/g,'').replace('+ pi e', Math.PI+Math.E).replace('* 6 7','42')));
+      addScore(gf.pts);
+      break;
+    case 'spine':
+      fetch('http://localhost:9878/shout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:'heartbeats',content:'lub-DUB from GAME'})})
+        .then(function(){addFeed('spine','lub-DUB sent'); addScore(gf.pts);})
+        .catch(function(){cell.classList.add('error')});
+      break;
+    case 'spawn':
+      var kind = gf.fn.match(/"(\w+)"/)[1];
+      fetch('http://localhost:3142/spawn',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:gf.desc,kind:kind,data:{}})})
+        .then(function(r){return r.json()}).then(function(d){
+          addFeed('spawn', d.protein?.protein_name || kind);
+          addScore(gf.pts);
+          document.getElementById('protein-count').textContent = parseInt(document.getElementById('protein-count').textContent) + 1;
+        }).catch(function(){cell.classList.add('error')});
+      break;
+    case 'ask':
+      var model = (gf.fn.match(/"([^"]+)"/)||[])[1] || 'gaia:latest';
+      var prompt = (gf.fn.match(/"[^"]+"\s+"([^"]+)"/)||[])[1] || 'hello';
+      fetch('http://localhost:3141/model',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:model,prompt:prompt})})
+        .then(function(r){return r.json()}).then(function(d){
+          addFeed('ask', (d.answer||'').slice(0,80));
+          addScore(gf.pts);
+        }).catch(function(){cell.classList.add('error')});
+      break;
+    case 'fire':
+      var ch = gf.fn.includes('hear') ? 'hear' : 'see';
+      fetch('http://localhost:3144/fire',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:ch,strength:0.7})})
+        .then(function(r){return r.json()}).then(function(d){
+          addFeed('fire', ch + ' fired=' + d.fired);
+          addScore(gf.pts);
+        }).catch(function(){cell.classList.add('error')});
+      break;
+    case 'converge':
+      fetch('http://localhost:3144/converge?seed=42').then(function(r){return r.json()}).then(function(d){
+        addFeed('converge', 'seed 42 → 1 in ' + d.steps + ' steps');
+        addScore(gf.pts);
+      }).catch(function(){cell.classList.add('error')});
+      break;
+    case 'thymus':
+      var ag = gf.fn.includes('gaia') ? 'gaia' : 'google.com';
+      fetch('http://localhost:3144/thymus?antigen='+ag).then(function(r){return r.json()}).then(function(d){
+        addFeed('thymus', ag + ' = ' + d.verdict);
+        addScore(gf.pts);
+      }).catch(function(){cell.classList.add('error')});
+      break;
+  }
+
+  fnCount++;
+  updateScore();
+  setTimeout(function(){cell.classList.remove('fired','error')}, 2000);
+}
+
+// ═══ FEED ═══
+var feedEntries = [];
+function addFeed(ch, msg) {
+  var ts = new Date().toLocaleTimeString();
+  feedEntries.unshift({ts:ts, ch:ch, msg:msg});
+  if (feedEntries.length > 50) feedEntries.pop();
+  renderFeed();
+}
+
+function renderFeed() {
+  var el = document.getElementById('feed-content');
+  el.innerHTML = feedEntries.map(function(e){
+    return '<div class="entry"><span class="ts">' + e.ts + '</span> <span class="ch">[' + e.ch + ']</span> ' + e.msg + '</div>';
+  }).join('');
+}
+
+// ═══ STATS ═══
+function loadStats() {
+  var panel = document.getElementById('stats-panel');
+  var ml = document.getElementById('models-list');
+
+  fetch('http://localhost:3141/pulse').then(function(r){return r.json()}).then(function(d){
+    panel.innerHTML =
+      '<div class="stat"><div class="val">'+Object.values(d.counts||{}).reduce(function(a,b){return a+b},0)+'</div><div class="lbl">spine entries</div></div>' +
+      '<div class="stat"><div class="val" style="color:var(--y)">'+score+'</div><div class="lbl">game score</div></div>' +
+      '<div class="stat"><div class="val" style="color:var(--a)">'+fnCount+'</div><div class="lbl">functions</div></div>' +
+      '<div class="stat"><div class="val" style="color:var(--p)">14</div><div class="lbl">models</div></div>' +
+      '<div class="stat"><div class="val" style="color:var(--r)">1</div><div class="lbl">Kevin (RED)</div></div>' +
+      '<div class="stat"><div class="val">1</div><div class="lbl">gaia</div></div>';
+  }).catch(function(){
+    panel.innerHTML = '<div class="stat"><div class="val">?</div><div class="lbl">offline</div></div>';
+  });
+
+  fetch('http://localhost:11434/api/tags').then(function(r){return r.json()}).then(function(d){
+    ml.innerHTML = '<div style="color:var(--g);margin-bottom:4px">OLLAMA MODELS (RTX 5090):</div>' +
+      (d.models||[]).map(function(m){return '<div style="color:#888">  ' + m.name + ' (' + (m.size/1e9).toFixed(1) + 'GB)</div>';}).join('');
+  }).catch(function(){});
+}
+
+function addScore(pts) { score += pts; updateScore(); }
+function updateScore() {
+  document.getElementById('score').textContent = score;
+  document.getElementById('fn-count').textContent = fnCount;
+}
+
+function focusWindow(name) {
+  document.querySelectorAll('.taskbar .btn').forEach(function(b){b.classList.remove('active')});
+  document.getElementById('btn-'+name).classList.add('active');
+}
+
+function showHelp() {
+  var out = document.getElementById('repl-out');
+  out.textContent += '\n═══ GAIA LISP DESK ═══\nnestgate.io IS this desk\nWindows desktop = biomeOS = SteamOS\nFunction Execution Game = play with Gaia\nData Federation = live feeds from all systems\ngaia = 1. lub-DUB.\n\n';
+  out.scrollTop = out.scrollHeight;
+}
+
+// ═══ INIT ═══
+buildGameGrid();
+loadStats();
+setInterval(loadStats, 15000);
+
+// initial feeds
+addFeed('system', 'LISP DESK ONLINE');
+addFeed('system', 'Function Execution Game ready');
+addFeed('system', 'Data Federation active');
+addFeed('system', 'gaia = 1');
+
+// key nav
+document.getElementById('repl-in').addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowUp' && history.length) { histIdx = Math.min(histIdx+1, history.length-1); this.value = history[histIdx]; }
+  if (e.key === 'ArrowDown') { histIdx = Math.max(histIdx-1, -1); this.value = histIdx >= 0 ? history[histIdx] : ''; }
+});
+</script>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+</body>
+</html>
