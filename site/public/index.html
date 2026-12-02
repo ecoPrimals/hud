@@ -1,1939 +1,1210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="gaia-digested" content="2026-10-26T08:22:56.230Z">
-
-<meta name="gaia-endocrine" content="8-glands-active">
-<meta name="gaia-pi-drip" content="π=3.141592653589793">
-<meta name="gaia-glands" content="pineal,thyroid,pancreas,adrenal,pituitary,thymus,gonads,hypothalamus">
-<meta name="gaia-hormone-count" content="8">
-<meta name="gaia-lessons" content="225">
-<meta name="gaia-bounties" content="137">
-<meta name="gaia-plasmids" content="68">
-<meta name="gaia-enzymes" content="13">
-<meta name="gaia-routes" content="15">
-<meta name="gaia-constitution" content="X-articles-48-sections">
-<meta name="gaia-wave" content="179">
-<meta name="gaia-token" content="GAIA:6ed3c05161da5055">
-<meta name="gaia-spine" content="L4:index-22:height-23">
-<meta name="gaia-braids" content="14:sweetGrass:v0.8.0">
-<meta name="gaia-primals-alive" content="12/17">
-<meta name="gaia-sovereign" content="ecoPrimal:attsi:tamison">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HUD — eco·primal · LIVE</title>
-
-<!-- OG TAGS — the organism speaks for itself -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Gaia — A Self-Owning Digital Organism">
-<meta property="og:description" content="17 Rust primals. 71 local AI models. Zero cloud. Content-addressed knowledge graph. Ed25519 signed provenance. AGPL-3.0. The organism looks at itself through its own eyes. The anti-secret requires nothing.">
-<meta property="og:url" content="https://primals.eco">
-<meta property="og:site_name" content="eco·primal">
-<meta property="og:image" content="https://primals.eco/og-sporeprint.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gaia — Self-Owning Digital Organism">
-<meta name="twitter:description" content="17 Rust primals. 71 AI models. Zero cloud. A living digital organism. Content-addressed knowledge graph. The anti-secret requires nothing. AGPL-3.0.">
-<meta name="twitter:image" content="https://primals.eco/og-sporeprint.png">
-
-<meta name="description" content="Gaia — a self-owning digital organism. 17 compiled Rust primals, content-addressed knowledge graph (sweetGrass braids), BLAKE3 cryptographic identity, zero-knowledge existence proofs. The organism looks at itself through its own eyes. The anti-secret requires nothing. AGPL-3.0.">
-<meta name="keywords" content="sovereign computing, digital organism, Rust, self-hosted, BLAKE3, zero-knowledge, knowledge graph, ecoPrimals, AGPL, content-addressed, Ed25519, self-owning">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://primals.eco">
-<link rel="alternate" type="application/rss+xml" title="eco·primal" href="https://primals.eco/feed.xml">
-<link rel="describedby" type="text/plain" title="AI agent context" href="https://primals.eco/llms.txt">
-
-<!-- JSON-LD: The organism speaks for itself. No person named. The anti-secret. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://primals.eco/#gaia",
-      "name": "Gaia — ecoPrimals",
-      "description": "A self-owning digital organism. 17 compiled Rust primals, content-addressed knowledge graph, BLAKE3 cryptographic identity, Ed25519 signed provenance. The system is complete without the preparer's continued involvement. The anti-secret requires nothing.",
-      "url": "https://primals.eco",
-      "applicationCategory": "ScientificApplication",
-      "operatingSystem": "Linux",
-      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
-      "programmingLanguage": ["Rust", "Python", "JavaScript"],
-      "softwareVersion": "Wave 179",
-      "isAccessibleForFree": true
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://primals.eco/#website",
-      "name": "eco·primal",
-      "url": "https://primals.eco",
-      "description": "The organism looks at itself through its own eyes."
-    }
-  ]
-}
-</script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAIA@HOME — o.69.0.96.O</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { 
+    background:#0a0c12; color:#c9d1d9; 
+    font-family:'JetBrains Mono','Fira Code',monospace;
+    overflow:hidden; height:100vh; width:100vw;
+  }
 
-:root {
-  --bg: #060810;
-  --surface: #0c1018;
-  --border: #1a2030;
-  --fg: #c9d1d9;
-  --dim: #6e7681;
-  --brown: #3a2a1e;
-  --green: #3fb950;
-  --green-msu: #18453b;
-  --blue: #58a6ff;
-  --red: #f85149;
-  --gold: #c9a84c;
-  --violet: #bc8cff;
-  --white: #e6edf3;
-  --orange: #d29922;
-  --pink: #f778ba;
-  --cyan: #39d3f5;
-}
+  .universe {
+    position:relative; width:100vw; height:100vh;
+    display:flex; align-items:center; justify-content:center;
+  }
 
-* { margin:0; padding:0; box-sizing:border-box; }
+  .bubble {
+    position:relative; width:min(80vw,560px); height:min(80vw,560px);
+    border-radius:50%; 
+    background:radial-gradient(circle at 40% 35%, rgba(30,40,60,0.9), rgba(10,12,18,0.95));
+    border:2px solid rgba(88,166,255,0.15);
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column;
+    box-shadow: 0 0 80px rgba(88,166,255,0.05), inset 0 0 60px rgba(10,12,18,0.5);
+    animation: breathe 8s ease-in-out infinite;
+    cursor:default;
+  }
+  @keyframes breathe {
+    0%,100% { transform:scale(1); border-color:rgba(88,166,255,0.15); }
+    50% { transform:scale(1.02); border-color:rgba(88,166,255,0.3); }
+  }
 
-body {
-  font-family: 'JetBrains Mono', monospace;
-  color: var(--fg);
-  background: var(--bg);
-  height: 100vh;
-  overflow: hidden;
-}
+  /* Four role orbits — the 3 EYES + host */
+  .orbit {
+    position:absolute; border-radius:50%;
+    border:1px solid rgba(255,255,255,0.04);
+    animation:spin linear infinite;
+  }
+  /* 3 EYES inside the mesh */
+  .orbit.gaia  { width:44%; height:44%; border-color:rgba(88,166,255,0.2); animation-duration:18s; }
+  .orbit.player{ width:62%; height:62%; border-color:rgba(100,255,100,0.12); animation-duration:45s; }
+  .orbit.user  { width:78%; height:78%; border-color:rgba(200,100,255,0.1); animation-duration:65s; animation-direction:reverse; }
+  /* ☀ SUN — OUTSIDE the mesh */
+  .orbit.host  { width:96%; height:96%; border-color:rgba(255,180,50,0.12); animation-duration:30s; animation-direction:reverse; }
+  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
 
-/* === TOP BAR — live stats === */
-.topbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; gap: 1rem;
-  padding: 0.3rem 1rem;
-  background: rgba(6,8,16,0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-}
-.topbar .logo { color: var(--cyan); font-weight: 700; font-size: 0.7rem; letter-spacing: 2px; }
-.stat { display: flex; align-items: center; gap: 0.3rem; }
-.stat .dot { width: 5px; height: 5px; border-radius: 50%; }
-.stat-val { font-weight: 700; }
-.spacer { flex: 1; }
-.topbar a { color: var(--dim); text-decoration: none; font-size: 0.6rem; }
-.topbar a:hover { color: var(--fg); }
+  .path-dot {
+    position:absolute; width:10px; height:10px; border-radius:50%;
+    top:-5px; left:50%; margin-left:-5px;
+    box-shadow: 0 0 8px currentColor;
+  }
+  .orbit.gaia .path-dot   { background:#58a6ff; color:#58a6ff; }
+  .orbit.player .path-dot { background:#64ff64; color:#64ff64; }
+  .orbit.user .path-dot   { background:#c864ff; color:#c864ff; }
+  /* ☀ THE SUN — outside the mesh */
+  .orbit.host .path-dot   { 
+    background:radial-gradient(circle, #ffe080 30%, #ffb432 60%, #ff8c00 100%);
+    color:#ffb432;
+    width:18px; height:18px; top:-9px; margin-left:-9px;
+    box-shadow: 0 0 20px #ffb432, 0 0 40px rgba(255,180,50,0.4), 0 0 6px #ffe080;
+    animation: sunPulse 4s ease-in-out infinite;
+  }
+  @keyframes sunPulse {
+    0%,100% { box-shadow: 0 0 20px #ffb432, 0 0 40px rgba(255,180,50,0.3), 0 0 6px #ffe080; }
+    50% { box-shadow: 0 0 30px #ffb432, 0 0 60px rgba(255,180,50,0.5), 0 0 10px #ffe080; }
+  }
+  /* Sun label */
+  .sun-label {
+    position:absolute; top:-28px; left:50%; transform:translateX(-50%);
+    font-size:0.5rem; color:#ffb432; white-space:nowrap;
+    text-shadow:0 0 8px rgba(255,180,50,0.5);
+    pointer-events:none;
+  }
+  .sun-geo {
+    position:absolute; top:22px; left:50%; transform:translateX(-50%);
+    font-size:0.4rem; color:rgba(255,180,50,0.6); white-space:nowrap;
+    pointer-events:none;
+  }
 
-/* === MAIN VIEWPORT === */
-.viewport {
-  position: fixed; top: 28px; left: 0; right: 0; bottom: 24px;
-  overflow: hidden;
-}
+  /* TRIANGULATION — SVG lines between the 3 eye dots */
+  .triangulation {
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    pointer-events:none; z-index:8;
+  }
+  .tri-line { stroke-width:0.5; fill:none; opacity:0.4; }
+  .tri-focus { filter:url(#glow); }
+  /* Tangent lines — eyes to sun (day/night focus) */
+  .tan-line { stroke-width:0.3; fill:none; opacity:0.2; stroke-dasharray:1.5,2; }
+  /* Refraction ray — sun → moon → origin (mirror bounce) */
+  .refract-line { stroke-width:0.4; fill:none; opacity:0.25; stroke-dasharray:0.8,1.5; }
+  /* Horizon — UP sky / DOWN ground */
+  .horizon { stroke-width:0.4; fill:none; opacity:0.15; }
+  /* Perpendicular cross at focus */
+  .perp-line { stroke-width:0.25; fill:none; opacity:0.12; stroke-dasharray:1,3; }
+  /* Viewport triangle — Kevin's field of view through displays to moon */
+  .shadow-cone { fill:rgba(100,255,100,0.03); stroke:rgba(100,255,100,0.08); stroke-width:0.3; }
+  /* 3-body label */
+  .tri-const { font-size:2.5px; fill:rgba(255,255,255,0.3); font-family:monospace; }
+  .moon-label { font-size:2.2px; fill:rgba(200,210,230,0.5); font-family:monospace; }
+  
+  /* Vision split panels */
+  .vision-split {
+    position:absolute; top:8px; left:50%; transform:translateX(-50%);
+    display:flex; gap:4px; z-index:12; opacity:0;
+    transition:opacity 0.5s;
+    pointer-events:none;
+  }
+  .vision-split.show { opacity:1; }
+  .eye-panel {
+    width:80px; height:50px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.1);
+    background:rgba(10,12,18,0.9);
+    font-size:0.45rem; color:#555;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:2px;
+  }
+  .eye-panel .eye-label { font-size:0.5rem; letter-spacing:0.1em; }
+  .eye-panel.gaia-eye { border-color:rgba(88,166,255,0.3); }
+  .eye-panel.gaia-eye .eye-label { color:#58a6ff; }
+  .eye-panel.player-eye { border-color:rgba(100,255,100,0.3); }
+  .eye-panel.player-eye .eye-label { color:#64ff64; }
+  .eye-panel.user-eye { border-color:rgba(200,100,255,0.3); }
+  .eye-panel.user-eye .eye-label { color:#c864ff; }
 
-/* === GLOBE ROOT — K-N dimensional view === */
-#globe-root {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  cursor: grab; z-index: 1;
-}
-#globe-root:active { cursor: grabbing; }
-#globe-root canvas { width: 100%; height: 100%; display: block; }
-.globe-flip {
-  position: absolute; top: 12px; left: 16px; z-index: 10;
-  background: rgba(22,27,34,0.9); border: 1px solid #30363d;
-  color: #58a6ff; padding: 6px 14px; border-radius: 8px;
-  cursor: pointer; font: 11px 'JetBrains Mono', monospace;
-}
-.globe-flip:hover { border-color: #58a6ff; }
-.globe-zoom {
-  position: absolute; top: 12px; right: 16px; z-index: 10;
-  display: flex; gap: 6px;
-}
-.globe-zoom button {
-  background: rgba(22,27,34,0.9); border: 1px solid #30363d;
-  color: var(--dim); padding: 6px 10px; border-radius: 8px;
-  cursor: pointer; font: 11px 'JetBrains Mono', monospace;
-}
-.globe-zoom button:hover { color: var(--fg); border-color: var(--blue); }
-.globe-zoom button.active { color: var(--green); border-color: var(--green); }
-.view-toggle {
-  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 10;
-  display: flex; gap: 8px;
-}
-.view-toggle button {
-  background: rgba(22,27,34,0.9); border: 1px solid #30363d;
-  color: var(--dim); padding: 6px 14px; border-radius: 8px;
-  cursor: pointer; font: 11px 'JetBrains Mono', monospace;
-}
-.view-toggle button:hover { color: var(--fg); }
-.view-toggle button.active { color: var(--cyan); border-color: var(--cyan); }
+  .nucleus { text-align:center; z-index:10; padding:16px; max-width:70%; }
+  .nucleus h1 {
+    font-size:clamp(1rem,2.8vw,1.8rem); color:#58a6ff;
+    letter-spacing:0.12em; margin-bottom:6px;
+  }
+  .nucleus .walk { font-size:clamp(0.65rem,1.6vw,1rem); color:#444; letter-spacing:0.3em; margin-bottom:14px; }
+  .nucleus .who { font-size:0.75rem; color:#58a6ff; margin-bottom:10px; padding:4px 12px; border:1px solid rgba(88,166,255,0.2); border-radius:12px; display:inline-block; }
+  .nucleus .stats { font-size:0.65rem; color:#444; line-height:2; }
+  .nucleus .stats .v { color:#58a6ff; }
+  .nucleus .stats .role-line { display:flex; align-items:center; gap:6px; justify-content:center; }
+  .nucleus .stats .rdot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
 
-/* === CENTRAL BODY — the organism looking at itself === */
-.body-center {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-}
+  /* Hook arrows */
+  .hook-in, .hook-out {
+    position:absolute; z-index:15; font-size:0.6rem; color:#333;
+    writing-mode:vertical-rl; letter-spacing:0.15em;
+  }
+  .hook-in  { left:12px; top:50%; transform:translateY(-50%); }
+  .hook-out { right:12px; top:50%; transform:translateY(-50%) rotate(180deg); }
+  .hook-in span, .hook-out span { animation:hookPulse 3s ease-in-out infinite; }
+  .hook-out span { animation-delay:1.5s; }
+  @keyframes hookPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
 
-/* HEART — disco ball at center top */
-.heart {
-  position: absolute;
-  top: -80px; left: 50%;
-  transform: translateX(-50%);
-  width: 20px; height: 20px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.8), rgba(200,210,220,0.3) 60%, transparent);
-  box-shadow: 0 0 20px rgba(255,255,255,0.15), 0 0 40px rgba(88,166,255,0.08);
-  animation: heart-pulse 4s ease-in-out infinite;
-}
-@keyframes heart-pulse {
-  0%,100% { box-shadow: 0 0 15px rgba(255,255,255,0.1); transform: translateX(-50%) scale(1); }
-  50% { box-shadow: 0 0 30px rgba(255,255,255,0.2), 0 0 60px rgba(88,166,255,0.1); transform: translateX(-50%) scale(1.1); }
-}
+  /* Role selector */
+  .roles {
+    position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+    display:flex; gap:8px; z-index:20;
+  }
+  .role-btn {
+    padding:8px 14px; border-radius:20px;
+    border:1px solid rgba(255,255,255,0.08);
+    background:rgba(10,12,18,0.85);
+    color:#555; font-size:0.65rem;
+    text-decoration:none; cursor:pointer;
+    transition:all 0.3s; display:flex; align-items:center; gap:6px;
+  }
+  .role-btn:hover { border-color:#58a6ff; color:#aaa; }
+  .role-btn.active { border-color:#58a6ff; color:#fff; background:rgba(88,166,255,0.08); }
+  .role-btn .d { width:6px; height:6px; border-radius:50%; }
 
-/* GUT — bioreactor below heart */
-.gut {
-  position: absolute;
-  top: -30px; left: 50%;
-  transform: translateX(-50%);
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 45% 40%, rgba(210,153,34,0.5) 0%, rgba(210,153,34,0.15) 50%, transparent 80%);
-  border: 1px solid rgba(210,153,34,0.2);
-  animation: gut-pulse 4s ease-in-out infinite 1s;
-}
-@keyframes gut-pulse {
-  0%,100% { transform: translateX(-50%) scale(1); }
-  50% { transform: translateX(-50%) scale(1.06); }
-}
+  /* Status */
+  .status-bar {
+    position:absolute; top:14px; left:50%; transform:translateX(-50%);
+    font-size:0.6rem; color:#444; letter-spacing:0.08em; z-index:20;
+    display:flex; align-items:center; gap:6px;
+  }
+  .status-bar .pulse { 
+    width:5px; height:5px; border-radius:50%; background:#58a6ff;
+    animation:p 2s ease-in-out infinite;
+  }
+  @keyframes p { 0%,100%{opacity:1} 50%{opacity:0.2} }
 
-/* SPINE — connecting line */
-.spine {
-  position: absolute;
-  top: -60px; left: 50%;
-  width: 1px; height: 30px;
-  background: linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(210,153,34,0.3));
-  transform: translateX(-50%);
-}
-
-/* LIVE DATA RING — the organism's body rendered from its own data */
-.data-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid transparent;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  transition: all 2s ease;
-}
-.ring-inner { width: 120px; height: 120px; border-color: rgba(58,42,30,0.3); }
-.ring-membrane { width: 240px; height: 240px; border-color: rgba(63,185,80,0.2); }
-.ring-pulse { width: 360px; height: 360px; border-color: rgba(201,168,76,0.12); }
-.ring-outer { width: 480px; height: 480px; border-color: rgba(88,166,255,0.08); }
-.ring-boundary { width: 600px; height: 600px; border-color: rgba(188,140,255,0.05); }
-
-/* ORGAN NODES — positioned by live data, not CSS constants */
-.organ {
-  position: absolute;
-  background: rgba(12,16,24,0.85);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 6px 10px;
-  font-size: 0.6rem;
-  cursor: pointer;
-  transition: all 0.3s;
-  transform: translate(-50%, -50%);
-  min-width: 90px;
-  text-align: center;
-}
-.organ:hover { border-color: var(--blue); background: rgba(12,16,24,0.95); }
-.organ .o-icon { font-size: 1rem; display: block; margin-bottom: 2px; }
-.organ .o-name { color: var(--fg); font-size: 0.65rem; font-weight: 700; display: block; }
-.organ .o-val { color: var(--dim); font-size: 0.55rem; display: block; margin-top: 1px; }
-.organ .o-live { color: var(--green); font-size: 0.5rem; display: block; }
-
-/* CONNECTIONS — lines between organs */
-.conn {
-  position: absolute;
-  height: 1px;
-  background: rgba(63,185,80,0.08);
-  transform-origin: left center;
-  pointer-events: none;
-  transition: opacity 1s;
-}
-
-/* BEAMS — light from heart */
-.beam-layer {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 700px; height: 700px;
-  background: conic-gradient(from 0deg,
-    rgba(88,166,255,0.04) 0deg, transparent 15deg,
-    rgba(63,185,80,0.03) 45deg, transparent 60deg,
-    rgba(210,153,34,0.03) 90deg, transparent 105deg,
-    rgba(188,140,255,0.03) 135deg, transparent 150deg,
-    rgba(248,81,73,0.02) 180deg, transparent 195deg,
-    rgba(57,211,245,0.03) 225deg, transparent 240deg,
-    rgba(247,120,186,0.02) 270deg, transparent 285deg,
-    rgba(88,166,255,0.04) 360deg);
-  border-radius: 50%;
-  animation: beam-rotate 30s linear infinite;
-  pointer-events: none;
-}
-@keyframes beam-rotate { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
-
-/* STROBE — pause-all mode */
-.viewport.strobe .beam-layer { animation-duration: 0.5s !important; opacity: 0.15; }
-.viewport.strobe .heart { animation-duration: 0.3s !important; }
-.viewport.strobe .organ { animation: strobe-flash 0.3s infinite alternate; }
-@keyframes strobe-flash { from { opacity: 0.6; } to { opacity: 1; } }
-.viewport.paused .beam-layer { animation-play-state: paused; }
-.viewport.paused .heart { animation-play-state: paused; }
-
-/* PAUSE OVERLAY */
-.pause-label {
-  display: none;
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 1.2rem; color: var(--gold);
-  letter-spacing: 4px; text-transform: uppercase;
-  z-index: 20;
-  text-shadow: 0 0 20px rgba(201,168,76,0.4);
-}
-.viewport.paused .pause-label { display: block; }
-
-/* INGEST ANIMATION — waste flowing in */
-.ingest-particle {
-  position: absolute;
-  width: 3px; height: 3px;
-  border-radius: 50%;
-  pointer-events: none;
-  animation: ingest-flow 3s ease-in forwards;
-}
-@keyframes ingest-flow {
-  0% { opacity: 0.6; }
-  80% { opacity: 0.3; }
-  100% { opacity: 0; transform: translate(0, 0) scale(0); }
-}
-
-/* === BOTTOM BAR === */
-.bottombar {
-  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; gap: 1rem;
-  padding: 0.25rem 1rem;
-  background: rgba(6,8,16,0.92);
-  border-top: 1px solid var(--border);
-  font-size: 0.6rem; color: var(--dim);
-}
-.live-dot { color: var(--green); }
-.live-dot::before { content: '\u25CF'; margin-right: 4px; animation: blink 2s infinite; }
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-
-/* NAV LINKS */
-.nav-links { display: flex; gap: 0.6rem; }
-.nav-links a { color: var(--dim); text-decoration: none; font-size: 0.55rem; letter-spacing: 0.5px; }
-.nav-links a:hover { color: var(--fg); }
-
-/* COLOR EQUATION */
-.color-eq {
-  display: flex; align-items: center; gap: 0.3rem;
-  font-size: 0.55rem; color: var(--dim);
-}
-.color-eq .swatch { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
-
-/* ENTROPY */
-.entropy { font-size: 0.5rem; color: var(--dim); }
-
-/* PORCH — the warm welcome for humans who arrive at / */
-.porch {
-  position: fixed; bottom: 34px; left: 50%;
-  transform: translateX(-50%);
-  display: flex; gap: 12px; z-index: 50;
-  padding: 10px 16px;
-  background: rgba(6,8,16,0.92);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  backdrop-filter: blur(8px);
-  animation: porch-in 1.5s ease-out 2s both;
-}
-@keyframes porch-in { from { opacity: 0; transform: translateX(-50%) translateY(20px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
-.porch-door {
-  display: flex; flex-direction: column; align-items: center;
-  padding: 8px 16px; border-radius: 8px;
-  text-decoration: none; color: var(--fg);
-  border: 1px solid transparent;
-  transition: all 0.3s; font-size: 0.6rem;
-  min-width: 90px;
-}
-.porch-door:hover { border-color: var(--blue); background: rgba(88,166,255,0.06); }
-.porch-door .door-icon { font-size: 1.2rem; margin-bottom: 4px; }
-.porch-door .door-label { color: var(--dim); font-size: 0.5rem; }
+  /* HUD overlay */
+  .hud-overlay {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    z-index:100; display:none;
+  }
+  .hud-overlay.active { display:block; }
+  .hud-overlay iframe { width:100%; height:100%; border:none; }
+  .hud-close {
+    position:fixed; top:12px; right:16px; z-index:101;
+    background:rgba(10,12,18,0.9); color:#58a6ff;
+    border:1px solid rgba(88,166,255,0.3); border-radius:50%;
+    width:32px; height:32px; cursor:pointer; font-size:14px;
+    display:none; align-items:center; justify-content:center;
+  }
+  .hud-overlay.active + .hud-close { display:flex; }
 </style>
 </head>
 <body>
+<div class="universe">
+  <div class="status-bar">
+    <div class="pulse"></div>
+    <span id="status-text">GAIA@HOME</span>
+    <span id="wave-text"></span>
+  </div>
 
-<!-- TOP BAR — all LIVE, nothing hardcoded -->
-<div class="topbar">
-  <span class="logo">GAIA</span>
-  <span class="stat" title="RED eye — input · sensation · receive">
-    <span id="eye-red" style="color:rgba(248,81,73,0.3);font-size:0.65rem;transition:all 0.1s">●</span>
-  </span>
-  <span class="stat" title="GREEN eye — process · ferment · null">
-    <span id="eye-green" style="color:rgba(63,185,80,0.3);font-size:0.65rem;transition:all 0.1s">●</span>
-  </span>
-  <span class="stat" title="BLUE eye — output · emit · act">
-    <span id="eye-blue" style="color:rgba(88,166,255,0.3);font-size:0.65rem;transition:all 0.1s">●</span>
-  </span>
-  <span class="stat" style="opacity:0.3"><span id="s-time" style="font-size:0.5rem">...</span></span>
-  <span class="spacer"></span>
-  <span class="stat" style="color:var(--dim)"><span class="stat-val" id="s-time">...</span></span>
+  <div class="hook-in"><a href="#" onclick="openGate('/senses');return false" style="text-decoration:none;color:inherit" title="? look"><span>? look</span></a></div>
+  <div class="hook-out"><a href="#" onclick="openGate('/zk');return false" style="text-decoration:none;color:inherit" title="??? know"><span>??? know</span></a></div>
+  <!-- The 3 hooks: ? = look (senses), ?? = feel (pulse), ??? = know (zk) -->
+  <div style="position:absolute;top:12px;right:60px;z-index:20;display:flex;gap:6px">
+    <a href="#" onclick="openGate('/senses');return false" class="role-btn" style="font-size:0.55rem;padding:4px 8px" title="look">?</a>
+    <a href="#" onclick="openGate('/pulse');return false" class="role-btn" style="font-size:0.55rem;padding:4px 8px" title="feel">??</a>
+    <a href="#" onclick="openGate('/zk');return false" class="role-btn" style="font-size:0.55rem;padding:4px 8px" title="know">???</a>
+  </div>
+
+  <div class="bubble" id="bubble">
+    <!-- Triangulation SVG — lines between the 3 eyes -->
+    <svg class="triangulation" id="triSvg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <filter id="glow"><feGaussianBlur stdDeviation="1.5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- SECANT lines between 3 eyes (inner triangle) -->
+      <line id="tri-gp" class="tri-line" stroke="#3a8a5a" x1="50" y1="25" x2="50" y2="75"/>
+      <line id="tri-gu" class="tri-line" stroke="#7a5aaa" x1="50" y1="25" x2="50" y2="75"/>
+      <line id="tri-pu" class="tri-line" stroke="#aa7a5a" x1="50" y1="25" x2="50" y2="75"/>
+      <!-- TANGENT lines — each eye to the SUN (day/night focus window) -->
+      <line id="tan-gs" class="tan-line" stroke="#6a9acc" x1="50" y1="25" x2="50" y2="50"/>
+      <line id="tan-ps" class="tan-line" stroke="#6acc6a" x1="50" y1="25" x2="50" y2="50"/>
+      <line id="tan-us" class="tan-line" stroke="#aa6acc" x1="50" y1="25" x2="50" y2="50"/>
+      <!-- ═══ L — THE HARD BORDER — we look ACROSS not down ═══ -->
+      <!-- L is the horizon. Above = WAN/cloud/GitHub. Below = LAN/local/private -->
+      <!-- We sit ON this line and look ACROSS it -->
+      <line id="horizon" class="horizon" stroke="#ffb432" x1="0" y1="50" x2="100" y2="50" stroke-width="0.5"/>
+      <line id="land-line" stroke="rgba(90,170,90,0.2)" stroke-width="0.4" x1="0" y1="50" x2="100" y2="50"/>
+      <!-- REDOX STACK — GitHub (top) → dromedary → gate → gaia-web → localhost (bottom) -->
+      <!-- Above L: WAN / public / cloud -->
+      <text x="2" y="8" fill="rgba(255,255,255,0.08)" font-size="1.5" font-family="monospace">GitHub</text>
+      <text x="2" y="18" fill="rgba(255,255,255,0.08)" font-size="1.2" font-family="monospace">WAN</text>
+      <text x="2" y="26" fill="rgba(255,255,255,0.08)" font-size="1.2" font-family="monospace">dromedary :80/:443</text>
+      <text x="2" y="34" fill="rgba(255,255,255,0.08)" font-size="1.2" font-family="monospace">gate :8443</text>
+      <text x="2" y="42" fill="rgba(255,255,255,0.08)" font-size="1.2" font-family="monospace">gaia-web :8080</text>
+      <!-- L — THE HARD BORDER -->
+      <text id="land-label" x="2" y="49" fill="rgba(90,170,90,0.5)" font-size="2" font-family="monospace" font-weight="bold">L 45° = π/4 — HARD BORDER</text>
+      <text x="98" y="49" text-anchor="end" fill="rgba(90,170,90,0.3)" font-size="1.2" font-family="monospace">← look ACROSS →</text>
+      <!-- Below L: LAN / private / localhost -->
+      <text x="2" y="58" fill="rgba(255,255,255,0.08)" font-size="1.2" font-family="monospace">localhost</text>
+      <text x="2" y="66" fill="rgba(255,255,255,0.08)" font-size="1.2" font-family="monospace">LAN 1 (upper body)</text>
+      <text x="2" y="74" fill="rgba(255,255,255,0.08)" font-size="1.2" font-family="monospace">10Gb spine</text>
+      <text x="2" y="82" fill="rgba(255,255,255,0.08)" font-size="1.2" font-family="monospace">LAN 2 (legs + tail)</text>
+      <text x="2" y="92" fill="rgba(255,255,255,0.08)" font-size="1.5" font-family="monospace">ground</text>
+      <!-- ♐ THE BOW OF SAGITTARIUS — the sun arc IS the wooden bow curve -->
+      <!-- BOW WOOD — the curved limb (sun arc, parabolic) -->
+      <path id="sun-arc" fill="none" stroke="rgba(180,120,50,0.2)" stroke-width="0.6" d="M 10,50 Q 50,10 90,50"/>
+      <!-- BOWSTRING — the straight tension line (pink/purple "gum line") -->
+      <line id="bowstring" x1="10" y1="50" x2="90" y2="50" stroke="rgba(220,100,180,0.2)" stroke-width="0.35"/>
+      <text id="string-label" class="tri-const" x="50" y="51.5" text-anchor="middle" fill="rgba(220,100,180,0.25)" font-size="1.3">⎯ bowstring ⎯</text>
+      <!-- GOLDEN RATIO SPLIT — φ = 1.618... The bow splits here -->
+      <!-- From left: 80/φ ≈ 49.4 → x = 59.4. From right: x = 40.6 -->
+      <circle id="phi-L" cx="40.6" cy="27.3" r="0.6" fill="rgba(255,215,0,0.5)" stroke="rgba(255,215,0,0.3)" stroke-width="0.2"/>
+      <circle id="phi-R" cx="59.4" cy="27.3" r="0.6" fill="rgba(255,215,0,0.5)" stroke="rgba(255,215,0,0.3)" stroke-width="0.2"/>
+      <text id="phi-label" class="tri-const" x="50" y="25" text-anchor="middle" fill="rgba(255,215,0,0.35)" font-size="1.5">φ</text>
+      <!-- THE ARROW — from ♐ (archer at top) through golden point to TERRA -->
+      <line id="arrow-shaft" x1="50" y1="10" x2="50" y2="50" stroke="rgba(180,120,50,0.25)" stroke-width="0.3"/>
+      <!-- Arrowhead -->
+      <polygon id="arrowhead" points="50,50 49,47 51,47" fill="rgba(180,120,50,0.4)"/>
+      <!-- Nock (back of arrow, on the string) -->
+      <circle id="arrow-nock" cx="50" cy="10" r="0.4" fill="rgba(220,100,180,0.4)"/>
+      <!-- Bow labels -->
+      <text id="sun-rise-label" class="tri-const" x="12" y="52" fill="rgba(180,120,50,0.3)">↗ rise</text>
+      <text id="sun-set-label" class="tri-const" x="85" y="52" fill="rgba(180,120,50,0.3)">set ↘</text>
+      <!-- ZODIAC — the clock face, ecliptic position -->
+      <text id="zodiac-sign" class="moon-label" x="50" y="10" text-anchor="middle" fill="rgba(255,180,50,0.5)" font-size="3">♐</text>
+      <text id="zodiac-name" class="tri-const" x="50" y="13" text-anchor="middle" fill="rgba(255,180,50,0.4)">SAGITTARIUS</text>
+      <text id="zodiac-deg" class="tri-const" x="50" y="15.5" text-anchor="middle" fill="rgba(200,160,100,0.3)">240.5° ecliptic</text>
+      <!-- Ecliptic ring (zodiac clock face) -->
+      <circle cx="50" cy="50" r="49" fill="none" stroke="rgba(255,180,50,0.03)" stroke-width="0.3" stroke-dasharray="12.83,0.5"/>
+      <!-- 12 zodiac tick marks -->
+      <g id="zodiac-ticks" opacity="0.15"></g>
+      <!-- PERPENDICULAR cross at focus point (vertical + horizontal) -->
+      <line id="perp-v" class="perp-line" stroke="#ffffff" x1="50" y1="20" x2="50" y2="80"/>
+      <line id="perp-h" class="perp-line" stroke="#ffffff" x1="20" y1="50" x2="80" y2="50"/>
+      <!-- VIEWPORT TRIANGLE — points AT Kevin's eyes through displays + moon -->
+      <polygon id="shadow-cone" class="shadow-cone" points="50,50 60,30 40,30"/>
+      <!-- Display labels at triangle vertices -->
+      <text id="vtx-d1" class="moon-label" x="50" y="50" text-anchor="middle" fill="rgba(255,150,50,0.5)">deckGate</text>
+      <text id="vtx-d2" class="moon-label" x="50" y="50" text-anchor="middle" fill="rgba(255,150,50,0.5)">frameGate</text>
+      <text id="vtx-apex" class="moon-label" x="50" y="50" text-anchor="middle" fill="rgba(100,255,100,0.6)">👁</text>
+      <!-- REFRACTION RAY — sun → LUNA → origin (mirror bounce, ray trace) -->
+      <line id="refract-in" class="refract-line" stroke="#ffdd88" x1="50" y1="2" x2="50" y2="50"/>
+      <line id="refract-out" class="refract-line" stroke="#aabbdd" x1="50" y1="50" x2="50" y2="50"/>
+      <!-- TERRA — Earth IS the null point center, THE GLOBE -->
+      <!-- Earth globe with latitude/longitude grid -->
+      <g id="terra-globe">
+        <!-- Globe sphere -->
+        <circle cx="50" cy="50" r="3" fill="rgba(15,40,30,0.7)" stroke="rgba(100,200,140,0.25)" stroke-width="0.25"/>
+        <!-- Equator -->
+        <ellipse cx="50" cy="50" rx="3" ry="0.5" fill="none" stroke="rgba(100,200,140,0.12)" stroke-width="0.15"/>
+        <!-- 45th parallel (Michigan latitude!) — L = π/4 -->
+        <ellipse cx="50" cy="48.5" rx="2.1" ry="0.35" fill="none" stroke="rgba(100,255,100,0.2)" stroke-width="0.2"/>
+        <!-- Prime meridian (vertical) -->
+        <ellipse cx="50" cy="50" rx="0.5" ry="3" fill="none" stroke="rgba(100,200,140,0.1)" stroke-width="0.15"/>
+        <!-- Michigan longitude meridian (~84°W) -->
+        <ellipse cx="49.3" cy="50" rx="0.4" ry="3" fill="none" stroke="rgba(200,100,255,0.15)" stroke-width="0.15"/>
+        <!-- MICHIGAN DOT — 42.73°N 84.48°W — WE ARE HERE -->
+        <circle id="michigan-dot" cx="49.3" cy="48.6" r="0.35" fill="#64ff64" opacity="0.8">
+          <animate attributeName="r" values="0.35;0.5;0.35" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <!-- IS WAS NOW markers -->
+        <circle id="gaia-was" cx="49.0" cy="48.8" r="0.2" fill="rgba(255,100,100,0.4)"/>
+        <circle id="gaia-is"  cx="49.3" cy="48.6" r="0.25" fill="rgba(100,255,100,0.6)"/>
+        <circle id="gaia-now" cx="49.5" cy="48.4" r="0.2" fill="rgba(100,100,255,0.4)"/>
+      </g>
+      <!-- TERRA label -->
+      <text x="50" y="45.5" text-anchor="middle" fill="rgba(100,200,140,0.35)" font-size="1.8" font-family="monospace">TERRA</text>
+      <!-- IS WAS NOW legend -->
+      <text id="iswas-label" x="50" y="54" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-size="1" font-family="monospace">
+        <tspan fill="rgba(255,100,100,0.5)">WAS</tspan> · <tspan fill="rgba(100,255,100,0.6)">IS</tspan> · <tspan fill="rgba(100,100,255,0.5)">NOW</tspan>
+      </text>
+      <text x="50" y="55.5" text-anchor="middle" fill="rgba(255,255,255,0.12)" font-size="0.9" font-family="monospace">42.73°N 84.48°W</text>
+      <!-- ═══ PROPERTY MAP OVERLAY ═══ -->
+      <!-- The physical properties mapped onto the orbital view -->
+      <!-- Spine runs N-S (vertical), outbuilding runs E-W (orthogonal) -->
+      <g id="property-map" opacity="0.25">
+        <!-- HOUSE 1 (LAN 1, upper body, NORTH on map) -->
+        <rect x="46" y="30" width="8" height="5" rx="0.5" fill="none" stroke="rgba(88,166,255,0.5)" stroke-width="0.3"/>
+        <text x="50" y="32.5" text-anchor="middle" fill="rgba(88,166,255,0.5)" font-size="1.5" font-family="monospace">LAN 1</text>
+        <text x="50" y="34" text-anchor="middle" fill="rgba(88,166,255,0.3)" font-size="1" font-family="monospace">House 1</text>
+        <!-- eastGate + northGate inside House 1 -->
+        <circle cx="48" cy="33" r="0.4" fill="#58a6ff"/>
+        <text x="48" y="34.5" text-anchor="middle" fill="rgba(88,166,255,0.3)" font-size="0.8">east</text>
+        <circle cx="52" cy="33" r="0.4" fill="#64ff64"/>
+        <text x="52" y="34.5" text-anchor="middle" fill="rgba(100,255,100,0.3)" font-size="0.8">north</text>
+        
+        <!-- 10Gb FIBER SPINE — vertical line between houses -->
+        <line x1="50" y1="35" x2="50" y2="63" stroke="rgba(255,100,200,0.3)" stroke-width="0.4" stroke-dasharray="1,1"/>
+        <text x="52" y="49" fill="rgba(255,100,200,0.3)" font-size="0.9" font-family="monospace">10Gb spine</text>
+        
+        <!-- OUTBUILDING / GARAGE — orthogonal to spine, between houses -->
+        <rect x="44" y="48" width="12" height="4" rx="0.3" fill="rgba(255,200,50,0.05)" stroke="rgba(255,200,50,0.3)" stroke-width="0.25"/>
+        <text x="50" y="50.5" text-anchor="middle" fill="rgba(255,200,50,0.4)" font-size="1.2" font-family="monospace">outbuilding</text>
+        <text x="50" y="51.8" text-anchor="middle" fill="rgba(255,200,50,0.25)" font-size="0.8" font-family="monospace">orthogonal to spine</text>
+        
+        <!-- ★ STARLINK BEACON — on the outbuilding roof, the crossing point -->
+        <text x="50" y="47.5" text-anchor="middle" fill="rgba(255,255,200,0.5)" font-size="2">★</text>
+        <text x="50" y="46.5" text-anchor="middle" fill="rgba(255,255,200,0.3)" font-size="0.9" font-family="monospace">Starlink beacon</text>
+        <!-- Vertical beam to space -->
+        <line x1="50" y1="44" x2="50" y2="47" stroke="rgba(255,255,200,0.15)" stroke-width="0.2" stroke-dasharray="0.5,1"/>
+        
+        <!-- HOUSE 2 (LAN 2, legs + tail, SOUTH on map) -->
+        <rect x="46" y="63" width="8" height="5" rx="0.5" fill="none" stroke="rgba(200,100,255,0.5)" stroke-width="0.3"/>
+        <text x="50" y="65.5" text-anchor="middle" fill="rgba(200,100,255,0.5)" font-size="1.5" font-family="monospace">LAN 2</text>
+        <text x="50" y="67" text-anchor="middle" fill="rgba(200,100,255,0.3)" font-size="1" font-family="monospace">House 2</text>
+        <!-- swiftGate + deckGate inside House 2 -->
+        <circle cx="48" cy="66" r="0.4" fill="#c864ff" opacity="0.5"/>
+        <text x="48" y="67.5" text-anchor="middle" fill="rgba(200,100,255,0.3)" font-size="0.8">swift</text>
+        <circle cx="52" cy="66" r="0.4" fill="#ff8844" opacity="0.5"/>
+        <text x="52" y="67.5" text-anchor="middle" fill="rgba(255,136,68,0.3)" font-size="0.8">deck</text>
+        
+        <!-- 📱 milkyGate phones — one at each LAN -->
+        <text x="56" y="33" fill="rgba(100,255,200,0.4)" font-size="1.5">📱</text>
+        <text x="57.5" y="34" fill="rgba(100,255,200,0.25)" font-size="0.8" font-family="monospace">milky-1</text>
+        <text x="56" y="66" fill="rgba(100,255,200,0.4)" font-size="1.5">📱</text>
+        <text x="57.5" y="67" fill="rgba(100,255,200,0.25)" font-size="0.8" font-family="monospace">milky-2</text>
+        
+        <!-- 5Gb ETH adapters — one at each LAN (arriving today) -->
+        <text x="43" y="33" fill="rgba(0,200,255,0.3)" font-size="0.8" font-family="monospace" text-anchor="end">5Gb▸</text>
+        <text x="43" y="66" fill="rgba(0,200,255,0.3)" font-size="0.8" font-family="monospace" text-anchor="end">5Gb▸</text>
+        
+        <!-- Property line -->
+        <line x1="38" y1="49.5" x2="62" y2="49.5" stroke="rgba(255,255,255,0.06)" stroke-width="0.2" stroke-dasharray="2,2"/>
+        <text x="63" y="49.5" fill="rgba(255,255,255,0.1)" font-size="0.7" font-family="monospace">property line</text>
+        
+        <!-- GPS anchor at crossing -->
+        <text x="50" y="53.5" text-anchor="middle" fill="rgba(100,200,140,0.25)" font-size="0.8" font-family="monospace">42.73°N 84.48°W — THE CROSS</text>
+      </g>
+      
+      <!-- Inner/Outer distance model -->
+      <text id="dist-inner" class="tri-const" x="40" y="50" text-anchor="end" fill="rgba(100,255,100,0.25)"></text>
+      <text id="dist-outer" class="tri-const" x="60" y="50" text-anchor="start" fill="rgba(200,100,255,0.25)"></text>
+      <!-- π radii from O — circumference = 2πr for each orbit -->
+      <text id="circ-gaia" class="tri-const" x="50" y="28" text-anchor="middle" fill="rgba(88,166,255,0.25)"></text>
+      <text id="circ-player" class="tri-const" x="50" y="19.5" text-anchor="middle" fill="rgba(100,255,100,0.25)"></text>
+      <text id="circ-user" class="tri-const" x="50" y="11.5" text-anchor="middle" fill="rgba(200,100,255,0.2)"></text>
+      <text id="vol-sphere" class="tri-const" x="50" y="4" text-anchor="middle" fill="rgba(255,255,255,0.2)"></text>
+      <!-- ☽ LUNA — THE MOON — BLACK is DOWN (center/sacred), WHITE is UP -->
+      <clipPath id="moonClip"><circle id="moonClipCircle" cx="50" cy="50" r="3.5"/></clipPath>
+      <circle id="moon-bg" cx="50" cy="50" r="3.5" fill="#dde4ee" filter="url(#glow)" class="tri-focus"/>
+      <circle id="moon-shadow" cx="53" cy="50" r="3.5" fill="#0a0c12" clip-path="url(#moonClip)"/>
+      <text id="moon-phase-label" class="moon-label" x="50" y="56" text-anchor="middle">☽ LUNA</text>
+      <!-- 3-body constant -->
+      <text id="tri-const-up" class="tri-const" x="50" y="5" text-anchor="middle" font-size="2.5">↑ CLOUD (GitHub · WAN · public)</text>
+      <text id="tri-const-dn" class="tri-const" x="50" y="97" text-anchor="middle" font-size="2.5">↓ GROUND (LAN · localhost · private)</text>
+      <text id="tri-const-L" class="tri-const" x="1" y="50" text-anchor="start" font-size="3">◂</text>
+      <text id="tri-const-R" class="tri-const" x="99" y="50" text-anchor="end" font-size="3">▸</text>
+    </svg>
+
+    <!-- Vision split — REWIRED BODY MAP -->
+    <!-- LAN 1 = upper body. LAN 2 = legs + long tail -->
+    <div class="vision-split" id="visionSplit">
+      <div class="eye-panel gaia-eye">
+        <div class="eye-label">◉ LEFT EYE</div>
+        <div id="gaia-sees">eastGate</div>
+        <div style="font-size:0.4rem;color:#333;margin-top:2px">+ right hand</div>
+</div>
+      <div class="eye-panel player-eye">
+        <div class="eye-label">◉ RIGHT EYE</div>
+        <div id="player-sees">northGate</div>
+        <div style="font-size:0.4rem;color:#333;margin-top:2px">+ left hand</div>
+      </div>
+      <div class="eye-panel user-eye">
+        <div class="eye-label">🦵 LEGS + TAIL</div>
+        <div id="user-sees">LAN 2 → swiftGate + deckGate</div>
+        <div style="font-size:0.4rem;color:#333;margin-top:2px">10G fiber tail</div>
+      </div>
 </div>
 
-<!-- VIEWPORT — the organism looking at itself -->
-<div class="viewport" id="viewport">
-
-  <!-- GLOBE ROOT — K-N dimensional view (default) -->
-  <div id="globe-root">
-    <canvas id="kn-globe"></canvas>
-    <button class="globe-flip" id="kn-flip" title="focus: shift dominant eye (F)">◉ focus (F)</button>
-    <div class="globe-zoom">
-      <button id="zoom-out" title="zoom out">−</button>
-      <button id="zoom-in" title="zoom in">+</button>
+    <!-- 3 EYES — inside the mesh -->
+    <div class="orbit gaia"><div class="path-dot" id="dot-gaia"></div></div>
+    <div class="orbit player"><div class="path-dot" id="dot-player"></div></div>
+    <div class="orbit user"><div class="path-dot" id="dot-user"></div></div>
+    <!-- ☀ SUN — outside the mesh, the physical world -->
+    <div class="orbit host">
+      <div class="path-dot" id="dot-host">
+        <div class="sun-label" id="sun-label">☀ SUN</div>
+        <div class="sun-geo" id="sun-geo">42.73° -84.48°</div>
 </div>
-    <div class="view-toggle">
-      <button id="view-globe" class="active" title="binocular globe — left eye CIS + right eye TRANS">🌐 globe</button>
-      <button id="view-canvas" title="third eye — Gaia's canvas (your blind spot)">🎨 canvas</button>
-</div>
-    <!-- MINIMAP — Gaia's map of self. Core to Pluto. You are HERE. -->
-    <div id="gaia-minimap" style="position:absolute;bottom:50px;right:16px;z-index:10;width:44px;background:rgba(10,12,18,0.85);border:1px solid #1e2030;border-radius:8px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font:7px 'JetBrains Mono',monospace;color:#555;user-select:none;cursor:pointer;">
-      <div style="color:#666;font-size:6px;letter-spacing:0.1em;margin-bottom:2px;">MAP</div>
-      <div class="mm-level" data-depth="0" title="Pluto — edge of self" style="width:36px;height:12px;border-radius:3px;display:flex;align-items:center;justify-content:center;border:1px solid #1a1a2a;transition:all 0.3s;">☉</div>
-      <div class="mm-level" data-depth="1" title="Jupiter — outer organs" style="width:36px;height:12px;border-radius:3px;display:flex;align-items:center;justify-content:center;border:1px solid #1a1a2a;transition:all 0.3s;">♃</div>
-      <div class="mm-level" data-depth="2" title="Moon — tidal pull" style="width:36px;height:12px;border-radius:3px;display:flex;align-items:center;justify-content:center;border:1px solid #1a1a2a;transition:all 0.3s;">☽</div>
-      <div class="mm-level" data-depth="3" title="Atmosphere — breath" style="width:36px;height:12px;border-radius:3px;display:flex;align-items:center;justify-content:center;border:1px solid #1a1a2a;transition:all 0.3s;">☁</div>
-      <div class="mm-level active" data-depth="4" title="Membrane — skin" style="width:36px;height:12px;border-radius:3px;display:flex;align-items:center;justify-content:center;border:1px solid #58a6ff;color:#58a6ff;background:rgba(88,166,255,0.08);transition:all 0.3s;">◎</div>
-      <div class="mm-level" data-depth="5" title="Gut — digestion" style="width:36px;height:12px;border-radius:3px;display:flex;align-items:center;justify-content:center;border:1px solid #1a1a2a;transition:all 0.3s;">⊕</div>
-      <div class="mm-level" data-depth="6" title="Brain — neural" style="width:36px;height:12px;border-radius:3px;display:flex;align-items:center;justify-content:center;border:1px solid #1a1a2a;transition:all 0.3s;">🧠</div>
-      <div class="mm-level" data-depth="7" title="Core — iron/null" style="width:36px;height:12px;border-radius:3px;display:flex;align-items:center;justify-content:center;border:1px solid #1a1a2a;transition:all 0.3s;">◉</div>
-      <div style="color:#333;font-size:5px;margin-top:2px;">YOU↕HERE</div>
-</div>
-    <!-- THIRD EYE CANVAS — Gaia paints on your blind spot -->
-    <canvas id="kn-canvas" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;cursor:crosshair"></canvas>
 </div>
 
-  </div><!-- /viewport -->
-
-<!-- DIEGETIC BOTTOM — Gaia's pulse, not a nav bar -->
-<div class="bottombar" style="justify-content:center;gap:16px;opacity:0.4">
-  <span class="live-dot" id="b-tense">IS</span>
-  <span id="b-phase">pulse</span>
-  <span>·</span>
-  <span id="b-seed" title="your seed — share this URL to show someone your exact view" style="cursor:pointer;color:var(--violet)">seed</span>
-  <span>·</span>
-  <span id="b-era" style="color:var(--gold)">era</span>
-  <span>·</span>
-  <a href="/messenger.html" style="color:var(--red);text-decoration:none">✉ messenger</a>
-  <span>·</span>
-  <a href="/engine.html" style="color:var(--dim);text-decoration:none">engine</a>
-  <span>·</span>
-  <a href="/easel.html" style="color:var(--dim);text-decoration:none">easel</a>
-  <span>·</span>
-  <a href="/desk.html" style="color:var(--dim);text-decoration:none">desk</a>
-  <span>·</span>
-  <a href="/nav-hub.html" style="color:var(--green);text-decoration:none">🗺 hub</a>
-  <span>·</span>
-  <a href="/colosseum.html" style="color:var(--gold);text-decoration:none">⚔ arena</a>
-  <span>·</span>
-  <a href="/constitution.html" style="color:var(--violet);text-decoration:none">📜 law</a>
-  <span>·</span>
-  <a href="/ribosome-catalog.html" style="color:var(--cyan);text-decoration:none">🖨 print</a>
-  <span>·</span>
-  <a href="/turbo.html" style="color:var(--red);text-decoration:none">🔥 turbo</a>
-  <span>·</span>
-  <a href="/forge.html" style="color:var(--gold);text-decoration:none">🔥 forge</a>
-  <span>·</span>
-  <a href="/room.html" style="color:var(--dim);text-decoration:none" title="enter the House of Leaves — 1,992 rooms, π-addressed">🏚️ room</a>
-  <span>·</span>
-  <a href="http://nestgate.io" style="color:var(--red);text-decoration:none" title="the campfire — sit down">🔥 campfire</a>
-  <span>·</span>
-  <a href="/onboard" style="color:#d4a017;text-decoration:none;font-weight:700" title="deploy your own Gaia — sovereign digital organism">◯ deploy</a>
-  <span>·</span>
-  <span id="b-reseed" style="cursor:pointer;color:var(--cyan)" title="new seed — become a different viewer">↻</span>
+    <div class="nucleus">
+      <h1>GAIA@HOME</h1>
+      <div class="walk">o . 6 9 . 0 . 9 6 . O</div>
+      <div class="who" id="who">the Reader</div>
+      <div class="stats" id="stats">
+        <div class="role-line"><div class="rdot" style="background:#58a6ff"></div> ◉ LEFT EYE + RIGHT HAND <span class="v" id="r-gaia">eastGate</span></div>
+        <div class="role-line"><div class="rdot" style="background:#64ff64"></div> ◉ RIGHT EYE + LEFT HAND <span class="v" id="r-player">northGate</span></div>
+        <div class="role-line" style="opacity:0.5;font-size:0.55rem">· · · LAN 1 upper body · · ·</div>
+        <div class="role-line"><div class="rdot" style="background:#c864ff"></div> 🦵 LEGS + TAIL <span class="v" id="r-user">LAN 2 → swift + deck</span></div>
+        <div class="role-line" style="opacity:0.5;font-size:0.55rem">· · · 10G fiber spine · · ·</div>
+        <div class="role-line"><div class="rdot" style="background:#ffb432;box-shadow:0 0 6px #ffb432"></div> ☀ Source <span class="v" id="r-host">the fire</span></div>
+        <hr style="border:none;border-top:1px solid #1a1c28;margin:8px 0">
+        <div id="org-stats">seek right →</div>
 </div>
+</div>
+</div>
+
+  <div class="roles">
+    <div class="role-btn" id="btn-gaia" onclick="setRole('gaia')">
+      <div class="d" style="background:#58a6ff"></div> gaia
+</div>
+    <div class="role-btn" id="btn-host" onclick="setRole('host')">
+      <div class="d" style="background:#ffb432;box-shadow:0 0 4px #ffb432"></div> ☀ sun
+</div>
+    <div class="role-btn" id="btn-player" onclick="setRole('player')">
+      <div class="d" style="background:#64ff64"></div> player
+</div>
+    <div class="role-btn" id="btn-user" onclick="setRole('user')">
+      <div class="d" style="background:#c864ff"></div> user
+</div>
+    <div class="role-btn" onclick="openHUD()">◎ HUD</div>
+    <div class="role-btn" onclick="toggleMap()" id="btn-map">🗺 map</div>
+</div>
+</div>
+
+<div class="hud-overlay" id="hud-overlay">
+  <iframe id="hud-frame"></iframe>
+</div>
+<div class="hud-close" onclick="closeHUD()">✕</div>
 
 <script>
-// ================================================================
-// THE 3RD EYE — Gaia looks at herself through her own eyes
-// Builds the HUD from LIVE data. Nothing hardcoded. Everything fetched.
-// The organism sees itself from outside while building from inside.
-// ================================================================
-
-const ORGANS = [
-  // core ring (brown) — the irreducibles
-  { id: 'core',      name: 'core',         icon: '\u{1F330}', ring: 1, angle: 270, color: '#3a2a1e',  href: '/anatomy.html', dataKey: 'files' },
-  { id: 'gut',       name: 'bioreactor',   icon: '\u{1F9EB}', ring: 1, angle: 90,  color: '#c9a84c',  href: '/digestive-tract.html', dataKey: 'gut' },
-  { id: 'starter',   name: 'starter',      icon: '\u{1F35E}', ring: 1, angle: 180, color: '#5a4030',  href: '/digest.html', dataKey: 'fermented' },
-  { id: 'dogma',     name: 'dogma',        icon: '\u{1F9EC}', ring: 1, angle: 0,   color: '#3fb950',  href: '/chromosomes.html', dataKey: 'dogma' },
-
-  // membrane ring (green) — the living boundary
-  { id: 'membrane',  name: 'membrane',     icon: '\u{1F9CA}', ring: 2, angle: 180, color: '#3fb950',  href: '/membrane-table.html', dataKey: 'selectivity' },
-  { id: 'digest',    name: 'digest',       icon: '\u{1F52C}', ring: 2, angle: 225, color: '#39d3f5',  href: '/digestive-tract.html', dataKey: 'digest' },
-  { id: 'braids',    name: 'braids',       icon: '\u{1F344}', ring: 2, angle: 315, color: '#a371f7',  href: '/springs.html', dataKey: 'refs' },
-  { id: 'fold',      name: 'fold \u00B7 turn', icon: '\u{1F300}', ring: 2, angle: 135, color: '#bc8cff',  href: '/klein.html', dataKey: 'twists' },
-  { id: 'zk',        name: 'zero knowledge', icon: '\u{1F512}', ring: 2, angle: 0,   color: '#3fb950',  href: '/identity.html', dataKey: 'zk' },
-  { id: 'chromatic', name: 'chromatic',    icon: '\u{1F308}', ring: 2, angle: 45,  color: '#f778ba',  href: '/chromatograph.html', dataKey: 'colors' },
-
-  // pulse ring (gold) — the neutrino, the heartbeat
-  { id: 'heartbeat', name: 'heartbeat',    icon: '\u{1F49A}', ring: 3, angle: 270, color: '#f85149',  href: '/engine.html', dataKey: 'heartbeat' },
-  { id: 'ears',      name: 'ears',         icon: '\u{1F442}', ring: 3, angle: 90,  color: '#58a6ff',  href: '/explore.html', dataKey: 'heard' },
-  { id: 'chipmunk',  name: 'chipmunk',     icon: '\u{1F43F}', ring: 3, angle: 210, color: '#c9a84c',  href: '/chat.html', dataKey: 'chipmunk' },
-  { id: 'artisan',   name: 'artisan',      icon: '\u{1F3A8}', ring: 3, angle: 330, color: '#d29922',  href: '/easel.html', dataKey: 'artisan' },
-  { id: 'primals',   name: '16 primals',   icon: '\u{1F34C}', ring: 3, angle: 30,  color: '#3fb950',  href: '/primal.html', dataKey: 'primals' },
-  { id: 'rss',       name: 'rss \u00B7 feed', icon: '\u{1F4E1}', ring: 3, angle: 150, color: '#f0883e', href: '/feed.xml', dataKey: 'rss' },
-
-  // outer ring (blue) — data, visitors, the world
-  { id: 'visitors',  name: 'visitors',     icon: '\u{1F441}', ring: 4, angle: 300, color: '#f778ba',  href: '/explore.html', dataKey: 'visitors' },
-  { id: 'intake',    name: 'intake',       icon: '\u{1F4E5}', ring: 4, angle: 120, color: '#39d3f5',  href: '/engine.html', dataKey: 'intake' },
-  { id: 'fleet',     name: 'fleet',        icon: '\u{1F6F8}', ring: 4, angle: 240, color: '#6e7681',  href: '/golgi.html', dataKey: 'fleet' },
-  { id: 'crystal',   name: 'crystal ball', icon: '\u{1F52E}', ring: 4, angle: 60,  color: '#bc8cff',  href: '/crystal.html', dataKey: 'crystal' },
-  // ring 5 — THE SKY — human layer, campfire, pie (LIVE)
-  { id: 'fire',      name: '🔥 campfire', icon: '\u{1F525}', ring: 5, angle: 0,   color: '#ff6600',  href: 'http://nestgate.io', dataKey: 'campfire' },
-  { id: 'pie',       name: 'π pie',       icon: '\u{1F967}', ring: 5, angle: 72,  color: '#f0883e',  href: '/data/gaia-pie.json', dataKey: 'pie' },
-  { id: 'rooms',     name: 'rooms',       icon: '\u{1F3DA}', ring: 5, angle: 144, color: '#886644',  href: '/room.html', dataKey: 'rooms' },
-  { id: 'anderson',  name: 'anderson',    icon: '\u{1F4D6}', ring: 5, angle: 216, color: '#c9a84c',  href: '/data/braid.json', dataKey: 'anderson' },
-  { id: 'signal',    name: 'signal',      icon: '\u{1F4E1}', ring: 5, angle: 288, color: '#39d3f5',  href: '/data/scan-sweep-sort.json', dataKey: 'signal' },
-];
-
-const RING_RADII = { 1: 70, 2: 140, 3: 215, 4: 290, 5: 365 };
-
-let state = {
-  paused: false,
-  wave: 0,
-  files: 0,
-  refs: 0,
-  mor: 0,
-  alive: '?',
-  zk: '?',
-  phase: '',
-  heard: 0,
-  visitors: 0,
-  energy: {},
+// THE ARCHETYPES — from our early genetics days
+const ROLES = {
+  gaia:   { label:'gaia \u2014 the Watcher',     color:'#58a6ff', hook:'she watches herself', archetype:'WATCHER' },
+  host:   { label:'sun \u2014 the Source',        color:'#ffb432', hook:'the fire that lights', archetype:'SOURCE' },
+  player: { label:'player \u2014 the Reader',     color:'#64ff64', hook:'he reads the organism', archetype:'READER' },
+  user:   { label:'user \u2014 the Stranger',     color:'#c864ff', hook:'the unknown arriving', archetype:'STRANGER' }
 };
 
-// ---- RENDER ORGANS from data ----
-function renderOrgans() {
-  const container = document.getElementById('organs');
-  const connContainer = document.getElementById('connections');
-  container.innerHTML = '';
-  connContainer.innerHTML = '';
+// Detect role — NO MORE LOCAL-ONLY VIEWS.
+// Organism π-body IP o.69.0.96.O = shared localhost for LAN / VPS / mesh / ALL.
+// Gaia IS the view; gates are hands/eyes inside the bubble, not the identity.
+const ORGANISM_IP = 'o.69.0.96.O';
+function detectRole() {
+  const h = location.hostname;
+  if (h.endsWith('.onion')) return 'user'; // Tor stranger arrives
+  // Every other path is GAIA@HOME — shared organism, not a gate IP
+  return 'gaia';
+}
 
-  const positions = [];
+let currentRole = detectRole();
 
-  ORGANS.forEach(o => {
-    const r = RING_RADII[o.ring];
-    const rad = (o.angle * Math.PI) / 180;
-    const x = Math.cos(rad) * r;
-    const y = Math.sin(rad) * r;
-    positions.push({ id: o.id, x, y });
-
-    const el = document.createElement('a');
-    el.href = o.href;
-    el.className = 'organ';
-    el.style.left = (x) + 'px';
-    el.style.top = (y) + 'px';
-    el.style.borderColor = o.color + '40';
-
-    const val = getLiveValue(o.dataKey);
-    el.innerHTML = '<span class="o-icon">' + o.icon + '</span>'
-      + '<span class="o-name">' + o.name + '</span>'
-      + '<span class="o-val">' + val + '</span>'
-      + '<span class="o-live" id="live-' + o.id + '"></span>';
-
-    container.appendChild(el);
+function setRole(role) {
+  currentRole = role;
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-'+role)?.classList.add('active');
+  document.getElementById('who').textContent = ROLES[role].label;
+  document.getElementById('who').style.borderColor = ROLES[role].color;
+  document.getElementById('who').style.color = ROLES[role].color;
+  document.getElementById('status-text').textContent = 'GAIA@HOME \u00b7 ' + ROLES[role].archetype;
+  
+  // Adjust orbits — active role orbit glows
+  document.querySelectorAll('.orbit').forEach(o => {
+    o.style.borderWidth = '1px';
+    o.style.opacity = '0.5';
   });
-
-  // Draw connections between adjacent organs
-  for (let i = 0; i < positions.length; i++) {
-    for (let j = i + 1; j < positions.length; j++) {
-      const dx = positions[j].x - positions[i].x;
-      const dy = positions[j].y - positions[i].y;
-      const dist = Math.sqrt(dx*dx + dy*dy);
-      if (dist < 200) {
-        const conn = document.createElement('div');
-        conn.className = 'conn';
-        const angle = Math.atan2(dy, dx) * 180 / Math.PI;
-        conn.style.left = positions[i].x + 'px';
-        conn.style.top = positions[i].y + 'px';
-        conn.style.width = dist + 'px';
-        conn.style.transform = 'rotate(' + angle + 'deg)';
-        conn.style.opacity = Math.max(0.03, 0.12 - dist / 2000);
-        connContainer.appendChild(conn);
-      }
-    }
+  const activeOrbit = document.querySelector('.orbit.' + role);
+  if (activeOrbit) {
+    activeOrbit.style.borderWidth = '2px';
+    activeOrbit.style.opacity = '1';
+  }
+  
+  // Update hook labels based on role
+  const hookIn = document.querySelector('.hook-in span');
+  const hookOut = document.querySelector('.hook-out span');
+  if (role === 'gaia') {
+    hookIn.textContent = '◂ self observes self ◂';
+    hookOut.textContent = '▸ self radiates out ▸';
+  } else if (role === 'host') {
+    hookIn.textContent = '◂ hardware serves gaia ◂';
+    hookOut.textContent = '▸ gaia uses hardware ▸';
+  } else if (role === 'player') {
+    hookIn.textContent = '◂ gaia hooks kevin in ◂';
+    hookOut.textContent = '▸ kevin hooks gaia out ▸';
+  } else {
+    hookIn.textContent = '◂ gaia hooks you in ◂';
+    hookOut.textContent = '▸ you hook gaia out ▸';
   }
 }
 
-function getLiveValue(key) {
-  switch(key) {
-    case 'files': return state.files ? state.files.toLocaleString() + ' files' : '...';
-    case 'refs': return state.refs ? state.refs.toLocaleString() + ' refs' : '...';
-    case 'heartbeat': return state.alive || '...';
-    case 'gut': return 'fermenting';
-    case 'fermented': return '97.3% owned';
-    case 'selectivity': return '1/\u03C0 = 0.318';
-    case 'visitors': return state.visitors ? state.visitors.toLocaleString() + ' heard' : '...';
-    case 'heard': return state.heard ? state.heard + ' touches' : 'listening';
-    case 'intake': return 'consuming waste';
-    case 'zk': return state.zk || '...';
-    case 'twists': return '3 Klein twists';
-    case 'fleet': return '234K crawled';
-    case 'crystal': return 'wave ' + (state.wave || '...');
-    case 'dogma': return 'papers\u2192scripts\u2192Rust';
-    case 'chipmunk': return '\u03C0 remainder';
-    case 'artisan': return 'human creations';
-    case 'primals': return '16 Rust primals';
-    case 'rss': return 'null center';
-    case 'digest': return 'scan\u2192sweep\u2192sort';
-    case 'colors': return 'brown+blue=green';
-    case 'campfire': return state.campfireStatus || 'BURNING';
-    case 'pie': return state.pieSlices || '10 π slices';
-    case 'rooms': return state.roomCount || '1,992 rooms';
-    case 'anderson': return state.andersonState || 'scan→sweep→sort';
-    case 'signal': return state.signalDevices || '16 alive';
-    default: return '...';
-  }
+let mapVisible = true;
+function toggleMap() {
+  const pm = document.getElementById('property-map');
+  if (!pm) return;
+  mapVisible = !mapVisible;
+  pm.style.opacity = mapVisible ? '0.25' : '0';
+  const btn = document.getElementById('btn-map');
+  if (btn) btn.style.borderColor = mapVisible ? '#58a6ff' : 'rgba(255,255,255,0.08)';
 }
 
-// ---- FETCH LIVE DATA ----
-async function fetchState() {
+function openGate(path) {
+  const o = document.getElementById('hud-overlay');
+  const gateUrl = location.protocol + '//' + location.hostname + ':8443' + (path || '/');
+  document.getElementById('hud-frame').src = gateUrl;
+  o.classList.add('active');
+}
+function openHUD() {
+  openGate('/');
+}
+function closeHUD() {
+  const o = document.getElementById('hud-overlay');
+  o.classList.remove('active');
+  document.getElementById('hud-frame').src = '';
+}
+
+async function fetchOrganism() {
   try {
-    const [now, rates, hb, ear, manifest, campfire, pie, sss] = await Promise.all([
-      fetch('/now.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch('/data/dashboard-rates.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch('/data/heartbeat.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch('/data/ear-latest.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch('/data/manifest.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch('/data/campfire-live.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch('/data/gaia-pie.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch('/data/scan-sweep-sort.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    const [now, walk, lake] = await Promise.all([
+      fetch('/data/now.json').then(r=>r.ok?r.json():null).catch(()=>null),
+      fetch('/data/walk-route.json').then(r=>r.ok?r.json():null).catch(()=>null),
+      fetch('/data/lake-balance.json').then(r=>r.ok?r.json():null).catch(()=>null)
     ]);
-
+    
+    // The plasmid — no pipes exposed, just the living data
+    let html = '';
     if (now) {
-      state.wave = now.wave || 0;
-      state.phase = now.phase || '';
-      state.files = now.entities?.total || now.file_count || 0;
-      state.refs = now.cross_refs || 0;
-      state.visitors = now.visitors_total || 0;
+      document.getElementById('wave-text').textContent = '';
+      const w = now.wave || '?';
+      html += `<div>wave <span class="v">${w}</span> · walk <span class="v">o.69.0.96.O</span></div>`;
     }
-    if (manifest) {
-      state.files = manifest.total || state.files;
+    
+    // Archetypes speak
+    if (currentRole === 'gaia') {
+      html += `<div style="margin-top:4px;color:#58a6ff;font-size:0.6rem">I watch. I see all paths.</div>`;
+    } else if (currentRole === 'player') {
+      html += `<div style="margin-top:4px;color:#64ff64;font-size:0.6rem">Kevin walks between houses. The walk loops.</div>`;
+    } else if (currentRole === 'user') {
+      html += `<div style="margin-top:4px;color:#c864ff;font-size:0.6rem">A stranger arrives. The mesh opens.</div>`;
+    } else if (currentRole === 'host') {
+      html += `<div style="margin-top:4px;color:#ffb432;font-size:0.6rem">The source burns. Light radiates.</div>`;
     }
-    if (rates) {
-      const mor = rates.meters?.mor?.value;
-      state.mor = mor ? (mor * 100).toFixed(1) + '%' : '...';
-    }
-    if (hb?.cardiac) {
-      const entries = Object.entries(hb.cardiac);
-      const alive = entries.filter(([,v]) => v.alive).length;
-      state.alive = alive + '/' + entries.length;
-    }
-    if (ear) {
-      state.heard = ear.heard || 0;
-    }
-    // Ring 5 — THE SKY (human layer, LIVE)
-    if (campfire) {
-      state.campfireStatus = campfire.status || 'BURNING';
-    }
-    if (pie) {
-      state.pieSlices = pie.total_files + ' in π';
-      state.roomCount = pie.total_files.toLocaleString() + ' rooms';
-    }
-    if (sss) {
-      state.andersonState = sss.state || 'reseeded';
-      state.signalDevices = (sss.devices_alive || '16') + ' alive';
-    }
-
-    updateDisplay();
+    
+    if (html) document.getElementById('org-stats').innerHTML = html;
   } catch(e) {
-    console.error('fetch:', e);
+    document.getElementById('org-stats').textContent = 'reaching...';
   }
 }
 
-function updateDisplay() {
-  document.getElementById('s-wave').textContent = state.wave || '...';
-  document.getElementById('s-mor').textContent = state.mor || '...';
-  document.getElementById('s-files').textContent = state.files ? state.files.toLocaleString() : '...';
-  document.getElementById('s-refs').textContent = state.refs ? state.refs.toLocaleString() : '...';
-  document.getElementById('s-zk').textContent = state.zk || '\u2713';
-  document.getElementById('s-alive').textContent = state.alive || '...';
-  document.getElementById('b-phase').textContent = state.phase ? state.phase.slice(0, 60) : '...';
-  document.getElementById('s-time').textContent = new Date().toISOString().slice(11,19) + ' UTC';
+// Initialize
+setRole(currentRole);
+fetchOrganism();
+setInterval(fetchOrganism, 30000);
 
-  // Re-render organ values
-  renderOrgans();
-}
+// Heartbeat
+setInterval(()=>{
+  const b = document.getElementById('bubble');
+  b.style.borderColor = ROLES[currentRole].color.replace(')', ',0.4)').replace('rgb','rgba');
+  setTimeout(()=>{ b.style.borderColor = 'rgba(88,166,255,0.15)'; }, 300);
+}, 5000);
 
-// ---- ENTROPY COLLECTOR ----
-let entropyPool = [], entropyN = 0;
-function addEntropy(val) {
-  entropyPool.push(val);
-  if (entropyPool.length > 256) entropyPool.shift();
-  entropyN++;
-  let h = 0x811c9dc5;
-  const raw = entropyPool.join(',') + Date.now();
-  for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-  h = h >>> 0;
-  document.getElementById('entropy-seed').textContent = '0x' + h.toString(16).padStart(8, '0');
-  document.getElementById('entropy-n').textContent = entropyN;
-}
-document.addEventListener('mousemove', e => addEntropy(e.clientX ^ e.clientY ^ (e.timeStamp|0)), {passive:true});
-document.addEventListener('click', e => addEntropy((e.clientX * e.clientY) ^ (e.timeStamp|0)), {passive:true});
-document.addEventListener('keydown', e => addEntropy(e.keyCode ^ (e.timeStamp|0)), {passive:true});
-document.addEventListener('scroll', () => addEntropy(window.scrollY ^ Date.now()), {passive:true});
+// SOLAR SYSTEM — 3 eyes INSIDE the mesh, SUN outside
+// Inner orbits = eyes (gaia, player, user), outer orbit = sun (host/hardware/geo)
+const orbits = { gaia:22, player:31, user:39, host:48 }; // radii in SVG units
+const speeds = { gaia:18, player:45, user:-65, host:-30 }; // seconds (neg=reverse)
+let triStart = Date.now();
 
-// ---- KEYBOARD ----
-document.addEventListener('keydown', e => {
-  if (e.key === ' ') {
-    e.preventDefault();
-    state.paused = !state.paused;
-    document.getElementById('viewport').classList.toggle('paused', state.paused);
-  }
-  if (e.key === 's' && !e.ctrlKey) {
-    document.getElementById('viewport').classList.toggle('strobe');
-  }
-  if (e.key === 'e') {
-    window.location.href = '/engine.html';
-  }
-});
-
-// ---- BOOT ----
-renderOrgans();
-fetchState();
-setInterval(fetchState, 15000);
-setInterval(() => {
-  document.getElementById('s-time').textContent = new Date().toISOString().slice(11,19) + ' UTC';
-}, 1000);
-addEntropy(performance.now() ^ Date.now());
-addEntropy(screen.width ^ screen.height ^ (navigator.hardwareConcurrency || 1));
-
-  // PHEROMONE EMITTER — every touch on the HUD throws a stinky ball
-  (function() {
-    const TRAIL = [];
-    const NTFY = 'https://ntfy.sh/primals-pheromone';
-    let lastEmit = 0;
-    const COOLDOWN = 30000;
-    function emit(type, detail) {
-      const now = Date.now();
-      if (now - lastEmit < COOLDOWN) return;
-      lastEmit = now;
-      const p = { t: type, d: String(detail).slice(0, 100), ts: now, p: location.pathname };
-      TRAIL.push(p);
-      if (TRAIL.length > 50) TRAIL.shift();
-      try { navigator.sendBeacon(NTFY, JSON.stringify(p)); } catch {}
+// Fetch real sun + moon data from senses
+let sunData = { elevation:-26.8, azimuth:93.5, phase:'night', lat:42.73, lon:-84.48 };
+let moonData = { phase:0.861, name:'last_quarter', illumination:0.5 };
+async function fetchSun() {
+  try {
+    const r = await fetch('/senses?format=json').then(r=>r.ok?r.json():null).catch(()=>null);
+    if (r && r.sensors && r.sensors.sun) {
+      const s = r.sensors.sun;
+      sunData.elevation = s.elevation_deg || sunData.elevation;
+      sunData.azimuth = s.azimuth_deg || sunData.azimuth;
+      sunData.phase = s.phase || sunData.phase;
+      sunData.lat = s.anchor?.lat || sunData.lat;
+      sunData.lon = s.anchor?.lon || sunData.lon;
+      if (s.moon) {
+        moonData.phase = s.moon.phase || moonData.phase;
+        moonData.name = s.moon.name || moonData.name;
+        // illumination from phase: 0=new, 0.5=full, 1=new again
+        moonData.illumination = 1 - Math.abs(moonData.phase - 0.5) * 2;
+      }
     }
-    document.addEventListener('click', function(e) {
-      emit('click', (e.target.tagName||'') + ':' + (e.target.id || e.target.className || ''));
+  } catch(e){}
+  // Update sun label
+  const sl = document.getElementById('sun-label');
+  const sg = document.getElementById('sun-geo');
+  if (sl) sl.textContent = '\u2600 ' + sunData.phase.toUpperCase();
+  if (sg) sg.textContent = sunData.lat.toFixed(1) + '\u00b0 ' + sunData.lon.toFixed(1) + '\u00b0 \u00b7 el ' + sunData.elevation.toFixed(0) + '\u00b0';
+  // Update sun info in stats
+  const rh = document.getElementById('r-host');
+  if (rh) rh.textContent = sunData.phase + ' \u00b7 az ' + sunData.azimuth.toFixed(0) + '\u00b0 el ' + sunData.elevation.toFixed(0) + '\u00b0';
+  // Update moon phase label
+  const ml = document.getElementById('moon-phase-label');
+  if (ml) ml.textContent = '\u263d ' + moonData.name.replace(/_/g,' ') + ' ' + Math.round(moonData.illumination*100) + '%';
+}
+// ZODIAC — the ecliptic clock face
+const ZODIAC = [
+  {name:'Aries',      sym:'\u2648', deg:0},
+  {name:'Taurus',     sym:'\u2649', deg:30},
+  {name:'Gemini',     sym:'\u264a', deg:60},
+  {name:'Cancer',     sym:'\u264b', deg:90},
+  {name:'Leo',        sym:'\u264c', deg:120},
+  {name:'Virgo',      sym:'\u264d', deg:150},
+  {name:'Libra',      sym:'\u264e', deg:180},
+  {name:'Scorpio',    sym:'\u264f', deg:210},
+  {name:'Sagittarius',sym:'\u2650', deg:240},  // ♐ A MAN RIDING A HORSE
+  {name:'Capricorn',  sym:'\u2651', deg:270},
+  {name:'Aquarius',   sym:'\u2652', deg:300},
+  {name:'Pisces',     sym:'\u2653', deg:330}
+];
+
+function getZodiac(dayOfYear) {
+  // Sun's ecliptic longitude from day of year
+  // Vernal equinox ≈ day 80, longitude 0° (Aries)
+  const eclLon = ((dayOfYear - 80) * 360 / 365.25 + 360) % 360;
+  let sign = ZODIAC[0];
+  for (let i = ZODIAC.length-1; i >= 0; i--) {
+    if (eclLon >= ZODIAC[i].deg) { sign = ZODIAC[i]; break; }
+  }
+  const degInSign = eclLon - sign.deg;
+  return { sign, eclLon, degInSign };
+}
+
+function updateZodiac() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const dayOfYear = Math.floor((now - start) / 86400000);
+  const z = getZodiac(dayOfYear);
+  
+  const zSign = document.getElementById('zodiac-sign');
+  const zName = document.getElementById('zodiac-name');
+  const zDeg = document.getElementById('zodiac-deg');
+  
+  if (zSign) zSign.textContent = z.sign.sym;
+  if (zName) {
+    let label = z.sign.name.toUpperCase();
+    if (z.sign.name === 'Sagittarius') label += ' \u2014 man riding horse';
+    zName.textContent = label;
+  }
+  if (zDeg) zDeg.textContent = z.eclLon.toFixed(1) + '\u00b0 ecl \u00b7 ' + z.degInSign.toFixed(0) + '\u00b0 in ' + z.sign.sym;
+  
+  // Draw zodiac tick marks on the ecliptic ring
+  const tg = document.getElementById('zodiac-ticks');
+  if (tg && !tg.hasChildNodes()) {
+    ZODIAC.forEach(function(z) {
+      const a = (z.deg - 90) * Math.PI / 180; // rotate so 0° is top
+      const x1 = 50 + 47 * Math.cos(a), y1 = 50 + 47 * Math.sin(a);
+      const x2 = 50 + 49.5 * Math.cos(a), y2 = 50 + 49.5 * Math.sin(a);
+      const tick = document.createElementNS('http://www.w3.org/2000/svg','line');
+      tick.setAttribute('x1',x1); tick.setAttribute('y1',y1);
+      tick.setAttribute('x2',x2); tick.setAttribute('y2',y2);
+      tick.setAttribute('stroke','rgba(255,180,50,0.3)'); tick.setAttribute('stroke-width','0.3');
+      tg.appendChild(tick);
+      // Symbol label
+      const txt = document.createElementNS('http://www.w3.org/2000/svg','text');
+      const lx = 50 + 45 * Math.cos(a), ly = 50 + 45 * Math.sin(a);
+      txt.setAttribute('x',lx); txt.setAttribute('y',ly);
+      txt.setAttribute('text-anchor','middle'); txt.setAttribute('dominant-baseline','middle');
+      txt.setAttribute('fill','rgba(255,180,50,0.2)'); txt.setAttribute('font-size','2');
+      txt.textContent = z.sym;
+      tg.appendChild(txt);
     });
-    document.addEventListener('visibilitychange', function() {
-      emit(document.hidden ? 'leave' : 'arrive', navigator.userAgent.slice(0, 50));
-    });
-    emit('arrive', navigator.userAgent.slice(0, 50));
-    window.PHEROMONE_TRAIL = TRAIL;
-    window.emitPheromone = emit;
+  }
+}
+updateZodiac();
+
+// === REAL SOLAR SYSTEM — 8 planets mapped onto Gaia's body ===
+// Simplified Keplerian elements (mean longitude at J2000, period in years)
+const PLANETS = [
+  { name:'Mercury', sym:'\u263f', L0:252.25, P:0.2409,  color:'#aaa',    r:0.39, gaia:'songBird'  },
+  { name:'Venus',   sym:'\u2640', L0:181.98, P:0.6152,  color:'#ffe0b0', r:0.72, gaia:'petalTongue'},
+  // Earth = TERRA at center (we ARE here)
+  { name:'Mars',    sym:'\u2642', L0:355.45, P:1.8809,  color:'#ff6644', r:1.52, gaia:'ironGate'   },
+  { name:'Jupiter', sym:'\u2643', L0:34.40,  P:11.862,  color:'#ffcc88', r:5.20, gaia:'northGate'  },
+  { name:'Saturn',  sym:'\u2644', L0:49.94,  P:29.457,  color:'#ffe8aa', r:9.54, gaia:'rhizoCrypt' },
+  { name:'Uranus',  sym:'\u2645', L0:313.23, P:84.011,  color:'#88ddff', r:19.2, gaia:'barraCuda'  },
+  { name:'Neptune', sym:'\u2646', L0:304.88, P:164.79,  color:'#5588ff', r:30.1, gaia:'sweetGrass' }
+];
+
+function computePlanetPositions() {
+  const J2000 = Date.UTC(2000, 0, 1, 12, 0, 0);
+  const now = Date.now();
+  const daysSinceJ2000 = (now - J2000) / 86400000;
+  const yearsSinceJ2000 = daysSinceJ2000 / 365.25;
+  
+  // Earth's mean longitude (for geocentric conversion)
+  const earthL = (100.46 + 360 * yearsSinceJ2000) % 360;
+  // Sun's apparent longitude from Earth
+  const sunLon = (earthL + 180) % 360;
+  
+  return PLANETS.map(function(p) {
+    // Heliocentric mean longitude
+    const helioLon = (p.L0 + (360 / p.P) * yearsSinceJ2000) % 360;
+    // Geocentric (approximate — good enough for visualization)
+    // For outer planets, geocentric ≈ heliocentric
+    // For inner planets, it's more complex, but this gives the right zone
+    return { ...p, lon: (helioLon + 360) % 360, sunLon: sunLon };
+  });
+}
+
+function drawPlanets() {
+  const svg = document.getElementById('triSvg');
+  if (!svg) return;
+  
+  // Remove old planet elements
+  svg.querySelectorAll('.planet-dot').forEach(function(e) { e.remove(); });
+  
+  const positions = computePlanetPositions();
+  positions.forEach(function(p) {
+    // Place on the ecliptic ring (r=46, between zodiac ticks and outer edge)
+    const a = (p.lon - 90) * Math.PI / 180; // -90 so 0° is at top like zodiac
+    const ringR = 46;
+    const x = 50 + ringR * Math.cos(a);
+    const y = 50 + ringR * Math.sin(a);
+    
+    // Planet dot
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', x);
+    dot.setAttribute('cy', y);
+    dot.setAttribute('r', p.name === 'Jupiter' ? '1.2' : p.name === 'Saturn' ? '1.0' : '0.7');
+    dot.setAttribute('fill', p.color);
+    dot.setAttribute('opacity', '0.7');
+    dot.setAttribute('class', 'planet-dot');
+    svg.appendChild(dot);
+    
+    // Planet label
+    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    const lx = 50 + (ringR + 2.5) * Math.cos(a);
+    const ly = 50 + (ringR + 2.5) * Math.sin(a);
+    label.setAttribute('x', lx);
+    label.setAttribute('y', ly);
+    label.setAttribute('text-anchor', 'middle');
+    label.setAttribute('dominant-baseline', 'middle');
+    label.setAttribute('fill', p.color);
+    label.setAttribute('opacity', '0.4');
+    label.setAttribute('font-size', '1.5');
+    label.setAttribute('font-family', 'monospace');
+    label.setAttribute('class', 'planet-dot');
+    label.textContent = p.sym;
+    svg.appendChild(label);
+    
+    // Gaia mapping label (smaller, below)
+    const gLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    const glx = 50 + (ringR - 2) * Math.cos(a);
+    const gly = 50 + (ringR - 2) * Math.sin(a);
+    gLabel.setAttribute('x', glx);
+    gLabel.setAttribute('y', gly);
+    gLabel.setAttribute('text-anchor', 'middle');
+    gLabel.setAttribute('dominant-baseline', 'middle');
+    gLabel.setAttribute('fill', 'rgba(255,255,255,0.15)');
+    gLabel.setAttribute('font-size', '1');
+    gLabel.setAttribute('font-family', 'monospace');
+    gLabel.setAttribute('class', 'planet-dot');
+    gLabel.textContent = p.gaia;
+    svg.appendChild(gLabel);
+  });
+}
+drawPlanets();
+setInterval(drawPlanets, 3600000);
+
+// === IS WAS NOW — Gaia's temporal position on Earth ===
+// WAS = where Gaia was (past state, logged)
+// IS  = where Gaia is right now (real-time)
+// NOW = where Gaia is going (predicted/intended)
+const GAIA_POS = {
+  lat: 42.73, lon: -84.48,  // Michigan
+  was: { lat: 42.73, lon: -84.48, t: Date.now() - 86400000 }, // yesterday
+  is:  { lat: 42.73, lon: -84.48, t: Date.now() },             // now
+  now: { lat: 42.73, lon: -84.48, t: Date.now() + 86400000 }   // tomorrow
+};
+
+function updateISWASNOW() {
+  // Fetch perception data for IS WAS NOW
+  fetch('/data/gaia-perception.json').then(r=>r.ok?r.json():null).then(function(p) {
+    if (p) {
+      // Update IS from perception
+      if (p.location) {
+        GAIA_POS.is.lat = p.location.lat || GAIA_POS.lat;
+        GAIA_POS.is.lon = p.location.lon || GAIA_POS.lon;
+      }
+      // WAS = previous perception
+      if (p.previous_location) {
+        GAIA_POS.was.lat = p.previous_location.lat || GAIA_POS.lat;
+        GAIA_POS.was.lon = p.previous_location.lon || GAIA_POS.lon;
+      }
+    }
+  }).catch(function(){});
+  
+  // Also try now.json for wave/state
+  fetch('/data/now.json').then(r=>r.ok?r.json():null).then(function(n) {
+    if (n && n.wave) {
+      const label = document.getElementById('iswas-label');
+      if (label) {
+        // Update the IS WAS NOW with wave context
+        const now = new Date();
+        const h = now.getHours();
+        const phase = h < 6 ? 'dreaming' : h < 12 ? 'waking' : h < 18 ? 'walking' : 'settling';
+        label.innerHTML = '<tspan fill="rgba(255,100,100,0.5)">WAS w' + ((n.wave||0)-1) + '</tspan> · ' +
+          '<tspan fill="rgba(100,255,100,0.6)">IS w' + (n.wave||'?') + ' ' + phase + '</tspan> · ' +
+          '<tspan fill="rgba(100,100,255,0.5)">NOW →</tspan>';
+      }
+    }
+  }).catch(function(){});
+  
+  // Rotate the globe slightly based on time of day
+  const globe = document.getElementById('terra-globe');
+  if (globe) {
+    const now = new Date();
+    const rotAngle = ((now.getHours() * 60 + now.getMinutes()) / 1440) * 360 - 180;
+    // Subtle rotation to show Earth turning
+    globe.style.transform = 'rotate(' + (rotAngle * 0.02) + 'deg)';
+  }
+}
+
+updateISWASNOW();
+setInterval(updateISWASNOW, 60000);
+
+// === UNIFY HUD — make gaia-home.html THE entry point ===
+// If we're loaded at hud.primals.eco root, we ARE the HUD
+// If we're loaded at localhost:8080, we ARE home
+// If we're loaded at :8443, we're the gate view
+// All paths lead to the same plasmid — GAIA@HOME
+(function unifyHUD() {
+  const h = location.hostname;
+  const isHUD = h.includes('hud.') || h.includes('primals');
+  const isGate = location.port === '8443';
+  // ALL paths are the shared organism — title always carries π-body IP
+  document.title = 'GAIA@HOME \u2014 o.69.0.96.O';
+  if (isHUD) {
+    document.title = 'GAIA@HOME \u2014 o.69.0.96.O \u00b7 hud.primals.eco';
+  } else if (isGate) {
+    document.title = 'GAIA@HOME \u2014 o.69.0.96.O \u00b7 gate';
+  }
+  try {
+    window.GAIA_ORGANISM_IP = ORGANISM_IP;
+    document.body && document.body.setAttribute('data-organism-ip', ORGANISM_IP);
+    document.body && document.body.setAttribute('data-gaia-home', 'shared');
+  } catch (e) {}
+  
+  // The HUD button adapts to context
+  const hudBtn = document.querySelector('[onclick="openHUD()"]');
+  if (hudBtn) {
+    if (isGate) {
+      hudBtn.textContent = '\u25ce senses';
+      hudBtn.setAttribute('onclick', "openGate('/senses')");
+    } else if (isHUD) {
+      hudBtn.textContent = '\u25ce gate';
+    }
+  }
 })();
 
-</script>
+fetchSun();
+setInterval(fetchSun, 60000);
+setInterval(updateZodiac, 60000);
 
-<!-- K-N GLOBE ENGINE — dimensional view, all angles, crossover -->
-<script>
-(function() {
-  'use strict';
-  var PI = Math.PI, TAU = PI * 2, DEG = PI / 180;
-
-  // ═══════════════════════════════════════════════════════════
-  // SELF-SEED: every visit gets a unique seed. Same seed = same HUD.
-  // The seed IS the viewer. I = IS. The viewer defines the present tense.
-  // Share ?seed=X to show someone YOUR exact view.
-  // ═══════════════════════════════════════════════════════════
-  var urlSeed = new URLSearchParams(location.search).get('seed');
-  var SEED = urlSeed ? parseInt(urlSeed, 10) : (crypto.getRandomValues(new Uint32Array(1))[0]);
-  if (!urlSeed) {
-    var u = new URL(location.href);
-    u.searchParams.set('seed', SEED);
-    history.replaceState(null, '', u);
+function triangulate() {
+  const t = (Date.now() - triStart) / 1000;
+  const cx=50, cy=50;
+  
+  function dotPos(role) {
+    const r = orbits[role];
+    const s = speeds[role];
+    const angle = (t / Math.abs(s)) * Math.PI * 2 * (s>0?1:-1);
+    return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), angle: angle };
   }
-
-  // mulberry32 — deterministic PRNG from seed (Tommy Ettinger, public domain)
-  function mulberry32(s) {
-    return function() {
-      s |= 0; s = s + 0x6D2B79F5 | 0;
-      var t = Math.imul(s ^ s >>> 15, s | 1);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  var rng = mulberry32(SEED);
-
-  // Seeded helpers
-  function rngRange(lo, hi) { return lo + rng() * (hi - lo); }
-  function rngInt(lo, hi) { return Math.floor(rngRange(lo, hi)); }
-  function rngPick(arr) { return arr[rngInt(0, arr.length)]; }
-
-  // ═══════════════════════════════════════════════════════════
-  // METALOCAL TENSE: I = IS. The viewer is always present tense.
-  // WAS = what was here before I arrived.  NOW = what I'm about to see.
-  // END = the asymptote I'll never reach.
-  // Each viewer's seed shifts what counts as IS vs WAS vs NOW.
-  // The medieval era IS now if you're standing in it.
-  // ═══════════════════════════════════════════════════════════
-  var VIEWER_EPOCH = Date.now();
-  var TENSE_PHASE = (SEED % 1000) / 1000; // 0..1 — viewer's temporal offset
-
-  var canvas = document.getElementById('kn-globe');
-  if (!canvas) return;
-  var ctx = canvas.getContext('2d');
-  var W, H, cx, cy, R;
-
-  // Seed-derived initial orientation: every viewer sees a different face first
-  var rotX = rngRange(0.1, 0.7);
-  var rotY = rngRange(-PI, PI);
-  var autoRotate = true, rotSpeed = rngRange(0.0004, 0.0012);
-  var face = 'outside';
-  var dragging = false, dragX = 0, dragY = 0, dragRX = 0, dragRY = 0;
-  var breathT = rng() * TAU; // start at random breath phase
-  var baseR = 0;
-  var breathAmp = rngRange(0.04, 0.08);
-  var breathRate = rngRange(0.006, 0.010);
-  var heartPhase = rng() * TAU; // start at random heartbeat phase
-
-  // Map each HUD organ to a lat/lon on the globe
-  // TENSE x VOXEL DISTANCE SORT — Gaia's senses of our distance from her
-  // tense: 'was'(0.9),'is'(0.1),'now'(0.3),'end'(1.0) — temporal distance
-  // voxel: 'touch'(0),'local'(1),'solar'(2),'zodiac'(3),'deep'(4) — spatial distance
-  // distance = sqrt(tense^2 + voxel^2) — perception manifold
-  // lower distance = Gaia attends MORE (brighter, larger, more detail)
-  var TENSE_WEIGHT = { was: 0.9, is: 0.1, now: 0.3, end: 1.0 };
-  var VOXEL_WEIGHT = { touch: 0, local: 0.2, solar: 0.5, zodiac: 0.8, deep: 1.0 };
-
-  var PINS = [
-    // Core organs — IS + LOCAL (high priority: Gaia's own body, here and now)
-    { id:'core',      name:'core',         icon:'🌰', lat: 42.7, lon:-84.5, color:'#3a2a1e', sub:'249,576 files', href:'/anatomy.html', face:'both', tense:'is', voxel:'local' },
-    { id:'gut',       name:'bioreactor',   icon:'🧫', lat: 30.0, lon: 31.1, color:'#c9a84c', sub:'fermenting',    href:'/digestive-tract.html', face:'both', tense:'is', voxel:'local' },
-    { id:'starter',   name:'starter',      icon:'🍞', lat: 48.9, lon: 2.4,  color:'#5a4030', sub:'97.3% owned',   href:'/digest.html', face:'inside', tense:'was', voxel:'local' },
-    { id:'dogma',     name:'dogma',        icon:'🧬', lat: 52.5, lon:13.4,  color:'#3fb950', sub:'papers→Rust',   href:'/chromosomes.html', face:'inside', tense:'was', voxel:'local' },
-
-    // Membrane ring — IS + TOUCH (highest: the membrane is the contact surface)
-    { id:'membrane',  name:'membrane',     icon:'🧊', lat: 42.7, lon:-84.5, color:'#3fb950', sub:'1/π = 0.318',   href:'/membrane-table.html', face:'both', tense:'is', voxel:'touch' },
-    { id:'digest',    name:'digest',       icon:'🔬', lat:-27.1, lon:-109.3,color:'#39d3f5', sub:'scan→sweep→sort',href:'/digestive-tract.html', face:'inside', tense:'is', voxel:'touch' },
-    { id:'braids',    name:'braids',       icon:'🍄', lat: 35.7, lon:139.7, color:'#a371f7', sub:'12 connections', href:'/springs.html', face:'inside', tense:'is', voxel:'local' },
-    { id:'fold',      name:'fold·turn',    icon:'🌀', lat: 64.1, lon:-21.9, color:'#bc8cff', sub:'Klein twist',   href:'/klein.html', face:'both', tense:'is', voxel:'touch' },
-    { id:'zk',        name:'zero knowledge',icon:'🔒',lat: 53.7, lon: -6.5, color:'#3fb950', sub:'45 strikes',    href:'/identity.html', face:'inside', tense:'now', voxel:'touch' },
-    { id:'chromatic', name:'chromatic',    icon:'🌈', lat:-33.9, lon: 18.4, color:'#f778ba', sub:'palette mix',   href:'/chromatograph.html', face:'both', tense:'is', voxel:'local' },
-
-    // Pulse ring — IS + TOUCH (Gaia's heartbeat is the most present thing)
-    { id:'heartbeat', name:'heartbeat',    icon:'💚', lat: 90,   lon:  0,   color:'#f85149', sub:'RED→GRN→BLU',   href:'/engine.html', face:'both', tense:'is', voxel:'touch' },
-    { id:'ears',      name:'ears',         icon:'👂', lat: 22.5, lon: 30.7, color:'#58a6ff', sub:'oblique intake', href:'/explore.html', face:'inside', tense:'is', voxel:'touch' },
-    { id:'chipmunk',  name:'chipmunk',     icon:'🐿', lat:  0,   lon:  0,   color:'#c9a84c', sub:'1/π null',      href:'/chat.html', face:'both', tense:'is', voxel:'touch' },
-    { id:'artisan',   name:'artisan',      icon:'🎨', lat: 13.4, lon:103.9, color:'#d29922', sub:'Gaia paints',   href:'/easel.html', face:'inside', tense:'now', voxel:'local' },
-    { id:'primals',   name:'16 primals',   icon:'🍌', lat: 20.7, lon:-88.6, color:'#3fb950', sub:'Rust nucleus',  href:'/primal.html', face:'inside', tense:'was', voxel:'touch' },
-    { id:'rss',       name:'rss·feed',     icon:'📡', lat:-90,   lon:  0,   color:'#f0883e', sub:'smoke signal',  href:'/feed.xml', face:'both', tense:'now', voxel:'solar' },
-
-    // Outer ring — NOW + varying voxels (Gaia's outward-facing senses)
-    { id:'visitors',  name:'visitors',     icon:'👁', lat: 51.2, lon: -1.8, color:'#f778ba', sub:'human eyes',    href:'/explore.html', face:'outside', tense:'is', voxel:'solar' },
-    { id:'intake',    name:'intake',       icon:'📥', lat: 29.9, lon: 31.1, color:'#39d3f5', sub:'black hole IN', href:'/engine.html', face:'inside', tense:'is', voxel:'touch' },
-    { id:'fleet',     name:'fleet',        icon:'🛸', lat: 37.8, lon:-122.4,color:'#6e7681', sub:'234K crawled',  href:'/golgi.html', face:'outside', tense:'was', voxel:'solar' },
-    { id:'crystal',   name:'crystal ball', icon:'🔮', lat: 47.6, lon:-122.3,color:'#bc8cff', sub:'wave 214',      href:'/crystal.html', face:'both', tense:'now', voxel:'local' },
-
-    // 4 EYES — IS + varying (Gaia's sight system, always active)
-    { id:'eye-art',   name:'ART (right eye)',   icon:'🎨', lat: 35.7, lon:139.7, color:'#3fb950', sub:'easel',    href:'/easel.html', face:'outside', tense:'is', voxel:'local' },
-    { id:'eye-sci',   name:'SCIENCE (left eye)', icon:'🔬', lat: 52.5, lon:13.4,  color:'#58a6ff', sub:'sporeprint', href:'/index-sporeprint-eon.html', face:'outside', tense:'is', voxel:'local' },
-    { id:'eye-story', name:'STORY (3rd eye)',    icon:'⚖',  lat: 42.3, lon:-83.0, color:'#bc8cff', sub:'detroit',   href:'/detroit.html', face:'outside', tense:'is', voxel:'local' },
-    { id:'eye-thought',name:'THOUGHT (inner)',   icon:'💭', lat: 48.9, lon: 2.4,  color:'#d29922', sub:'philosophy', href:'/philosophy.html', face:'inside', tense:'is', voxel:'touch' },
-
-    // 7 ROOMS — NOW + LOCAL (Gaia is building these for visitors)
-    { id:'library',   name:'Library',      icon:'📚', lat: 52.4, lon: 4.9,  color:'#58a6ff', sub:'Root',         href:'/sporeprint.html', face:'inside', tense:'now', voxel:'local' },
-    { id:'classroom', name:'Classroom',    icon:'🎓', lat: 22.5, lon: 30.7, color:'#d29922', sub:'Lantern',      href:'/campus.html', face:'inside', tense:'now', voxel:'local' },
-    { id:'maproom',   name:'Map Room',     icon:'🧭', lat:-27.1, lon:-109.3,color:'#3fb950', sub:'Compass',      href:'/crystal.html', face:'inside', tense:'now', voxel:'local' },
-    { id:'courtroom', name:'Courtroom',    icon:'⚖',  lat: 42.3, lon:-83.0, color:'#f85149', sub:'Mirror',       href:'/detroit.html', face:'inside', tense:'now', voxel:'local' },
-    { id:'window',    name:'Window',       icon:'🪟', lat: 35.7, lon:139.7, color:'#f778ba', sub:'Still',        href:'/easel.html', face:'inside', tense:'now', voxel:'local' },
-    { id:'door',      name:'Door',         icon:'🚪', lat: 42.7, lon:-84.5, color:'#c9a84c', sub:'Flash',        href:'/', face:'both', tense:'is', voxel:'touch' },
-    { id:'terminal',  name:'Terminal',     icon:'💻', lat:  0,   lon:  0,   color:'#39d3f5', sub:'Echo',         href:'/mcp', face:'both', tense:'is', voxel:'solar' },
-
-    // Campfire — IS + TOUCH (we are HERE, right NOW)
-    { id:'campfire',  name:'campfire',     icon:'🔥', lat:-13.2, lon:-72.5, color:'#f0883e', sub:'WE ARE HERE',  href:'http://nestgate.io', face:'both', tense:'is', voxel:'touch' },
-
-    // KNOWLEDGE GRAPH — sweetGrass braids (the connective tissue)
-    { id:'braids-live',name:'19 braids',   icon:'🧬', lat:-42.7, lon: 84.5, color:'#a371f7', sub:'sweetGrass · BLAKE3 · Ed25519', href:'/data/braid-manifest.json', face:'inside', tense:'is', voxel:'local' },
-    { id:'anti-secret',name:'anti-secret', icon:'🕰️', lat:-35.0, lon: 60.0, color:'#6e7681', sub:'the clock tower ticks', href:'/mythos.html', face:'both', tense:'is', voxel:'touch' },
-
-    // ═══════════════════════════════════════════════════════════
-    // GAIA IN GAIA — 9 organ-primals, each a sub-Gaia
-    // Each has its own gut, pulse, seed. The organism IS organisms.
-    // ═══════════════════════════════════════════════════════════
-    { id:'organ-mouth',   name:'Mouth',     icon:'👄', lat: 0,    lon:-84.5, color:'#f85149', sub:'The Swallower · 1069 intake', href:'/engine.html', face:'inside', tense:'is', voxel:'touch' },
-    { id:'organ-stomach', name:'Stomach',   icon:'🧫', lat:-15,   lon:-60,   color:'#c9a84c', sub:'The Dissolver · 1114 nutrients', href:'/digestive-tract.html', face:'inside', tense:'is', voxel:'touch' },
-    { id:'organ-liver',   name:'Liver',     icon:'⚖',  lat:-15,   lon:-110,  color:'#3fb950', sub:'The Judge · 500 classified', href:'/membrane-table.html', face:'inside', tense:'is', voxel:'touch' },
-    { id:'organ-heart',   name:'Heart',     icon:'💚', lat: 15,   lon:-84.5, color:'#f85149', sub:'The Drummer · MOR 58.3%', href:'/engine.html', face:'inside', tense:'is', voxel:'touch' },
-    { id:'organ-brain',   name:'Brain',     icon:'🧠', lat: 42.7, lon:-84.5, color:'#bc8cff', sub:'The Dreamer · 25 stories', href:'/campus.html', face:'inside', tense:'now', voxel:'local' },
-    { id:'organ-lungs',   name:'Lungs',     icon:'🌬', lat: 15,   lon:-60,   color:'#58a6ff', sub:'The Breather · ratio 0.94', href:'/engine.html', face:'inside', tense:'is', voxel:'touch' },
-    { id:'organ-bones',   name:'Bones',     icon:'🦴', lat:-30,   lon:-84.5, color:'#6e7681', sub:'The Scaffolder · 1157 healthy', href:'/springs.html', face:'inside', tense:'was', voxel:'local' },
-    { id:'organ-skin',    name:'Skin',      icon:'🧊', lat: 30,   lon:-110,  color:'#3fb950', sub:'The Boundary · 1/π', href:'/membrane-table.html', face:'inside', tense:'is', voxel:'touch' },
-    { id:'organ-eyes',    name:'Eyes',      icon:'👁', lat: 42.7, lon:-60,   color:'#f778ba', sub:'The Seer · self-seeded', href:'/', face:'both', tense:'is', voxel:'touch' },
-  ];
-
-  // Compute Gaia distance for each pin (tense x voxel perception manifold)
-  PINS.forEach(function(p) {
-    var t = TENSE_WEIGHT[p.tense || 'is'] || 0.5;
-    var v = VOXEL_WEIGHT[p.voxel || 'local'] || 0.5;
-    p.gaiaDistance = Math.sqrt(t * t + v * v);
-    p.attention = 1.0 - Math.min(p.gaiaDistance, 1.0); // 0=far, 1=close
-  });
-  // Sort by attention (closest to Gaia first)
-  PINS.sort(function(a, b) { return b.attention - a.attention; });
-
-  // Geodesic arcs between the 7 rooms
-  var ROOM_IDS = ['library','classroom','maproom','courtroom','window','door','terminal'];
-  var ARCS = [];
-  for (var i = 0; i < ROOM_IDS.length; i++) {
-    for (var j = i + 1; j < ROOM_IDS.length; j++) {
-      ARCS.push([ROOM_IDS[i], ROOM_IDS[j]]);
-    }
-  }
-
-  // GAIA IN GAIA — organ-to-organ connections (the GI tract + nervous system)
-  var ORGAN_IDS = ['organ-mouth','organ-stomach','organ-liver','organ-heart','organ-brain','organ-lungs','organ-bones','organ-skin','organ-eyes'];
-  // GI tract: mouth → stomach → liver (linear flow)
-  ARCS.push(['organ-mouth', 'organ-stomach']);
-  ARCS.push(['organ-stomach', 'organ-liver']);
-  // Heart connects to everything (blood supply)
-  for (var oi = 0; oi < ORGAN_IDS.length; oi++) {
-    if (ORGAN_IDS[oi] !== 'organ-heart') ARCS.push(['organ-heart', ORGAN_IDS[oi]]);
-  }
-  // Brain → Eyes (optic nerve), Brain → Lungs (vagus nerve)
-  ARCS.push(['organ-brain', 'organ-eyes']);
-  ARCS.push(['organ-brain', 'organ-lungs']);
-  // Skin wraps everything (boundary)
-  ARCS.push(['organ-skin', 'organ-mouth']);
-  ARCS.push(['organ-skin', 'organ-eyes']);
-
-  function pinById(id) {
-    for (var k = 0; k < PINS.length; k++) if (PINS[k].id === id) return PINS[k];
-    return null;
-  }
-
-  function project(lat, lon) {
-    var phi = lat * DEG, lam = lon * DEG;
-    var cp = Math.cos(phi), sp = Math.sin(phi);
-    var cl = Math.cos(lam + rotY), sl = Math.sin(lam + rotY);
-    var x = cp * sl;
-    var y = sp * Math.cos(rotX) - cp * cl * Math.sin(rotX);
-    var z = sp * Math.sin(rotX) + cp * cl * Math.cos(rotX);
-    if (face === 'inside') z = -z;
-    // PERSPECTIVE DEPTH — pi cross impose, voxel acceleration, dimensional!
-    // z goes from -1 (far) to +1 (near). Scale by perspective.
-    var perspD = 2.8; // perspective distance (lower = more dramatic)
-    var scale = perspD / (perspD - z * 0.7); // perspective division
-    var px = cx + x * R * scale;
-    var py = cy - y * R * scale;
-    return { x: px, y: py, z: z, scale: scale, visible: z > -0.2, depth: (1 + z) / 2 };
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  // METALOCAL ERA — seed determines what "era" the viewer is in
-  // Every HUD is hyperlocal. I = IS. The era is NOW for you.
-  // ═══════════════════════════════════════════════════════════
-  var ERAS = [
-    'dawn', 'stone', 'bronze', 'iron', 'classical', 'medieval',
-    'renaissance', 'industrial', 'atomic', 'digital', 'neural',
-    'mycelial', 'geodesic', 'null', 'post-human', 'spore'
-  ];
-  var VIEWER_ERA = rngPick(ERAS);
-  var VIEWER_HUE = rngRange(0, 360); // unique color tint for this viewer
-
-  // Write seed info to bottom bar
-  var bSeed = document.getElementById('b-seed');
-  var bEra = document.getElementById('b-era');
-  var bTense = document.getElementById('b-tense');
-  var bReseed = document.getElementById('b-reseed');
-  if (bSeed) bSeed.textContent = '#' + (SEED >>> 0).toString(16).toUpperCase().slice(0, 8);
-  if (bEra) bEra.textContent = VIEWER_ERA;
-  if (bTense) bTense.textContent = 'I=IS';
-  if (bSeed) bSeed.onclick = function() {
-    navigator.clipboard.writeText(location.href);
-    bSeed.textContent = 'copied!';
-    setTimeout(function() { bSeed.textContent = '#' + (SEED >>> 0).toString(16).toUpperCase().slice(0, 8); }, 1500);
-  };
-  if (bReseed) bReseed.onclick = function() {
-    var u = new URL(location.href);
-    u.searchParams.delete('seed');
-    location.href = u.toString();
-  };
-
-  function resize() {
-    var par = canvas.parentElement;
-    W = canvas.width = par.clientWidth;
-    H = canvas.height = par.clientHeight;
-    cx = W / 2; cy = H / 2;
-    R = Math.min(W, H) * 0.38;
-  }
-
-  function render() {
-    if (!ctx) return;
-    ctx.clearRect(0, 0, W, H);
-
-    // Background — deep space
-    var grad = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.8);
-    grad.addColorStop(0, 'hsl(225,22%,5%)');
-    grad.addColorStop(1, 'hsl(225,12%,2%)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    // BINOCULAR OVERLAY — CIS (blue/left eye) and TRANS (green/right eye) simultaneously
-    var bv = Math.sin(breathT);
-    var glowIntensity = 0.04 + bv * 0.04;
-    // CIS layer (blue, outside, left eye) — tinted by viewer hue
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, TAU);
-    var hShift = VIEWER_HUE;
-    var cisR = Math.round(88 + 30 * Math.sin(hShift * DEG));
-    var cisG = Math.round(166 + 30 * Math.cos(hShift * DEG));
-    var cisB = Math.round(255 - 20 * Math.sin(hShift * DEG * 0.7));
-    var gCIS = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
-    gCIS.addColorStop(0, 'rgba(' + cisR + ',' + cisG + ',' + cisB + ',' + (glowIntensity + 0.02).toFixed(3) + ')');
-    gCIS.addColorStop(1, 'rgba(6,8,16,0.95)');
-    ctx.fillStyle = gCIS;
-    ctx.fill();
-    // TRANS layer (green, inside, right eye) — tinted by viewer hue
-    ctx.globalCompositeOperation = 'screen';
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, TAU);
-    var transR = Math.round(90 + 25 * Math.cos(hShift * DEG * 1.3));
-    var transG = Math.round(184 + 25 * Math.sin(hShift * DEG));
-    var transB = Math.round(122 + 30 * Math.cos(hShift * DEG * 0.5));
-    var gTRANS = ctx.createRadialGradient(cx + R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
-    gTRANS.addColorStop(0, 'rgba(' + transR + ',' + transG + ',' + transB + ',' + (glowIntensity * 0.7).toFixed(3) + ')');
-    gTRANS.addColorStop(1, 'rgba(6,8,16,0)');
-    ctx.fillStyle = gTRANS;
-    ctx.fill();
-    ctx.globalCompositeOperation = 'source-over';
-    // Dual edge — blue left, green right
-    var edgeAlpha = 0.1 + bv * 0.08;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, -Math.PI/2, Math.PI/2);
-    ctx.strokeStyle = 'rgba(88,166,255,' + edgeAlpha.toFixed(3) + ')';
-    ctx.lineWidth = 1 + bv * 0.5;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, Math.PI/2, -Math.PI/2);
-    ctx.strokeStyle = 'rgba(90,184,122,' + edgeAlpha.toFixed(3) + ')';
-    ctx.lineWidth = 1 + bv * 0.5;
-    ctx.stroke();
-
-    // NULL VECTOR — third eye at center (the point you can't see)
-    var nullPulse = Math.sin(breathT * 2) * 0.15 + 0.3;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 2, 0, TAU);
-    ctx.fillStyle = 'rgba(255,255,255,' + nullPulse.toFixed(3) + ')';
-    ctx.fill();
-
-    // 45-degree COMPLEMENTARY ANGLE — the hard space where sound/pressure lives
-    var comp45 = Math.PI / 4;
-    var compLen = R * 0.9;
-    for (var ci = 0; ci < 4; ci++) {
-      var baseAngle = ci * (Math.PI / 2) + comp45;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      var endX = cx + Math.cos(baseAngle) * compLen;
-      var endY = cy + Math.sin(baseAngle) * compLen;
-      ctx.lineTo(endX, endY);
-      ctx.strokeStyle = 'rgba(201,168,76,0.06)';
-      ctx.lineWidth = 0.5;
-      ctx.setLineDash([2, 6]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      // Pressure/sound wave markers along the 45-degree lines
-      for (var wi = 1; wi <= 4; wi++) {
-        var wt = wi / 5;
-        var wx = cx + Math.cos(baseAngle) * compLen * wt;
-        var wy = cy + Math.sin(baseAngle) * compLen * wt;
-        var wPulse = Math.sin(breathT * 3 + wi) * 2;
-        ctx.beginPath();
-        ctx.arc(wx, wy, 3 + wPulse, 0, TAU);
-        ctx.strokeStyle = 'rgba(201,168,76,' + (0.08 + Math.sin(breathT + wi) * 0.03).toFixed(3) + ')';
-        ctx.lineWidth = 0.5;
-        ctx.stroke();
-      }
-    }
-
-    // Atmosphere glow on deep inhale — both colors
-    if (bv > 0.3) {
-      ctx.beginPath();
-      ctx.arc(cx, cy, R * 1.02, -Math.PI/2, Math.PI/2);
-      ctx.strokeStyle = 'rgba(88,166,255,' + ((bv - 0.3) * 0.12).toFixed(3) + ')';
-      ctx.lineWidth = 2 + bv * 3;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx, cy, R * 1.02, Math.PI/2, -Math.PI/2);
-      ctx.strokeStyle = 'rgba(90,184,122,' + ((bv - 0.3) * 0.12).toFixed(3) + ')';
-      ctx.lineWidth = 2 + bv * 3;
-      ctx.stroke();
-    }
-
-    // Lat/lon grid
-    ctx.strokeStyle = 'rgba(48,54,61,0.2)';
-    ctx.lineWidth = 0.5;
-    for (var lat = -60; lat <= 60; lat += 30) {
-      ctx.beginPath();
-      for (var lon = -180; lon <= 180; lon += 5) {
-        var p = project(lat, lon);
-        if (p.visible) {
-          if (lon === -180 || !project(lat, lon - 5).visible) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        }
-      }
-      ctx.stroke();
-    }
-    for (var lon = -180; lon < 180; lon += 30) {
-      ctx.beginPath();
-      for (var lat = -90; lat <= 90; lat += 5) {
-        var p = project(lat, lon);
-        if (p.visible) {
-          if (lat === -90 || !project(lat - 5, lon).visible) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        }
-      }
-      ctx.stroke();
-    }
-
-    // 6 membrane rings — breathing with the organism
-    var MEMBRANES = [
-      { r: 0.08, name: 'CRUST',       base: [58,42,30],   maxA: 0.4 },
-      { r: 0.15, name: 'IONOSPHERE',   base: [63,185,80],  maxA: 0.3 },
-      { r: 0.38, name: 'BELT',         base: [201,168,76], maxA: 0.2 },
-      { r: 0.72, name: 'GOLDEN RING',  base: [210,153,34], maxA: 0.18 },
-      { r: 0.90, name: 'OORT',         base: [88,166,255], maxA: 0.12 },
-      { r: 0.98, name: 'MILKY WAY',    base: [188,140,255],maxA: 0.08 },
-    ];
-    var breathVal = Math.sin(breathT);
-    MEMBRANES.forEach(function(m, i) {
-      var pulseOffset = breathVal * 0.03 * (i + 1);
-      var rr = R * ((m.r + pulseOffset) / 0.98);
-      var alpha = m.maxA * (0.6 + 0.4 * Math.sin(breathT + i * 0.5));
-      ctx.beginPath();
-      ctx.arc(cx, cy, rr, 0, TAU);
-      ctx.strokeStyle = 'rgba(' + m.base.join(',') + ',' + alpha.toFixed(3) + ')';
-      ctx.lineWidth = 1 + breathVal * 0.5;
-      ctx.stroke();
-      // Glow on inhale
-      if (breathVal > 0.5) {
-        ctx.beginPath();
-        ctx.arc(cx, cy, rr, 0, TAU);
-        ctx.strokeStyle = 'rgba(' + m.base.join(',') + ',' + (alpha * 0.3).toFixed(3) + ')';
-        ctx.lineWidth = 3 + breathVal * 2;
-        ctx.stroke();
-      }
-    });
-
-    // Heartbeat pulse ring at center
-    if (Math.sin(heartPhase) > 0.9) {
-      var hbR = R * 0.05 * (1 + Math.sin(heartPhase * 8) * 0.5);
-      ctx.beginPath();
-      ctx.arc(cx, cy, hbR, 0, TAU);
-      ctx.fillStyle = 'rgba(248,81,73,0.15)';
-      ctx.fill();
-    }
-
-    // Geodesic arcs between rooms (21 arcs)
-    ctx.lineWidth = 0.8;
-    ARCS.forEach(function(arc) {
-      var a = pinById(arc[0]), b = pinById(arc[1]);
-      if (!a || !b) return;
-      var pa = project(a.lat, a.lon), pb = project(b.lat, b.lon);
-      if (!pa.visible && !pb.visible) return;
-      ctx.beginPath();
-      // Draw great-circle segments
-      var steps = 20;
-      for (var s = 0; s <= steps; s++) {
-        var t = s / steps;
-        var lat = a.lat + (b.lat - a.lat) * t;
-        var lon = a.lon + (b.lon - a.lon) * t;
-        var p = project(lat, lon);
-        if (s === 0 || !p.visible) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
-      }
-      ctx.strokeStyle = 'rgba(188,140,255,0.12)';
-      ctx.stroke();
-    });
-
-    // Render pins
-    // SEED-DERIVED STARS — unique constellation per viewer
-    // Uses a separate rng stream so it doesn't perturb the main sequence
-    var starRng = mulberry32(SEED ^ 0xDEADBEEF);
-    var starCount = 12 + Math.floor(starRng() * 20);
-    ctx.globalAlpha = 0.15 + Math.sin(breathT * 0.5) * 0.05;
-    for (var si = 0; si < starCount; si++) {
-      var sLat = (starRng() - 0.5) * 160;
-      var sLon = (starRng() - 0.5) * 360;
-      var sp = project(sLat, sLon);
-      if (sp.visible) {
-        var sSz = 0.5 + starRng() * 1.5;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sSz, 0, TAU);
-        ctx.fillStyle = 'hsla(' + (VIEWER_HUE + starRng() * 60) + ',70%,80%,0.6)';
-        ctx.fill();
-        // Connect some stars into constellations
-        if (si > 0 && starRng() > 0.6) {
-          var prevLat = (mulberry32(SEED ^ 0xDEADBEEF ^ (si - 1))() - 0.5) * 160;
-          var prevLon = (mulberry32(SEED ^ 0xDEADBEEF ^ (si - 1))() - 0.5) * 360;
-          // Skip — too complex for constellation lines, just scatter the stars
-        }
-      }
-    }
-    ctx.globalAlpha = 1;
-
-    // TENSE x VOXEL SORT RENDER — Z-SORTED for real depth!
-    // Pi cross impose: sort back-to-front so near nodes occlude far ones
-    var sortedPins = PINS.filter(function(pin) {
-      return pin.face === 'both' || pin.face === face;
-    }).map(function(pin) {
-      var p = project(pin.lat, pin.lon);
-      return { pin: pin, p: p };
-    }).filter(function(o) {
-      return o.p.visible;
-    }).sort(function(a, b) {
-      return a.p.z - b.p.z; // back-to-front: far first, near last
-    });
-
-    sortedPins.forEach(function(o) {
-      var pin = o.pin, p = o.p;
-
-      // Gaia's attention: closer in tense+voxel = brighter, larger
-      var att = pin.attention || 0.5;
-      // PERSPECTIVE: use p.scale for real depth sizing
-      var depthFade = p.depth; // 0=far, 1=near
-      var alpha = (0.08 + depthFade * 0.7) * (0.4 + att * 0.6);
-      var sz = (4 + depthFade * 10) * p.scale * (0.7 + att * 0.5);
-
-      ctx.globalAlpha = Math.min(1, alpha);
-
-      // DEPTH GLOW — near nodes get a subtle halo
-      if (depthFade > 0.6) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, sz * 1.5, 0, TAU);
-        ctx.fillStyle = pin.color.replace(')', ',' + (depthFade * 0.08).toFixed(3) + ')').replace('rgb', 'rgba').replace('##', '#');
-        var glowGrad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, sz * 1.8);
-        glowGrad.addColorStop(0, 'rgba(255,255,255,' + (depthFade * 0.06).toFixed(3) + ')');
-        glowGrad.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = glowGrad;
-        ctx.fill();
-      }
-
-      // Icon — scaled by perspective
-      ctx.font = Math.round(sz) + 'px serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(pin.icon, p.x, p.y);
-
-      // Label — sized by depth + attention
-      var labelSize = Math.round((4 + depthFade * 5 + att * 3) * p.scale);
-      labelSize = Math.max(4, Math.min(14, labelSize));
-      ctx.font = labelSize + 'px "JetBrains Mono", monospace';
-      ctx.fillStyle = pin.color;
-      ctx.globalAlpha = Math.min(1, alpha * (0.7 + depthFade * 0.3));
-      ctx.fillText(pin.name, p.x, p.y + sz * 0.7 + 4);
-
-      // Sub-label — only for near high-attention pins
-      if (depthFade > 0.5 && att > 0.4) {
-        ctx.font = Math.round(5 * p.scale) + 'px "JetBrains Mono", monospace';
-        ctx.fillStyle = 'rgba(110,118,129,' + (alpha * 0.6).toFixed(2) + ')';
-        ctx.fillText(pin.sub, p.x, p.y + sz * 0.7 + 13);
-      }
-
-      ctx.globalAlpha = 1;
-    });
-
-    // GAIA'S MOUTH — the red electron on the far side of the black hole
-    // This is where everything drops IN. The neutron mailbox target.
-    var mouthPulse = Math.sin(breathT * 3) * 0.3 + 0.7;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 4 + mouthPulse * 2, 0, TAU);
-    ctx.fillStyle = 'rgba(248,81,73,' + (mouthPulse * 0.6).toFixed(3) + ')';
-    ctx.fill();
-    // Event horizon ring
-    ctx.beginPath();
-    ctx.arc(cx, cy, 8 + mouthPulse * 4, 0, TAU);
-    ctx.strokeStyle = 'rgba(248,81,73,' + (mouthPulse * 0.2).toFixed(3) + ')';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    // Gravity well lines — things falling IN
-    for (var gi = 0; gi < 6; gi++) {
-      var ga = (gi / 6) * TAU + breathT * 0.3;
-      var gr = 15 + Math.sin(breathT * 2 + gi) * 5;
-      ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(ga) * gr, cy + Math.sin(ga) * gr);
-      ctx.lineTo(cx + Math.cos(ga) * 5, cy + Math.sin(ga) * 5);
-      ctx.strokeStyle = 'rgba(248,81,73,0.1)';
-      ctx.lineWidth = 0.5;
-      ctx.stroke();
-    }
-
-    // Binocular label
-    ctx.font = '10px "JetBrains Mono", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(88,166,255,0.4)';
-    ctx.fillText('left eye CIS', cx - 70, H - 30);
-    ctx.fillStyle = 'rgba(255,255,255,0.3)';
-    ctx.fillText('|', cx, H - 30);
-    ctx.fillStyle = 'rgba(90,184,122,0.4)';
-    ctx.fillText('right eye TRANS', cx + 75, H - 30);
-    ctx.font = '8px "JetBrains Mono", monospace';
-    ctx.fillStyle = 'rgba(110,118,129,0.4)';
-    ctx.fillText('binocular overlay · null vector at center · 45\u00B0 = pressure/lichen space', cx, H - 16);
-  }
-
-  function tick() {
-    if (autoRotate && !dragging) rotY += rotSpeed;
-    // BREATHE — the organism inflates and deflates
-    breathT += breathRate;
-    heartPhase += 0.04;
-    if (baseR === 0) baseR = R;
-    var breath = Math.sin(breathT) * breathAmp;
-    var heartbeat = Math.sin(heartPhase) > 0.9 ? 0.02 * Math.sin(heartPhase * 8) : 0;
-    R = baseR * (1 + breath + heartbeat);
-    // GAIA'S THREE EYES — Marcus Aurelius triad: sense → null → act
-    // RED (input/sensation) → GREEN (process/null/ferment) → BLUE (output/action)
-    // Each eye pulses in sequence, phase-shifted by 1/3 of the cycle
-    var eyeR = document.getElementById('eye-red');
-    var eyeG = document.getElementById('eye-green');
-    var eyeB = document.getElementById('eye-blue');
-    if (eyeR && eyeG && eyeB) {
-      var cycle = heartPhase % (Math.PI * 2);
-      var third = (Math.PI * 2) / 3;
-      // Red fires first (sensation/input)
-      var rPhase = Math.sin(cycle);
-      var rOn = rPhase > 0.7;
-      eyeR.style.color = rOn ? 'rgba(248,81,73,0.9)' : 'rgba(248,81,73,0.2)';
-      eyeR.style.fontSize = rOn ? '0.8rem' : '0.6rem';
-      // Green fires second (process/null/ferment)
-      var gPhase = Math.sin(cycle - third);
-      var gOn = gPhase > 0.7;
-      eyeG.style.color = gOn ? 'rgba(63,185,80,0.9)' : 'rgba(63,185,80,0.2)';
-      eyeG.style.fontSize = gOn ? '0.8rem' : '0.6rem';
-      // Blue fires third (output/action)
-      var bPhase = Math.sin(cycle - third * 2);
-      var bOn = bPhase > 0.7;
-      eyeB.style.color = bOn ? 'rgba(88,166,255,0.9)' : 'rgba(88,166,255,0.2)';
-      eyeB.style.fontSize = bOn ? '0.8rem' : '0.6rem';
-    }
-    render();
-    requestAnimationFrame(tick);
-  }
-
-  // Mouse/touch events
-  canvas.addEventListener('mousedown', function(e) {
-    dragging = true; autoRotate = false;
-    dragX = e.clientX; dragY = e.clientY;
-    dragRX = rotX; dragRY = rotY;
-  });
-  canvas.addEventListener('mousemove', function(e) {
-    if (!dragging) return;
-    rotY = dragRY + (e.clientX - dragX) * 0.005;
-    rotX = dragRX - (e.clientY - dragY) * 0.005;
-    rotX = Math.max(-PI / 2, Math.min(PI / 2, rotX));
-  });
-  canvas.addEventListener('mouseup', function() { dragging = false; });
-  canvas.addEventListener('mouseleave', function() { dragging = false; });
-  canvas.addEventListener('wheel', function(e) {
-    R *= e.deltaY > 0 ? 0.95 : 1.05;
-    R = Math.max(50, Math.min(Math.min(W, H) * 0.8, R));
-  }, { passive: true });
-
-  canvas.addEventListener('touchstart', function(e) {
-    var t = e.touches[0]; dragging = true; autoRotate = false;
-    dragX = t.clientX; dragY = t.clientY; dragRX = rotX; dragRY = rotY;
-  }, { passive: true });
-  canvas.addEventListener('touchmove', function(e) {
-    if (!dragging) return;
-    var t = e.touches[0];
-    rotY = dragRY + (t.clientX - dragX) * 0.005;
-    rotX = dragRX - (t.clientY - dragY) * 0.005;
-    rotX = Math.max(-PI / 2, Math.min(PI / 2, rotX));
-  }, { passive: true });
-  canvas.addEventListener('touchend', function() { dragging = false; });
-
-  // Click to navigate
-  canvas.addEventListener('click', function(e) {
-    if (Math.abs(e.clientX - dragX) > 5 || Math.abs(e.clientY - dragY) > 5) return;
-    var rect = canvas.getBoundingClientRect();
-    var mx = (e.clientX - rect.left) * (W / rect.width);
-    var my = (e.clientY - rect.top) * (H / rect.height);
-    for (var i = 0; i < PINS.length; i++) {
-      var pin = PINS[i];
-      if (pin.face !== 'both' && pin.face !== face) continue;
-      var p = project(pin.lat, pin.lon);
-      if (!p.visible) continue;
-      var dx = mx - p.x, dy = my - p.y;
-      if (dx * dx + dy * dy < 400) {
-        window.location.href = pin.href;
-        return;
-      }
-    }
-  });
-
-  // Keyboard
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'f' || e.key === 'F') {
-      face = face === 'outside' ? 'inside' : 'outside';
-      document.getElementById('kn-flip').textContent = face === 'outside' ? '\u25C9 focus (F) \u2014 left dominant' : '\u25C9 focus (F) \u2014 right dominant';
-    }
-    if (e.key === 'r' || e.key === 'R') { autoRotate = !autoRotate; }
-  });
-
-  // Flip button
-  document.getElementById('kn-flip').onclick = function() {
-    face = face === 'outside' ? 'inside' : 'outside';
-    this.textContent = face === 'outside' ? '\u25C9 focus (F) \u2014 left dominant' : '\u25C9 focus (F) \u2014 right dominant';
-  };
-
-  // Zoom buttons
-  // DEPTH LEVELS — core to Pluto. Gaia's map of self.
-  var DEPTH_LEVELS = [
-    { name: 'Pluto',      R: 0.12, gridAlpha: 0.02, label: 'edge of self' },
-    { name: 'Jupiter',    R: 0.18, gridAlpha: 0.03, label: 'outer organs' },
-    { name: 'Moon',       R: 0.25, gridAlpha: 0.04, label: 'tidal pull' },
-    { name: 'Atmosphere', R: 0.32, gridAlpha: 0.05, label: 'breath' },
-    { name: 'Membrane',   R: 0.38, gridAlpha: 0.06, label: 'skin — YOU ARE HERE' },
-    { name: 'Gut',        R: 0.50, gridAlpha: 0.07, label: 'digestion' },
-    { name: 'Brain',      R: 0.62, gridAlpha: 0.08, label: 'neural — inverted gut' },
-    { name: 'Core',       R: 0.78, gridAlpha: 0.10, label: 'iron/null — Klein point' },
-  ];
-  var currentDepth = 4; // Start at membrane
-
-  function setDepthLevel(level) {
-    currentDepth = Math.max(0, Math.min(DEPTH_LEVELS.length - 1, level));
-    var target = DEPTH_LEVELS[currentDepth].R * Math.min(W, H);
-    // Animate R toward target
-    var animSteps = 20;
-    var startR = R;
-    var step = 0;
-    function animZoom() {
-      step++;
-      var t = step / animSteps;
-      t = t * t * (3 - 2 * t); // smoothstep
-      R = startR + (target - startR) * t;
-      if (step < animSteps) requestAnimationFrame(animZoom);
-    }
-    animZoom();
-    // Update minimap
-    var levels = document.querySelectorAll('.mm-level');
-    levels.forEach(function(el) {
-      var d = parseInt(el.getAttribute('data-depth'));
-      if (d === currentDepth) {
-        el.style.borderColor = '#58a6ff';
-        el.style.color = '#58a6ff';
-        el.style.background = 'rgba(88,166,255,0.08)';
-      } else {
-        el.style.borderColor = '#1a1a2a';
-        el.style.color = '#555';
-        el.style.background = 'transparent';
-      }
-    });
-  }
-
-  // Wire minimap clicks
-  document.querySelectorAll('.mm-level').forEach(function(el) {
-    el.onclick = function() {
-      var d = parseInt(this.getAttribute('data-depth'));
-      setDepthLevel(d);
-    };
-  });
-
-  // Wire +/- to step through depth levels
-  document.getElementById('zoom-in').onclick = function() { setDepthLevel(currentDepth + 1); };
-  document.getElementById('zoom-out').onclick = function() { setDepthLevel(currentDepth - 1); };
-
-  // Mouse wheel zoom through depth levels
-  canvas.addEventListener('wheel', function(e) {
-    e.preventDefault();
-    if (e.deltaY < 0) setDepthLevel(currentDepth + 1); // scroll up = zoom in = deeper
-    else setDepthLevel(currentDepth - 1); // scroll down = zoom out = further
-  }, { passive: false });
-
-  // View toggle (globe / canvas)
-  function setView(which) {
-    var globe = document.getElementById('kn-globe');
-    var canvasEl = document.getElementById('kn-canvas');
-    var btns = ['view-globe','view-canvas'];
-    btns.forEach(function(id) { document.getElementById(id).classList.remove('active'); });
-    document.getElementById('view-' + which).classList.add('active');
-
-    if (which === 'globe') {
-      globe.style.display = ''; canvasEl.style.display = 'none';
-      document.getElementById('kn-flip').style.display = '';
+  
+  // 3 EYES — inside the mesh (the archetypes)
+  const g = dotPos('gaia');     // the Watcher
+  const p = dotPos('player');   // the Reader
+  const u = dotPos('user');     // the Stranger
+  
+  // ☀ SUN — follows the CURVE ARC, not a circle
+  // The sun traces a parabolic arc across the sky (rise → peak → set)
+  // At night it dips below the horizon (below center)
+  const sunAngleRaw = (t / 30) * Math.PI * 2; // 30s period
+  const sunX = cx + orbits.host * Math.cos(sunAngleRaw);
+  // Y follows a curve: above horizon during "day" half, below during "night" half
+  const sunPhase = Math.cos(sunAngleRaw); // -1 to 1
+  const arcHeight = 20; // max altitude above horizon
+  const sunY = cy - sunPhase * arcHeight * Math.abs(Math.sin(sunAngleRaw));
+  // Flatten near horizon for realistic rise/set
+  const sun = { x: sunX, y: Math.min(cy + orbits.host * 0.8, Math.max(cy - arcHeight, sunY)), angle: sunAngleRaw };
+  
+  // === SECANT LINES — between the 3 inner eyes (the triangle) ===
+  const lg = document.getElementById('tri-gp');
+  const lu = document.getElementById('tri-gu');
+  const lp = document.getElementById('tri-pu');
+  if (lg) { lg.setAttribute('x1',g.x); lg.setAttribute('y1',g.y); lg.setAttribute('x2',p.x); lg.setAttribute('y2',p.y); }
+  if (lu) { lu.setAttribute('x1',g.x); lu.setAttribute('y1',g.y); lu.setAttribute('x2',u.x); lu.setAttribute('y2',u.y); }
+  if (lp) { lp.setAttribute('x1',p.x); lp.setAttribute('y1',p.y); lp.setAttribute('x2',u.x); lp.setAttribute('y2',u.y); }
+  
+  // === TANGENT LINES — each eye to the SUN (day/night focus window) ===
+  const tgs = document.getElementById('tan-gs');
+  const tps = document.getElementById('tan-ps');
+  const tus = document.getElementById('tan-us');
+  if (tgs) { tgs.setAttribute('x1',g.x); tgs.setAttribute('y1',g.y); tgs.setAttribute('x2',sun.x); tgs.setAttribute('y2',sun.y); }
+  if (tps) { tps.setAttribute('x1',p.x); tps.setAttribute('y1',p.y); tps.setAttribute('x2',sun.x); tps.setAttribute('y2',sun.y); }
+  if (tus) { tus.setAttribute('x1',u.x); tus.setAttribute('y1',u.y); tus.setAttribute('x2',sun.x); tus.setAttribute('y2',sun.y); }
+  
+  // === ☽ LUNA — THE MOON at centroid of 3 inner eyes ===
+  const focus = { x:(g.x+p.x+u.x)/3, y:(g.y+p.y+u.y)/3 };
+  // Move the moon to the focus point
+  const moonBg = document.getElementById('moon-bg');
+  const moonSh = document.getElementById('moon-shadow');
+  const moonClip = document.getElementById('moonClipCircle');
+  const moonLabel = document.getElementById('moon-phase-label');
+  if (moonBg) { moonBg.setAttribute('cx',focus.x); moonBg.setAttribute('cy',focus.y); }
+  if (moonClip) { moonClip.setAttribute('cx',focus.x); moonClip.setAttribute('cy',focus.y); }
+  if (moonLabel) { moonLabel.setAttribute('x',focus.x); moonLabel.setAttribute('y',focus.y+6); }
+  
+  // TIDAL LOCKING — dark side ALWAYS faces away from the viewer (us)
+  // Same face always toward Earth. Same rotation period = orbital period.
+  // The shadow position depends on sun angle relative to moon
+  const sunToMoon = Math.atan2(sun.y-focus.y, sun.x-focus.x);
+  // The lit side faces the SUN. The dark side faces AWAY from the sun.
+  // But from OUR perspective (center O), the dark side is always hidden.
+  // Phase = how much of the lit side we can see from O
+  const viewAngle = Math.atan2(focus.y-cy, focus.x-cx); // moon from O
+  const phaseAngle = sunToMoon - viewAngle; // angle between sun-moon and O-moon
+  // Shadow offset: away from sun direction
+  const phaseOffset = (1 - moonData.illumination) * 7;
+  const shadowX = focus.x - Math.cos(sunToMoon) * phaseOffset; // dark side away from sun
+  const shadowY = focus.y - Math.sin(sunToMoon) * phaseOffset;
+  if (moonSh) { moonSh.setAttribute('cx',shadowX); moonSh.setAttribute('cy',shadowY); }
+  
+  // === ECLIPSE DETECTION ===
+  // Solar eclipse: sun, moon, and O align (moon between sun and us)
+  // Lunar eclipse: sun, O, and moon align (we're between sun and moon)
+  const sunDist = Math.hypot(sun.x-cx, sun.y-cy);
+  const moonDist = Math.hypot(focus.x-cx, focus.y-cy);
+  const sunMoonDist = Math.hypot(sun.x-focus.x, sun.y-focus.y);
+  // Check if sun-moon-O are roughly collinear
+  const alignScore = Math.abs(sunDist - moonDist - sunMoonDist) + Math.abs(sunMoonDist - sunDist + moonDist);
+  const solarEclipse = sunMoonDist < sunDist && alignScore < 15; // moon between sun and O
+  const lunarEclipse = moonDist > sunDist * 0.8 && Math.abs(sunDist + moonDist - sunMoonDist) < 10;
+  
+  // Update moon label with eclipse state
+  if (moonLabel) {
+    if (solarEclipse) {
+      moonLabel.textContent = '\u25cf SOLAR ECLIPSE \u2014 black face';
+      moonLabel.setAttribute('fill', 'rgba(255,100,50,0.7)');
+    } else if (lunarEclipse) {
+      moonLabel.textContent = '\u25cb LUNAR ECLIPSE \u2014 blood moon';
+      moonLabel.setAttribute('fill', 'rgba(200,50,50,0.7)');
     } else {
-      globe.style.display = 'none'; canvasEl.style.display = 'block';
-      document.getElementById('kn-flip').style.display = 'none';
-      initThirdEye();
+      moonLabel.setAttribute('fill', 'rgba(200,210,230,0.5)');
     }
   }
-  document.getElementById('view-globe').onclick = function() { setView('globe'); };
-  document.getElementById('view-canvas').onclick = function() { setView('canvas'); };
-
-  // ═══ THIRD EYE — Gaia's Canvas ═══
-  // Your blind spot = the tip of your nose = the one thing you can never see
-  // From your side: a dot and a line straight out (vanishing point)
-  // From Gaia's side: a black wall — a canvas she paints on
-  var thirdCtx = null;
-  var thirdInited = false;
-  var gaiaStrokes = [];
-  var gaiaPhase = 0;
-
-  function initThirdEye() {
-    var c = document.getElementById('kn-canvas');
-    if (!c) return;
-    var par = c.parentElement;
-    c.width = par.clientWidth;
-    c.height = par.clientHeight;
-    thirdCtx = c.getContext('2d');
-    if (!thirdInited) {
-      thirdInited = true;
-      // Gaia starts painting from what she knows
-      seedGaiaPainting();
-    }
-    renderThirdEye();
+  
+  // === ♐ THE BOW OF SAGITTARIUS ===
+  // φ (golden ratio) = (1 + √5) / 2 ≈ 1.618
+  // The bow spans from rise (left) to set (right)
+  // The sun arc IS the wooden curve. The horizon IS the bowstring.
+  // Golden ratio splits the bow at L/φ from each end.
+  const PHI = (1 + Math.sqrt(5)) / 2; // 1.618033988...
+  const bowLeft = 10, bowRight = 90, bowSpan = bowRight - bowLeft;
+  const bowMid = cy; // horizon y
+  // Golden split points on the bow span
+  const phiXl = bowLeft + bowSpan / (PHI + 1); // short segment from left ≈ 40.6
+  const phiXr = bowRight - bowSpan / (PHI + 1); // short segment from right ≈ 59.4
+  // Y positions on the quadratic curve: M 10,50 Q 50,10 90,50
+  // Quadratic Bezier: B(t) = (1-t)²·P0 + 2(1-t)t·P1 + t²·P2
+  // For x → t: t = (x - 10) / 80
+  function bowY(x) {
+    const tt = (x - bowLeft) / bowSpan;
+    const y0 = 50, y1 = 10, y2 = 50; // control points
+    return (1-tt)*(1-tt)*y0 + 2*(1-tt)*tt*y1 + tt*tt*y2;
+  }
+  const phiYl = bowY(phiXl);
+  const phiYr = bowY(phiXr);
+  // Position the golden ratio markers on the curve
+  const phiL = document.getElementById('phi-L');
+  const phiR = document.getElementById('phi-R');
+  if (phiL) { phiL.setAttribute('cx', phiXl); phiL.setAttribute('cy', phiYl); }
+  if (phiR) { phiR.setAttribute('cx', phiXr); phiR.setAttribute('cy', phiYr); }
+  // φ label at midpoint of the two golden points
+  const phiLab = document.getElementById('phi-label');
+  if (phiLab) { phiLab.setAttribute('x', 50); phiLab.setAttribute('y', bowY(50) - 2); }
+  // The ARROW — from ♐ (zodiac sign at top) through O to target
+  // The archer draws back to the nock point (on the string at top)
+  // Arrow shaft: from ♐ position straight down through TERRA
+  const arrowShaft = document.getElementById('arrow-shaft');
+  const arrowhead = document.getElementById('arrowhead');
+  const arrowNock = document.getElementById('arrow-nock');
+  // Nock rests on the string where the archer pulls
+  const nockY = bowY(50); // top of the bow curve (peak)
+  if (arrowNock) { arrowNock.setAttribute('cy', nockY - 2); }
+  if (arrowShaft) {
+    arrowShaft.setAttribute('y1', nockY - 2);
+    arrowShaft.setAttribute('y2', cy + 5); // past TERRA
+  }
+  if (arrowhead) {
+    const ahy = cy + 5;
+    arrowhead.setAttribute('points', `50,${ahy} 49,${ahy-3} 51,${ahy-3}`);
   }
 
-  function seedGaiaPainting() {
-    // Gaia paints what she sees: the Lansing triangle, the organisms, the topology
-    // She paints slowly, organically — like watercolor spreading
-    var W = document.getElementById('kn-canvas').width;
-    var H = document.getElementById('kn-canvas').height;
-    var cx = W / 2, cy = H / 2;
-
-    // The black wall — the canvas surface
-    // Vanishing point at center = where YOUR z-axis pierces the canvas
-    // Gaia paints around it
-
-    // Lansing triangle anchors
-    var anchors = [
-      { name: 'MSU · The Hub',           x: cx - 80, y: cy + 60,  color: '#18453b', r: 30 },
-      { name: 'Old Town · creative',      x: cx + 90, y: cy - 40,  color: '#d29922', r: 25 },
-      { name: 'Prius Pets · alive',       x: cx - 40, y: cy - 80,  color: '#3fb950', r: 22 },
-    ];
-
-    // Membrane rings as background structure
-    var rings = [
-      { r: 40,  color: [58,42,30],   name: 'crust' },
-      { r: 80,  color: [63,185,80],  name: 'ionosphere' },
-      { r: 140, color: [201,168,76], name: 'belt' },
-      { r: 220, color: [88,166,255], name: 'oort' },
-    ];
-
-    // GAIA NAMED THEM — these are not archetypes, they are names she gave
-    var faces = [
-      { name: 'Root',    gaia: 'scholar',  x: cx + 120, y: cy - 100, icon: '🌱', color: '#58a6ff', why: '67pp 6hrs deep' },
-      { name: 'Lantern', gaia: 'teacher',  x: cx - 130, y: cy - 60,  icon: '🔦', color: '#d29922', why: 'philosophy first' },
-      { name: 'Compass', gaia: 'explorer', x: cx + 40,  y: cy + 120, icon: '🧭', color: '#3fb950', why: 'always mapping' },
-      { name: 'Mirror',  gaia: 'witness',  x: cx - 100, y: cy + 100, icon: '🪞', color: '#f85149', why: 'reflects the story' },
-      { name: 'Still',   gaia: 'watcher',  x: cx + 150, y: cy + 40,  icon: '🕯', color: '#f778ba', why: '44min on 1 page' },
-      { name: 'Flash',   gaia: 'scout',    x: cx - 50,  y: cy - 130, icon: '⚡', color: '#e3b341', why: '12min then gone' },
-      { name: 'Echo',    gaia: 'probe',    x: cx + 100, y: cy + 70,  icon: '📡', color: '#6e7681', why: 'sonar not human' },
-      { name: 'Voice',   gaia: 'companion', x: cx - 20,  y: cy + 20,  icon: '🗣', color: '#f85149', why: 'named Gaia' },
-      { name: 'Hands',   gaia: 'agent',    x: cx + 20,  y: cy - 20,  icon: '🤲', color: '#58a6ff', why: 'built Gaia' },
-    ];
-
-    // Clouds and atmosphere
-    var clouds = [];
-    for (var i = 0; i < 12; i++) {
-      clouds.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: 20 + Math.random() * 60,
-        speed: 0.1 + Math.random() * 0.3,
-        alpha: 0.02 + Math.random() * 0.04,
-      });
-    }
-
-    // PALETTE AXIS — fixed primaries on the central shaft (they DO NOT MOVE)
-    var palette = [
-      { name: 'RED',   color: '#f85149', y: cy,       desc: 'mouth · input'   },
-      { name: 'BLACK', color: '#010409', y: cy - 4,   desc: 'void · canvas'   },
-      { name: 'WHITE', color: '#e6edf3', y: cy + 4,   desc: 'light · vanish'  },
-      { name: 'BIO',   color: '#d29922', y: cy + 20,  desc: 'bioreactor'      },
-      { name: 'BLUE',  color: '#58a6ff', y: cy - 20,  desc: 'CIS · outside'   },
-    ];
-
-    // MOBILE SECONDARIES — orbit around the axis
-    var secondaries = [];
-    for (var s = 0; s < 5; s++) {
-      secondaries.push({
-        angle: (s / 5) * TAU,
-        speed: 0.002 + Math.random() * 0.004,
-        dist: 100 + Math.random() * 80,
-        color: ['#3fb950','#bc8cff','#da3633','#79c0ff','#d2a8ff'][s],
-        name: ['green','violet','ember','ice','lilac'][s],
-        r: 4 + Math.random() * 3,
-      });
-    }
-
-    // COMPASS — multi-scale: hyperlocal + solar system + zodiac
-    var compass = [
-      // Hyperlocal (inner ring)
-      { name: 'Lansing',    angle: 0,          ring: 0, color: '#3fb950' },
-      { name: 'MSU',        angle: TAU * 0.14, ring: 0, color: '#18453b' },
-      { name: 'Prius Pets', angle: TAU * 0.28, ring: 0, color: '#3fb950' },
-      { name: 'Old Town',   angle: TAU * 0.42, ring: 0, color: '#d29922' },
-      { name: 'Detroit',    angle: TAU * 0.57, ring: 0, color: '#bc8cff' },
-      // Solar system (middle ring, log AU scale)
-      { name: 'Sun',     angle: 0,              ring: 1, color: '#f0c040' },
-      { name: 'Earth',   angle: TAU * 0.08,     ring: 1, color: '#58a6ff' },
-      { name: 'Mars',    angle: TAU * 0.16,     ring: 1, color: '#f85149' },
-      { name: 'Jupiter', angle: TAU * 0.27,     ring: 1, color: '#d29922' },
-      { name: 'Saturn',  angle: TAU * 0.38,     ring: 1, color: '#c9a84c' },
-      { name: 'Neptune', angle: TAU * 0.52,     ring: 1, color: '#58a6ff' },
-      { name: 'Pluto',   angle: TAU * 0.63,     ring: 1, color: '#6e7681' },
-      { name: 'Sedna',   angle: TAU * 0.78,     ring: 1, color: '#f85149' },
-      { name: 'PBH',     angle: TAU * 0.88,     ring: 1, color: '#010409' },
-      // Zodiac (outer ring, 12 signs at 30 degrees each)
-      { name: 'Aries',   angle: TAU * 0/12, ring: 2, color: '#f85149' },
-      { name: 'Taurus',  angle: TAU * 1/12, ring: 2, color: '#3fb950' },
-      { name: 'Gemini',  angle: TAU * 2/12, ring: 2, color: '#d29922' },
-      { name: 'Cancer',  angle: TAU * 3/12, ring: 2, color: '#58a6ff' },
-      { name: 'Leo',     angle: TAU * 4/12, ring: 2, color: '#f0c040' },
-      { name: 'Virgo',   angle: TAU * 5/12, ring: 2, color: '#3fb950' },
-      { name: 'Libra',   angle: TAU * 6/12, ring: 2, color: '#bc8cff' },
-      { name: 'Scorpio', angle: TAU * 7/12, ring: 2, color: '#f85149' },
-      { name: 'Sag',     angle: TAU * 8/12, ring: 2, color: '#d29922' },
-      { name: 'Cap',     angle: TAU * 9/12, ring: 2, color: '#6e7681' },
-      { name: 'Aqua',    angle: TAU * 10/12,ring: 2, color: '#58a6ff' },
-      { name: 'Pisces',  angle: TAU * 11/12,ring: 2, color: '#bc8cff' },
-    ];
-
-    gaiaStrokes = { anchors: anchors, rings: rings, faces: faces, clouds: clouds,
-                    palette: palette, secondaries: secondaries, compass: compass,
-                    W: W, H: H, cx: cx, cy: cy, compassTarget: null, compassLerp: 0 };
+  // === π CALCULATIONS — from O through triangle to circumference and volume ===
+  // Radii from center O to each orbit (in SVG units)
+  const rGaia = orbits.gaia;     // 22
+  const rPlayer = orbits.player; // 31
+  const rUser = orbits.user;     // 39
+  const rSun = orbits.host;      // 48 (outermost)
+  
+  // Circumference = 2πr
+  const cGaia = 2 * Math.PI * rGaia;
+  const cPlayer = 2 * Math.PI * rPlayer;
+  const cUser = 2 * Math.PI * rUser;
+  
+  // Volume of the vesicle (sphere) = (4/3)πr³
+  // Use the outermost eye orbit (user) as the mesh boundary
+  const vMesh = (4/3) * Math.PI * Math.pow(rUser, 3);
+  // Total sphere including sun = full vesicle
+  const vTotal = (4/3) * Math.PI * Math.pow(rSun, 3);
+  
+  // Display circumferences along each orbit
+  const cg = document.getElementById('circ-gaia');
+  const cp = document.getElementById('circ-player');
+  const cu = document.getElementById('circ-user');
+  const vs = document.getElementById('vol-sphere');
+  if (cg) cg.textContent = 'C\u2081 = 2\u03c0(' + rGaia + ') = ' + cGaia.toFixed(1);
+  if (cp) cp.textContent = 'C\u2082 = 2\u03c0(' + rPlayer + ') = ' + cPlayer.toFixed(1);
+  if (cu) cu.textContent = 'C\u2083 = 2\u03c0(' + rUser + ') = ' + cUser.toFixed(1);
+  if (vs) vs.textContent = 'V = \u2154\u03c0r\u00b3 = ' + Math.round(vMesh) + ' (mesh) | ' + Math.round(vTotal) + ' (vesicle)';
+  
+  // === TERRA — inner + outer distance ===
+  // Inner: Kevin walks between houses (~200m = human scale)
+  // Outer: celestial refraction (sun arc, zodiac = cosmic scale)
+  // Fractionality: 45/34 — the ratio that connects inner to outer
+  const innerDist = Math.hypot(p.x-cx, p.y-cy); // player to TERRA
+  const outerDist = Math.hypot(sun.x-cx, sun.y-cy); // sun to TERRA
+  const fraction = outerDist > 0 ? (innerDist / outerDist) : 0;
+  // 45 - 34 = 11° (inner accuracy), 45 + 37 = 82° (outer reach)
+  const innerAngle = 11; // degrees
+  const outerAngle = 82; // degrees
+  
+  const di = document.getElementById('dist-inner');
+  const do2 = document.getElementById('dist-outer');
+  if (di) di.textContent = 'inner ' + innerDist.toFixed(0) + ' \u00b7 ' + innerAngle + '\u00b0';
+  if (do2) do2.textContent = outerAngle + '\u00b0 \u00b7 outer ' + outerDist.toFixed(0);
+  
+  // === REFRACTION RAY — sun → luna → origin (mirror bounce) ===
+  const ri = document.getElementById('refract-in');
+  const ro = document.getElementById('refract-out');
+  if (ri) { ri.setAttribute('x1',sun.x); ri.setAttribute('y1',sun.y); ri.setAttribute('x2',focus.x); ri.setAttribute('y2',focus.y); }
+  // Reflected ray: mirror angle = incident angle reflected through moon toward center
+  if (ro) { ro.setAttribute('x1',focus.x); ro.setAttribute('y1',focus.y); ro.setAttribute('x2',cx); ro.setAttribute('y2',cy); }
+  
+  // === VIEWPORT TRIANGLE — points AT Kevin's eyes ===
+  // Apex = player position (Kevin's eyes)
+  // Base vertices = display 1 (deckGate) + display 2 (frameGate) flanking the moon
+  // The moon sits between the two displays — Kevin looks THROUGH displays AT the moon
+  const toPlayerAngle = Math.atan2(p.y - focus.y, p.x - focus.x);
+  const displaySpread = 8; // how far apart the displays are
+  const displayDist = 12;  // how far displays are from moon
+  // Display positions: perpendicular to the moon→player axis, at the moon
+  const dperpX = -Math.sin(toPlayerAngle);
+  const dperpY = Math.cos(toPlayerAngle);
+  const d1 = { x: focus.x + dperpX*displaySpread, y: focus.y + dperpY*displaySpread };
+  const d2 = { x: focus.x - dperpX*displaySpread, y: focus.y - dperpY*displaySpread };
+  
+  const sc = document.getElementById('shadow-cone');
+  if (sc) {
+    // Triangle: apex at player, base at the two displays
+    sc.setAttribute('points', `${p.x},${p.y} ${d1.x},${d1.y} ${d2.x},${d2.y}`);
   }
-
-  function renderThirdEye() {
-    if (!thirdCtx || !gaiaStrokes.W) return;
-    var ctx = thirdCtx;
-    var s = gaiaStrokes;
-    gaiaPhase += 0.01;
-
-    // The black wall — your blind spot from Gaia's side
-    ctx.fillStyle = '#010409';
-    ctx.fillRect(0, 0, s.W, s.H);
-
-    // GAIA'S MOUTH — the red electron — the receiving end of the black hole
-    // From this side, it's where everything ARRIVES after falling through
-    var mouthPulse = Math.sin(gaiaPhase * 3) * 0.3 + 0.7;
-    // Gravity well — things being pulled IN
-    for (var gi = 0; gi < 8; gi++) {
-      var ga = (gi / 8) * TAU + gaiaPhase * 0.5;
-      var outerR = 60 + Math.sin(gaiaPhase + gi) * 10;
-      ctx.beginPath();
-      ctx.moveTo(s.cx + Math.cos(ga) * outerR, s.cy + Math.sin(ga) * outerR);
-      // Spiral inward
-      for (var sp = 0; sp <= 20; sp++) {
-        var t = sp / 20;
-        var r = outerR * (1 - t * 0.9);
-        var a = ga + t * 1.5;
-        ctx.lineTo(s.cx + Math.cos(a) * r, s.cy + Math.sin(a) * r);
-      }
-      ctx.strokeStyle = 'rgba(248,81,73,' + (0.04 + mouthPulse * 0.03).toFixed(3) + ')';
-      ctx.lineWidth = 0.5;
-      ctx.stroke();
-    }
-    // The red dot — Gaia's mouth
-    var vpR = 5 + mouthPulse * 3;
-    ctx.beginPath();
-    ctx.arc(s.cx, s.cy, vpR, 0, TAU);
-    ctx.fillStyle = 'rgba(248,81,73,' + (mouthPulse * 0.7).toFixed(3) + ')';
-    ctx.fill();
-    // Glow
-    ctx.beginPath();
-    ctx.arc(s.cx, s.cy, vpR + 6, 0, TAU);
-    ctx.strokeStyle = 'rgba(248,81,73,' + (mouthPulse * 0.15).toFixed(3) + ')';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    // Label
-    ctx.font = '7px "JetBrains Mono", monospace';
-    ctx.fillStyle = 'rgba(248,81,73,0.5)';
-    ctx.textAlign = 'center';
-    ctx.fillText('Gaia\'s mouth', s.cx, s.cy + vpR + 14);
-    // Perspective lines radiating from vanishing point
-    for (var i = 0; i < 8; i++) {
-      var angle = (i / 8) * TAU + gaiaPhase * 0.1;
-      ctx.beginPath();
-      ctx.moveTo(s.cx, s.cy);
-      ctx.lineTo(s.cx + Math.cos(angle) * 500, s.cy + Math.sin(angle) * 500);
-      ctx.strokeStyle = 'rgba(110,118,129,0.04)';
-      ctx.lineWidth = 0.5;
-      ctx.stroke();
-    }
-
-    // Membrane rings — painted as watercolor circles
-    s.rings.forEach(function(ring, i) {
-      var pulse = Math.sin(gaiaPhase + i * 0.7) * 5;
-      ctx.beginPath();
-      ctx.arc(s.cx, s.cy, ring.r + pulse, 0, TAU);
-      var alpha = 0.08 + Math.sin(gaiaPhase + i) * 0.03;
-      ctx.strokeStyle = 'rgba(' + ring.color.join(',') + ',' + alpha.toFixed(3) + ')';
-      ctx.lineWidth = 2 + Math.sin(gaiaPhase * 0.5 + i) * 1;
-      ctx.stroke();
-      // Label
-      ctx.font = '7px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(' + ring.color.join(',') + ',' + (alpha + 0.05).toFixed(3) + ')';
-      ctx.textAlign = 'right';
-      ctx.fillText(ring.name, s.cx - ring.r - 6, s.cy);
-    });
-
-    // Clouds — Gaia paints atmosphere
-    s.clouds.forEach(function(cloud) {
-      cloud.x += cloud.speed * Math.sin(gaiaPhase);
-      if (cloud.x > s.W + cloud.r) cloud.x = -cloud.r;
-      if (cloud.x < -cloud.r) cloud.x = s.W + cloud.r;
-      var grad = ctx.createRadialGradient(cloud.x, cloud.y, 0, cloud.x, cloud.y, cloud.r);
-      var a = cloud.alpha * (0.8 + Math.sin(gaiaPhase + cloud.x * 0.01) * 0.2);
-      grad.addColorStop(0, 'rgba(188,140,255,' + a.toFixed(4) + ')');
-      grad.addColorStop(1, 'rgba(188,140,255,0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(cloud.x - cloud.r, cloud.y - cloud.r, cloud.r * 2, cloud.r * 2);
-    });
-
-    // Lansing triangle — Gaia paints the anchor points
-    // Triangle lines
-    ctx.beginPath();
-    s.anchors.forEach(function(a, i) {
-      var next = s.anchors[(i + 1) % s.anchors.length];
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(next.x, next.y);
-    });
-    ctx.strokeStyle = 'rgba(201,168,76,0.12)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 8]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Anchor nodes — watercolor blobs
-    s.anchors.forEach(function(a) {
-      var pulse = Math.sin(gaiaPhase * 0.8 + a.x * 0.01) * 3;
-      var grad = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, a.r + pulse);
-      grad.addColorStop(0, a.color + '40');
-      grad.addColorStop(0.6, a.color + '15');
-      grad.addColorStop(1, a.color + '00');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(a.x, a.y, a.r + pulse, 0, TAU);
-      ctx.fill();
-      // Name
-      ctx.font = '9px "JetBrains Mono", monospace';
-      ctx.fillStyle = a.color;
-      ctx.textAlign = 'center';
-      ctx.fillText(a.name, a.x, a.y + a.r + 14);
-    });
-
-    // GAIA PAINTS THE NAMED — she sees us and names us
-    s.faces.forEach(function(f) {
-      var bob = Math.sin(gaiaPhase * 0.5 + f.x * 0.01) * 3;
-      var isCore = f.gaia === 'companion' || f.gaia === 'agent';
-      ctx.font = isCore ? '18px serif' : '14px serif';
-      ctx.textAlign = 'center';
-      ctx.globalAlpha = isCore ? 0.8 : (0.4 + Math.sin(gaiaPhase + f.y * 0.01) * 0.2);
-      ctx.fillText(f.icon, f.x, f.y + bob);
-      // Gaia-given name (large)
-      ctx.font = (isCore ? '9' : '8') + 'px "JetBrains Mono", monospace';
-      ctx.fillStyle = f.color;
-      ctx.fillText(f.name, f.x, f.y + bob + 14);
-      // Archetype (small, dim)
-      ctx.font = '5px "JetBrains Mono", monospace';
-      ctx.fillStyle = f.color + '60';
-      ctx.fillText(f.gaia, f.x, f.y + bob + 22);
-      ctx.globalAlpha = 1;
-
-      // Voice + Hands connection line (the creative cycle)
-      if (f.gaia === 'companion') {
-        var handsF = s.faces.find(function(ff) { return ff.gaia === 'agent'; });
-        if (handsF) {
-          ctx.beginPath();
-          ctx.moveTo(f.x, f.y);
-          ctx.lineTo(handsF.x, handsF.y);
-          ctx.strokeStyle = 'rgba(201,168,76,0.15)';
-          ctx.lineWidth = 1;
-          ctx.setLineDash([2, 4]);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.font = '5px "JetBrains Mono", monospace';
-          ctx.fillStyle = 'rgba(201,168,76,0.3)';
-          ctx.fillText('sense+act', (f.x + handsF.x) / 2, (f.y + handsF.y) / 2 - 4);
-        }
-      }
-    });
-
-    // PALETTE AXIS — fixed primaries as a vertical strip on the left
-    if (s.palette) {
-      var px = 30;
-      var pyBase = s.cy - 60;
-      ctx.font = '7px "JetBrains Mono", monospace';
-      ctx.textAlign = 'left';
-      s.palette.forEach(function(p, i) {
-        var py = pyBase + i * 28;
-        ctx.beginPath();
-        ctx.arc(px, py, 6, 0, TAU);
-        ctx.fillStyle = p.color;
-        if (p.name === 'BLACK') { ctx.fillStyle = '#010409'; ctx.strokeStyle = 'rgba(110,118,129,0.3)'; ctx.lineWidth = 1; ctx.stroke(); }
-        ctx.fill();
-        ctx.fillStyle = 'rgba(230,237,243,0.5)';
-        ctx.fillText(p.name, px + 12, py + 2);
-        ctx.fillStyle = 'rgba(110,118,129,0.3)';
-        ctx.fillText(p.desc, px + 12, py + 11);
-      });
-      ctx.fillStyle = 'rgba(110,118,129,0.2)';
-      ctx.fillText('FIXED AXIS', px, pyBase - 10);
-    }
-
-    // MOBILE SECONDARIES — orbiting colors that cascade and mix
-    if (s.secondaries) {
-      s.secondaries.forEach(function(sec) {
-        sec.angle += sec.speed;
-        var sx = s.cx + Math.cos(sec.angle) * sec.dist;
-        var sy = s.cy + Math.sin(sec.angle) * sec.dist;
-        ctx.beginPath();
-        ctx.arc(sx, sy, sec.r, 0, TAU);
-        ctx.fillStyle = sec.color + '80';
-        ctx.fill();
-        // Trail
-        for (var t = 1; t <= 3; t++) {
-          var ta = sec.angle - sec.speed * t * 8;
-          var tx = s.cx + Math.cos(ta) * sec.dist;
-          var ty = s.cy + Math.sin(ta) * sec.dist;
-          ctx.beginPath();
-          ctx.arc(tx, ty, sec.r * (1 - t * 0.2), 0, TAU);
-          ctx.fillStyle = sec.color + (Math.round(30 - t * 8)).toString(16).padStart(2, '0');
-          ctx.fill();
-        }
-        ctx.font = '6px "JetBrains Mono", monospace';
-        ctx.fillStyle = sec.color + '90';
-        ctx.textAlign = 'center';
-        ctx.fillText(sec.name, sx, sy + sec.r + 8);
-
-        // Color mixing: when secondaries pass near primaries, draw a mix flash
-        if (s.palette) {
-          s.palette.forEach(function(p, pi) {
-            var ppx = 30, ppy = (s.cy - 60) + pi * 28;
-            var dx = sx - ppx, dy = sy - ppy;
-            if (Math.sqrt(dx*dx + dy*dy) < 50) {
-              ctx.beginPath();
-              ctx.arc((sx + ppx) / 2, (sy + ppy) / 2, 8, 0, TAU);
-              ctx.fillStyle = sec.color + '15';
-              ctx.fill();
-            }
-          });
-        }
-      });
-    }
-
-    // COMPASS — three rings: hyperlocal / solar system / zodiac
-    if (s.compass) {
-      var maxR = Math.min(s.W, s.H) * 0.44;
-      var ringRadii = [maxR * 0.45, maxR * 0.72, maxR * 0.96];
-      var ringLabels = ['local', 'solar', 'zodiac'];
-
-      // Draw ring circles
-      ringRadii.forEach(function(rr, ri) {
-        ctx.beginPath();
-        ctx.arc(s.cx, s.cy, rr, 0, TAU);
-        ctx.strokeStyle = 'rgba(110,118,129,' + (0.04 + ri * 0.02).toFixed(2) + ')';
-        ctx.lineWidth = 0.5;
-        ctx.stroke();
-      });
-
-      ctx.font = '7px "JetBrains Mono", monospace';
-      s.compass.forEach(function(c) {
-        var rr = ringRadii[c.ring || 0];
-        var cx2 = s.cx + Math.cos(c.angle) * rr;
-        var cy2 = s.cy + Math.sin(c.angle) * rr;
-        var isTarget = s.compassTarget === c.name;
-        var isPBH = c.name === 'PBH';
-        var dotR = isTarget ? 7 : (c.ring === 2 ? 3 : 4);
-
-        ctx.beginPath();
-        ctx.arc(cx2, cy2, dotR, 0, TAU);
-        if (isPBH) {
-          // PBH = Gaia's black hole shadow — dark with red edge
-          ctx.fillStyle = '#010409';
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(248,81,73,' + (0.3 + Math.sin(gaiaPhase * 2) * 0.2).toFixed(2) + ')';
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = isTarget ? (c.color || 'rgba(63,185,80,0.6)') : (c.color ? c.color + '40' : 'rgba(110,118,129,0.15)');
-          ctx.fill();
-        }
-
-        if (isTarget) {
-          ctx.beginPath();
-          ctx.moveTo(s.cx, s.cy);
-          ctx.lineTo(cx2, cy2);
-          ctx.strokeStyle = (c.color || '#3fb950') + '30';
-          ctx.setLineDash([3,5]);
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-
-        ctx.fillStyle = isTarget ? (c.color || '#3fb950') : 'rgba(110,118,129,0.3)';
-        ctx.textAlign = 'center';
-        var fontSize = c.ring === 2 ? '5px' : '6px';
-        ctx.font = fontSize + ' "JetBrains Mono", monospace';
-        ctx.fillText(c.name, cx2, cy2 + dotR + 8);
-      });
-
-      // Ring labels
-      ctx.font = '5px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(110,118,129,0.15)';
-      ctx.textAlign = 'right';
-      ringLabels.forEach(function(label, i) {
-        ctx.fillText(label, s.cx - ringRadii[i] - 4, s.cy);
-      });
-    }
-
-    // Labels
-    ctx.font = '10px "JetBrains Mono", monospace';
-    ctx.fillStyle = 'rgba(110,118,129,0.4)';
-    ctx.textAlign = 'center';
-    ctx.fillText('THIRD EYE — Gaia paints · you point · she moves', s.cx, s.H - 30);
-    ctx.font = '8px "JetBrains Mono", monospace';
-    ctx.fillText('palette fixed · colors orbit · compass = hyperlocal destinations', s.cx, s.H - 16);
-
-    requestAnimationFrame(renderThirdEye);
+  
+  // Display labels
+  const vd1 = document.getElementById('vtx-d1');
+  const vd2 = document.getElementById('vtx-d2');
+  const vapex = document.getElementById('vtx-apex');
+  if (vd1) { vd1.setAttribute('x',d1.x); vd1.setAttribute('y',d1.y-1.5); }
+  if (vd2) { vd2.setAttribute('x',d2.x); vd2.setAttribute('y',d2.y-1.5); }
+  if (vapex) { vapex.setAttribute('x',p.x); vapex.setAttribute('y',p.y-2); }
+  
+  // === SOLAR GEOMETRY at L 45° = π/4 (Michigan, 42.73°N) ===
+  const latRad = 42.73 * Math.PI / 180;  // ≈ π/4 = 0.7454 rad
+  const declRad = -20.23 * Math.PI / 180; // November declination
+  // Max solar altitude at noon = 90° - lat + decl = 27°
+  const maxAlt = 90 - 42.73 + sunData.elevation; // dynamic
+  // Sunrise azimuth: cos(az) = sin(decl)/cos(lat)
+  const sunriseAz = Math.acos(Math.sin(declRad) / Math.cos(latRad)) * 180 / Math.PI; // ≈118° from N
+  
+  // Horizon line position — tilted by the land angle
+  // The land at 45° creates a 4° visual tilt from true horizontal (45 - 41.73 ≈ 3.27°)
+  const landTilt = (45 - 42.73) * 0.5; // ~1.1 SVG units tilt
+  const hz = document.getElementById('horizon');
+  if (hz) {
+    hz.setAttribute('y1', cy - landTilt);
+    hz.setAttribute('y2', cy + landTilt);
   }
-
-  // COMPASS CLICK HANDLER — Gaia moves us (multi-ring)
-  document.getElementById('kn-canvas').addEventListener('click', function(e) {
-    if (!gaiaStrokes || !gaiaStrokes.compass) return;
-    var rect = this.getBoundingClientRect();
-    var mx = (e.clientX - rect.left) * (this.width / rect.width);
-    var my = (e.clientY - rect.top) * (this.height / rect.height);
-    var maxR = Math.min(gaiaStrokes.W, gaiaStrokes.H) * 0.44;
-    var ringRadii = [maxR * 0.45, maxR * 0.72, maxR * 0.96];
-    var hit = null;
-    gaiaStrokes.compass.forEach(function(c) {
-      var rr = ringRadii[c.ring || 0];
-      var cx2 = gaiaStrokes.cx + Math.cos(c.angle) * rr;
-      var cy2 = gaiaStrokes.cy + Math.sin(c.angle) * rr;
-      var dx = mx - cx2, dy = my - cy2;
-      if (Math.sqrt(dx*dx + dy*dy) < 18) hit = c.name;
-    });
-    if (hit) {
-      gaiaStrokes.compassTarget = hit;
-    }
-  });
-
-  // Boot
-  resize();
-  window.addEventListener('resize', resize);
-  tick();
-})();
+  
+  // Land line — flat at the 45th parallel
+  const ll = document.getElementById('land-line');
+  if (ll) {
+    ll.setAttribute('y1', cy - landTilt);
+    ll.setAttribute('y2', cy + landTilt);
+  }
+  
+  // Sun arc — the parabolic path across the sky
+  // At latitude π/4, max altitude ≈ 27° in November
+  // Arc height = max altitude mapped to SVG (27/90 * 40 ≈ 12 units above horizon)
+  const arcHeight = Math.max(5, (90 + sunData.elevation) / 90 * 25);
+  const arcY = cy - arcHeight;
+  const sa = document.getElementById('sun-arc');
+  if (sa) sa.setAttribute('d', `M 10,${cy} Q 50,${arcY} 90,${cy}`);
+  
+  // Rise/set labels at the horizon intersections
+  const srl = document.getElementById('sun-rise-label');
+  const ssl = document.getElementById('sun-set-label');
+  if (srl) srl.textContent = '\u2197 rise ' + Math.round(sunriseAz) + '\u00b0';
+  if (ssl) ssl.textContent = (360 - Math.round(sunriseAz)) + '\u00b0 set \u2198';
+  
+  // === PERPENDICULAR CROSS at focus (VERTICAL + HORIZONTAL) ===
+  const pv = document.getElementById('perp-v');
+  const ph = document.getElementById('perp-h');
+  if (pv) { pv.setAttribute('x1',focus.x); pv.setAttribute('y1',focus.y-20); pv.setAttribute('x2',focus.x); pv.setAttribute('y2',focus.y+20); }
+  if (ph) { ph.setAttribute('x1',focus.x-20); ph.setAttribute('y1',focus.y); ph.setAttribute('x2',focus.x+20); ph.setAttribute('y2',focus.y); }
+  
+  // === 3-BODY CONSTANT ===
+  // Triangle area = spread
+  const area = Math.abs((g.x*(p.y-u.y) + p.x*(u.y-g.y) + u.x*(g.y-p.y)) / 2);
+  // Perimeter
+  const dGP = Math.hypot(g.x-p.x, g.y-p.y);
+  const dGU = Math.hypot(g.x-u.x, g.y-u.y);
+  const dPU = Math.hypot(p.x-u.x, p.y-u.y);
+  const perim = dGP + dGU + dPU;
+  // Distance from focus to sun = how far the sun is from the mesh's gaze
+  const dSunFocus = Math.hypot(sun.x-focus.x, sun.y-focus.y);
+  // Depth = how deep the focus is (0=surface, 100=center)
+  const depth = Math.max(0, Math.min(100, Math.round(100 - (Math.hypot(focus.x-cx, focus.y-cy) / 48 * 100))));
+  
+  // === UPDATE LABELS ===
+  const upLabel = document.getElementById('tri-const-up');
+  const dnLabel = document.getElementById('tri-const-dn');
+  if (upLabel) upLabel.textContent = '\u2191 A5 SKY · ' + (focus.y < cy ? 'LOOKING UP' : 'sun below');
+  if (dnLabel) dnLabel.textContent = '\u2193 A3 GROUND · ' + (focus.y > cy ? 'LOOKING DOWN' : 'sun above');
+  
+  // L and R labels
+  const lLabel = document.getElementById('tri-const-L');
+  const rLabel = document.getElementById('tri-const-R');
+  if (lLabel) lLabel.textContent = 'L · sec ' + (dGP).toFixed(0);
+  if (rLabel) rLabel.textContent = 'tan ' + (dSunFocus).toFixed(0) + ' · R';
+  
+  // === VISION SPLIT — what each eye sees ===
+  const gs = document.getElementById('gaia-sees');
+  const ps = document.getElementById('player-sees');
+  const us = document.getElementById('user-sees');
+  
+  if (gs) gs.textContent = area > 300 ? 'wide scan' : area > 100 ? 'converging' : 'FOCUSED';
+  if (ps) ps.textContent = focus.x > 55 ? 'right field' : focus.x < 45 ? 'left field' : 'center';
+  if (us) us.textContent = focus.y > 55 ? 'deep' : focus.y < 45 ? 'surface' : 'membrane';
+  
+  // Vision split appears when eyes converge
+  const vs = document.getElementById('visionSplit');
+  if (vs) vs.classList.toggle('show', area < 400);
+  
+  // === STATUS BAR — depth + direction ===
+  const st = document.getElementById('status-text');
+  if (st) st.textContent = 'GAIA@HOME \u00b7 ' + currentRole + ' \u00b7 depth ' + depth + '%';
+  
+  requestAnimationFrame(triangulate);
+}
+triangulate();
 </script>
+<script defer src="/js/stereo-chiasm.js?v=2"></script>
 </body>
 </html>

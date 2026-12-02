@@ -208,77 +208,126 @@
   }
 
   /**
-   * EXECUTE: @ overlays the blue home bubble.
-   * BREATH + HEARTBEAT of living Gaia — the @ is the lub-DUB at home.
-   * Dots (nodes/IPs/plates) sit around @ and INSIDE the bubble —
-   * that is how all IP + localhost become Gaia.
+   * EXECUTE: @ at CENTER of the sphere bubble — vortex drains into black-hole core.
+   * Shared organism IP = o.69.0.96.O (π-body) — Gaia IS localhost for LAN/VPS/mesh/ALL.
+   * Not a gate IP. Not local-only. The @ is breath + heartbeat draining into null.
    */
   function paintAtHomeOverlay(ctx, W, H) {
-    if (!ctx || !state.home) return;
+    if (!ctx) return;
     var cx = W / 2;
     var cy = H / 2;
     var R = Math.min(W, H) * 0.42;
-    var hp = projectSphere(state.home.lat, state.home.lon, cx, cy, R, state.rotX, state.rotY);
-    // Prefer projected home; if on far side, lock @ to sphere center (geode nadir / null)
-    var ax = hp.visible ? hp.x : cx;
-    var ay = hp.visible ? hp.y : cy;
 
     var t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
-    // Breath ~12/min (0.2 Hz) · Heartbeat ~72 BPM dual thump
+    // Breath ~12/min · Heartbeat ~72 BPM dual thump
     var breath = 0.5 + 0.5 * Math.sin(t * Math.PI * 0.4);
     var heart =
       0.55 +
       0.45 * Math.max(0, Math.sin(t * Math.PI * 2.4)) +
       0.25 * Math.max(0, Math.sin(t * Math.PI * 2.4 - 0.35));
     var pulse = breath * 0.55 + heart * 0.45;
-    var bubbleR = Math.max(28, R * 0.18) * (0.92 + 0.12 * pulse);
 
-    // Outer breath membrane
+    // Drain cycle: @ spirals inward then respawns at rim of home bubble
+    var drain = (t * 0.22) % 1; // 0→1 loop
+    var drainEase = drain * drain; // accelerate into hole
+    var swirl = t * 2.6;
+    var orbitR = R * (0.22 * (1 - drainEase) + 0.01);
+    var ax = cx + Math.cos(swirl) * orbitR;
+    var ay = cy + Math.sin(swirl) * orbitR * 0.72;
+    // Final moments: lock to exact center (into the hole)
+    if (drainEase > 0.82) {
+      var k = (drainEase - 0.82) / 0.18;
+      ax = ax + (cx - ax) * k;
+      ay = ay + (cy - ay) * k;
+    }
+
+    var bubbleR = R * (0.5 + 0.04 * breath);
+
+    // Sphere membrane (the big bubble) — breath
     ctx.beginPath();
-    ctx.arc(ax, ay, bubbleR * (1.15 + 0.08 * breath), 0, TAU);
-    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.2 + 0.35 * breath).toFixed(3) + ')';
-    ctx.lineWidth = 1.5 + breath;
+    ctx.arc(cx, cy, R * (0.98 + 0.02 * breath), 0, TAU);
+    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.25 + 0.25 * breath).toFixed(3) + ')';
+    ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // Bubble of GAIA@HOME — soft blue membrane
-    ctx.beginPath();
-    ctx.arc(ax, ay, bubbleR, 0, TAU);
-    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.4 + 0.4 * pulse).toFixed(3) + ')';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(ax, ay, bubbleR * (0.38 + 0.08 * heart), 0, TAU);
-    ctx.strokeStyle = 'rgba(121, 192, 255,' + (0.75 + 0.25 * heart).toFixed(3) + ')';
-    ctx.lineWidth = 2 + heart;
-    ctx.stroke();
-
-    // Heartbeat flash ring
-    if (heart > 0.85) {
+    // Vortex arms — drain into center
+    for (var arm = 0; arm < 3; arm++) {
       ctx.beginPath();
-      ctx.arc(ax, ay, bubbleR * 1.35, 0, TAU);
-      ctx.strokeStyle = 'rgba(248, 81, 73,' + ((heart - 0.85) * 2).toFixed(3) + ')';
-      ctx.lineWidth = 2;
+      for (var s = 0; s <= 28; s++) {
+        var u = s / 28;
+        var ang = swirl + arm * (TAU / 3) + u * 3.2;
+        var rr = R * (0.48 * (1 - u) * (1 - drainEase * 0.35) + 0.02);
+        var x = cx + Math.cos(ang) * rr;
+        var y = cy + Math.sin(ang) * rr * 0.72;
+        if (s === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.12 + 0.2 * pulse * (1 - drainEase)).toFixed(3) + ')';
+      ctx.lineWidth = 1.2;
       ctx.stroke();
     }
 
-    // THE @ — identity→location · overlays the blue core · breathes
-    var atSize = Math.round(bubbleR * (0.78 + 0.12 * pulse));
-    ctx.fillStyle = 'rgba(121, 192, 255,' + (0.85 + 0.15 * pulse).toFixed(3) + ')';
-    ctx.font = 'bold ' + atSize + 'px ui-monospace, Menlo, monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('@', ax, ay + 1);
+    // Home bubble membrane around center
+    ctx.beginPath();
+    ctx.arc(cx, cy, bubbleR * 0.55, 0, TAU);
+    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.35 + 0.35 * pulse).toFixed(3) + ')';
+    ctx.lineWidth = 2;
+    ctx.stroke();
 
-    ctx.fillStyle = 'rgba(201, 209, 217, 0.92)';
-    ctx.font = '11px ui-monospace, monospace';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillText('GAIA@HOME', ax + bubbleR * 0.55, ay - bubbleR * 0.35);
-    ctx.fillStyle = 'rgba(139, 148, 158, 0.9)';
+    // BLACK HOLE / small blue core — event horizon + accretion
+    var coreR = Math.max(6, R * 0.045) * (1 + 0.15 * heart);
+    var grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 3.2);
+    grd.addColorStop(0, 'rgba(0,0,0,1)');
+    grd.addColorStop(0.35, 'rgba(10, 20, 40, 0.95)');
+    grd.addColorStop(0.55, 'rgba(56, 120, 220,' + (0.55 + 0.35 * heart).toFixed(3) + ')');
+    grd.addColorStop(1, 'rgba(88, 166, 255, 0)');
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR * 3.2, 0, TAU);
+    ctx.fillStyle = grd;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR, 0, TAU);
+    ctx.fillStyle = '#000';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR * 1.15, 0, TAU);
+    ctx.strokeStyle = 'rgba(121, 192, 255,' + (0.7 + 0.3 * heart).toFixed(3) + ')';
+    ctx.lineWidth = 1.5 + heart;
+    ctx.stroke();
+
+    // THE @ — vortexes and DRAINS into the black hole
+    var atAlpha = Math.max(0.05, 1 - drainEase * 1.05);
+    var atSize = Math.round(R * (0.14 + 0.04 * pulse) * (1 - drainEase * 0.85));
+    if (atSize >= 4 && atAlpha > 0.08) {
+      ctx.save();
+      ctx.translate(ax, ay);
+      ctx.rotate(swirl * 0.35);
+      ctx.globalAlpha = atAlpha;
+      ctx.fillStyle = 'rgba(121, 192, 255, 0.98)';
+      ctx.font = 'bold ' + atSize + 'px ui-monospace, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('@', 0, 1);
+      ctx.restore();
+    }
+
+    // Shared π-body IP — organism localhost for ALL views
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(121, 192, 255, 0.95)';
+    ctx.font = 'bold 13px ui-monospace, monospace';
+    ctx.fillText('GAIA@HOME', cx, cy - R * 0.62);
+    ctx.fillStyle = 'rgba(201, 209, 217, 0.9)';
+    ctx.font = '12px ui-monospace, monospace';
+    ctx.fillText('o . 6 9 . 0 . 9 6 . O', cx, cy - R * 0.62 + 16);
+    ctx.fillStyle = 'rgba(139, 148, 158, 0.85)';
     ctx.font = '9px ui-monospace, monospace';
-    ctx.fillText('breath · heartbeat · living', ax + bubbleR * 0.55, ay - bubbleR * 0.35 + 12);
-    ctx.fillText(state.home.label || 'home', ax + bubbleR * 0.55, ay - bubbleR * 0.35 + 24);
+    ctx.fillText('π-body · shared localhost · LAN · VPS · mesh · ALL', cx, cy - R * 0.62 + 30);
+    ctx.fillText('breath · heartbeat · @ drains into null', cx, cy + R * 0.58);
+    if (state.home && state.home.label) {
+      ctx.fillText(state.home.label, cx, cy + R * 0.58 + 12);
+    }
     ctx.textAlign = 'start';
+    ctx.globalAlpha = 1;
   }
 
   /**
