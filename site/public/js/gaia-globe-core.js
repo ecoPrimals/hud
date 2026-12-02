@@ -34,6 +34,23 @@ window.G = {
     _lf.async = true;
     document.head.appendChild(_lf);
   }
+  // Enzymatic petals (FISSION cuts) — must load after window.G exists
+  (function loadEnzymaticPetals() {
+    var petals = [
+      '/js/gaia-golgi-membrane-render.js?v=2',
+      '/js/gaia-mendeleev-vitruvian-render.js?v=2',
+      '/js/heart-artery.js?v=1',
+    ];
+    for (var i = 0; i < petals.length; i++) {
+      var id = 'petal-' + petals[i].replace(/[^\w]+/g, '-');
+      if (document.getElementById(id)) continue;
+      var s = document.createElement('script');
+      s.id = id;
+      s.src = petals[i];
+      s.async = true;
+      document.head.appendChild(s);
+    }
+  })();
   var PI = Math.PI, TAU = PI * 2, DEG = PI / 180;
 
   // ═══════════════════════════════════════════════════════════
