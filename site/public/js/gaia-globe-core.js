@@ -23,7 +23,7 @@ window.G = {
   }
   if (!window.GaiaLithosphere) {
     var _li = document.createElement('script');
-    _li.src = '/static/js/globe-lithosphere.js?v=72';
+    _li.src = '/static/js/globe-lithosphere.js?v=73';
     _li.async = true;
     document.head.appendChild(_li);
   }

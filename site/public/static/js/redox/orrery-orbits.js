@@ -1,13 +1,12 @@
-// redox/orrery-orbits.js — NEXT REDOX: Klein π/4 orrery onto snowglobe orbits.
-// FRONT=GIS · BACK=π glass · ORBITS=8 models (each correct from self).
-// Loads gaia-orrery when present; paints bodies on nested shells (LAN→WAN).
+// redox/orrery-orbits.js — Klein π/4 orrery on snowglobe.
+// COUNTER-IMPOSITION: speck (left) + dual red rings + line through @
+// = turn axis. Each π/4 turn lifts 2D→3D on the plane (GaiaTurn3d.elev).
 (function () {
   if (window.GaiaOrreryOrbits) return;
   var TAU = Math.PI * 2;
   var PI4 = Math.PI / 4;
   var R_FRAC = (window.GaiaPiBody && window.GaiaPiBody.EARTH_R_FRAC) || 0.42;
 
-  // Fallback if gaia-orrery.js not yet loaded — same 8 Klein faces
   var FALLBACK = [
     { name: 'Ptolemy', type: 'geocentric', turn: 0, color: [200, 200, 210] },
     { name: 'Copernicus', type: 'heliocentric', turn: PI4, color: [201, 168, 76] },
@@ -18,27 +17,47 @@
     { name: 'Bohr', type: 'quantized', turn: PI4 * 6, color: [240, 136, 62] },
     { name: 'Schrödinger', type: 'probabilistic', turn: PI4 * 7, color: [57, 211, 245] },
   ];
-
-  // Shell radii match organism-pi-body LAYERS (orbit tracks)
-  var TRACKS = [0.28, 0.48, 0.7, 0.88]; // LAN · mesh · VPS · WAN
-
-  var state = { model: 0, t0: performance.now(), raf: 0 };
+  var TRACKS = [0.28, 0.48, 0.7, 0.88];
+  var state = { model: 0, t0: performance.now() };
 
   function models() {
     var O = window.GAIA_ORRERY;
-    return (O && O.models && O.models.length) ? O.models : FALLBACK;
+    return O && O.models && O.models.length ? O.models : FALLBACK;
   }
 
   function ensureOrrery() {
     if (window.GAIA_ORRERY || document.getElementById('gaia-orrery-js')) return;
-    var s = document.createElement('script');
-    s.id = 'gaia-orrery-js';
-    s.src = '/static/js/gaia-orrery.js?v=72';
-    s.async = true;
-    // gaia-orrery expects window.G.drawModules — stub if absent
     window.G = window.G || {};
     window.G.drawModules = window.G.drawModules || [];
+    var s = document.createElement('script');
+    s.id = 'gaia-orrery-js';
+    s.src = '/static/js/gaia-orrery.js?v=73';
+    s.async = true;
     document.head.appendChild(s);
+  }
+
+  function ensureTurn3d() {
+    if (window.GaiaTurn3d) return window.GaiaTurn3d;
+    window.GaiaTurn3d = {
+      elev: Math.PI / 5,
+      axis: Math.PI,
+      turn: function (steps) {
+        steps = steps == null ? 1 : steps;
+        this.elev = (this.elev + steps * PI4) % Math.PI;
+        return this.elev;
+      },
+    };
+    return window.GaiaTurn3d;
+  }
+
+  function doTurn(dir) {
+    dir = dir || 1;
+    var O = window.GAIA_ORRERY;
+    if (O && O.rotate) O.rotate(dir);
+    else state.model = (state.model + dir + models().length) % models().length;
+    // THE MOVE: Klein π/4 turn = counter-axis elev → 3D on 2D
+    ensureTurn3d().turn(dir);
+    syncPill();
   }
 
   function bar() {
@@ -49,33 +68,28 @@
     el.className = 'sn-box';
     el.style.cssText = 'margin:8px 0;border-color:#c9a84c';
     el.innerHTML =
-      '<h3><span>⚙ ORRERY · π/4 Klein orbits on snowglobe</span>' +
-      '<span class="sn-pill" id="sn-orrery-model">Copernicus</span></h3>' +
-      '<div class="sn-kv">each model correct from self · torque = info between faces</div>' +
+      '<h3><span>⚙ ORRERY · counter-axis turn → 3D</span>' +
+      '<span class="sn-pill" id="sn-orrery-model">turn</span></h3>' +
+      '<div class="sn-kv">speck · dual red rings · line through @ = counter-imposition</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' +
       '<button class="grx-vbtn" type="button" data-or="back">↶ turn</button>' +
-      '<button class="grx-vbtn active" type="button" data-or="fwd">turn ↷</button>' +
-      '<button class="grx-vbtn" type="button" data-or="torque">torque</button>' +
+      '<button class="grx-vbtn active" type="button" data-or="fwd">turn ↷ π/4</button>' +
+      '<button class="grx-vbtn" type="button" data-or="face">face-on</button>' +
+      '<button class="grx-vbtn" type="button" data-or="edge">edge-on</button>' +
       '</div>';
     el.addEventListener('click', function (e) {
       var b = e.target.closest('[data-or]');
       if (!b) return;
-      var O = window.GAIA_ORRERY;
-      if (b.dataset.or === 'fwd') {
-        if (O && O.rotate) O.rotate(1);
-        else state.model = (state.model + 1) % models().length;
-      } else if (b.dataset.or === 'back') {
-        if (O && O.rotate) O.rotate(-1);
-        else state.model = (state.model - 1 + models().length) % models().length;
-      } else if (b.dataset.or === 'torque' && O && O.commands === undefined) {
-        var pill = document.getElementById('sn-orrery-model');
-        if (pill && O.torqueMatrix) {
-          var i = (O.synthase && O.synthase.currentModel) || state.model;
-          var j = (i + 1) % models().length;
-          pill.textContent = 'τ=' + O.torqueMatrix[i][j].toFixed(2);
-        }
+      var T = ensureTurn3d();
+      if (b.dataset.or === 'fwd') doTurn(1);
+      else if (b.dataset.or === 'back') doTurn(-1);
+      else if (b.dataset.or === 'face') {
+        T.elev = 0.12;
+        syncPill();
+      } else if (b.dataset.or === 'edge') {
+        T.elev = Math.PI / 2 - 0.08;
+        syncPill();
       }
-      syncPill();
     });
     var host = document.getElementById('hud-ouroboros') || document.getElementById('hud-stage');
     if (host) host.prepend(el);
@@ -84,22 +98,36 @@
 
   function syncPill() {
     var O = window.GAIA_ORRERY;
+    var T = ensureTurn3d();
     var i = (O && O.synthase && O.synthase.currentModel) || state.model;
     var m = models()[i];
     var pill = document.getElementById('sn-orrery-model');
-    if (pill && m) pill.textContent = m.name + ' · ' + ((m.turn || i * PI4) / PI4).toFixed(0) + '×π/4';
+    if (pill && m) {
+      pill.textContent =
+        m.name + ' · elev=' + ((T.elev / PI4).toFixed(1)) + '×π/4';
+    }
   }
 
   function paintOrbits(ctx, W, H) {
     if (!ctx || !W || !H) return;
+    var T = ensureTurn3d();
     var cx = W / 2;
     var cy = H / 2;
     var R = Math.min(W, H) * R_FRAC;
+    var squash = Math.max(0.08, Math.abs(Math.cos(T.elev)));
+    var axis = T.axis;
     var ms = models();
     var O = window.GAIA_ORRERY;
     var cur = (O && O.synthase && O.synthase.currentModel) || state.model;
     var t = (performance.now() - state.t0) / 1000;
-    var squash = 0.92; // match snowglobe foreshorten
+    var ca = Math.cos(axis);
+    var sa = Math.sin(axis);
+
+    function onEllipse(phi, r) {
+      var xLocal = Math.cos(phi) * r;
+      var yLocal = Math.sin(phi) * r * squash;
+      return { x: cx + ca * xLocal - sa * yLocal, y: cy + sa * xLocal + ca * yLocal };
+    }
 
     for (var i = 0; i < ms.length; i++) {
       var m = ms[i];
@@ -108,49 +136,44 @@
       var ang0 = (m.turn != null ? m.turn : i * PI4) + t * (0.08 + i * 0.01);
       var isCur = i === cur;
       var col = m.color || [88, 166, 255];
-      var a = isCur ? 0.55 : 0.22;
+      var a = isCur ? 0.55 : 0.2;
 
-      // orbital track (faint)
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(axis);
       ctx.beginPath();
-      if (ctx.ellipse) ctx.ellipse(cx, cy, orbitR, orbitR * squash, 0, 0, TAU);
-      else ctx.arc(cx, cy, orbitR, 0, TAU);
-      ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (a * 0.35).toFixed(3) + ')';
-      ctx.lineWidth = isCur ? 1.2 : 0.6;
+      if (ctx.ellipse) ctx.ellipse(0, 0, orbitR, orbitR * squash, 0, 0, TAU);
+      else ctx.arc(0, 0, orbitR, 0, TAU);
+      ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (a * 0.3).toFixed(3) + ')';
+      ctx.lineWidth = isCur ? 1.2 : 0.5;
       ctx.stroke();
+      ctx.restore();
 
-      // body on orbit — radius modulated by model if available
-      var rr = 1;
-      if (typeof m.radius === 'function') {
-        try { rr = m.radius(t * 0.4 + i); } catch (e) { rr = 1; }
-      }
-      var br = orbitR * (0.92 + 0.08 * (rr || 1));
-      var bx = cx + Math.cos(ang0) * br;
-      var by = cy + Math.sin(ang0) * br * squash;
+      var p = onEllipse(ang0, orbitR);
       ctx.beginPath();
-      ctx.arc(bx, by, isCur ? 4.5 : 3, 0, TAU);
+      ctx.arc(p.x, p.y, isCur ? 4.5 : 2.8, 0, TAU);
       ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + a.toFixed(3) + ')';
-      ctx.shadowColor = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.8)';
-      ctx.shadowBlur = isCur ? 10 : 4;
+      ctx.shadowColor = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.7)';
+      ctx.shadowBlur = isCur ? 10 : 3;
       ctx.fill();
       ctx.shadowBlur = 0;
-
       if (isCur) {
-        ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.75)';
+        ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.8)';
         ctx.font = '8px "Courier New", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(m.name, bx + 6, by - 2);
+        ctx.fillText(m.name, p.x + 6, p.y - 2);
       }
     }
 
-    // synthase rotor spokes (3 catalytic sites) around @
+    // synthase rotor in turned plane
     var rotorR = R * 0.12;
     var rot = ((O && O.synthase && O.synthase.rotation) || cur * PI4) + t * 0.15;
     for (var s = 0; s < 3; s++) {
-      var sa = rot + s * (TAU / 3);
+      var sp = onEllipse(rot + s * (TAU / 3), rotorR);
       ctx.beginPath();
       ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + Math.cos(sa) * rotorR, cy + Math.sin(sa) * rotorR * squash);
-      ctx.strokeStyle = 'rgba(201,168,76,0.35)';
+      ctx.lineTo(sp.x, sp.y);
+      ctx.strokeStyle = 'rgba(201,168,76,0.4)';
       ctx.lineWidth = 1;
       ctx.stroke();
     }
@@ -158,9 +181,8 @@
 
   function boot() {
     ensureOrrery();
+    ensureTurn3d();
     bar();
-    // globe-lithosphere calls GaiaOrreryOrbits.paint after snowglobe glass each frame
-    // at=home mount: wrap GaiaPiBody.paint once
     function hookPi() {
       if (!window.GaiaPiBody || !window.GaiaPiBody.paint || window.GaiaPiBody.paint._orreryWrapped) return;
       var prev = window.GaiaPiBody.paint;
@@ -172,21 +194,15 @@
     }
     hookPi();
     setTimeout(hookPi, 600);
-    setInterval(function () {
-      var O = window.GAIA_ORRERY;
-      if (O && O.rotate) O.rotate(1);
-      else state.model = (state.model + 1) % models().length;
-      syncPill();
-    }, 12000);
+    setInterval(function () { doTurn(1); }, 14000);
     syncPill();
   }
 
-  window.GaiaOrreryOrbits = { paint: paintOrbits, turn: function (d) {
-    var O = window.GAIA_ORRERY;
-    if (O && O.rotate) O.rotate(d || 1);
-    else state.model = (state.model + (d || 1) + models().length) % models().length;
-    syncPill();
-  }, state: state };
+  window.GaiaOrreryOrbits = {
+    paint: paintOrbits,
+    turn: doTurn,
+    state: state,
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

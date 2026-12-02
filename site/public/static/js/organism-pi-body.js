@@ -71,10 +71,13 @@
     var R = opts.R != null ? opts.R : Math.min(W, H) * EARTH_R_FRAC;
     if (R < 8) return;
 
-    // Orthogonal foreshorten: cross/back view is perpendicular to GIS front
-    // → rings read as ellipses (volume / displacement cue)
-    var squash = mode === 'cross' ? 0.55 : mode === 'snowglobe' ? 0.92 : 1.0;
-    var tilt = mode === 'cross' ? 0.18 : mode === 'snowglobe' ? 0.06 : 0;
+    // COUNTER-IMPOSITION TURN — speck↔@↔antipode axis lifts 2D→3D
+    // elev=0 face-on circle · elev=π/4 Klein turn · elev→π/2 edge-on sphere
+    var T3 = window.GaiaTurn3d || { elev: 0.35, axis: Math.PI }; // default: slight 3D, axis→left speck
+    var elev = typeof T3.elev === 'number' ? T3.elev : 0.35;
+    var axis = typeof T3.axis === 'number' ? T3.axis : Math.PI;
+    if (mode === 'cross') elev = Math.max(elev, Math.PI / 4);
+    var squash = Math.max(0.08, Math.abs(Math.cos(elev)));
 
     var t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
     var breath = 0.5 + 0.5 * Math.sin(t * Math.PI * 0.4);
@@ -85,20 +88,26 @@
     var swirl = t * 2.8;
     var redOrigin = R;
 
+    // Ring in the turned plane: major axis = counter line through @
     function ring(rx, alpha, width, color) {
       var ry = rx * squash;
       ctx.save();
-      if (tilt) {
-        ctx.translate(cx, cy);
-        ctx.transform(1, 0, tilt, 1, 0, 0);
-        ellipsePath(ctx, 0, 0, rx, ry);
-      } else {
-        ellipsePath(ctx, cx, cy, rx, ry);
-      }
+      ctx.translate(cx, cy);
+      ctx.rotate(axis);
+      ellipsePath(ctx, 0, 0, rx, ry);
       ctx.strokeStyle = color.replace('A', alpha.toFixed(3));
       ctx.lineWidth = width;
       ctx.stroke();
       ctx.restore();
+    }
+
+    // Point on counter axis (u=+1 antipode / speck side uses u=-1 at left when axis=π)
+    function axisPoint(u, r) {
+      r = r == null ? R : r;
+      return {
+        x: cx + Math.cos(axis) * u * r,
+        y: cy + Math.sin(axis) * u * r * squash,
+      };
     }
 
     // Soft volume shade only in solid mode (snowglobe keeps Earth visible)
@@ -153,30 +162,54 @@
       if (L.id === 'core') la = 0.45 + 0.25 * heart;
       ring(lr, la, L.id === 'core' ? 1.2 : 1, 'rgba(121, 192, 255, A)');
       if (L.id !== 'core') {
+        var lab = axisPoint(1.05, lr);
         ctx.fillStyle = 'rgba(139, 148, 158,' + (glass ? '0.4' : '0.55') + ')';
         ctx.font = '8px "Courier New", ui-monospace, monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(L.label, cx + lr + 4, cy - 2 - tilt * lr);
+        ctx.fillText(L.label, lab.x + 4, lab.y);
       }
     }
 
-    // Meridian cross (orthogonal cue — back view cuts through the front globe)
-    if (glass) {
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - R);
-      ctx.lineTo(cx, cy + R);
-      ctx.strokeStyle = 'rgba(201, 209, 217,' + (0.08 + 0.06 * breath).toFixed(3) + ')';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(cx - R, cy);
-      ctx.lineTo(cx + R, cy);
-      ctx.strokeStyle = 'rgba(201, 209, 217,' + (0.06 + 0.05 * breath).toFixed(3) + ')';
-      ctx.stroke();
-    }
+    // ═══ COUNTER-IMPOSITION ═══
+    // THE LINE through @ (speck ← @ → antipode) — turn axis for 3D-on-2D
+    // axis=π → speck on LEFT rim (cosπ=-1)
+    var speck = axisPoint(1, redOrigin);
+    var anti = axisPoint(-1, redOrigin);
+    ctx.beginPath();
+    ctx.moveTo(speck.x, speck.y);
+    ctx.lineTo(anti.x, anti.y);
+    ctx.strokeStyle = 'rgba(121, 192, 255,' + (0.35 + 0.25 * breath).toFixed(3) + ')';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // perpendicular hint (latitude cut — proves the turn)
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(axis + Math.PI / 2);
+    ellipsePath(ctx, 0, 0, R * 0.15, R * 0.15 * squash);
+    ctx.strokeStyle = 'rgba(201, 209, 217, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
 
-    // STATIC RED RIM — snowglobe glass edge / beat origin (aligned to Earth disc)
+    // THE SPECK — counter pole on the rim (left when axis=π)
+    ctx.beginPath();
+    ctx.arc(speck.x, speck.y, 5 + 2 * breath, 0, TAU);
+    ctx.strokeStyle = 'rgba(121, 192, 255, 0.95)';
+    ctx.lineWidth = 2;
+    ctx.shadowColor = 'rgba(88, 166, 255, 0.9)';
+    ctx.shadowBlur = 12;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(speck.x, speck.y, 2, 0, TAU);
+    ctx.fillStyle = 'rgba(121, 192, 255, 0.9)';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // STATIC RED RIM — dual ring pair (glass edge) foreshortened by the turn
     ring(redOrigin, 0.55 + 0.25 * breath, 2.2, 'rgba(248, 81, 73, A)');
+    ring(redOrigin * 0.97, 0.35 + 0.2 * breath, 1.4, 'rgba(248, 81, 73, A)');
 
     // BOUNCING RED BEAT — from static rim inward
     var beatR = redOrigin * (1 - 0.38 * heartKick);
@@ -187,24 +220,39 @@
     if (heartKick > 0.05) {
       ring((redOrigin + beatR) * 0.5, 0.08 + 0.28 * heartKick, 1 + heartKick, 'rgba(248, 81, 73, A)');
     }
+    // Point on turned ellipse (φ in plane, projected with elev squash along axis)
+    function onEllipse(phi, r) {
+      var ca = Math.cos(axis);
+      var sa = Math.sin(axis);
+      var xLocal = Math.cos(phi) * r;
+      var yLocal = Math.sin(phi) * r * squash;
+      return {
+        x: cx + ca * xLocal - sa * yLocal,
+        y: cy + sa * xLocal + ca * yLocal,
+      };
+    }
     if (heartKick > 0.15) {
       for (var sp = 0; sp < 8; sp++) {
         var sang = swirl * 0.15 + sp * (TAU / 8);
+        var p0 = onEllipse(sang, redOrigin);
+        var p1 = onEllipse(sang, beatR);
         ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(sang) * redOrigin, cy + Math.sin(sang) * redOrigin * squash);
-        ctx.lineTo(cx + Math.cos(sang) * beatR, cy + Math.sin(sang) * beatR * squash);
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
         ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.08 + 0.25 * heartKick).toFixed(3) + ')';
         ctx.lineWidth = 1.2;
         ctx.stroke();
       }
     }
 
-    // Blue out-flow spokes
+    // Blue out-flow spokes (in turned plane)
     for (var bs = 0; bs < 6; bs++) {
       var bang = -swirl * 0.2 + bs * (TAU / 6);
+      var b0 = onEllipse(bang, R * 0.12);
+      var b1 = onEllipse(bang, breathR);
       ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(bang) * (R * 0.12), cy + Math.sin(bang) * (R * 0.12) * squash);
-      ctx.lineTo(cx + Math.cos(bang) * breathR, cy + Math.sin(bang) * breathR * squash);
+      ctx.moveTo(b0.x, b0.y);
+      ctx.lineTo(b1.x, b1.y);
       ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.05 + 0.12 * breath).toFixed(3) + ')';
       ctx.lineWidth = 1;
       ctx.stroke();
@@ -266,7 +314,7 @@
     ctx.font = '8px "Courier New", ui-monospace, monospace';
     ctx.fillText(
       glass
-        ? 'FRONT=GIS globe · BACK=π cross · snowglobe volume'
+        ? 'speck↔@↔line = counter-axis · turn → 3D on 2D'
         : 'inner @ rot · nested shells · ONE image',
       cx,
       cy - R * 0.72 + 26
@@ -355,6 +403,17 @@
       },
     };
   }
+
+  // Shared turn state — orrery π/4 advances elev (2D→3D)
+  window.GaiaTurn3d = window.GaiaTurn3d || {
+    elev: Math.PI / 5, // starting lift so volume already reads
+    axis: Math.PI, // → left speck
+    turn: function (steps) {
+      steps = steps == null ? 1 : steps;
+      this.elev = (this.elev + steps * (Math.PI / 4)) % Math.PI;
+      return this.elev;
+    },
+  };
 
   window.GaiaPiBody = {
     paint: paint,

@@ -15,9 +15,9 @@
       document.head.appendChild(s);
     }
     // snowglobe: π glass BEFORE lithosphere so FRONT GIS + BACK cross composite
-    if (!window.GaiaPiBody) load('organism-pi-body-js', '/js/organism-pi-body.js?v=72');
+    if (!window.GaiaPiBody) load('organism-pi-body-js', '/js/organism-pi-body.js?v=73');
     if (!window.GaiaPtHost) load('gaia-pt-host-js', '/js/gaia-pt-host.js');
-    if (!window.GaiaLithosphere) load('globe-lithosphere-js', '/js/globe-lithosphere.js?v=72');
+    if (!window.GaiaLithosphere) load('globe-lithosphere-js', '/js/globe-lithosphere.js?v=73');
   }
   ensurePtDogfood();
 
