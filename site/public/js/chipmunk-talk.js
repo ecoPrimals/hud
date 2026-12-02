@@ -1390,7 +1390,7 @@
       if (!_mindLoaded) {
         _mindLoaded = true;
         var s1 = document.createElement('script');
-        s1.src = '/js/chipmunk-mind.js?v=44';
+        s1.src = '/js/chipmunk-mind.js?v=46';
         document.head.appendChild(s1);
       }
       if (_origClick) _origClick.call(this);
