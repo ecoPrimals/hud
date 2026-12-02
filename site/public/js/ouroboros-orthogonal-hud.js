@@ -1822,18 +1822,23 @@
   }
 
   function ensureLithosphereScript() {
-    // Dogfood order: petalTongue WASM host → lithosphere NODE atomic face
-    loadScriptOnce(
-      'gaia-pt-host-js',
-      ['/static/js/gaia-pt-host.js?v=56', '/js/gaia-pt-host.js?v=56'],
-      function () {
-        if (W.GaiaLithosphere) return;
-        loadScriptOnce('globe-lithosphere-js', [
-          '/static/js/globe-lithosphere.js?v=68',
-          '/js/globe-lithosphere.js?v=68',
-        ]);
-      },
-    );
+    // ONE image: shared π-body → petalTongue host → lithosphere face
+    loadScriptOnce('organism-pi-body-js', [
+      '/static/js/organism-pi-body.js?v=69',
+      '/js/organism-pi-body.js?v=69',
+    ], function () {
+      loadScriptOnce(
+        'gaia-pt-host-js',
+        ['/static/js/gaia-pt-host.js?v=56', '/js/gaia-pt-host.js?v=56'],
+        function () {
+          if (W.GaiaLithosphere) return;
+          loadScriptOnce('globe-lithosphere-js', [
+            '/static/js/globe-lithosphere.js?v=69',
+            '/js/globe-lithosphere.js?v=69',
+          ]);
+        },
+      );
+    });
   }
 
   function init() {

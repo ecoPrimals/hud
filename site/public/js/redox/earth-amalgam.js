@@ -21,7 +21,8 @@
       document.head.appendChild(s);
     }
     if (!window.GaiaPtHost) load('gaia-pt-host-js', '/static/js/gaia-pt-host.js?v=56');
-    if (!window.GaiaLithosphere) load('globe-lithosphere-js', '/static/js/globe-lithosphere.js?v=68');
+    if (!window.GaiaPiBody) load('organism-pi-body-js', '/static/js/organism-pi-body.js?v=69');
+    if (!window.GaiaLithosphere) load('globe-lithosphere-js', '/static/js/globe-lithosphere.js?v=69');
   }
   function size() {
     const cv = document.getElementById('ob-sphere-cv') || document.getElementById('ob-merc-cv');

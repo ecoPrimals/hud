@@ -208,195 +208,36 @@
   }
 
   /**
-   * Nested π-body: @ = INNER Gaia rot at dead center.
-   * Each circle around it is a depth layer (LAN → mesh → VPS/Willis → WAN).
-   * BLUE breath expands OUT to the big-bubble edge.
-   * RED beat pushes IN against that boundary (pushback ring).
-   * Depth / distance / shadow-fill rides these nested shells — not a second @ yet.
-   * Organism IP o.69.0.96.O = shared localhost for ALL layers.
+   * ONE shared image — senses / litho desk / at=home all stamp GaiaPiBody.
+   * Fallback inline if organism-pi-body.js not loaded yet.
    */
   function paintAtHomeOverlay(ctx, W, H) {
     if (!ctx) return;
+    var label = state.home && state.home.label ? state.home.label : '';
+    if (window.GaiaPiBody && typeof window.GaiaPiBody.paint === 'function') {
+      window.GaiaPiBody.paint(ctx, W, H, {
+        label: label,
+        R: Math.min(W, H) * 0.42,
+      });
+      return;
+    }
+    // Minimal fallback: center @ + edge only
     var cx = W / 2;
     var cy = H / 2;
-    var R = Math.min(W, H) * 0.42; // outer membrane radius (big bubble edge)
-
-    var t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
-    // Breath ~12/min OUT · Heartbeat ~72 BPM IN
-    var breath = 0.5 + 0.5 * Math.sin(t * Math.PI * 0.4); // 0→1 exhale push
-    var heartRaw = Math.max(0, Math.sin(t * Math.PI * 2.4));
-    var heartDup = Math.max(0, Math.sin(t * Math.PI * 2.4 - 0.35));
-    var heart = 0.55 + 0.45 * heartRaw + 0.25 * heartDup; // dual thump
-    var heartKick = Math.pow(heartRaw, 1.6); // sharp systolic pushback
-    var swirl = t * 2.8; // inner Gaia rot
-
-    // Nested shells: ratio of outer R — depth from core → edge
-    // @ core · LAN · mesh · VPS/Willis · WAN · BOUNDARY
-    var LAYERS = [
-      { id: 'core', r: 0.1, label: '@' },
-      { id: 'lan', r: 0.28, label: 'LAN' },
-      { id: 'mesh', r: 0.48, label: 'mesh' },
-      { id: 'vps', r: 0.7, label: 'VPS·Willis' },
-      { id: 'wan', r: 0.88, label: 'WAN' },
-      { id: 'edge', r: 1.0, label: 'boundary' },
-    ];
-
-    // Soft depth shadow-fill between shells (darker near core, open toward edge)
-    for (var li = LAYERS.length - 1; li >= 1; li--) {
-      var outer = R * LAYERS[li].r;
-      var inner = R * LAYERS[li - 1].r;
-      var depthShade = ctx.createRadialGradient(cx, cy, inner, cx, cy, outer);
-      var a0 = 0.14 * (1 - (li - 1) / (LAYERS.length - 1));
-      var a1 = 0.04 * (1 - li / LAYERS.length);
-      depthShade.addColorStop(0, 'rgba(0, 8, 24,' + a0.toFixed(3) + ')');
-      depthShade.addColorStop(1, 'rgba(0, 12, 32,' + a1.toFixed(3) + ')');
-      ctx.beginPath();
-      ctx.arc(cx, cy, outer, 0, TAU);
-      ctx.arc(cx, cy, inner, 0, TAU, true);
-      ctx.fillStyle = depthShade;
-      ctx.fill();
-    }
-
-    // BLUE BREATH OUT — expanding wave from @ toward EDGE
-    var breathR = R * (0.12 + 0.86 * breath); // scales all the way to ~edge
-    var breathGlow = ctx.createRadialGradient(cx, cy, Math.max(1, breathR * 0.55), cx, cy, breathR);
-    breathGlow.addColorStop(0, 'rgba(88, 166, 255, 0)');
-    breathGlow.addColorStop(0.7, 'rgba(88, 166, 255,' + (0.06 + 0.1 * breath).toFixed(3) + ')');
-    breathGlow.addColorStop(1, 'rgba(121, 192, 255,' + (0.18 + 0.22 * breath).toFixed(3) + ')');
+    var R = Math.min(W, H) * 0.42;
     ctx.beginPath();
-    ctx.arc(cx, cy, breathR, 0, TAU);
-    ctx.fillStyle = breathGlow;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(cx, cy, breathR, 0, TAU);
-    ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.35 + 0.45 * breath).toFixed(3) + ')';
-    ctx.lineWidth = 1.5 + breath;
+    ctx.arc(cx, cy, R, 0, TAU);
+    ctx.strokeStyle = 'rgba(88,166,255,0.5)';
+    ctx.lineWidth = 2;
     ctx.stroke();
-
-    // Nested layer rings (static shells — depth landmarks)
-    for (var i = 0; i < LAYERS.length; i++) {
-      var L = LAYERS[i];
-      var lr = R * L.r;
-      var isEdge = L.id === 'edge';
-      var isCore = L.id === 'core';
-      ctx.beginPath();
-      ctx.arc(cx, cy, lr, 0, TAU);
-      if (isEdge) {
-        // big bubble membrane — blue breath holds the skin
-        ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.4 + 0.35 * breath).toFixed(3) + ')';
-        ctx.lineWidth = 2 + breath;
-      } else if (isCore) {
-        ctx.strokeStyle = 'rgba(121, 192, 255,' + (0.5 + 0.3 * heart).toFixed(3) + ')';
-        ctx.lineWidth = 1.2;
-      } else {
-        ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.18 + 0.12 * breath).toFixed(3) + ')';
-        ctx.lineWidth = 1;
-      }
-      ctx.stroke();
-
-      // faint layer labels on the right arc
-      if (!isCore && !isEdge) {
-        ctx.fillStyle = 'rgba(139, 148, 158, 0.55)';
-        ctx.font = '8px ui-monospace, monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText(L.label, cx + lr + 4, cy - 2);
-      }
-    }
-
-    // RED BEAT IN — pushback ring against the BOUNDARY, then collapse toward @
-    var pushFrom = R * (0.98 - 0.08 * heartKick); // sits on edge, kicks inward
-    var pushTo = R * (0.98 - 0.42 * heartKick); // systolic travel inward
-    var redRing = pushFrom;
-    ctx.beginPath();
-    ctx.arc(cx, cy, redRing, 0, TAU);
-    ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.25 + 0.65 * heartKick).toFixed(3) + ')';
-    ctx.lineWidth = 2.5 + 2.5 * heartKick;
-    ctx.stroke();
-    // echo ring further in (pushback pressure)
-    ctx.beginPath();
-    ctx.arc(cx, cy, pushTo, 0, TAU);
-    ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.08 + 0.35 * heartKick).toFixed(3) + ')';
-    ctx.lineWidth = 1 + heartKick;
-    ctx.stroke();
-    // red→center spokes on beat (IN flow)
-    if (heartKick > 0.15) {
-      for (var sp = 0; sp < 8; sp++) {
-        var sang = swirl * 0.15 + sp * (TAU / 8);
-        ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(sang) * pushFrom, cy + Math.sin(sang) * pushFrom);
-        ctx.lineTo(cx + Math.cos(sang) * (R * 0.12), cy + Math.sin(sang) * (R * 0.12));
-        ctx.strokeStyle = 'rgba(248, 81, 73,' + (0.05 + 0.2 * heartKick).toFixed(3) + ')';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-    }
-
-    // BLUE out-flow spokes (breath) — opposite direction feel
-    for (var bs = 0; bs < 6; bs++) {
-      var bang = -swirl * 0.2 + bs * (TAU / 6);
-      var b0 = R * 0.12;
-      var b1 = breathR;
-      ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(bang) * b0, cy + Math.sin(bang) * b0);
-      ctx.lineTo(cx + Math.cos(bang) * b1, cy + Math.sin(bang) * b1);
-      ctx.strokeStyle = 'rgba(88, 166, 255,' + (0.06 + 0.14 * breath).toFixed(3) + ')';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-
-    // INNER null / black-hole core under @
-    var coreR = Math.max(6, R * 0.055) * (1 + 0.12 * heartKick);
-    var grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR * 3.2);
-    grd.addColorStop(0, 'rgba(0,0,0,1)');
-    grd.addColorStop(0.4, 'rgba(0,0,0,0.95)');
-    grd.addColorStop(0.65, 'rgba(56, 120, 220,' + (0.45 + 0.35 * heart).toFixed(3) + ')');
-    grd.addColorStop(1, 'rgba(88, 166, 255, 0)');
-    ctx.beginPath();
-    ctx.arc(cx, cy, coreR * 3.2, 0, TAU);
-    ctx.fillStyle = grd;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(cx, cy, coreR, 0, TAU);
-    ctx.fillStyle = '#000';
-    ctx.fill();
-
-    // THE @ — INNER Gaia rot (stays at center; layers are the depth, not a second @)
-    var atSize = Math.round(R * (0.11 + 0.03 * breath + 0.02 * heartKick));
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(swirl * 0.4);
-    ctx.shadowColor = 'rgba(121, 192, 255, 0.85)';
-    ctx.shadowBlur = 14;
-    ctx.fillStyle = 'rgba(121, 192, 255, 0.98)';
-    ctx.font = 'bold ' + atSize + 'px ui-monospace, Menlo, monospace';
+    ctx.fillStyle = 'rgba(121,192,255,0.95)';
+    ctx.font = 'bold 28px "Courier New", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('@', 0, 1);
-    ctx.restore();
-
-    // Caption — inner rot · nested layers · blue OUT / red IN
-    ctx.textAlign = 'center';
-    ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = 'rgba(121, 192, 255, 0.95)';
-    ctx.font = 'bold 13px ui-monospace, monospace';
-    ctx.fillText('GAIA@HOME', cx, cy - R * 0.62);
-    ctx.fillStyle = 'rgba(201, 209, 217, 0.95)';
-    ctx.font = '12px ui-monospace, monospace';
-    ctx.fillText('o . 6 9 . 0 . 9 6 . O', cx, cy - R * 0.62 + 16);
-    ctx.fillStyle = 'rgba(139, 148, 158, 0.88)';
-    ctx.font = '9px ui-monospace, monospace';
-    ctx.fillText('inner @ rot · nested shells · depth = layers', cx, cy - R * 0.62 + 30);
-    ctx.fillStyle = 'rgba(88, 166, 255, 0.75)';
-    ctx.fillText('blue breath OUT → edge', cx, cy + R * 0.55);
-    ctx.fillStyle = 'rgba(248, 81, 73, 0.75)';
-    ctx.fillText('red beat IN ← boundary pushback', cx, cy + R * 0.55 + 12);
-    if (state.home && state.home.label) {
-      ctx.fillStyle = 'rgba(139, 148, 158, 0.7)';
-      ctx.fillText(state.home.label, cx, cy + R * 0.55 + 24);
-    }
+    ctx.fillText('@', cx, cy);
+    ctx.font = '12px "Courier New", monospace';
+    ctx.fillText('GAIA@HOME · o.69.0.96.O', cx, cy - R * 0.62);
     ctx.textAlign = 'start';
-    ctx.globalAlpha = 1;
   }
 
   /**
@@ -404,30 +245,14 @@
    */
   function paintBreathOverlayOnly() {
     var canvas2d = state.lastSphere2d;
-    if (!canvas2d || !state.home) return;
+    if (!canvas2d) return;
     var ctx = canvas2d.getContext('2d');
     if (!ctx) return;
-    // GPU owns sphere on gl canvas — 2d is transparent HUD; clear and restamp @HOME pulse
-    if (!state.irOn2d) {
-      ctx.clearRect(0, 0, canvas2d.width, canvas2d.height);
-      var cx = canvas2d.width / 2;
-      var cy = canvas2d.height / 2;
-      var R = Math.min(canvas2d.width, canvas2d.height) * 0.42;
-      if (state.litho && state.litho.quakes && state.litho.quakes.memory) {
-        state.litho.quakes.memory.forEach(function (q) {
-          var p = projectSphere(q.lat, q.lon, cx, cy, R, state.rotX, state.rotY);
-          if (!p.visible) return;
-          ctx.fillStyle = 'rgba(248,81,73,0.9)';
-          ctx.font = '9px ui-monospace, monospace';
-          ctx.fillText('M' + q.mag.toFixed(1), p.x + 6, p.y);
-        });
-      }
-      paintAtHomeOverlay(ctx, canvas2d.width, canvas2d.height);
-      badge(ctx, canvas2d.width, canvas2d.height, state.wasmPaintOk ? 'wasm' : 'emergency');
-    } else {
-      // IR baked into 2d — light restamp would smear; full face refresh occasionally
-      if (state.frame % 4 === 0) renderSphereFace(state.lastSphere2d, state.lastSphereGl);
-    }
+    // ALWAYS clear + stamp ONE shared π-body — same image as senses / at=home
+    // (IR/WASM may live on gl canvas; 2d HUD is the unified organism face)
+    ctx.clearRect(0, 0, canvas2d.width, canvas2d.height);
+    paintAtHomeOverlay(ctx, canvas2d.width, canvas2d.height);
+    badge(ctx, canvas2d.width, canvas2d.height, state.wasmPaintOk ? 'wasm' : 'emergency');
   }
 
   function ensureBreathLoop() {
@@ -502,34 +327,10 @@
 
     if (canvas2d) {
       var ctx = canvas2d.getContext('2d');
-      if (!usedWasm) {
-        drawEmergencyCanvas(ctx, canvas2d.width, canvas2d.height);
-        paintAtHomeOverlay(ctx, canvas2d.width, canvas2d.height);
-        badge(ctx, canvas2d.width, canvas2d.height, 'emergency');
-      } else if (!irOn2d) {
-        // Transparent HUD overlay — GPU owns the sphere; @HOME executes on top
-        ctx.clearRect(0, 0, canvas2d.width, canvas2d.height);
-        var cx = canvas2d.width / 2;
-        var cy = canvas2d.height / 2;
-        var R = Math.min(canvas2d.width, canvas2d.height) * 0.42;
-        function proj(lat, lon) {
-          return projectSphere(lat, lon, cx, cy, R, state.rotX, state.rotY);
-        }
-        if (state.litho && state.litho.quakes && state.litho.quakes.memory) {
-          state.litho.quakes.memory.forEach(function (q) {
-            var p = proj(q.lat, q.lon);
-            if (!p.visible) return;
-            ctx.fillStyle = 'rgba(248,81,73,0.9)';
-            ctx.font = '9px ui-monospace, monospace';
-            ctx.fillText('M' + q.mag.toFixed(1), p.x + 6, p.y);
-          });
-        }
-        paintAtHomeOverlay(ctx, canvas2d.width, canvas2d.height);
-        badge(ctx, canvas2d.width, canvas2d.height, 'wasm');
-      } else {
-        // IR already on 2d — still stamp @HOME so the law is visible
-        paintAtHomeOverlay(ctx, canvas2d.width, canvas2d.height);
-      }
+      // ONE image on 2d HUD — clear always; WASM may live on gl canvas underneath
+      ctx.clearRect(0, 0, canvas2d.width, canvas2d.height);
+      paintAtHomeOverlay(ctx, canvas2d.width, canvas2d.height);
+      badge(ctx, canvas2d.width, canvas2d.height, usedWasm ? 'wasm' : 'emergency');
     }
   }
 
