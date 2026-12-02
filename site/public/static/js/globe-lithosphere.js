@@ -246,7 +246,8 @@
     // FRONT = GIS Earth (FootPrint lithosphere). Prefer gl; else IR→2d.
     if (forceEarth || state.frame % 8 === 0 || state.dragging || !state.wasmPaintOk) {
       if (Pt && Pt.ready && state.litho) {
-        var binding = Pt.sphereBinding(state.litho, state.home, state.liveQuakes, state.crust);
+        // crust NOT dumped on IR — FootPrint expands old seed → celestial stars
+        var binding = Pt.sphereBinding(state.litho, state.home, state.liveQuakes, null);
         var ir = Pt.renderWebgl(binding, 'lithosphere');
         if (ir) {
           var glOk = false;
@@ -281,7 +282,7 @@
     } else if (!state.irOn2d) {
       ctx.clearRect(0, 0, W, H);
     } else if (Pt && Pt.ready && state.litho) {
-      var binding2 = Pt.sphereBinding(state.litho, state.home, state.liveQuakes, state.crust);
+      var binding2 = Pt.sphereBinding(state.litho, state.home, state.liveQuakes, null);
       var ir2 = Pt.renderWebgl(binding2, 'lithosphere');
       if (ir2 && Pt.paintIrCanvas2d) Pt.paintIrCanvas2d(canvas2d, ir2);
     }
@@ -292,7 +293,7 @@
     if (window.GaiaOrreryOrbits && typeof window.GaiaOrreryOrbits.paint === 'function') {
       window.GaiaOrreryOrbits.paint(ctx, W, H);
     }
-    // GIS = FootPrint 3rd dim — green topo relief on the 3D-on-2D volume
+    // FootPrint: old seed → expand OUT into Libra / Sagittarius gold celestials
     if (window.GaiaFootprintRelief && typeof window.GaiaFootprintRelief.paint === 'function') {
       window.GaiaFootprintRelief.paint(ctx, W, H);
     }
