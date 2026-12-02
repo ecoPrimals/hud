@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RNA SYNTH — Helix Printer</title>
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#050508}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{background:#050508;color:#ccc;font-family:'Courier New',monospace;overflow-x:hidden}
+main.gaia-shell .h{text-align:center;padding:30px 20px 10px}
+main.gaia-shell .h h1{font-size:28px;color:#ffd93d;letter-spacing:8px}
+main.gaia-shell .h .s{font-size:11px;color:#555;margin-top:6px;letter-spacing:3px}
+main.gaia-shell #hx{width:100%;height:420px;display:block}
+main.gaia-shell .d{display:flex;justify-content:center;gap:0;padding:15px;flex-wrap:wrap}
+main.gaia-shell .ds{padding:15px;border:1px solid #222;min-width:180px;max-width:250px;transition:.3s}
+main.gaia-shell .ds:hover{border-color:#ffd93d44}
+main.gaia-shell .ds h3{font-size:13px;margin-bottom:6px;letter-spacing:2px}
+main.gaia-shell .ds p{font-size:10px;color:#888;line-height:1.5}
+main.gaia-shell .ds .m{color:#7bed9f;font-size:9px;margin-top:4px}
+main.gaia-shell .dn{border-color:#ff6b6b44}
+main.gaia-shell .dn h3{color:#ff6b6b}
+main.gaia-shell .rn{border-color:#ffd93d44}
+main.gaia-shell .rn h3{color:#ffd93d}
+main.gaia-shell .pr{border-color:#7bed9f44}
+main.gaia-shell .pr h3{color:#7bed9f}
+main.gaia-shell .rv{border-color:#a29bfe44}
+main.gaia-shell .rv h3{color:#a29bfe}
+main.gaia-shell .ar{color:#ffd93d;font-size:22px;align-self:center;padding:0 4px}
+main.gaia-shell .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;padding:15px 30px}
+main.gaia-shell .mc{border:1px solid #1a1a2e;padding:10px;background:#0a0a12;transition:.3s}
+main.gaia-shell .mc:hover{border-color:#ffd93d66;transform:translateY(-2px)}
+main.gaia-shell .mc .n{color:#ffd93d;font-size:12px}
+main.gaia-shell .mc .r{color:#ff6b6b;font-size:9px;margin-top:3px}
+main.gaia-shell .mc .ro{color:#888;font-size:9px;margin-top:3px}
+main.gaia-shell .mc .e{font-size:8px;margin-top:4px;padding:2px 5px;display:inline-block;border-radius:3px}
+main.gaia-shell .ct{background:#7bed9f22;color:#7bed9f}
+main.gaia-shell .rt{background:#ffd93d22;color:#ffd93d}
+main.gaia-shell .lp{margin:20px 30px;padding:15px;border:1px solid #1a1a2e;background:#0a0a12}
+main.gaia-shell .lp h2{color:#7bed9f;font-size:13px;margin-bottom:10px;letter-spacing:3px}
+main.gaia-shell .lr{display:flex;gap:15px;flex-wrap:wrap}
+main.gaia-shell .lc{flex:1;min-width:120px}
+main.gaia-shell .lc .l{font-size:8px;color:#666;text-transform:uppercase;letter-spacing:2px}
+main.gaia-shell .lc .v{font-size:16px;color:#fff;margin-top:3px}
+main.gaia-shell .lb{text-align:center;padding:20px}
+main.gaia-shell .lb .p{font-size:10px;color:#ff6b6b;letter-spacing:6px;animation:p 2s infinite}
+@keyframes p{0%,100%{opacity:.4}50%{opacity:1}}
+main.gaia-shell .ft{text-align:center;padding:15px;color:#333;font-size:9px}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<div class="h"><h1>RNA SYNTH</h1><div class="s">CENTRAL DOGMA — HELIX PRINTER — i/O PINS</div></div>
+<canvas id="hx"></canvas>
+<div class="d">
+<div class="ds dn"><h3>🧬 DNA</h3><p id="p-dna">Loading...</p><div class="m" id="m-dna"></div></div>
+<div class="ar">→</div>
+<div class="ds rn"><h3>📜 RNA</h3><p id="p-rna">Loading...</p><div class="m" id="m-rna"></div></div>
+<div class="ar">→</div>
+<div class="ds pr"><h3>🧫 PROTEIN</h3><p id="p-pro">Loading...</p><div class="m" id="m-pro"></div></div>
+<div class="ar" style="color:#a29bfe">⟲</div>
+<div class="ds rv"><h3>🔄 REVERSE</h3><p id="p-rev">Loading...</p><div class="m" id="m-rev"></div></div>
+</div>
+<div class="mg" id="mg"></div>
+<div class="lp"><h2>▶ LIVE REDOX — i/O PINS</h2>
+<div class="lr" id="lr">
+<div class="lc"><div class="l">BPM</div><div class="v" id="v0">—</div></div>
+<div class="lc"><div class="l">BEATS</div><div class="v" id="v1">—</div></div>
+<div class="lc"><div class="l">WALKERS</div><div class="v" id="v2">—</div></div>
+<div class="lc"><div class="l">SPECTRUM</div><div class="v" id="v3">—</div></div>
+<div class="lc"><div class="l">RESTARTS</div><div class="v" id="v4">—</div></div>
+<div class="lc"><div class="l">OCTET</div><div class="v" id="v5">—</div></div>
+<div class="lc"><div class="l">σ(you)</div><div class="v" id="v6">—</div></div>
+<div class="lc"><div class="l">|i^π|</div><div class="v" id="v7">1.0</div></div>
+</div></div>
+<div class="lb"><div class="p">lub-DUB ❤ lub-DUB ❤ lub-DUB-SLEEP</div></div>
+<div class="ft">|i^π|=1 · |O|=0 · σ(engagement) · Rust DNA → RustScript RNA → Web Protein → Reverse → New DNA</div>
+<script>
+const C=document.getElementById('hx'),X=C.getContext('2d');let W,H,t=0;
+const BP=[['Rust','Binary','#ff6b6b'],['Result','Option','#ffd93d'],['Owned','RefCell','#7bed9f'],
+['Vec','Cow','#74b9ff'],['Channel','Brand','#a29bfe'],['Iterator','Exhaust','#fd79a8'],
+['DNA','RNA','#ff6b6b'],['Compile','Runtime','#ffd93d'],['lub','DUB','#ff6b6b'],
+['Klein','Fold','#a29bfe'],['i','O','#ffd93d'],['π','e','#7bed9f']];
+function R(){W=C.width=C.offsetWidth;H=C.height=420}R();onresize=R;
+function D(){X.fillStyle='#050508';X.fillRect(0,0,W,H);const cx=W/2,a=Math.min(W*.25,180),s=180,v=H*.85;
+for(let i=0;i<s;i++){const f=i/s,y=(H-v)/2+f*v,p=f*Math.PI*6+t*.02,x1=cx+Math.sin(p)*a,x2=cx+Math.sin(p+Math.PI)*a;
+const d1=Math.cos(p),d2=Math.cos(p+Math.PI);
+X.beginPath();X.arc(x1,y,Math.max(2+d1,.5),0,Math.PI*2);X.fillStyle=`rgba(255,107,107,${Math.max(.3+d1*.3,.05)})`;X.fill();
+X.beginPath();X.arc(x2,y,Math.max(2+d2,.5),0,Math.PI*2);X.fillStyle=`rgba(123,237,159,${Math.max(.3+d2*.3,.05)})`;X.fill();
+if(i%(s/BP.length|0)===0){const pi=Math.floor(i/(s/BP.length))%BP.length,pr=BP[pi],fn=Math.min(d1,d2);
+if(fn>-.3){X.beginPath();X.moveTo(x1,y);X.lineTo(x2,y);X.strokeStyle=pr[2]+Math.floor((.15+fn*.25)*255).toString(16).padStart(2,'0');X.lineWidth=1.5;X.stroke();
+if(fn>.2){X.font='10px Courier New';X.fillStyle=pr[2]+'aa';X.textAlign=x1<x2?'left':'right';X.fillText(pr[0],Math.min(x1,x2)+5,y-3);X.textAlign=x1<x2?'right':'left';X.fillText(pr[1],Math.max(x1,x2)-5,y-3)}}}}
+t++;requestAnimationFrame(D)}D();
+// FETCH ALL FROM PINS — membrane speaks, helix listens
+async function F(){try{
+const[am,an]=await Promise.all([fetch('/amoeba').then(r=>r.json()).catch(()=>({})),fetch('/anderson').then(r=>r.json()).catch(()=>({}))]);
+document.getElementById('v0').textContent=am.pulse?.bpm?.toFixed(1)||am.heart?.bpm?.toFixed(1)||'—';
+document.getElementById('v1').textContent=am.pulse?.total_beats||am.heart?.total_beats||'—';
+document.getElementById('v2').textContent=an.total||'—';
+const sp=an.spectrum||{};document.getElementById('v3').textContent=`N${sp.nucleus||0} P${sp.proton||0} n${sp.neutron||0} e${sp.electron||0}`;
+document.getElementById('v4').textContent=am.restarts||'—';
+document.getElementById('v5').textContent=`${(am.pulse?.total_beats||0)%8}/8`;
+// Your sigmoid opacity from the response headers
+const h=an.your_opacity||an.walkers?.[0]?.opacity||'—';document.getElementById('v6').textContent=typeof h==='number'?h.toFixed(3):h;
+}catch(e){}}
+// FETCH DOGMA DATA FROM PINS
+async function FD(){try{const d=await fetch('/dogma.json').then(r=>r.json()).catch(()=>null);
+if(d){document.getElementById('p-dna').textContent=d.dna?.description||'17 primals. 20,296 crates. Compiled ownership.';
+document.getElementById('m-dna').textContent=d.dna?.material||'Rust → compiled binary';
+document.getElementById('p-rna').textContent=d.rna?.description||'11 modules. Rust safety transcribed to TypeScript.';
+document.getElementById('m-rna').textContent=d.rna?.material||'@protokarya/rustscript';
+document.getElementById('p-pro').textContent=d.protein?.description||'Running web apps. 11,015 lines.';
+document.getElementById('m-pro').textContent=d.protein?.material||'Folded web apps';
+document.getElementById('p-rev').textContent=d.reverse?.description||'404 → papers. Klein → understanding. AI → learning.';
+document.getElementById('m-rev').textContent=d.reverse?.material||'Reverse transcriptase';
+if(d.modules){const g=document.getElementById('mg');g.innerHTML='';d.modules.forEach(m=>{const c=document.createElement('div');c.className='mc';
+c.innerHTML=`<div class="n">${m.name}</div><div class="r">Rust: ${m.rust||''}</div><div class="ro">${m.role||''}</div><div class="e ${m.enforce==='compile-time'?'ct':'rt'}">${m.enforce||''}</div>`;g.appendChild(c)})}
+}}catch(e){}}
+// FALLBACK: if no /dogma.json, fill from static knowledge
+const MODS=[{name:'Result<T,E>',rust:'Result<T,E>',role:'Error handling',enforce:'compile-time'},
+{name:'Option<T>',rust:'Option<T>',role:'Null safety',enforce:'compile-time'},
+{name:'Owned<T>',rust:'Ownership',role:'Resource lifecycle',enforce:'runtime'},
+{name:'RefCell<T>',rust:'RefCell<T>',role:'Interior mutability',enforce:'runtime'},
+{name:'Iterator',rust:'Iterator',role:'Lazy composition',enforce:'compile-time'},
+{name:'RustVec<T>',rust:'Vec<T>',role:'Bounds-checked',enforce:'runtime'},
+{name:'Cow<T>',rust:"Cow<'a,T>",role:'Clone-on-write',enforce:'runtime'},
+{name:'Channel<T>',rust:'mpsc::channel',role:'Message passing',enforce:'runtime'},
+{name:'Brand<T,B>',rust:'Brand',role:'Type-level safety',enforce:'compile-time'},
+{name:'Exhaustive',rust:'match',role:'All cases handled',enforce:'compile-time'},
+{name:'Newtype',rust:'struct B(T)',role:'Nominal typing',enforce:'compile-time'}];
+function fillFallback(){const g=document.getElementById('mg');if(g.children.length)return;
+MODS.forEach(m=>{const c=document.createElement('div');c.className='mc';
+c.innerHTML=`<div class="n">${m.name}</div><div class="r">Rust: ${m.rust}</div><div class="ro">${m.role}</div><div class="e ${m.enforce==='compile-time'?'ct':'rt'}">${m.enforce}</div>`;g.appendChild(c)})}
+FD().then(()=>{if(!document.getElementById('mg').children.length)fillFallback()});
+F();setInterval(F,15000);
+</script>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+</body>
+</html>

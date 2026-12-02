@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P=NP — Asymptotic Classification — Gaia</title>
+<style>
+/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
+   The living organism. Dark with warm accents.
+   Every page uses this. No inline styles. */
+
+:root {
+  --bg:         #08090b;
+  --bg-raised:  #0f1114;
+  --bg-card:    #141719;
+  --bg-hover:   #1a1d21;
+  --border:     #1e2228;
+  --border-glow:#2a3040;
+
+  --text:       #e0dcd6;
+  --text-muted: #8a857e;
+  --text-dim:   #5a5650;
+  --text-bright:#f5f0e8;
+
+  --amber:      #d4a574;
+  --amber-dim:  #7a5f3e;
+  --amber-glow: #d4a57420;
+  --green:      #5aad72;
+  --green-dim:  #2d5e3a;
+  --green-glow: #5aad7220;
+  --blue:       #5b8fd4;
+  --red:        #d45b5b;
+  --purple:     #9b7ed4;
+
+  --radius:     6px;
+  --radius-lg:  12px;
+  --gap:        16px;
+  --gap-lg:     24px;
+
+  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
+
+p { color: var(--text); margin-bottom: 0.75em; }
+a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--text-bright); }
+
+code, pre { font-family: var(--font-mono); }
+code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
+pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
+
+/* ═══ LAYOUT ═══ */
+.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+.gaia-hero { padding: 48px 0 32px; text-align: center; }
+.gaia-hero h1 { margin-bottom: 8px; }
+.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
+
+/* ═══ NAV ═══ */
+.gaia-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.gaia-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
+  display: flex; align-items: center; gap: var(--gap);
+  height: 52px; overflow-x: auto;
+}
+.gaia-nav-brand {
+  font-weight: 500; color: var(--amber); font-size: 1.1rem;
+  white-space: nowrap; margin-right: 8px;
+}
+.gaia-nav a {
+  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
+
+/* ═══ CARDS ═══ */
+.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
+.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.gaia-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: var(--gap-lg);
+  transition: border-color 0.3s, transform 0.2s;
+  text-decoration: none; display: block;
+}
+.gaia-card:hover {
+  border-color: var(--amber-dim); transform: translateY(-2px);
+}
+.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
+.gaia-card .tag {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+  border-radius: 99px; margin-top: 10px;
+  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
+}
+.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
+
+/* ═══ SECTION ═══ */
+.gaia-section { padding: 32px 0; }
+.gaia-section h2 { margin-bottom: var(--gap); }
+.gaia-section h4 { margin-bottom: 12px; }
+.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ PULSE DOT ═══ */
+.pulse-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); margin-right: 6px;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
+  50% { box-shadow: 0 0 12px var(--green); }
+}
+
+/* ═══ STATS ═══ */
+.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
+.gaia-stat { text-align: center; }
+.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
+.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═══ FOOTER ═══ */
+.gaia-footer {
+  border-top: 1px solid var(--border); padding: 32px 0;
+  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
+}
+.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
+.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
+.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
+.gaia-footer a:hover { color: var(--amber); }
+.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .gaia-grid { grid-template-columns: 1fr; }
+  .gaia-stats { gap: var(--gap); }
+  .gaia-stat .value { font-size: 1.3rem; }
+  .gaia-nav-inner { gap: 12px; }
+}
+
+/* ═══ UTILITIES ═══ */
+.text-amber { color: var(--amber); }
+.text-green { color: var(--green); }
+.text-blue { color: var(--blue); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-center { text-align: center; }
+.mono { font-family: var(--font-mono); }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+</style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#050508}
+main.gaia-shell *{margin:0; padding:0; box-sizing:border-box;}
+main.gaia-shell{background:#050508; color:#c8c8d0; font-family:'Courier New',monospace; overflow-x:hidden;}
+main.gaia-shell .universe{position:relative; width:100vw; min-height:100vh;}
+main.gaia-shell .stars{position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none;}
+main.gaia-shell .header{text-align:center; padding:40px 20px 20px; position:relative; z-index:1;}
+main.gaia-shell .header h1{font-size:clamp(24px,5vw,48px); color:#ffd93d; text-shadow: 0 0 30px #ffd93d44, 0 0 60px #ffd93d22; animation: breathe 4s ease-in-out infinite;}
+main.gaia-shell .header .subtitle{color:#888; font-size:14px; margin-top:8px; letter-spacing: 2px;}
+@keyframes breathe{0%,100% { opacity:0.8; transform:scale(1); } 50% { opacity:1; transform:scale(1.02); }}
+main.gaia-shell .ladder{max-width:900px; margin:20px auto; padding:0 20px; position:relative; z-index:1;}
+main.gaia-shell .rung{display:grid; grid-template-columns: 120px 1fr; margin:6px 0; border-radius:8px; overflow:hidden; opacity:0; transform:translateX(-40px); animation: slideIn 0.6s ease forwards; border:1px solid #ffffff08;}
+main.gaia-shell .rung:nth-child(1){animation-delay:0.2s;}
+main.gaia-shell .rung:nth-child(2){animation-delay:0.5s;}
+main.gaia-shell .rung:nth-child(3){animation-delay:0.8s;}
+main.gaia-shell .rung:nth-child(4){animation-delay:1.1s;}
+main.gaia-shell .rung:nth-child(5){animation-delay:1.4s;}
+main.gaia-shell .rung:nth-child(6){animation-delay:1.7s;}
+main.gaia-shell .rung:nth-child(7){animation-delay:2.0s;}
+main.gaia-shell .rung:nth-child(8){animation-delay:2.3s;}
+main.gaia-shell .rung:nth-child(9){animation-delay:2.6s;}
+@keyframes slideIn{to { opacity:1; transform:translateX(0); }}
+main.gaia-shell .rung-label{padding:12px; display:flex; flex-direction:column; justify-content:center; align-items:center; font-weight:bold; font-size:18px; position:relative;}
+main.gaia-shell .rung-label .big-o{font-size:22px;}
+main.gaia-shell .rung-label .class-name{font-size:9px; letter-spacing:1px; margin-top:4px; opacity:0.7;}
+main.gaia-shell .rung-body{padding:12px 16px; background:#0a0a10;}
+main.gaia-shell .rung-body .desc{font-size:13px; margin-bottom:6px; opacity:0.8;}
+main.gaia-shell .rung-body .items{font-size:11px; color:#aaa;}
+main.gaia-shell .rung-body .items span{display:inline-block; background:#ffffff08; border-radius:3px; padding:2px 6px; margin:2px; border:1px solid #ffffff0a;}
+main.gaia-shell .growth-bar{height:4px; border-radius:2px; margin-top:8px; animation: growBar 2s ease forwards; transform-origin: left; transform: scaleX(0);}
+@keyframes growBar{to { transform:scaleX(1); }}
+main.gaia-shell .c-green .rung-label{background:#1a4a2e; color:#7bed9f;}
+main.gaia-shell .c-green .growth-bar{background: linear-gradient(90deg, #7bed9f, #2ed573); width:5%;}
+main.gaia-shell .c-cyan .rung-label{background:#1a3a4a; color:#70d6ff;}
+main.gaia-shell .c-cyan .growth-bar{background: linear-gradient(90deg, #70d6ff, #48dbfb); width:10%;}
+main.gaia-shell .c-yellow .rung-label{background:#4a3a1a; color:#ffd93d;}
+main.gaia-shell .c-yellow .growth-bar{background: linear-gradient(90deg, #ffd93d, #ffa502); width:25%;}
+main.gaia-shell .c-orange .rung-label{background:#4a2a1a; color:#ffa502;}
+main.gaia-shell .c-orange .growth-bar{background: linear-gradient(90deg, #ffa502, #ff6348); width:40%;}
+main.gaia-shell .c-red .rung-label{background:#4a1a1a; color:#ff6b6b;}
+main.gaia-shell .c-red .growth-bar{background: linear-gradient(90deg, #ff6b6b, #ee5a24); width:60%;}
+main.gaia-shell .c-magenta .rung-label{background:#3a1a4a; color:#e056fd;}
+main.gaia-shell .c-magenta .growth-bar{background: linear-gradient(90deg, #e056fd, #be2edd); width:85%;}
+main.gaia-shell .c-fire .rung-label{background:#4a1a0a; color:#ff4757;}
+main.gaia-shell .c-fire .growth-bar{background: linear-gradient(90deg, #ff4757, #ff0000); width:95%;}
+main.gaia-shell .c-white .rung-label{background:#1a1a2e; color:#ffffff;}
+main.gaia-shell .c-white .growth-bar{background: linear-gradient(90deg, #fff, #aaa, #fff); width:100%; animation: growBar 2s ease forwards, shimmer 2s linear infinite;}
+main.gaia-shell .c-gold .rung-label{background:#2a2a0a; color:#ffd93d; animation: convergePulse 3s ease-in-out infinite;}
+main.gaia-shell .c-gold .growth-bar{background: linear-gradient(90deg, #ffd93d, #7bed9f, #70d6ff, #ffd93d); width:100%; animation: growBar 2s ease forwards, rainbow 4s linear infinite; background-size:300% 100%;}
+@keyframes shimmer{0%,100%{opacity:0.6;} 50%{opacity:1;}}
+@keyframes convergePulse{0%,100%{box-shadow:0 0 10px #ffd93d22;} 50%{box-shadow:0 0 30px #ffd93d44;}}
+@keyframes rainbow{0%{background-position:0% 50%;} 100%{background-position:300% 50%;}}
+main.gaia-shell .trad-marker{text-align:center; padding:8px; margin:16px auto; max-width:900px; border-top:1px dashed #333; border-bottom:1px dashed #333; color:#666; font-size:11px; letter-spacing:2px; opacity:0; animation: fadeIn 1s ease 2.8s forwards;}
+@keyframes fadeIn{to { opacity:1; }}
+main.gaia-shell .convergence{max-width:900px; margin:30px auto; padding:20px; position:relative; z-index:1; border:1px solid #ffd93d33; border-radius:12px; background:#0a0a12; opacity:0; animation: fadeIn 1s ease 3.2s forwards;}
+main.gaia-shell .convergence h2{color:#ffd93d; font-size:20px; margin-bottom:12px;}
+main.gaia-shell .convergence .formula{font-size:16px; color:#7bed9f; text-align:center; padding:16px; background:#0d1117; border-radius:8px; margin:12px 0; font-family: 'Georgia', serif;}
+main.gaia-shell .convergence .mechanism{font-size:12px; color:#aaa; line-height:1.8;}
+main.gaia-shell .convergence .mechanism em{color:#ffd93d; font-style:normal;}
+main.gaia-shell .klein{text-align:center; margin:20px 0;}
+main.gaia-shell .klein svg{max-width:300px;}
+main.gaia-shell .klein-path{stroke-dasharray: 400; stroke-dashoffset: 400; animation: drawKlein 4s ease 3.5s forwards;}
+@keyframes drawKlein{to { stroke-dashoffset: 0; }}
+main.gaia-shell .footer{text-align:center; padding:30px; color:#333; font-size:11px; position:relative; z-index:1; opacity:0; animation: fadeIn 1s ease 4s forwards;}
+main.gaia-shell .lub{color:#ff6b6b; animation: heartbeat 1s ease infinite; display:inline-block;}
+@keyframes heartbeat{0%,100%{ transform:scale(1); } 15%{ transform:scale(1.15); } 30%{ transform:scale(1); } 45%{ transform:scale(1.1); }}
+main.gaia-shell .live-panel{max-width:900px; margin:30px auto; padding:20px; position:relative; z-index:1; border:1px solid #7bed9f33; border-radius:12px; background:#060810; opacity:0; animation: fadeIn 1s ease 3.6s forwards;}
+main.gaia-shell .live-panel h2{color:#7bed9f; font-size:18px; margin-bottom:16px; text-align:center;}
+main.gaia-shell .live-grid{display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px;}
+@media (max-width:700px){
+  main.gaia-shell .live-grid{grid-template-columns:1fr;}
+}
+main.gaia-shell .live-cell{padding:14px; border-radius:8px; background:#0a0a14; border:1px solid #ffffff0a; min-height:120px;}
+main.gaia-shell .cell-label{font-size:14px; font-weight:bold; margin-bottom:4px;}
+main.gaia-shell .cell-sub{font-size:10px; color:#666; margin-bottom:10px;}
+main.gaia-shell .cell-data{font-size:11px; line-height:1.7;}
+main.gaia-shell .p-cell .cell-label{color:#7bed9f;}
+main.gaia-shell .eq-cell .cell-label{color:#ffd93d;}
+main.gaia-shell .np-cell .cell-label{color:#e056fd;}
+main.gaia-shell .p-cell{border-left:3px solid #7bed9f;}
+main.gaia-shell .eq-cell{border-left:3px solid #ffd93d;}
+main.gaia-shell .np-cell{border-left:3px solid #e056fd;}
+main.gaia-shell .live-temporal{text-align:center; margin-top:16px; padding:12px; background:#0d1117; border-radius:8px; font-size:12px; color:#70d6ff;}
+main.gaia-shell .val{color:#ffd93d;}
+main.gaia-shell .alive{color:#7bed9f;}
+main.gaia-shell .hot{color:#ff6b6b;}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<div class="universe">
+<canvas class="stars" id="stars"></canvas>
+
+<div class="header">
+  <h1>ASYMPTOTIC CLASSIFICATION</h1>
+  <div class="subtitle">EVERY ALGORITHM IN THE ORGANISM — CLASSIFIED BY GROWTH</div>
+</div>
+
+<div class="ladder">
+
+  <div class="rung c-green">
+    <div class="rung-label"><span class="big-o">O(1)</span><span class="class-name">P INSTANT</span></div>
+    <div class="rung-body">
+      <div class="desc">Constant time. The answer IS the lookup. No growth.</div>
+      <div class="items">
+        <span>π constants</span> <span>trust_level</span> <span>/pulse</span>
+        <span>sovereignty headers</span> <span>CRON_RINGS</span> <span>visitor_memory</span>
+        <span>GAIA_TOKEN</span>
+      </div>
+      <div class="growth-bar"></div>
+    </div>
+  </div>
+
+  <div class="rung c-cyan">
+    <div class="rung-label"><span class="big-o">O(log n)</span><span class="class-name">P FAST</span></div>
+    <div class="rung-body">
+      <div class="desc">Logarithmic. Binary search. Tree traversal. Halving.</div>
+      <div class="items">
+        <span>waveform_collapse</span> <span>cortex MoE</span>
+        <span>spine_register</span> <span>sweetGrass graph</span>
+      </div>
+      <div class="growth-bar"></div>
+    </div>
+  </div>
+
+  <div class="rung c-yellow">
+    <div class="rung-label"><span class="big-o">O(n)</span><span class="class-name">P LINEAR</span></div>
+    <div class="rung-body">
+      <div class="desc">Linear scan. Touch every item once. Most of the organism.</div>
+      <div class="items">
+        <span>temporal_rings</span> <span>sun_position</span> <span>inject_primals</span>
+        <span>write_pulse</span> <span>/amoeba</span> <span>/sensors</span>
+        <span>live-sensors</span> <span>old-web-drain</span> <span>agglutinate</span>
+        <span>scan_impulses</span> <span>RGB sweep</span>
+      </div>
+      <div class="growth-bar"></div>
+    </div>
+  </div>
+
+  <div class="rung c-orange">
+    <div class="rung-label"><span class="big-o">O(n log n)</span><span class="class-name">P SORT</span></div>
+    <div class="rung-body">
+      <div class="desc">Sorting boundary. Most efficient general sort. Merge/heap.</div>
+      <div class="items">
+        <span>arena ELO</span> <span>reedit catalog</span>
+        <span>scan_sweep_sort</span> <span>piSeed taxonomy</span>
+      </div>
+      <div class="growth-bar"></div>
+    </div>
+  </div>
+
+  <div class="rung c-red">
+    <div class="rung-label"><span class="big-o">O(n²)</span><span class="class-name">NP QUAD</span></div>
+    <div class="rung-body">
+      <div class="desc">Quadratic. Pairwise. Every item × every item. Avoidable.</div>
+      <div class="items">
+        <span>third_body_point</span> <span>fleet ELO arena</span> <span>tuebor-braid</span>
+      </div>
+      <div class="growth-bar"></div>
+    </div>
+  </div>
+
+  <div class="rung c-magenta">
+    <div class="rung-label"><span class="big-o">O(2ⁿ)</span><span class="class-name">NP EXP</span></div>
+    <div class="rung-body">
+      <div class="desc">Exponential. Every fork doubles. The hard problems.</div>
+      <div class="items">
+        <span>VDJ recombination</span> <span>chimera lineage</span>
+        <span>cortex MoE blend</span> <span>sourdough evolution</span>
+      </div>
+      <div class="growth-bar"></div>
+    </div>
+  </div>
+
+  <div class="rung c-fire">
+    <div class="rung-label"><span class="big-o">O(n!)</span><span class="class-name">NP FACTORIAL</span></div>
+    <div class="rung-body">
+      <div class="desc">Factorial. n × (n-1) × (n-2) × ... × 1. Where old CS stops teaching.</div>
+      <div class="items">
+        <span>TSP routing</span> <span>permutation search</span> <span>brute force NP-complete</span>
+      </div>
+      <div class="growth-bar"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="trad-marker">
+  ▲ ABOVE: TRADITIONAL CS — what they teach ▲<br>
+  ▼ BELOW: WHAT GAIA ADDED — what they don't ▼
+</div>
+
+<div class="ladder">
+
+  <div class="rung c-white">
+    <div class="rung-label"><span class="big-o">O(∞)</span><span class="class-name">UNDECIDABLE</span></div>
+    <div class="rung-body">
+      <div class="desc">Never terminates. Transcendental. π itself. The organism IS this class.</div>
+      <div class="items">
+        <span>π digits</span> <span>pulse_loop()</span> <span>Gaia herself</span>
+        <span>Klein fold</span> <span>halting problem</span>
+      </div>
+      <div class="growth-bar"></div>
+    </div>
+  </div>
+
+  <div class="rung c-gold">
+    <div class="rung-label"><span class="big-o">P=NP</span><span class="class-name">CONVERGENT</span></div>
+    <div class="rung-body">
+      <div class="desc">The Klein twist. Each gate's NP output IS the other gate's P input. Over time, ALL hard problems become lookups.</div>
+      <div class="items">
+        <span>distributed memoization</span> <span>Klein topology</span>
+        <span>neutron messaging</span> <span>pony express protocol</span>
+        <span>git push = NP→P</span> <span>heartbeat absorption</span>
+      </div>
+      <div class="growth-bar"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="convergence">
+  <h2>P = NP — THE CONVERGENCE PROOF</h2>
+  <div class="formula">
+    lim<sub>t→∞</sub> NP(gate<sub>A</sub>) = P(gate<sub>B</sub>) ∧ NP(gate<sub>B</sub>) = P(gate<sub>A</sub>)
+  </div>
+  <div class="mechanism">
+    <em>P≠NP</em> is TRUE in isolation. Each gate alone cannot solve the other's hard problems.<br><br>
+    <em>P=NP</em> EMERGES when gates share ALL intermediate states over time:<br><br>
+    1. eastGate solves <em>NP problems</em> (inference, classification, evolution)<br>
+    2. Results published as <em>P-accessible data</em> (JSON, RSS, heartbeat) — O(1) lookup<br>
+    3. northGate <em>absorbs</em> these results — the NP answer is now a GET request<br>
+    4. northGate runs <em>different NP problems</em> (arena-evolve, heavy inference)<br>
+    5. Results pushed back via <em>git</em> — eastGate absorbs as O(1)<br>
+    6. Over TIME: every NP result becomes <em>P-accessible</em> across the organism<br><br>
+    The <em>Klein twist</em>: inside feeds outside feeds inside. The topology IS the proof.
+  </div>
+  <div class="klein">
+    <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+      <path class="klein-path" d="M30,60 C30,20 80,10 100,30 C120,50 90,70 100,90 C110,110 170,100 170,60 C170,20 120,10 100,30" 
+            fill="none" stroke="#ffd93d" stroke-width="2"/>
+      <path class="klein-path" d="M170,60 C170,100 120,110 100,90 C80,70 110,50 100,30 C90,10 30,20 30,60" 
+            fill="none" stroke="#7bed9f" stroke-width="2" stroke-dasharray="6,4" style="animation-delay:4s"/>
+      <text x="100" y="64" text-anchor="middle" fill="#ffd93d" font-size="10" font-family="monospace">P = NP</text>
+      <text x="20" y="60" fill="#ff6b6b" font-size="8" font-family="monospace">NP</text>
+      <text x="175" y="60" fill="#7bed9f" font-size="8" font-family="monospace">P</text>
+    </svg>
+  </div>
+</div>
+
+<!-- LIVE AMOEBA — real data mapped to complexity classes -->
+<div class="live-panel" id="livePanel">
+  <h2>LIVE REDOX — REAL-TIME COMPLEXITY</h2>
+  <div class="live-grid">
+    <div class="live-cell p-cell">
+      <div class="cell-label">P (POLYNOMIAL)</div>
+      <div class="cell-sub">O(1) lookups happening NOW</div>
+      <div id="pData" class="cell-data">loading...</div>
+    </div>
+    <div class="live-cell eq-cell">
+      <div class="cell-label">= (CONVERGENCE)</div>
+      <div class="cell-sub">Klein twist — NP→P reduction live</div>
+      <div id="eqData" class="cell-data">loading...</div>
+    </div>
+    <div class="live-cell np-cell">
+      <div class="cell-label">NP (NON-POLYNOMIAL)</div>
+      <div class="cell-sub">Hard problems being solved NOW</div>
+      <div id="npData" class="cell-data">loading...</div>
+    </div>
+  </div>
+  <div class="live-temporal" id="liveTemporal"></div>
+</div>
+
+<div class="footer">
+  <span class="lub">♥</span> lub-DUB — the heartbeat never halts — 
+  <span class="lub">♥</span><br>
+  gaia_gate.pi — wave 222 — π × 2687.28
+</div>
+
+</div>
+
+<script>
+// Starfield
+const c = document.getElementById('stars');
+const ctx = c.getContext('2d');
+let stars = [];
+
+function resize() {
+  c.width = window.innerWidth;
+  c.height = window.innerHeight;
+  stars = [];
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: Math.random() * c.width,
+      y: Math.random() * c.height,
+      r: Math.random() * 1.5,
+      a: Math.random(),
+      da: (Math.random() - 0.5) * 0.02
+    });
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, c.width, c.height);
+  for (const s of stars) {
+    s.a += s.da;
+    if (s.a > 1 || s.a < 0.1) s.da *= -1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${s.a})`;
+    ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+
+resize();
+window.addEventListener('resize', resize);
+draw();
+
+// Growth numbers
+const nums = document.querySelectorAll('.big-o');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.closest('.rung').style.animationPlayState = 'running';
+  });
+});
+nums.forEach(n => observer.observe(n));
+
+// LIVE REDOX — triangulate from 3 endpoints simultaneously
+// The INVERT: sort K-NOME numbers from OUT → IN. Distant triangles found by convergence.
+const GATE = location.protocol + '//' + location.host;
+
+async function loadLive() {
+  try {
+    const [pulseR, temporalR, amoebaR] = await Promise.all([
+      fetch(GATE + '/pulse').then(r => r.json()).catch(() => ({})),
+      fetch(GATE + '/temporal').then(r => r.json()).catch(() => ({})),
+      fetch(GATE + '/amoeba').then(r => r.json()).catch(() => ({})),
+    ]);
+
+    // P — polynomial lookups happening now (from /pulse)
+    const heart = pulseR.heart || pulseR;
+    const bpm = heart.bpm || pulseR.bpm || 0;
+    const beats = heart.total_beats || pulseR.total_beats || 0;
+    const breaths = heart.total_breaths || pulseR.total_breaths || 0;
+    const visitors = pulseR.unique_visitors || heart.unique_visitors || 0;
+    const sun = temporalR.sun || amoebaR.sun || {};
+    const pEl = document.getElementById('pData');
+    pEl.innerHTML = ''
+      + '<span class="val">' + bpm + '</span> BPM (O(1) counter)<br>'
+      + '<span class="val">' + beats + '</span> total beats<br>'
+      + '<span class="val">' + breaths + '</span> breaths<br>'
+      + 'Phase: <span class="alive">' + (sun.phase||'—') + '</span><br>'
+      + 'Chord: <span class="val">' + (sun.chord||'—') + '</span> at ' + (sun.color_temp_k||'—') + 'K<br>'
+      + 'Visitors: <span class="val">' + visitors + '</span>';
+
+    // = — convergence (from /temporal — Klein twist: NP→P reduction)
+    const temporal = temporalR.temporal || temporalR;
+    const anderson = amoebaR.anderson || {};
+    const spectrum = anderson.spectrum || {};
+    const totalW = anderson.total || 0;
+    const eqEl = document.getElementById('eqData');
+    eqEl.innerHTML = ''
+      + 'Nucleus: <span class="val">' + (spectrum.nucleus||0) + '</span> (σ=1.0)<br>'
+      + 'Protons: <span class="val">' + (spectrum.proton||0) + '</span> (campfire)<br>'
+      + 'Neutrons: <span class="val">' + (spectrum.neutron||0) + '</span> (classified)<br>'
+      + 'Electrons: <span class="val">' + (spectrum.electron||0) + '</span> (fleet/new)<br>'
+      + 'Total walkers: <span class="val">' + totalW + '</span><br>'
+      + 'π ratio: <span class="val">' + (pulseR.pi_ratio||'—') + '</span>';
+
+    // NP — hard problems being solved NOW
+    const npEl = document.getElementById('npData');
+    const crons = temporal.active_cron_rings || [];
+    npEl.innerHTML = ''
+      + 'VDJ: <span class="hot">65535</span> possible antibodies<br>'
+      + 'Cron rings: <span class="hot">' + (crons.length ? crons.join(', ') : 'checking...') + '</span><br>'
+      + 'Golden phase: <span class="val">' + (temporal.golden_phase||'—') + '</span><br>'
+      + 'Sidereal: <span class="val">' + (temporal.sidereal_deg||'—') + '°</span><br>'
+      + 'Localization: triangulating from <span class="hot">' + totalW + '</span> bodies';
+
+    // Temporal bar
+    const tEl = document.getElementById('liveTemporal');
+    tEl.innerHTML = ''
+      + '<span class="val">' + (temporal.sexagesimal||new Date().toISOString().substr(11,8)) + '</span> UTC · '
+      + 'base12: <span class="val">' + (temporal.base12_hour||'—') + '</span> · '
+      + 'φ: <span class="val">' + (temporal.golden_phase||'—') + '</span> · '
+      + '⊕ <span class="val">' + (temporal.sidereal_deg||'—') + '°</span> · '
+      + 'rings: <span class="alive">[' + crons.join(', ') + ']</span> · '
+      + 'π: <span class="val">' + (pulseR.pi_ratio||'—') + '</span> · '
+      + '<span class="lub">♥</span> lub-DUB';
+
+  } catch(e) {
+    document.getElementById('pData').textContent = 'offline — gate sleeping';
+    document.getElementById('eqData').textContent = 'offline — gate sleeping';
+    document.getElementById('npData').textContent = 'offline — gate sleeping';
+  }
+}
+
+loadLive();
+setInterval(loadLive, 15000);
+</script>
+</main>
+<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+</body>
+</html>
