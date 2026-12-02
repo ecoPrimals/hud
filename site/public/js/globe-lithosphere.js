@@ -227,19 +227,17 @@
       0.25 * Math.max(0, Math.sin(t * Math.PI * 2.4 - 0.35));
     var pulse = breath * 0.55 + heart * 0.45;
 
-    // Drain cycle: @ spirals inward then respawns at rim of home bubble
-    var drain = (t * 0.22) % 1; // 0→1 loop
+    // Drain cycle: @ stays at CENTER of bubble, spins, and collapses into black hole
+    var drain = (t * 0.28) % 1; // 0→1 loop
     var drainEase = drain * drain; // accelerate into hole
-    var swirl = t * 2.6;
-    var orbitR = R * (0.22 * (1 - drainEase) + 0.01);
+    var swirl = t * 3.4;
+    // Tiny swirl around exact center — never leave the core
+    var orbitR = R * (0.04 * (1 - drainEase));
     var ax = cx + Math.cos(swirl) * orbitR;
-    var ay = cy + Math.sin(swirl) * orbitR * 0.72;
-    // Final moments: lock to exact center (into the hole)
-    if (drainEase > 0.82) {
-      var k = (drainEase - 0.82) / 0.18;
-      ax = ax + (cx - ax) * k;
-      ay = ay + (cy - ay) * k;
-    }
+    var ay = cy + Math.sin(swirl) * orbitR;
+    // Always snap toward dead center as it drains
+    ax = ax + (cx - ax) * drainEase;
+    ay = ay + (cy - ay) * drainEase;
 
     var bubbleR = R * (0.5 + 0.04 * breath);
 
