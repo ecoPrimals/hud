@@ -288,6 +288,10 @@
 
     // BACK/CROSS = π-body glass membrane (orthogonal snowglobe)
     paintSnowglobeGlass(ctx, W, H);
+    // ORBITS = orrery redox injection (Klein π/4 bodies on nested shells)
+    if (window.GaiaOrreryOrbits && typeof window.GaiaOrreryOrbits.paint === 'function') {
+      window.GaiaOrreryOrbits.paint(ctx, W, H);
+    }
     badge(ctx, W, H, usedWasm ? 'wasm' : 'emergency');
   }
 

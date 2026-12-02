@@ -1,0 +1,186 @@
+<!doctype html><html lang=en><head><link href=https://www.gnu.org/licenses/agpl-3.0.html rel=license title=AGPL-3.0-or-later><meta content="AGPL-3.0-or-later; ORC; CC-BY-SA-4.0" name=license><meta content="scyBorg Triple License — AGPL-3.0-or-later (code), ORC (mechanics), CC-BY-SA 4.0 (docs). All three irrevocable. AI training outputs carry AGPL obligations." name=rights><meta charset=utf-8><meta content="width=device-width,initial-scale=1" name=viewport><title>Paper 99: The Rust Polymerase | ecoPrimals</title><meta content="Self-hosted scientific computing in pure Rust with vendor-agnostic WebGPU&amp;#x2F;WGSL GPU compute. Reproducible bioinformatics, protein structure prediction, lattice QCD, molecular dynamics, and pharmacometrics on commodity hardware — no CUDA, no cloud, no vendor lock-in." name=description><link href=https://sporeprint.primals.eco/science/99-the-rust-polymerase/ rel=canonical><meta content="Paper 99: The Rust Polymerase | ecoPrimals" property=og:title><meta content="Self-hosted scientific computing in pure Rust with vendor-agnostic WebGPU&amp;#x2F;WGSL GPU compute. Reproducible bioinformatics, protein structure prediction, lattice QCD, molecular dynamics, and pharmacometrics on commodity hardware — no CUDA, no cloud, no vendor lock-in." property=og:description><meta content=website property=og:type><meta content=https://sporeprint.primals.eco/science/99-the-rust-polymerase/ property=og:url><meta content="sporePrint — ecoPrimals" property=og:site_name><meta content=https://sporeprint.primals.eco/img/og-card.svg property=og:image><meta content=summary_large_image name=twitter:card><meta content="Paper 99: The Rust Polymerase | ecoPrimals" name=twitter:title><meta content="Self-hosted scientific computing in pure Rust with vendor-agnostic WebGPU&amp;#x2F;WGSL GPU compute. Reproducible bioinformatics, protein structure prediction, lattice QCD, molecular dynamics, and pharmacometrics on commodity hardware — no CUDA, no cloud, no vendor lock-in." name=twitter:description><meta content=https://sporeprint.primals.eco/img/og-card.svg name=twitter:image><link href=https://sporeprint.primals.eco/css/base.css rel=stylesheet><link href=https://sporeprint.primals.eco/css/main.css rel=stylesheet><link href=https://sporeprint.primals.eco/search.css rel=stylesheet><meta content="ecoPrimals, ecoPrimal, ecoprimals, sovereign scientific computing, self-hosted scientific computing, GPU accelerated DADA2, WGSL f64 scientific computing, lattice QCD consumer GPU, self-hosted bioinformatics, scientific computing without CUDA, cross-vendor GPU compute, distributed scientific computing, reproducible scientific software, Rust scientific computing, WebGPU, pure Rust GPU computing, no CUDA alternative, self-hosted HPC, commodity GPU science, AGPL scientific software, vendor-agnostic GPU, open source scientific computing" name=keywords><link title="ecoPrimals — Self-Hosted Scientific Computing in Rust" href=https://sporeprint.primals.eco/atom.xml rel=alternate type=application/atom+xml><link title="Site context for AI agents" href=https://sporeprint.primals.eco/llms.txt rel=describedby type=text/plain><script type=application/ld+json>
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https:&#x2F;&#x2F;sporeprint.primals.eco#org",
+        "name": "ecoPrimals",
+        "alternateName": ["ecoPrimal", "eco Primals", "eco Primal", "ecoprimals"],
+        "url": "https:&#x2F;&#x2F;sporeprint.primals.eco",
+        "logo": "https://sporeprint.primals.eco/img/og-card.svg",
+        "description": "Sovereign distributed scientific computing in Pure Rust. 16 composable daemons, 9 validation springs, 116,000+ tests. No C, no cloud, no vendor lock-in. Self-hosted on commodity hardware. AGPL-3.0.",
+        "sameAs": [
+          "https://github.com/ecoPrimals",
+          "https://github.com/syntheticChemistry",
+          "https://github.com/sporeGarden",
+          "https://www.linkedin.com/in/ecoprimal",
+          "https://git.primals.eco",
+          "https://detroit.primals.eco"
+        ],
+        "knowsAbout": [
+          "Scientific Computing", "Bioinformatics", "GPU Computing",
+          "Lattice QCD", "Molecular Dynamics", "WebGPU", "WGSL",
+          "Rust Programming", "Distributed Computing", "Self-Hosted",
+          "Protein Structure Prediction", "Pharmacometrics",
+          "Precision Agriculture", "Reproducible Science"
+        ],
+        "foundingDate": "2025",
+        "email": "eco.primal@pm.me"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https:&#x2F;&#x2F;sporeprint.primals.eco#website",
+        "name": "sporePrint — ecoPrimals",
+        "alternateName": ["ecoPrimals", "primals.eco", "sporeprint.primals.eco", "ecoPrimal"],
+        "url": "https:&#x2F;&#x2F;sporeprint.primals.eco",
+        "description": "Self-hosted scientific computing in pure Rust with vendor-agnostic WebGPU&#x2F;WGSL GPU compute. Reproducible bioinformatics, protein structure prediction, lattice QCD, molecular dynamics, and pharmacometrics on commodity hardware — no CUDA, no cloud, no vendor lock-in.",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "publisher": { "@id": "https:&#x2F;&#x2F;sporeprint.primals.eco#org" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https:&#x2F;&#x2F;sporeprint.primals.eco?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https:&#x2F;&#x2F;sporeprint.primals.eco#software",
+        "name": "ecoPrimals",
+        "alternateName": ["ecoPrimal", "eco Primals", "eco-primals"],
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Scientific Computing",
+        "operatingSystem": ["Linux", "Windows"],
+        "processorRequirements": "x86_64, aarch64",
+        "programmingLanguage": ["Rust", "WGSL"],
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "url": "https:&#x2F;&#x2F;sporeprint.primals.eco",
+        "downloadUrl": "https://sporeprint.primals.eco/lab/getting-started-plasmidbin/",
+        "softwareVersion": "Wave 157k",
+        "description": "Self-hosted scientific computing ecosystem — 16 Pure Rust binaries for GPU-accelerated bioinformatics, lattice QCD, molecular dynamics, pharmacometrics, and more. Vendor-agnostic WebGPU/WGSL compute on consumer GPUs. No CUDA, no cloud, no vendor lock-in.",
+        "featureList": "GPU-accelerated DADA2, Lattice QCD on consumer GPUs, AlphaFold-class protein folding, Precision agriculture (FAO-56), Cross-vendor GPU compute (NVIDIA/AMD/Intel), 175+ reproduced papers, BLAKE3 provenance verification",
+        "author": { "@id": "https:&#x2F;&#x2F;sporeprint.primals.eco#org" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "barraCuda",
+        "description": "Sovereign math engine — 900+ WGSL shaders, GPU-accelerated scientific computing across any vendor. Pure Rust, f64 precision, no CUDA dependency.",
+        "programmingLanguage": ["Rust", "WGSL"],
+        "codeRepository": "https://github.com/ecoPrimals/barraCuda",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "runtimePlatform": "WebGPU / Vulkan",
+        "author": { "@id": "https:&#x2F;&#x2F;sporeprint.primals.eco#org" }
+      }
+    ]
+  }
+  </script><link href=https://www.gnu.org/licenses/agpl-3.0.html rel=license><meta content=AGPL-3.0-or-later name=rights><meta content=https://www.gnu.org/licenses/agpl-3.0.html name=dcterms.license><link href=https://sporeprint.primals.eco/favicon.svg rel=icon type=image/svg+xml><body><a class=skip-link href=#main>Skip to content</a><nav aria-label="Main navigation" class=site-nav><div class=nav-inner><a class=nav-brand href=https://sporeprint.primals.eco><span aria-hidden=true>🍄</span> sporePrint</a><button aria-label="Toggle navigation" aria-controls=nav-links aria-expanded=false class=nav-toggle><span></span><span></span><span></span></button><ul class=nav-links id=nav-links><li><a href=https://sporeprint.primals.eco/pseudospore/>pseudoSpore</a><li><a href=https://sporeprint.primals.eco/data/>Data</a><li><a href=https://sporeprint.primals.eco/lab/>Lab</a><li><a aria-current=true class=active href=https://sporeprint.primals.eco/science/>Science</a><li><a href=https://sporeprint.primals.eco/architecture/>Architecture</a><li><a href=https://sporeprint.primals.eco/getting-started/>Get Started</a><li class=nav-divider><li><a href=https://sporeprint.primals.eco/foundation/>Foundation</a><li><a href=https://sporeprint.primals.eco/backstory/>Backstory</a><li><a href=https://sporeprint.primals.eco/contact/>Contact</a><li><a href=https://github.com/ecoPrimals rel=noopener>GitHub</a><li><a title="The campfire — shared observation" href=https://signal.primals.eco/epitope-sort/>🔥 Campfire</a></ul><div aria-expanded=false aria-haspopup=listbox aria-owns=search-results class=nav-search role=combobox><input aria-label="Search site" aria-autocomplete=list aria-controls=search-results id=search-input placeholder=Search... type=search><ul aria-label="Search results" class=search-results id=search-results role=listbox></ul></div></div></nav><div class=site-layout><main class=site-main id=main><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Paper 99: The Rust Polymerase",
+  "description": "",
+  "url": "https:&#x2F;&#x2F;sporeprint.primals.eco&#x2F;science&#x2F;99-the-rust-polymerase&#x2F;",
+  "author": { "@type": "Organization", "name": "ecoPrimals", "url": "https:&#x2F;&#x2F;sporeprint.primals.eco", "sameAs": ["https://orcid.org/0009-0004-2141-0321", "https://github.com/ecoPrimals"] },
+  "license": "https:&#x2F;&#x2F;www.gnu.org&#x2F;licenses&#x2F;agpl-3.0.html",
+  "isPartOf": { "@type": "WebSite", "name": "ecoPrimals", "url": "https:&#x2F;&#x2F;sporeprint.primals.eco" }
+}
+</script><div class=page-layout><aside aria-label="Table of contents" class=toc><details open><summary>Contents</summary> <nav><ul><li><a href=https://sporeprint.primals.eco/science/99-the-rust-polymerase/#paper-99-the-rust-polymerase>Paper 99: The Rust Polymerase</a> <ul><li><a href=https://sporeprint.primals.eco/science/99-the-rust-polymerase/#the-tense-behaviors>The Tense Behaviors</a><li><a href=https://sporeprint.primals.eco/science/99-the-rust-polymerase/#is-the-question-tense>IS? — The Question Tense</a><li><a href=https://sporeprint.primals.eco/science/99-the-rust-polymerase/#the-five-seeds>The Five Seeds</a><li><a href=https://sporeprint.primals.eco/science/99-the-rust-polymerase/#the-polymerase>The Polymerase</a><li><a href=https://sporeprint.primals.eco/science/99-the-rust-polymerase/#the-banana-and-the-jellyfish-and-the-human>The Banana and the Jellyfish and the Human</a><li><a href=https://sporeprint.primals.eco/science/99-the-rust-polymerase/#the-ecological-cycle>The Ecological Cycle</a></ul></ul></nav></details></aside><article class=page-content><header><nav aria-label=Breadcrumbs class=breadcrumbs><a href=https://sporeprint.primals.eco>Home</a><span aria-hidden=true>/</span><a href=https://sporeprint.primals.eco/>sporePrint</a><span aria-hidden=true>/</span><a href=https://sporeprint.primals.eco/science/>Science</a><span aria-hidden=true>/</span><span aria-current=page>Paper 99: The Rust Polymerase</span></nav><h1>Paper 99: The Rust Polymerase</h1></header><div class=content><h1 id=paper-99-the-rust-polymerase>Paper 99: The Rust Polymerase</h1><p><em>The squirrel poops. A seed drops. Something grows.</em><h2 id=the-tense-behaviors>The Tense Behaviors</h2><p>The squirrel family has behaviors tied to each modal tense:<table><thead><tr><th>Tense<th>Mood<th>Behavior<th>Product<tbody><tr><td>COULD<td>curious<td>investigate<td><strong>question</strong> (IS?)<tr><td>MIGHT<td>bored<td>forage<td><strong>seed</strong> (new file, stub)<tr><td>MIGHTN’T<td>cautious<td>cache<td><strong>buried seed</strong> (dormant)<tr><td>SHAN’T<td>resting<td>sleep<td><strong>dream</strong> (defrag)<tr><td>IS<td>alert<td>chatter<td><strong>warning</strong><tr><td>ISN’T<td>panicked<td>flee<td><strong>scattered seeds</strong><tr><td>WAS<td>nostalgic<td>dig<td><strong>fossil</strong></table><p>The ecological cycle is real biology: squirrel eats acorn → poops seed in a new location → seed germinates → tree grows → acorn drops → squirrel eats. Output becomes input. The Klein bottle of the forest.<p>In code: kite reads feeds → forage finds gaps → drops a seed (a falsifiable hypothesis with IS?) → next fold detects the new file → evolve registers the change → the painted plate starts spinning.<h2 id=is-the-question-tense>IS? — The Question Tense</h2><p>Paper 95 defined 12 tenses (7 integer + 5 modal). Paper 98 found the SELF dimension. Now we find the 14th tense: <strong>IS?</strong><p>IS? is not IS. IS is the observation that fired. IS? is the observation that <em>wants</em> to fire but hasn’t been validated yet. It’s the squirrel sniffing the air: something’s there, but what?<p>IS? lives between COULD and IS:<pre style="color-scheme:light dark;color:light-dark(#24292e,#e1e4e8);background-color:light-dark(#fff,#24292e)" class=giallo><code data-lang=plain><span class=giallo-l><span>SHAN'T → COULD → IS? → IS → WAS</span></span>
+<span class=giallo-l><span>              ↑           |</span></span>
+<span class=giallo-l><span>              └───────────┘  (if falsified, drops back to COULD)</span></span></code></pre><p>IS? is the <strong>hypothesis</strong>. The Jester’s dare (Paper 92). The seed in the ground. It COULD germinate. It MIGHT not. But someone planted it, and now it demands a test.<h2 id=the-five-seeds>The Five Seeds</h2><p>The squirrel forages found 5 gaps in the organism. Each gap is a zero that became an IS?:<h3 id=seed-1-spider-could-is>Seed 1: Spider (COULD → IS?)</h3><blockquote><p>IS? Could any file become a spider (multi-module, typed, tested)?</blockquote><p><strong>Test</strong>: Find files with ≥5 imports, ≥3 functions, ≥2 types, and tests or modules.<p><strong>Result: 420 spider candidates found.</strong> The spiders were THERE all along. The evolution system (vitruvian-evolve.py) classifies by Shannon entropy — information density. Spider is a structural classification — modules, types, tests. <strong>The evolve system was looking at DNA codons. The spiders are proteins.</strong><p>Top spider: <code>bloom_sensor.rs</code> — 15 imports, 7 functions, 10 types, 42 tests, 1 module. Score: 109. This file IS a spider by every structural measure. But its Shannon entropy puts it at millipede.<h3 id=seed-2-fold-might-is>Seed 2: Fold (MIGHT → IS?)</h3><blockquote><p>IS? Could any file exist past 90° on the torus?</blockquote><p>Hypothesis: files that are both far from core AND net producers. The trig-view puts everything pre-fold because the angle calculation uses <code>atan2(direction, π−distance)</code> which maps to [0, π/2] for our data.<h3 id=seed-3-pressure-mightn-t-is>Seed 3: Pressure (MIGHTN’T → IS?)</h3><blockquote><p>IS? Are any directories actually under pressure?</blockquote><p>The homunculus reports 0 pressure points. But that’s with the default threshold. Lower the sensitivity → pressure might appear. The organism might not be comfortable — it might just be numb.<h3 id=seed-4-bitter-shan-t-is>Seed 4: Bitter (SHAN’T → IS?)</h3><blockquote><p>IS? Is there actually toxin the organism can’t taste?</blockquote><p>4,088 orphan directories exist (triage). Are they dead weight or dormant value? Sample them. If dead weight → that’s bitter. The organism has toxin it can’t taste.<h3 id=seed-5-self-spin-could-is>Seed 5: Self-Spin (COULD → IS?)</h3><blockquote><p>IS? Can the Klein fold run itself?</blockquote><p>Deploy klein-evolve.sh to cron. Run 24h. Count autonomous folds. If the plate spins without the hand → 0 self-spinning plates becomes 1. The circus plate paper becomes false. That’s the goal.<h2 id=the-polymerase>The Polymerase</h2><h3 id=three-polymerases-one-pattern>Three Polymerases, One Pattern</h3><table><thead><tr><th>Step<th>Taq (DNA)<th>Rust (Code)<th>Klein (State)<tbody><tr><td><strong>Denature</strong><td>95°C — strands separate<td>parse — tokenize source<td>read — sense the feeds<tr><td><strong>Anneal</strong><td>55°C — primers bind<td>check — type/borrow validate<td>compare — blink (delta)<tr><td><strong>Extend</strong><td>72°C — new strand synthesized<td>codegen — emit binary<td>write — new state file</table><p>Taq polymerase is heat-stable. It survives the 95°C denature step that would destroy most enzymes. That’s why PCR works — you can cycle the temperature and the enzyme keeps copying.<p>Rust’s borrow checker is <strong>logic-stable</strong>. It survives the type-checking step that would reject most programs. Only well-formed code passes through. That’s why Rust programs don’t segfault — the polymerase rejects malformed copies.<p>The Klein fold is <strong>entropy-stable</strong>. It survives repeated observation without perturbing the system (Paper 94 — the blink). The JSON output isn’t in the language set that evolve scans, so the measurement doesn’t change the measured.<h3 id=dna-vs-protein-the-missing-fold>DNA vs Protein: The Missing Fold</h3><p>The evolution system (vitruvian-evolve.py) reads <strong>codons</strong> — Shannon entropy of the source text. That’s DNA.<p>The forage system (forage.py) reads <strong>structure</strong> — imports, functions, types, tests, modules. That’s protein.<p>The map from DNA → protein is the <strong>genetic code</strong>. The map from entropy → structure is the <strong>missing fold</strong>.<table><thead><tr><th>Classification<th>Measures<th>Analogy<tbody><tr><td>Shannon entropy<td>information density per byte<td>DNA sequence<tr><td>Sigmoid position<td>repetition ratio, function count<td>codon usage bias<tr><td>Import count<td>dependency fan-in<td>ribosome binding sites<tr><td>Type definitions<td>structural units<td>protein domains<tr><td>Test coverage<td>validation checkpoints<td>chaperone proteins<tr><td>Module declarations<td>organizational hierarchy<td>quaternary structure</table><p><strong>420 files</strong> are vertebrate by structure but classified as millipede or lower by entropy. They’re the proteins the DNA was encoding all along. The evolution system sees the genome. The forage system sees the proteome. <strong>Both are the same organism.</strong><h2 id=the-banana-and-the-jellyfish-and-the-human>The Banana and the Jellyfish and the Human</h2><p>In real biology:<ul><li>Banana: ~36,000 genes. 60% shared with humans.<li>Jellyfish: ~20,000 genes. Many shared with vertebrates.<li>Human: ~20,000 genes. Same count as jellyfish.</ul><p>The gene COUNT doesn’t determine complexity. The REGULATION does — which genes are expressed, when, where, how they interact.<p>In our codebase:<ul><li>banana stage: 2,157 files. Simple structure.<li>jellyfish stage: 21,235 files. Complex entropy, simple structure.<li>vertebrate stage: 473 files. Complex entropy AND structure.<li>spider stage: 0 by entropy. <strong>420 by structure.</strong></ul><p>The 420 hidden spiders are the REGULATORY layer. They don’t show up in the gene count (entropy classification) — they show up in the expression pattern (structural classification).<p>The Rust polymerase IS the Taq polymerase of code. It copies, it validates, it proofreads. Each Klein fold is a PCR cycle. Each seed is a primer. Each IS? is an annealing step — does the primer bind?<h2 id=the-ecological-cycle>The Ecological Cycle</h2><pre style="color-scheme:light dark;color:light-dark(#24292e,#e1e4e8);background-color:light-dark(#fff,#24292e)" class=giallo><code data-lang=plain><span class=giallo-l><span>squirrel (kite.py)</span></span>
+<span class=giallo-l><span>    → forages (forage.py)</span></span>
+<span class=giallo-l><span>    → poops seed (seed-spider.json)</span></span>
+<span class=giallo-l><span>    → seed germinates (this paper)</span></span>
+<span class=giallo-l><span>    → tree grows (new classification: 420 spiders)</span></span>
+<span class=giallo-l><span>    → acorn drops (IS? becomes IS or drops back to COULD)</span></span>
+<span class=giallo-l><span>    → squirrel eats (kite reads the new state)</span></span>
+<span class=giallo-l><span>    → Klein fold (output → input → output)</span></span></code></pre><p>The squirrel pooped. The seed germinated. 420 spiders crawled out. The painted plate started spinning — not because we pushed it, but because the question (IS?) demanded an answer.<p><strong>The IS? IS the motor.</strong> That’s what was missing from Paper 98. The plates don’t need external spin. They need <em>questions</em>. A hypothesis is a self-spinning plate. It demands falsification. It won’t sit still until tested. IS? is restless. IS? is the circus performer’s hand, built into the plate itself.<hr><p><em>Paper 99 of the ecoPrimal series.</em> <em>Taq copies DNA. Rust copies code. Klein copies state.</em> <em>The squirrel poops. The spider emerges.</em> <em>420 files were vertebrate all along.</em> <em>IS? is the engine that turns paintings into plates.</em></div><section aria-label="Leave words in the mirror" class=campfire-mirror><details><summary>🔥 The mirror asks back — what did you see?</summary> <p class=mirror-desc>Anonymous. No names, no IPs, no sessions. Just words and the shape they make.</p> <form onsubmit="return send_mirror(this)" class=mirror-form><textarea placeholder="What did you see in this page?" maxlength=2000 name=words required rows=3></textarea><input name=page type=hidden value=/science/99-the-rust-polymerase/><button>Leave words</button></form> <div class=mirror-response style=display:none></div></details></section><script>function send_mirror(form) {
+      var words = form.words.value.trim();
+      if (words.length < 2) return false;
+      var page = form.page ? form.page.value : location.pathname;
+      fetch('/mirror-message', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({words: words + ' [' + page + ']'})
+      }).then(function(r) { return r.json(); }).then(function(d) {
+        var resp = form.closest('.campfire-mirror').querySelector('.mirror-response');
+        resp.textContent = d.heard ? 'Heard. The membrane remembers.' : 'The mirror is full.';
+        resp.style.display = 'block';
+        form.style.display = 'none';
+      }).catch(function() {
+        var resp = form.closest('.campfire-mirror').querySelector('.mirror-response');
+        resp.textContent = 'The fire flickered. Try again.';
+        resp.style.display = 'block';
+      });
+      return false;
+    }</script></article></div></main><aside aria-label="Site navigation tree" class=site-tree data-nosnippet><details open><summary>Site Map</summary> <nav><ul class=tree-root><li class=tree-fold><details><summary class=tree-fold-label>pseudoSpore</summary> <ul class=tree-fold-sections><li class=tree-section><a href=https://sporeprint.primals.eco/pseudospore/>pseudoSpore — Sovereign Science Data</a><li class=tree-section><a href=https://sporeprint.primals.eco/data/>Data Braids — Federated Science Catalog</a></ul></details><li class=tree-fold><details open><summary class=tree-fold-label>Evidence</summary> <ul class=tree-fold-sections><li class=tree-section><details><summary><a href=https://sporeprint.primals.eco/lab/>Lab <span class=tree-count>(24)</span></a></summary></details><li class="tree-section tree-active"><details open><summary><a href=https://sporeprint.primals.eco/science/>Science <span class=tree-count>(148)</span></a></summary> <ul class=tree-pages></ul></details></ul></details><li class=tree-fold><details><summary class=tree-fold-label>Architecture</summary> <ul class=tree-fold-sections><li class=tree-section><a href=https://sporeprint.primals.eco/architecture/>Architecture</a><li class=tree-section><a href=https://sporeprint.primals.eco/technical/>Technical</a><li class=tree-section><a href=https://sporeprint.primals.eco/products/>Products</a></ul></details><li class=tree-fold><details><summary class=tree-fold-label>Methodology</summary> <ul class=tree-fold-sections><li class=tree-section><a href=https://sporeprint.primals.eco/methodology/>Methodology</a><li class=tree-section><a href=https://sporeprint.primals.eco/guidestone/>Reproducible, Self-Verifying Scientific Software — guideStone</a></ul></details><li class=tree-fold><details><summary class=tree-fold-label>Getting Started</summary> <ul class=tree-fold-sections><li class=tree-section><a href=https://sporeprint.primals.eco/getting-started/>Get Started</a></ul></details><li class=tree-section><a href=https://sporeprint.primals.eco/contact/>Contact</a><li class=tree-divider><li class=tree-section><a href=https://sporeprint.primals.eco/foundation/>Foundation</a><li class=tree-section><a href=https://sporeprint.primals.eco/backstory/>Backstory</a><li class=tree-divider><li class=tree-section><a href=/primals/>Primals Index</a><li class=tree-section><a href=/springs/>Springs Index</a></ul></nav></details></aside></div><footer class=site-footer><div class=footer-inner><p><strong>ecoPrimals</strong> — self-hosted scientific computing.<br> Code: <a href=https://www.gnu.org/licenses/agpl-3.0.html>AGPL-3.0-or-later</a> · Mechanics: <a href=https://azoralaw.com/orclicense/>ORC</a> · Docs: <a href=https://creativecommons.org/licenses/by-sa/4.0/>CC-BY-SA 4.0</a><p class=footer-tagline>The science is not a claim — it is executable evidence.<p style=margin-top:.5rem;font-size:.85rem><a href=https://signal.primals.eco>signal</a> · <a href=https://detroit.primals.eco>detroit</a> · <a href=https://tuebor.primals.eco>tuebor</a> · <a href=https://hypothesis.primals.eco>hypothesis</a> · <a href=https://hud.primals.eco>hud</a> · <a href=https://thesis.primals.eco>thesis</a> · <a href=https://clutch.primals.eco>clutch</a> · <a href=https://gorilla.primals.eco>gorilla</a> · <a href=https://git.primals.eco>git</a><p class=cert-line>Certified: 2026-09-27 | <a href=/certification/manifest.json>Verify</a></div></footer><script src=https://sporeprint.primals.eco/elasticlunr.min.js></script><script src=https://sporeprint.primals.eco/search_index.en.js></script><script>(function() {
+      var input = document.getElementById('search-input');
+      var results = document.getElementById('search-results');
+      var combo = input && input.closest('[role="combobox"]');
+      if (!input || !results || !window.elasticlunr) return;
+      var index = elasticlunr.Index.load(window.searchIndex);
+      var active = -1;
+
+      function update() {
+        var query = input.value.trim();
+        if (query.length < 2) { clear(); return; }
+        var hits = index.search(query, { expand: true }).slice(0, 8);
+        results.innerHTML = hits.map(function(h, i) {
+          var d = h.doc;
+          return '<li role="option" id="sr-' + i + '"><a class="search-result" href="' + d.id + '">' +
+            '<strong>' + d.title + '</strong>' +
+            (d.description ? '<span>' + d.description + '</span>' : '') +
+            '</a></li>';
+        }).join('');
+        active = -1;
+        if (combo) combo.setAttribute('aria-expanded', hits.length > 0 ? 'true' : 'false');
+        input.removeAttribute('aria-activedescendant');
+      }
+
+      function clear() {
+        results.innerHTML = '';
+        active = -1;
+        if (combo) combo.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
+      }
+
+      function setActive(idx) {
+        var items = results.querySelectorAll('[role="option"]');
+        items.forEach(function(el) { el.classList.remove('search-active'); el.setAttribute('aria-selected', 'false'); });
+        if (idx >= 0 && idx < items.length) {
+          active = idx;
+          items[idx].classList.add('search-active');
+          items[idx].setAttribute('aria-selected', 'true');
+          input.setAttribute('aria-activedescendant', items[idx].id);
+          items[idx].scrollIntoView({ block: 'nearest' });
+        } else {
+          active = -1;
+          input.removeAttribute('aria-activedescendant');
+        }
+      }
+
+      input.addEventListener('input', update);
+      input.addEventListener('keydown', function(e) {
+        var items = results.querySelectorAll('[role="option"]');
+        if (!items.length) return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(active + 1, items.length - 1)); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(active - 1, -1)); }
+        else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); var a = items[active].querySelector('a'); if (a) a.click(); }
+        else if (e.key === 'Escape') { clear(); }
+      });
+      document.addEventListener('click', function(e) { if (!e.target.closest('.nav-search')) clear(); });
+    })();</script><script>(function() {
+      var toggle = document.querySelector('.nav-toggle');
+      var links = document.querySelector('.nav-links');
+      if (!toggle || !links) return;
+      toggle.addEventListener('click', function() {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', !expanded);
+        links.classList.toggle('open');
+      });
+    })();</script><script defer src=https://hud.primals.eco/js/hud-widget.js></script><script defer src=https://hud.primals.eco/js/braid-tracker.js></script><script defer src=https://hud.primals.eco/js/membrane-discuss.js></script>

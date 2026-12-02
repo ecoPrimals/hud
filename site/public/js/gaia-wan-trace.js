@@ -83,8 +83,8 @@
   var ION_CHANNELS = [
     { from: 'northGate', to: 'eastGate', medium: 'ethernet', ion: 'Na+',
       latencyMs: 0.13, bandwidth: '1Gbps', cable: 'CAT6',
-      physicalM: 80, straightM: null, coilRatio: null,
-      anatomy: 'SMALL INTESTINE — 80m coiled through walls between houses. Surface area maximized.',
+      physicalM: 80, straightM: 15.24, coilRatio: 5.25,
+      anatomy: 'SMALL INTESTINE — 80m coiled through walls; ~50ft crow between adjacent houses. Surface area maximized.',
       color: '#d29922' },
     { from: 'northGate', to: 'golgi', medium: 'wireguard', ion: 'Ca2+',
       latencyMs: 39, bandwidth: '100Mbps', cable: 'VPN',

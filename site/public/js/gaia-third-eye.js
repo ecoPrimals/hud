@@ -189,7 +189,7 @@
       ctx.font = '7px "JetBrains Mono", monospace';
       ctx.textAlign = 'left';
       ctx.fillStyle = '#6e7681';
-      ctx.fillText('IMPRINT · ' + imprintData.ts.slice(11, 19) + ' UTC', 12, s.H - 50);
+      ctx.fillText('IMPRINT · ' + imprintData.ts.slice(11, 19) + ' EST', 12, s.H - 50);
       ctx.fillText('seed #' + (imprintData.seed >>> 0).toString(16).toUpperCase().slice(0, 8), 12, s.H - 40);
       ctx.fillText('era: ' + imprintData.era, 12, s.H - 30);
       ctx.fillText('face: ' + imprintData.face + ' · rot: ' + imprintData.rotX.toFixed(2) + '/' + imprintData.rotY.toFixed(2), 12, s.H - 20);
