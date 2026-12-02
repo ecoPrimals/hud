@@ -292,6 +292,10 @@
     if (window.GaiaOrreryOrbits && typeof window.GaiaOrreryOrbits.paint === 'function') {
       window.GaiaOrreryOrbits.paint(ctx, W, H);
     }
+    // GIS = FootPrint 3rd dim — green topo relief on the 3D-on-2D volume
+    if (window.GaiaFootprintRelief && typeof window.GaiaFootprintRelief.paint === 'function') {
+      window.GaiaFootprintRelief.paint(ctx, W, H);
+    }
     badge(ctx, W, H, usedWasm ? 'wasm' : 'emergency');
   }
 
