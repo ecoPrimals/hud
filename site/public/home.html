@@ -1190,14 +1190,18 @@ function triangulate() {
 }
 triangulate();
 </script>
-<script src="/js/organism-pi-body.js?v=70"></script>
+<script src="/js/organism-pi-body.js?v=71"></script>
 <script>
-// Mount the SAME nested π-body used by senses + litho desk — one image, all HUD doors
+// FRONT=GIS globe disc · BACK=π glass — same snowglobe as senses/litho
 (function mountSharedPiBody() {
   function go() {
     var host = document.getElementById('bubble');
     if (!host || !window.GaiaPiBody) return;
-    window.GaiaPiBody.mount(host, { rFrac: 0.52, label: 'perspective · at=home ≡ senses ≡ litho' });
+    window.GaiaPiBody.mount(host, {
+      mode: 'snowglobe',
+      rFrac: window.GaiaPiBody.EARTH_R_FRAC || 0.42,
+      label: 'at=home ≡ senses ≡ litho · snowglobe',
+    });
   }
   if (window.GaiaPiBody) go();
   else window.addEventListener('load', go);

@@ -1824,8 +1824,8 @@
   function ensureLithosphereScript() {
     // ONE image: shared π-body → petalTongue host → lithosphere face
     loadScriptOnce('organism-pi-body-js', [
-      '/static/js/organism-pi-body.js?v=70',
-      '/js/organism-pi-body.js?v=70',
+      '/static/js/organism-pi-body.js?v=71',
+      '/js/organism-pi-body.js?v=71',
     ], function () {
       loadScriptOnce(
         'gaia-pt-host-js',
@@ -1833,8 +1833,8 @@
         function () {
           if (W.GaiaLithosphere) return;
           loadScriptOnce('globe-lithosphere-js', [
-            '/static/js/globe-lithosphere.js?v=70',
-            '/js/globe-lithosphere.js?v=70',
+            '/static/js/globe-lithosphere.js?v=71',
+            '/js/globe-lithosphere.js?v=71',
           ]);
         },
       );

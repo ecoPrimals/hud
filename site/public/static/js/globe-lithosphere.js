@@ -208,51 +208,91 @@
   }
 
   /**
-   * ONE shared image — senses / litho desk / at=home all stamp GaiaPiBody.
-   * Fallback inline if organism-pi-body.js not loaded yet.
+   * SNOWGLOBE glass = BACK/cross π-body aligned to GIS Earth FRONT.
+   * R matches gaia-pt-host Earth disc (EARTH_R_FRAC = 0.42).
    */
-  function paintAtHomeOverlay(ctx, W, H) {
+  function paintSnowglobeGlass(ctx, W, H) {
     if (!ctx) return;
     var label = state.home && state.home.label ? state.home.label : '';
+    var rFrac = (window.GaiaPiBody && window.GaiaPiBody.EARTH_R_FRAC) || 0.42;
     if (window.GaiaPiBody && typeof window.GaiaPiBody.paint === 'function') {
       window.GaiaPiBody.paint(ctx, W, H, {
+        mode: 'snowglobe',
+        clear: false,
         label: label,
-        R: Math.min(W, H) * 0.52,
+        R: Math.min(W, H) * rFrac,
       });
       return;
     }
-    // Minimal fallback: center @ + edge only
     var cx = W / 2;
     var cy = H / 2;
-    var R = Math.min(W, H) * 0.52;
+    var R = Math.min(W, H) * rFrac;
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TAU);
-    ctx.strokeStyle = 'rgba(88,166,255,0.5)';
+    ctx.strokeStyle = 'rgba(248,81,73,0.6)';
     ctx.lineWidth = 2;
     ctx.stroke();
-    ctx.fillStyle = 'rgba(121,192,255,0.95)';
-    ctx.font = 'bold 28px "Courier New", monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('@', cx, cy);
-    ctx.font = '12px "Courier New", monospace';
-    ctx.fillText('GAIA@HOME · o.69.0.96.O', cx, cy - R * 0.62);
-    ctx.textAlign = 'start';
   }
 
-  /**
-   * Primary paint: WASM WebGL on gl canvas; light annotation on 2d.
-   */
-  function paintBreathOverlayOnly() {
-    var canvas2d = state.lastSphere2d;
+  function paintEarthThenGlass(canvas2d, canvasGl, forceEarth) {
     if (!canvas2d) return;
     var ctx = canvas2d.getContext('2d');
     if (!ctx) return;
-    // ALWAYS clear + stamp ONE shared π-body — same image as senses / at=home
-    // (IR/WASM may live on gl canvas; 2d HUD is the unified organism face)
-    ctx.clearRect(0, 0, canvas2d.width, canvas2d.height);
-    paintAtHomeOverlay(ctx, canvas2d.width, canvas2d.height);
-    badge(ctx, canvas2d.width, canvas2d.height, state.wasmPaintOk ? 'wasm' : 'emergency');
+    var W = canvas2d.width;
+    var H = canvas2d.height;
+    var Pt = window.GaiaPtHost;
+    var usedWasm = !!state.wasmPaintOk;
+
+    // FRONT = GIS Earth (FootPrint lithosphere). Prefer gl; else IR→2d.
+    if (forceEarth || state.frame % 8 === 0 || state.dragging || !state.wasmPaintOk) {
+      if (Pt && Pt.ready && state.litho) {
+        var binding = Pt.sphereBinding(state.litho, state.home, state.liveQuakes, state.crust);
+        var ir = Pt.renderWebgl(binding, 'lithosphere');
+        if (ir) {
+          var glOk = false;
+          if (canvasGl && !canvasGl._gaia2d) {
+            var probe =
+              canvasGl._gaiaGl ||
+              canvasGl.getContext('webgl', {
+                alpha: true,
+                antialias: true,
+                preserveDrawingBuffer: true,
+              });
+            if (probe) {
+              canvasGl._gaiaGl = probe;
+              glOk = !!Pt.paintWebglCanvas(canvasGl, ir);
+              usedWasm = glOk;
+            } else {
+              canvasGl._gaia2d = true;
+            }
+          }
+          if (!glOk) {
+            usedWasm = !!(Pt.paintIrCanvas2d && Pt.paintIrCanvas2d(canvas2d, ir));
+            state.irOn2d = usedWasm;
+          } else {
+            state.irOn2d = false;
+            ctx.clearRect(0, 0, W, H);
+          }
+          state.wasmPaintOk = usedWasm;
+        }
+      } else if (!state.irOn2d) {
+        drawEmergencyCanvas(ctx, W, H);
+      }
+    } else if (!state.irOn2d) {
+      ctx.clearRect(0, 0, W, H);
+    } else if (Pt && Pt.ready && state.litho) {
+      var binding2 = Pt.sphereBinding(state.litho, state.home, state.liveQuakes, state.crust);
+      var ir2 = Pt.renderWebgl(binding2, 'lithosphere');
+      if (ir2 && Pt.paintIrCanvas2d) Pt.paintIrCanvas2d(canvas2d, ir2);
+    }
+
+    // BACK/CROSS = π-body glass membrane (orthogonal snowglobe)
+    paintSnowglobeGlass(ctx, W, H);
+    badge(ctx, W, H, usedWasm ? 'wasm' : 'emergency');
+  }
+
+  function paintBreathOverlayOnly() {
+    paintEarthThenGlass(state.lastSphere2d, state.lastSphereGl, false);
   }
 
   function ensureBreathLoop() {
@@ -285,53 +325,8 @@
       canvasGl.height = H;
     }
 
-    var Pt = window.GaiaPtHost;
-    var usedWasm = false;
-    var irOn2d = false;
-
-    if (Pt && Pt.ready && state.litho) {
-      var binding = Pt.sphereBinding(state.litho, state.home, state.liveQuakes, state.crust);
-      // GPU shader uses static xyz; re-compile each ~8 frames when dragging
-      if (state.dragging || state.frame % 8 === 0 || !state.wasmPaintOk) {
-        var ir = Pt.renderWebgl(binding, 'lithosphere');
-        if (ir) {
-          // Real WebGL only on dedicated gl canvas (must not already be 2d-tainted)
-          var glOk = false;
-          if (canvasGl && !canvasGl._gaia2d) {
-            var probe =
-              canvasGl._gaiaGl ||
-              canvasGl.getContext('webgl', { alpha: true, antialias: true, preserveDrawingBuffer: true });
-            if (probe) {
-              canvasGl._gaiaGl = probe;
-              glOk = !!Pt.paintWebglCanvas(canvasGl, ir);
-              usedWasm = glOk;
-            } else {
-              canvasGl._gaia2d = true; // never retry WebGL on this element
-            }
-          }
-          // Visible dogfood: IR→2d on sphere cv (WebGL embeds often lack GPU here)
-          if (!glOk && canvas2d) {
-            usedWasm = !!(Pt.paintIrCanvas2d ? Pt.paintIrCanvas2d(canvas2d, ir) : Pt.paintWebglCanvas(canvas2d, ir));
-            irOn2d = usedWasm;
-          } else if (glOk) {
-            irOn2d = false;
-          }
-        }
-        state.wasmPaintOk = usedWasm;
-        state.irOn2d = irOn2d;
-      } else {
-        usedWasm = state.wasmPaintOk;
-        irOn2d = !!state.irOn2d;
-      }
-    }
-
-    if (canvas2d) {
-      var ctx = canvas2d.getContext('2d');
-      // ONE image on 2d HUD — clear always; WASM may live on gl canvas underneath
-      ctx.clearRect(0, 0, canvas2d.width, canvas2d.height);
-      paintAtHomeOverlay(ctx, canvas2d.width, canvas2d.height);
-      badge(ctx, canvas2d.width, canvas2d.height, usedWasm ? 'wasm' : 'emergency');
-    }
+    // FRONT GIS Earth + BACK π glass → snowglobe volume (not Mercator)
+    paintEarthThenGlass(canvas2d, canvasGl, true);
   }
 
   /** Mercator dogfood — PT SVG over merc canvas parent */
