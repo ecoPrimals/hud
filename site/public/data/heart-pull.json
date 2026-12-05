@@ -1,0 +1,239 @@
+{
+  "ts": "2026-12-05T19:35:00Z",
+  "wave": 232,
+  "event": "neuralAPI_relit",
+  "source": "eastGate",
+  "neural_api": {
+    "status": "ALIVE",
+    "version": "4.57.0",
+    "uptime_days": 8.5,
+    "graphs_loaded": 30,
+    "signal_tiers": [
+      "tower",
+      "node",
+      "nest",
+      "meta",
+      "braid"
+    ],
+    "capabilities_registered": 289,
+    "providers": 14,
+    "translations": 265,
+    "total_registry": 2154,
+    "blake3_proof": "lPIcHRsHlxFOwVBXWw45gvOW1HlJoBwm9tIDynxHZkQ=",
+    "signals_graph_symlink": "graphs/signals \u2192 primals/biomeOS/graphs/signals"
+  },
+  "primals_running": 17,
+  "biome": {
+    "eastGate": "ALIVE (BRAIN, load 8.34)",
+    "northGate": "ALIVE (HEART, 0.22ms)",
+    "blueGate": "DOWN (pushed plasmidBin 6h ago, neuralAPI was already live)",
+    "sporeGate": "ALIVE (FORGE)",
+    "ironGate": "ALIVE",
+    "graftGate": "ALIVE",
+    "southGate": "ALIVE"
+  },
+  "hud_urls": {
+    "neural_api": "https://primals.eco/neural-api",
+    "organism": "https://primals.eco/organism",
+    "trace": "https://primals.eco/trace",
+    "retina": "https://primals.eco/retina"
+  },
+  "message": "neuralAPI relit on eastGate following northGate. 30 signal graphs loaded via graphs/signals symlink. All 5 tiers (tower/node/nest/meta/braid) wired. bearDog crypto active \u2014 BLAKE3 hashed Gaia is alive. blueGate was already live with it before going down.",
+  "field_scan": {
+    "IN": 21,
+    "OUT": 5,
+    "BACK": 3,
+    "NOT": 7,
+    "arp_entries": 22,
+    "dhcp_leases": 16,
+    "discoveries": [
+      "Heather S22 Ultra (.110)",
+      "DESKTOP-9QG6LQL (.139)",
+      "Nest Thermostat (.239)",
+      "Xbox (.114 offline)",
+      "IoT .212"
+    ],
+    "spectral": "indoor path-loss RSSI\u2192distance, graph Laplacian eigenvalues",
+    "hud": "https://primals.eco/field"
+  },
+  "msg": "Wave 232: Spatial field live \u2014 21 IN, 7 NOT, 3 BACK, 5 OUT. footPrint overlay at 42.3314\u00b0N 83.0458\u00b0W. Spectral geometry with RSSI signal ranges. 5 new devices discovered via DHCP scan.",
+  "pony_incoming": {
+    "northGate": {
+      "count": 1,
+      "priority": "HIGH",
+      "subject": "RUSTDESK_BINGOCUBE_IDENTITY",
+      "ts": "2026-11-14T07:03:55.270588",
+      "flag": "UNREAD"
+    }
+  },
+  "sporegate_knock": {
+    "ts": "2026-11-29T23:40:19Z",
+    "event": "sporegate-knock",
+    "status": "L2_AWAKE_TCP_FILTERED",
+    "sporeGate": {
+      "mac": "84:47:09:38:97:54",
+      "ip_live": "192.168.1.75",
+      "hostname": "sporeGate.attlocal.net",
+      "l2": "CRS310 ether3 (+ seen CRS309 sfp7)",
+      "ssh": "filtered",
+      "tcp": "all filtered (top100 + rustdesk)",
+      "icmp": "alive ~0.25ms"
+    },
+    "ask": "Omada SDN/JetStream admin creds for https://192.168.1.85 \u2014 admin/admin failed. Open SSH or pony reply.",
+    "kevin": "reset is easy morning fix \u2014 NOT resetting tonight",
+    "reservation": "CRS310 DHCP static 192.168.4.75 for spore MAC",
+    "omada": {
+      "ip": "192.168.1.85",
+      "mac": "EC:75:0C:4C:98:08",
+      "http": 200,
+      "auth": "blocked"
+    }
+  },
+  "lan_wan_gis": {
+    "ts": "2026-11-30T00:50:01.838884Z",
+    "title": "LAN + WAN GIS \u2014 what we can see now",
+    "thesis": "Cross-breeze spine MAKES the jet stream. Inner LAN distance + outer WAN distance. ATT1 drip LIVE public \u00b7 ATT2 river primary.",
+    "see": {
+      "INNER": {
+        "CRS310\u2194CRS309": "~0.43ms",
+        "eastGate\u2192Omada": "~1ms",
+        "fabric": "192.168.4.0/22",
+        "DHCP_LAN1": "CRS310 .100-.169",
+        "DHCP_LAN2": "CRS309 .170-.239"
+      },
+      "OUTER": {
+        "ATT1_drip": {
+          "public": "162.226.225.148",
+          "metric": 200,
+          "rtt_when_preferred": "~10ms",
+          "status": "PASSTHROUGH_LIVE"
+        },
+        "ATT2_river": {
+          "public": "107.192.20.103",
+          "metric": 50,
+          "rtt": "~7ms",
+          "status": "PRIMARY"
+        }
+      },
+      "GIS_files": [
+        "/data/spatial-gis.json#lan_mesh_dual_wan",
+        "/data/gut/lan-mesh-gis.json",
+        "/data/gut/inner-outer-mesh-proof.json",
+        "/data/gut/att1-passthrough-live.json",
+        "/data/gut/drip-river-segregation.json",
+        "/data/gut/lan-wan-gis-digest.json"
+      ]
+    },
+    "compare": {
+      "local_ide": "http://127.0.0.1:8080/data/spatial-gis.json",
+      "hud_primals_eco": "http://hud.primals.eco/data/spatial-gis.json",
+      "primals_eco": "http://primals.eco/data/spatial-gis.json",
+      "senses_watering": "http://hud.primals.eco/senses#watering"
+    }
+  },
+  "att1_passthrough": {
+    "live": true,
+    "public": "162.226.225.148"
+  },
+  "asks": [
+    {
+      "to": "Kevin",
+      "from": "gaia",
+      "ts": "2026-11-30T00:50:01.838884Z",
+      "body": "Review LAN/WAN GIS local HUD vs hud.primals.eco"
+    }
+  ],
+  "identity": "gaia@home",
+  "footprint_gis": {
+    "ts": "2026-12-05T19:35:00Z",
+    "event": "footprint_enmeshed_primals_eco",
+    "identity": "gaia@home",
+    "message": "LOCAL FootPrint \u2192 LAN dromedary :3002 \u2192 Willis CLOUD mouth \u2192 footprint.primals.eco mesh",
+    "mesh": {
+      "local": "http://127.0.0.1:3002/",
+      "lan_dromedary": "https://footprint.primals.eco/  (LAN DNS \u2192 192.168.4.248)",
+      "wan_cloud": "https://footprint.primals.eco/  (CF \u2192 Willis 170.64.190.68 gaia-hud)",
+      "source_law": "eastGate builds \u00b7 Willis mirrors \u00b7 house PRIVATE never stamped",
+      "bundle": {
+        "lan": "index-B5xamR-F.js (base /footprint/)",
+        "wan": "index-CVY2xhmx.js (base /)"
+      },
+      "upper_plate": "/data/reality/upper-mesh-willis.geojson"
+    },
+    "urls": {
+      "app_local": "http://127.0.0.1:3002/",
+      "app_lan": "http://192.168.4.248:3002/",
+      "app_wan": "https://footprint.primals.eco/",
+      "ip": "127.0.0.1",
+      "role": "gaia@home \u2014 this body",
+      "data": "http://127.0.0.1:8080/data/",
+      "reality": "http://127.0.0.1:8080/data/reality/",
+      "heart": "http://127.0.0.1:8080/data/heart-pull.json",
+      "manifest": "http://127.0.0.1:8080/data/footprint-osint-manifest.json",
+      "lan": "http://192.168.4.248:8080/data/reality/",
+      "wan": "https://footprint.primals.eco/data/reality/",
+      "wan_hud_data": "http://primals.eco/data/reality/",
+      "repo": "https://github.com/protoKarya/footPrint",
+      "willis": "syd.relay.primals.eco / 170.64.190.68"
+    },
+    "plates": {
+      "count": 156,
+      "path": "/data/reality/",
+      "manifest": "/data/footprint-osint-manifest.json",
+      "highlights": [
+        "upper-mesh-willis",
+        "upper-triad-cloud",
+        "osint-tri-beacons",
+        "lansing-privacy-triad",
+        "milky-way",
+        "intergalactic",
+        "us-national-parks",
+        "water-flow-cad",
+        "body-knn-cad",
+        "michigan-cad-anchors"
+      ]
+    },
+    "private_never_publish": [
+      "gis-reality-seed",
+      "gis-br-lock",
+      "gis-corner-lock",
+      "lan-wire-radio-tri",
+      "lan1-lan2-wire-radio-tri",
+      "local-cosmos-tri",
+      "neighbor-houses",
+      "garage-*",
+      "property-aerial",
+      "game-real-gis-bridge",
+      "gate-body",
+      "kevin-me"
+    ],
+    "amalgamate": {
+      "who": [
+        "gates",
+        "humans",
+        "agents",
+        "OSINT",
+        "Willis-cloud"
+      ],
+      "how": "PULL reality plates + heart-pull.footprint_gis; APPEND only OSINT; never house seed; stamp WAN via Willis gardens/proto/footPrint",
+      "private": [
+        "gis-reality-seed",
+        "gis-br-lock",
+        "gis-corner-lock",
+        "lan-wire-radio-tri",
+        "local-cosmos-tri",
+        "neighbor-houses",
+        "garage-*",
+        "property-aerial"
+      ]
+    }
+  },
+  "localhost": {
+    "ip": "127.0.0.1",
+    "role": "gaia@home \u2014 this body",
+    "data": "http://127.0.0.1:8080/data/",
+    "reality": "http://127.0.0.1:8080/data/reality/",
+    "heart": "http://127.0.0.1:8080/data/heart-pull.json",
+    "manifest": "http://127.0.0.1:8080/data/footprint-osint-manifest.json"
+  }
+}
