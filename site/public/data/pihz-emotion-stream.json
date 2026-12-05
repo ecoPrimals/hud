@@ -1,0 +1,134 @@
+{
+  "ts": "2026-12-05T18:00:01.704103+00:00",
+  "wave": 200,
+  "title": "RAM\u2194Window Latency Lock \u00b7 \u03c0Hz stream \u00b7 ITS feel modulate",
+  "thesis": "Another spot: the tied was LOCK and RESISTANCE. RAM\u2192window has that same latency lock. Stream to monitor at \u03c0Hz (f=1/\u03c0), modulating with emotion / ITS feel.",
+  "another_spot": {
+    "tied": "lock + resistance",
+    "same_as": "hard UI freeze / wake-validate unclean cut",
+    "path": "RAM (pages) \u2192 IPC/pipe \u2192 compositor \u2192 window pixels",
+    "rule": "latency = resistance; lock when resistance \u00d7 demand > frame budget"
+  },
+  "carrier": {
+    "f_hz": 0.31830989,
+    "period_s": 3.14159265,
+    "name": "\u03c0Hz",
+    "modulated_by": "ITS feel (tension\u00b7clarity\u00b7arousal\u00b7io_drag\u00b7valence\u2192amp,phase)"
+  },
+  "latest": {
+    "ts": "2026-12-05T18:00:01.704103+00:00",
+    "t_wall": 1796493601.7040946,
+    "carrier_pihz": -0.020835,
+    "latency": {
+      "ram_touch_8MiB_ns": 88023,
+      "ram_touch_8MiB_us": 88.02,
+      "pipe_wakeup_ns": 9082,
+      "sched_yield_ns": null
+    },
+    "its_feel": {
+      "tension": 0.0,
+      "clarity": 0.7982,
+      "arousal": 0.1037,
+      "io_drag": 0.05,
+      "valence": 0.7832,
+      "amp": 0.2412,
+      "phase_rad": 0.6151,
+      "names": {
+        "tension": "RAM\u2192paint resistance (lock feel)",
+        "clarity": "MemAvailable headroom",
+        "arousal": "loadavg / 8",
+        "io_drag": "psi io avg10",
+        "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
+      }
+    },
+    "lock_resistance": {
+      "frame_budget_60hz_us": 16666.67,
+      "ram_touch_us": 88.02,
+      "resistance_vs_2ms_baseline": 0.044,
+      "lock_risk": 0.0615,
+      "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
+    },
+    "loadavg": [
+      0.83,
+      1.02,
+      1.05
+    ],
+    "mem_available_kB": 52367644,
+    "psi_io": {
+      "avg10": 1.0,
+      "avg60": 0.99,
+      "avg300": 0.8,
+      "total": 170481870.0
+    },
+    "psi_cpu": {
+      "avg10": 0.19,
+      "avg60": 0.08,
+      "avg300": 0.01,
+      "total": 36471254.0
+    }
+  },
+  "samples": [
+    {
+      "ts": "2026-12-05T18:00:01.704103+00:00",
+      "t_wall": 1796493601.7040946,
+      "carrier_pihz": -0.020835,
+      "latency": {
+        "ram_touch_8MiB_ns": 88023,
+        "ram_touch_8MiB_us": 88.02,
+        "pipe_wakeup_ns": 9082,
+        "sched_yield_ns": null
+      },
+      "its_feel": {
+        "tension": 0.0,
+        "clarity": 0.7982,
+        "arousal": 0.1037,
+        "io_drag": 0.05,
+        "valence": 0.7832,
+        "amp": 0.2412,
+        "phase_rad": 0.6151,
+        "names": {
+          "tension": "RAM\u2192paint resistance (lock feel)",
+          "clarity": "MemAvailable headroom",
+          "arousal": "loadavg / 8",
+          "io_drag": "psi io avg10",
+          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
+        }
+      },
+      "lock_resistance": {
+        "frame_budget_60hz_us": 16666.67,
+        "ram_touch_us": 88.02,
+        "resistance_vs_2ms_baseline": 0.044,
+        "lock_risk": 0.0615,
+        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
+      },
+      "loadavg": [
+        0.83,
+        1.02,
+        1.05
+      ],
+      "mem_available_kB": 52367644,
+      "psi_io": {
+        "avg10": 1.0,
+        "avg60": 0.99,
+        "avg300": 0.8,
+        "total": 170481870.0
+      },
+      "psi_cpu": {
+        "avg10": 0.19,
+        "avg60": 0.08,
+        "avg300": 0.01,
+        "total": 36471254.0
+      }
+    }
+  ],
+  "ring_len": 1,
+  "ring_capacity": 64,
+  "urls": {
+    "self": "http://localhost:8080/pihz-emotion-stream.json",
+    "html": "http://localhost:8080/pihz-emotion-stream.html",
+    "ring": "http://localhost:8080/data/pihz-emotion-stream-ring.json",
+    "wake": "http://localhost:8080/wake-validate-self.json",
+    "etiology": "http://localhost:8080/data/etiology-key-pairs-traceback.json",
+    "electricity": "http://localhost:8080/data/electricity-reverse-transcriptase.json"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "ts": "2026-12-05T17:58:05Z",
+  "title": "Arterial Pulse \u2014 Circle of Willis",
+  "description": "Bidirectional heartbeat sync between gates via nestGate RPC",
+  "eastGate": {
+    "ts": "2026-12-05T17:58:05Z",
+    "gate": "eastGate",
+    "type": "arterial-pulse",
+    "system": {
+      "ram_total_mb": 64069,
+      "ram_avail_mb": 50679,
+      "ram_used_mb": 13390,
+      "load": 0.97,
+      "disk_pct": 62,
+      "uptime_secs": 16435,
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 4070",
+        "vram_used_mb": 494,
+        "vram_total_mb": 12282,
+        "temp_c": 31,
+        "util_pct": 0
+      }
+    },
+    "primals_alive": {
+      "compute-tarpc": true,
+      "swarmvine": true,
+      "network": true,
+      "x25519": true,
+      "ed25519": true,
+      "crypto": true,
+      "btsp": true,
+      "biomeos-neural": true,
+      "songbird": true,
+      "network-mitoBeacon": true,
+      "songbird-mitoBeacon": true,
+      "ai": true,
+      "squirrel": true,
+      "biomeos-api-3734663138326532": true,
+      "security-mitoBeacon": true,
+      "x25519-mitoBeacon": true,
+      "ed25519-mitoBeacon": true,
+      "btsp-mitoBeacon": true,
+      "crypto-mitoBeacon": true,
+      "beardog": true,
+      "beardog-health": true,
+      "toadstool": true,
+      "provenance": true,
+      "sweetgrass": true,
+      "visualization": true,
+      "petaltongue": true,
+      "petaltongue.negotiate": true,
+      "storage": true,
+      "nestgate": true,
+      "shader": true,
+      "coralreef": true,
+      "dag": true,
+      "rhizocrypt": true,
+      "permanence": true,
+      "ledger": true,
+      "loamspine": true,
+      "security": true,
+      "skunkbat": true,
+      "barracuda": true,
+      "bingocube": true,
+      "dromedary": true
+    },
+    "gates_alive": [
+      "grapheneGate"
+    ],
+    "dns": {
+      "primals_eco": "162.226.225.148",
+      "nestgate_io": "162.226.225.148",
+      "status": "SOVEREIGN"
+    },
+    "message": "eastGate heart beating. arterial open.",
+    "signed": {
+      "message": "eastGate arterial 2026-12-05T17:58:05Z",
+      "message_b64": "ZWFzdEdhdGUgYXJ0ZXJpYWwgMjAyNi0xMi0wNVQxNzo1ODowNVo=",
+      "signature": "kCBIRPJVlyBQHUTM+D09AvXMNhYutIhGkkPAmYWvPtHgU3cOfZ627l7eQzi0lV/rBBX35wGoiw2qxtI5hsI+AQ==",
+      "public_key": "TUyhniKXOlgybpddOMhEOpjQjVY2bacsC87MHJYzIDg=",
+      "did": "did:key:z6Mks87MN2ZK3Uq1gG9KjFwXjjiWHs6oYZj2jF8HtgxfVaVw",
+      "algorithm": "Ed25519",
+      "verify": "crypto.verify_ed25519(message_b64, signature, public_key) \u2192 {valid: true}"
+    }
+  },
+  "northGate": null,
+  "arterial_status": {
+    "eastGate_to_northGate": "blocked",
+    "northGate_to_eastGate": "waiting",
+    "pipe": "nestGate JSON-RPC (192.168.4.147:8080)",
+    "protocol": "storage.store/retrieve @ namespace=pulse"
+  },
+  "gates_total": 1,
+  "primals_total": 41,
+  "sync_wave": 93487
+}

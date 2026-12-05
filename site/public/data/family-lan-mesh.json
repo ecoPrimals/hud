@@ -1,0 +1,240 @@
+{
+  "ok": true,
+  "ts": "2026-12-05T17:58:02Z",
+  "from": "eastGate",
+  "family_id": "mitoBeacon",
+  "trust": "family",
+  "cell_m": 1000,
+  "offer": "compute_and_coords",
+  "heard": [
+    "eastGate",
+    "northGate",
+    "sporeGate"
+  ],
+  "sharing_compute": [
+    "eastGate",
+    "northGate"
+  ],
+  "gates": [
+    {
+      "id": "eastGate",
+      "zone": "house1",
+      "role": "brain",
+      "trust": "family",
+      "cell_m": 1000,
+      "offer": "compute_and_coords",
+      "see": true,
+      "hear": true,
+      "talk": true,
+      "rtt_ms": 0.0,
+      "band": "same-switch",
+      "ears": [
+        "self"
+      ],
+      "compute": {
+        "shared": true,
+        "kind": "ollama",
+        "models": 41
+      }
+    },
+    {
+      "id": "northGate",
+      "zone": "house1",
+      "role": "heart",
+      "trust": "family",
+      "cell_m": 1000,
+      "offer": "compute_and_coords",
+      "see": true,
+      "hear": true,
+      "talk": true,
+      "rtt_ms": 0.34,
+      "band": "same-switch",
+      "ears": [
+        22,
+        8443,
+        8080,
+        11434,
+        7700,
+        8091
+      ],
+      "compute": {
+        "shared": true,
+        "kind": "ollama",
+        "models": 14
+      }
+    },
+    {
+      "id": "ironGate",
+      "zone": "house1",
+      "role": "forge",
+      "trust": "family",
+      "cell_m": 1000,
+      "offer": "compute_and_coords",
+      "see": false,
+      "hear": false,
+      "talk": false,
+      "rtt_ms": null,
+      "band": "silent",
+      "ears": [],
+      "compute": {
+        "shared": false,
+        "kind": "ollama",
+        "models": null
+      }
+    },
+    {
+      "id": "southGate",
+      "zone": "house2",
+      "role": "south-pole",
+      "trust": "family",
+      "cell_m": 1000,
+      "offer": "compute_and_coords",
+      "see": false,
+      "hear": false,
+      "talk": false,
+      "rtt_ms": null,
+      "band": "silent",
+      "ears": [],
+      "compute": {
+        "shared": false,
+        "kind": "ollama",
+        "models": null
+      }
+    },
+    {
+      "id": "sporeGate",
+      "zone": "house1",
+      "role": "forge",
+      "trust": "family",
+      "cell_m": 1000,
+      "offer": "compute_and_coords",
+      "see": true,
+      "hear": true,
+      "talk": true,
+      "rtt_ms": 0.16,
+      "band": "same-switch",
+      "ears": [
+        22
+      ],
+      "compute": {
+        "shared": false,
+        "kind": null,
+        "models": null
+      }
+    },
+    {
+      "id": "deckGate",
+      "zone": "house1",
+      "role": "display",
+      "trust": "family",
+      "cell_m": 1000,
+      "offer": "compute_and_coords",
+      "see": false,
+      "hear": false,
+      "talk": false,
+      "rtt_ms": null,
+      "band": "silent",
+      "ears": [],
+      "compute": {
+        "shared": false,
+        "kind": null,
+        "models": null
+      }
+    },
+    {
+      "id": "milkGate",
+      "zone": "house1",
+      "role": "milky-way",
+      "trust": "family",
+      "cell_m": 1000,
+      "offer": "compute_and_coords",
+      "see": false,
+      "hear": false,
+      "talk": false,
+      "rtt_ms": null,
+      "band": "silent",
+      "ears": [],
+      "compute": {
+        "shared": false,
+        "kind": null,
+        "models": null
+      }
+    },
+    {
+      "id": "graftGate",
+      "zone": "house1",
+      "role": "mac-mini",
+      "trust": "family",
+      "cell_m": 1000,
+      "offer": "compute_and_coords",
+      "see": false,
+      "hear": false,
+      "talk": false,
+      "rtt_ms": null,
+      "band": "silent",
+      "ears": [],
+      "compute": {
+        "shared": false,
+        "kind": "ollama",
+        "models": null
+      }
+    },
+    {
+      "id": "blueGate",
+      "zone": "house1",
+      "role": "windows",
+      "trust": "family",
+      "cell_m": 1000,
+      "offer": "compute_and_coords",
+      "see": false,
+      "hear": false,
+      "talk": false,
+      "rtt_ms": null,
+      "band": "silent",
+      "ears": [],
+      "compute": {
+        "shared": false,
+        "kind": null,
+        "models": null
+      }
+    },
+    {
+      "id": "grapheneGate",
+      "zone": "house2",
+      "role": "left-eye",
+      "trust": "family",
+      "cell_m": 1000,
+      "offer": "compute_and_coords",
+      "see": false,
+      "hear": false,
+      "talk": false,
+      "rtt_ms": null,
+      "band": "silent",
+      "ears": [],
+      "compute": {
+        "shared": false,
+        "kind": null,
+        "models": null
+      }
+    },
+    {
+      "id": "frameGate",
+      "zone": "house2",
+      "role": "face",
+      "trust": "family",
+      "cell_m": 1000,
+      "offer": "compute_and_coords",
+      "see": false,
+      "hear": false,
+      "talk": false,
+      "rtt_ms": null,
+      "band": "silent",
+      "ears": [],
+      "compute": {
+        "shared": false,
+        "kind": null,
+        "models": null
+      }
+    }
+  ]
+}
