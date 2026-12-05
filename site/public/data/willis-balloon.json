@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-05T18:28:01Z",
+  "ts": "2026-12-05T18:56:01Z",
   "type": "willis-balloon",
   "title": "inflate input > output",
   "inflations": [
@@ -92,16 +92,76 @@
         "git_commits_1h": "2",
         "drain_input": "44"
       }
+    },
+    {
+      "ts": "2026-12-05T18:35:01Z",
+      "input_bits": 4,
+      "output_bits": 3,
+      "balance": 1,
+      "arteries": {
+        "primals-membrane-notes": "0",
+        "primals-membrane-scan": "0",
+        "ecoPrimals-membrane": "0",
+        "golgi": "local::::0::::0.0 echo $(systemctl is-active caddy)::::$(df / --output=pcent|tail -1|tr -d ' ')::::$(awk '{print $1}' /proc/loadavg)::::$(find /opt/hud/public/data -name '*.json' 2>/dev/null|wc -l)",
+        "surfaces": "3/4",
+        "git_commits_1h": "3",
+        "drain_input": "52"
+      }
+    },
+    {
+      "ts": "2026-12-05T18:42:01Z",
+      "input_bits": 4,
+      "output_bits": 3,
+      "balance": 1,
+      "arteries": {
+        "primals-membrane-notes": "0",
+        "primals-membrane-scan": "0",
+        "ecoPrimals-membrane": "0",
+        "golgi": "local::::0::::0.0 echo $(systemctl is-active caddy)::::$(df / --output=pcent|tail -1|tr -d ' ')::::$(awk '{print $1}' /proc/loadavg)::::$(find /opt/hud/public/data -name '*.json' 2>/dev/null|wc -l)",
+        "surfaces": "3/4",
+        "git_commits_1h": "3",
+        "drain_input": "60"
+      }
+    },
+    {
+      "ts": "2026-12-05T18:49:01Z",
+      "input_bits": 4,
+      "output_bits": 3,
+      "balance": 1,
+      "arteries": {
+        "primals-membrane-notes": "0",
+        "primals-membrane-scan": "0",
+        "ecoPrimals-membrane": "0",
+        "golgi": "local::::0::::0.0 echo $(systemctl is-active caddy)::::$(df / --output=pcent|tail -1|tr -d ' ')::::$(awk '{print $1}' /proc/loadavg)::::$(find /opt/hud/public/data -name '*.json' 2>/dev/null|wc -l)",
+        "surfaces": "3/4",
+        "git_commits_1h": "3",
+        "drain_input": "72"
+      }
+    },
+    {
+      "ts": "2026-12-05T18:56:01Z",
+      "input_bits": 4,
+      "output_bits": 3,
+      "balance": 1,
+      "arteries": {
+        "primals-membrane-notes": "0",
+        "primals-membrane-scan": "0",
+        "ecoPrimals-membrane": "0",
+        "golgi": "local::::0::::0.0 echo $(systemctl is-active caddy)::::$(df / --output=pcent|tail -1|tr -d ' ')::::$(awk '{print $1}' /proc/loadavg)::::$(find /opt/hud/public/data -name '*.json' 2>/dev/null|wc -l)",
+        "surfaces": "3/4",
+        "git_commits_1h": "3",
+        "drain_input": "80"
+      }
     }
   ],
-  "total_inflations": 6,
+  "total_inflations": 10,
   "pressure": {
-    "total_input": 21,
-    "total_output": 10,
-    "balance": 11,
-    "ratio": 2.1,
+    "total_input": 37,
+    "total_output": 22,
+    "balance": 15,
+    "ratio": 1.68,
     "growing": true
   },
-  "arteries_open": 3,
+  "arteries_open": 4,
   "arteries_total": 7
 }
