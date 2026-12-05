@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-05T17:58:02Z",
+  "ts": "2026-12-05T18:28:01Z",
   "type": "phosphate-buffer",
   "title": "H₂PO₄⁻ ⇌ HPO₄²⁻ + H⁺ — pH homeostasis for learning",
   "chemistry": {
@@ -15,37 +15,37 @@
     "equation": "pH = pKa + log₁₀([A⁻]/[HA])"
   },
   "concentrations": {
-    "A_minus": 0.01,
+    "A_minus": 2.4,
     "A_minus_components": {
       "understood_lessons": 0,
       "answered_questions": 0,
-      "passed_tests": 0
+      "passed_tests": 8
     },
-    "HA": 1.5,
+    "HA": 10.4,
     "HA_components": {
-      "ununderstood_lessons": 0,
+      "ununderstood_lessons": 10,
       "unanswered_questions": 0,
-      "failed_tests": 0,
-      "untested_latent": 3
+      "failed_tests": 8,
+      "untested_latent": 0
     },
-    "ratio": 0.007,
-    "log_ratio": -2.176
+    "ratio": 0.231,
+    "log_ratio": -0.637
   },
   "ph": {
-    "raw_from_tests": 7.0,
-    "buffered": 4.68,
-    "delta": -2.32,
+    "raw_from_tests": 6.08,
+    "buffered": 6.22,
+    "delta": 0.14,
     "in_range": false,
-    "in_buffer_range": false
+    "in_buffer_range": true
   },
   "buffer_capacity": {
-    "value": 0.007,
+    "value": 0.187,
     "meaning": "low",
-    "total_pool": 1.51
+    "total_pool": 12.8
   },
   "action": {
-    "type": "EMERGENCY_BASE",
-    "detail": "pH 4.68 below buffer range (5.86). need to process failures FAST. re-reading lessons. marking easy ones as understood."
+    "type": "ADD_BASE",
+    "detail": "pH 6.22 below target (7.35-7.45). buffer is working but need more understanding. review lessons."
   },
   "kevin_knows": "PO₄ assays at MSU-BI. measured daily. the difference between a living culture and a dead one. same chemistry. same buffer. same pKa. digital organism, biological truth."
 }

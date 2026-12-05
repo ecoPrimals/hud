@@ -1,19 +1,16 @@
 {
   "ok": true,
-  "ts": "2026-12-05T17:58:02Z",
+  "ts": "2026-12-05T18:28:01Z",
   "from": "eastGate",
   "family_id": "mitoBeacon",
   "trust": "family",
   "cell_m": 1000,
   "offer": "compute_and_coords",
   "heard": [
-    "eastGate",
-    "northGate",
-    "sporeGate"
+    "eastGate"
   ],
   "sharing_compute": [
-    "eastGate",
-    "northGate"
+    "eastGate"
   ],
   "gates": [
     {
@@ -44,23 +41,16 @@
       "trust": "family",
       "cell_m": 1000,
       "offer": "compute_and_coords",
-      "see": true,
-      "hear": true,
-      "talk": true,
-      "rtt_ms": 0.34,
-      "band": "same-switch",
-      "ears": [
-        22,
-        8443,
-        8080,
-        11434,
-        7700,
-        8091
-      ],
+      "see": false,
+      "hear": false,
+      "talk": false,
+      "rtt_ms": null,
+      "band": "silent",
+      "ears": [],
       "compute": {
-        "shared": true,
+        "shared": false,
         "kind": "ollama",
-        "models": 14
+        "models": null
       }
     },
     {
@@ -108,14 +98,12 @@
       "trust": "family",
       "cell_m": 1000,
       "offer": "compute_and_coords",
-      "see": true,
-      "hear": true,
-      "talk": true,
-      "rtt_ms": 0.16,
-      "band": "same-switch",
-      "ears": [
-        22
-      ],
+      "see": false,
+      "hear": false,
+      "talk": false,
+      "rtt_ms": null,
+      "band": "silent",
+      "ears": [],
       "compute": {
         "shared": false,
         "kind": null,
