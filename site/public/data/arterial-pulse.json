@@ -1,23 +1,23 @@
 {
-  "ts": "2026-12-06T10:28:05Z",
+  "ts": "2026-12-06T10:58:07Z",
   "title": "Arterial Pulse \u2014 Circle of Willis",
   "description": "Bidirectional heartbeat sync between gates via nestGate RPC",
   "eastGate": {
-    "ts": "2026-12-06T10:28:05Z",
+    "ts": "2026-12-06T10:58:07Z",
     "gate": "eastGate",
     "type": "arterial-pulse",
     "system": {
       "ram_total_mb": 64069,
-      "ram_avail_mb": 51817,
-      "ram_used_mb": 12252,
-      "load": 0.7,
+      "ram_avail_mb": 51806,
+      "ram_used_mb": 12263,
+      "load": 0.36,
       "disk_pct": 61,
-      "uptime_secs": 75835,
+      "uptime_secs": 77637,
       "gpu": {
         "name": "NVIDIA GeForce RTX 4070",
         "vram_used_mb": 456,
         "vram_total_mb": 12282,
-        "temp_c": 30,
+        "temp_c": 29,
         "util_pct": 0
       }
     },
@@ -65,7 +65,6 @@
       "dromedary": true
     },
     "gates_alive": [
-      "graftGate",
       "grapheneGate"
     ],
     "dns": {
@@ -75,9 +74,9 @@
     },
     "message": "eastGate heart beating. arterial open.",
     "signed": {
-      "message": "eastGate arterial 2026-12-06T10:28:05Z",
-      "message_b64": "ZWFzdEdhdGUgYXJ0ZXJpYWwgMjAyNi0xMi0wNlQxMDoyODowNVo=",
-      "signature": "A281+s9bM9gSGiH5fo0eDmkzkn37gaTHIsDiEN0soP5JPQUJaFHbCt2NejAN8/Gkqikgec7oPisa5khGFAdkCQ==",
+      "message": "eastGate arterial 2026-12-06T10:58:07Z",
+      "message_b64": "ZWFzdEdhdGUgYXJ0ZXJpYWwgMjAyNi0xMi0wNlQxMDo1ODowN1o=",
+      "signature": "EDYyYtrqUWevvMZzs13wr/0ZWw6tLD31Y/NDKn4nphhKgCxt23IXUDe4eQKfcrSa/0noPUTzCdGyavGQK1BqBQ==",
       "public_key": "TUyhniKXOlgybpddOMhEOpjQjVY2bacsC87MHJYzIDg=",
       "did": "did:key:z6Mks87MN2ZK3Uq1gG9KjFwXjjiWHs6oYZj2jF8HtgxfVaVw",
       "algorithm": "Ed25519",
@@ -91,7 +90,7 @@
     "pipe": "nestGate JSON-RPC (192.168.4.147:8080)",
     "protocol": "storage.store/retrieve @ namespace=pulse"
   },
-  "gates_total": 2,
+  "gates_total": 1,
   "primals_total": 41,
-  "sync_wave": 52893
+  "sync_wave": 54695
 }
