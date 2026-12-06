@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-06T13:00:02Z",
+  "ts": "2026-12-06T13:28:06Z",
   "title": "Circle of Willis \u2014 Organism Circulation",
   "arteries": {
     "osint_blackholes": {
@@ -21,17 +21,25 @@
       "flow": 0,
       "unit": "topics",
       "healthy": false
+    },
+    "arterial_sync": {
+      "flow": 0,
+      "unit": "pulses/cycle",
+      "healthy": false,
+      "pipe": "nestGate RPC \u2192 northGate",
+      "gates_alive": 1,
+      "primals_alive": 41
     }
   },
   "veins": {
     "rss_drain": {
-      "flow": 1241,
+      "flow": 1242,
       "unit": "items",
-      "last_build": "Sun, 06 Dec 2026 12:56:02 +0000",
+      "last_build": "Sun, 06 Dec 2026 13:21:01 +0000",
       "healthy": true
     },
     "git_drain": {
-      "flow": 1,
+      "flow": 2,
       "unit": "commits/hr",
       "healthy": true
     },
@@ -45,7 +53,7 @@
   "reroutes": [],
   "circulation": {
     "input_rate": 0,
-    "output_rate": 1242,
+    "output_rate": 1244,
     "healthy": true
   },
   "philosophy": {
