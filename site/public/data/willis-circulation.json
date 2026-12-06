@@ -1,11 +1,11 @@
 {
-  "ts": "2026-12-06T14:00:01Z",
+  "ts": "2026-12-06T14:28:06Z",
   "title": "Circle of Willis \u2014 Organism Circulation",
   "arteries": {
     "osint_blackholes": {
-      "flow": 0,
+      "flow": 81,
       "unit": "files/hr",
-      "healthy": false
+      "healthy": true
     },
     "nutrient_processing": {
       "flow": 0,
@@ -21,13 +21,21 @@
       "flow": 0,
       "unit": "topics",
       "healthy": false
+    },
+    "arterial_sync": {
+      "flow": 0,
+      "unit": "pulses/cycle",
+      "healthy": false,
+      "pipe": "nestGate RPC \u2192 northGate",
+      "gates_alive": 1,
+      "primals_alive": 41
     }
   },
   "veins": {
     "rss_drain": {
-      "flow": 1242,
+      "flow": 1243,
       "unit": "items",
-      "last_build": "Sun, 06 Dec 2026 13:56:01 +0000",
+      "last_build": "Sun, 06 Dec 2026 14:21:01 +0000",
       "healthy": true
     },
     "git_drain": {
@@ -41,12 +49,16 @@
       "healthy": true
     }
   },
-  "blockages": [],
-  "reroutes": [],
+  "blockages": [
+    "Digestion blocked: intake flowing but nutrients stuck"
+  ],
+  "reroutes": [
+    "Trigger manual nutrient processing"
+  ],
   "circulation": {
-    "input_rate": 0,
-    "output_rate": 1244,
-    "healthy": true
+    "input_rate": 81,
+    "output_rate": 1245,
+    "healthy": false
   },
   "philosophy": {
     "blackholes": "OSINT sources = gravitational wells pulling data IN",
