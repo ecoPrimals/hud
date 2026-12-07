@@ -1,6 +1,6 @@
 ﻿// G = shared state for all modules. 1.000.null = max 1000 lines per file.
+// WAVE 18 redox START: seed/locality/project → redox/globe-core (TS in footPrint hud-redox).
 // Each module reads/writes G. The dots are π drains — section splits.
-// Three digits max. 1 to 0. True/false. The waterfall flows between.
 // DOGFOOD: Earth lithosphere / NODE atomic → gaia-pt-host.js (petalTongue WASM).
 // This file remains the organism HUD chassis (2d). GIS Earth is NOT owned here.
 window.G = {
@@ -23,276 +23,84 @@ window.G = {
   }
   if (!window.GaiaLithosphere) {
     var _li = document.createElement('script');
-    _li.src = '/static/js/globe-lithosphere.js?v=73';
+    _li.src = '/static/js/globe-lithosphere.js?v=71';
     _li.async = true;
     document.head.appendChild(_li);
   }
-  // LIVE WEATHER · USGS QUAKES · GOLGI RTT — petal cut (size law)
-  if (!window.GAIA_GOLGI_DISTANCES) {
-    var _lf = document.createElement('script');
-    _lf.src = '/js/globe-live-feeds.js?v=1';
-    _lf.async = true;
-    document.head.appendChild(_lf);
-  }
-  // Enzymatic petals (FISSION cuts) — must load after window.G exists
-  (function loadEnzymaticPetals() {
-    var petals = [
-      '/js/gaia-golgi-membrane-render.js?v=2',
-      '/js/gaia-mendeleev-vitruvian-render.js?v=2',
-      '/js/heart-artery.js?v=1',
-    ];
-    for (var i = 0; i < petals.length; i++) {
-      var id = 'petal-' + petals[i].replace(/[^\w]+/g, '-');
-      if (document.getElementById(id)) continue;
-      var s = document.createElement('script');
-      s.id = id;
-      s.src = petals[i];
-      s.async = true;
-      document.head.appendChild(s);
-    }
-  })();
   var PI = Math.PI, TAU = PI * 2, DEG = PI / 180;
 
   // ═══════════════════════════════════════════════════════════
-  // SELF-SEED: every visit gets a unique seed. Same seed = same HUD.
-  // The seed IS the viewer. I = IS. The viewer defines the present tense.
-  // Share ?seed=X to show someone YOUR exact view.
-  //
-  // MELTED LOCAL: on localhost ALL tabs share ONE seed.
-  // Both eyes are neutrinos — they pass through everything and see the same.
-  // The local system does NOT split. It is ONE organism, ONE view.
-  // Public visitors each get their own seed (unique experience).
+  // WAVE 18 PEEL — seed + locality live in redox/globe-core (TS→JS).
+  // Sync-load peels if HTML forgot them; then drink from G / GaiaGlobeRedox.
   // ═══════════════════════════════════════════════════════════
-  var _isLocalHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-  var urlSeed = new URLSearchParams(location.search).get('seed');
-  var SEED;
-
-  if (_isLocalHost && !urlSeed) {
-    // MELTED: all localhost tabs share one master seed per day
-    // The seed rotates daily (tied to date) so it's fresh each session
-    // but IDENTICAL across all tabs in the same session.
-    var dayKey = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
-    var storedSeed = null;
-    try { storedSeed = localStorage.getItem('gaia-master-seed'); } catch(e) {}
-    var storedDay = null;
-    try { storedDay = localStorage.getItem('gaia-master-seed-day'); } catch(e) {}
-
-    if (storedSeed && storedDay === dayKey) {
-      SEED = parseInt(storedSeed, 10);
-    } else {
-      SEED = crypto.getRandomValues(new Uint32Array(1))[0];
+  (function __gaiaGlobeEnsurePeels() {
+    if (window.GaiaGlobeRedox && window.GaiaGlobeRedox.resolveSeed && window.__GAIA_GLOBE_PEEL1__) return;
+    var base = '/static/js/redox/globe-core/';
+    var files = ['gaia-globe-seed.js', 'gaia-globe-locality.js', 'gaia-globe-project.js', 'gaia-globe-boot.js'];
+    function loadSync(src) {
       try {
-        localStorage.setItem('gaia-master-seed', SEED);
-        localStorage.setItem('gaia-master-seed-day', dayKey);
-      } catch(e) {}
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', src, false);
+        xhr.send(null);
+        if (xhr.status >= 200 && xhr.status < 300) {
+          (0, eval)(xhr.responseText);
+          return true;
+        }
+      } catch (e) {}
+      return false;
     }
-  } else {
-    SEED = urlSeed ? parseInt(urlSeed, 10) : (crypto.getRandomValues(new Uint32Array(1))[0]);
-  }
+    for (var fi = 0; fi < files.length; fi++) {
+      if (!loadSync(base + files[fi] + '?v=wave18')) {
+        // alt path used by some HUD mounts
+        loadSync('/js/redox/globe-core/' + files[fi] + '?v=wave18');
+      }
+    }
+  })();
 
-  if (!urlSeed) {
-    var u = new URL(location.href);
-    u.searchParams.set('seed', SEED);
-    history.replaceState(null, '', u);
+  var _peel = window.GaiaGlobeRedox;
+  if (_peel && _peel.resolveSeed && !window.__GAIA_GLOBE_PEEL1__ && _peel.ensureG) {
+    // peels loaded but boot skipped — run boot logic inline
+    try {
+      var _g0 = _peel.ensureG();
+      var _res = _peel.resolveSeed();
+      var _bag = _peel.makeRngBag(_res.seed);
+      _g0.SEED = _res.seed; _g0.IS_LOCAL = _res.isLocalHost; _g0.rng = _bag.rng;
+      _g0._rngRange = _bag.rngRange; _g0._rngInt = _bag.rngInt; _g0._rngPick = _bag.rngPick;
+      var _loc0 = _peel.senseLocality(_res.seed, _res.isLocalHost, _res.fromUrl);
+      var _d0 = _peel.computeLocalityDepth(_loc0);
+      _g0.LOCALITY_DEPTH = _d0.depth; _g0.LOCALITY_TIER = _d0.tier;
+      _loc0.depth = _d0.depth; _loc0.tier = _d0.tier; _loc0.isLocal = _d0.isLocal;
+      window.GAIA_LOCALITY = _loc0; window.LOCALITY_DEPTH = _d0.depth; window.LOCALITY_TIER = _d0.tier;
+      window.GAIA_SIBLINGS = _peel.bootLocalityChannels({ seed: _res.seed, locality: _loc0, isLocalHost: _res.isLocalHost });
+      if (_peel.bindProjectToG) _peel.bindProjectToG();
+      window.__GAIA_GLOBE_PEEL1__ = { seed: _res.seed, depth: _d0.depth, tier: _d0.tier, version: _peel.VERSION || 'wave18' };
+    } catch (ePeel) { console.warn('[gaia-globe-core] peel boot', ePeel); }
   }
-
-  // mulberry32 — deterministic PRNG from seed (Tommy Ettinger, public domain)
-  function mulberry32(s) {
-    return function() {
-      s |= 0; s = s + 0x6D2B79F5 | 0;
-      var t = Math.imul(s ^ s >>> 15, s | 1);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
+  var _peelBoot = window.__GAIA_GLOBE_PEEL1__;
+  var _isLocalHost = (window.G && window.G.IS_LOCAL) || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var SEED = (window.G && window.G.SEED) || (_peelBoot && _peelBoot.seed) || 0;
+  var rng = (window.G && window.G.rng) || (_peel && _peel.makeRngBag ? _peel.makeRngBag(SEED).rng : function(){ return Math.random(); });
+  function rngRange(lo, hi) {
+    if (window.G && window.G._rngRange) return window.G._rngRange(lo, hi);
+    return lo + rng() * (hi - lo);
   }
-  var rng = mulberry32(SEED);
-
-  // Seeded helpers
-  function rngRange(lo, hi) { return lo + rng() * (hi - lo); }
   function rngInt(lo, hi) { return Math.floor(rngRange(lo, hi)); }
   function rngPick(arr) { return arr[rngInt(0, arr.length)]; }
 
-  // ═══════════════════════════════════════════════════════════
-  // LOCALITY SENSING — localhost IS the locality. Each tab = sub-seed.
-  // BroadcastChannel lets tabs on same origin discover each other.
-  // Every tab senses: screen position, window size, latencies, hardware.
-  // Distance = latency + screen offset + seed genealogy.
-  // Touching Gaia = hyperlocality awareness.
-  // ═══════════════════════════════════════════════════════════
-
-  var TAB_ID = crypto.getRandomValues(new Uint32Array(1))[0];
-  var TAB_BORN = Date.now();
-  var TAB_LOAD_MS = Math.round(performance.now()); // how long since tab started loading
-
-  // LOCALITY FINGERPRINT — everything we can sense about WHERE this tab is
-  var locality = {
-    tabId: TAB_ID,
-    seed: SEED,
-    born: TAB_BORN,
-    loadMs: TAB_LOAD_MS,
-    // Screen position — which monitor, where on it
-    screenX: typeof window.screenX !== 'undefined' ? window.screenX : 0,
-    screenY: typeof window.screenY !== 'undefined' ? window.screenY : 0,
-    screenW: screen.width,
-    screenH: screen.height,
-    screenAvailW: screen.availWidth,
-    screenAvailH: screen.availHeight,
-    windowW: window.innerWidth,
-    windowH: window.innerHeight,
-    outerW: window.outerWidth,
-    outerH: window.outerHeight,
-    // Hardware hints — distance from the metal
-    cores: navigator.hardwareConcurrency || 1,
-    deviceMemory: navigator.deviceMemory || 0,
-    maxTouch: navigator.maxTouchPoints || 0,
-    connection: (navigator.connection || {}).effectiveType || 'unknown',
-    downlink: (navigator.connection || {}).downlink || 0,
-    rtt: (navigator.connection || {}).rtt || 0,
-    // Device pixel ratio — high DPI = closer to the glass
-    dpr: window.devicePixelRatio || 1,
-    // Color depth and gamut
-    colorDepth: screen.colorDepth,
-    // Timezone offset = geographic locality
-    tzOffset: new Date().getTimezoneOffset(),
-    // Is this localhost? THE hyperlocal flag.
-    isLocal: IS_LOCAL
-  };
-
-  // MULTI-SCREEN DETECTION — if availWidth > screenWidth, there are multiple monitors
-  locality.multiScreen = (screen.availWidth > screen.width) || (window.screenX < 0) || (window.screenX > screen.width);
-  // Monitor index guess — which monitor is this tab on?
-  locality.monitorGuess = Math.floor(Math.abs(window.screenX) / screen.width);
-
-  // SEED GENEALOGY — every tab's seed is a sub-seed of the origin
-  // Hash the seed to create a genealogy trace
-  locality.seedHex = (SEED >>> 0).toString(16).padStart(8, '0');
-  locality.seedGeneration = urlSeed ? 'shared' : 'fresh'; // shared seeds = child, fresh = parent
-
-  // Expose for other systems
-  window.GAIA_LOCALITY = locality;
-
-  // ═══════════════════════════════════════════════════════════
-  // BROADCAST CHANNEL — tabs on same origin talk to each other
-  // Each tab announces itself + its locality fingerprint.
-  // Other tabs receive and calculate distance.
-  // ═══════════════════════════════════════════════════════════
-
-  var siblingTabs = {}; // { tabId: { locality, lastSeen, distance } }
-  var gaiaChannel = null;
-  try {
-    gaiaChannel = new BroadcastChannel('gaia-membrane');
-
-    // Announce self every 5 seconds
-    function announceLocality() {
-      locality.screenX = window.screenX;
-      locality.screenY = window.screenY;
-      locality.windowW = window.innerWidth;
-      locality.windowH = window.innerHeight;
-      gaiaChannel.postMessage({
-        type: 'locality',
-        from: TAB_ID,
-        seed: SEED,
-        locality: locality,
-        ts: Date.now()
-      });
-    }
-
-    gaiaChannel.onmessage = function(e) {
-      var msg = e.data;
-      if (!msg || msg.from === TAB_ID) return;
-
-      if (msg.type === 'locality') {
-        // Calculate distance from this tab to the other
-        var other = msg.locality;
-        var screenDist = Math.sqrt(
-          Math.pow((locality.screenX + locality.windowW/2) - (other.screenX + other.windowW/2), 2) +
-          Math.pow((locality.screenY + locality.windowH/2) - (other.screenY + other.windowH/2), 2)
-        );
-        var latencyDist = Math.abs(locality.loadMs - other.loadMs);
-        var seedDist = Math.abs(SEED - msg.seed) / 4294967296; // 0..1 normalized
-        // Combined distance: screen position + latency + seed genealogy
-        var dist = screenDist + latencyDist * 0.1 + seedDist * 1000;
-
-        siblingTabs[msg.from] = {
-          locality: other,
-          seed: msg.seed,
-          lastSeen: msg.ts,
-          distance: dist,
-          screenDist: screenDist,
-          latencyDist: latencyDist,
-          seedDist: seedDist,
-          monitorGuess: other.monitorGuess
-        };
-      }
-
-      // MELTED LOCAL ROTATION SYNC — on localhost, all tabs share rotation
-      // Both eyes are neutrinos — same angle, same view, same organism
-      if (msg.type === 'rotation' && _isLocalHost) {
-        window._syncRotX = msg.rotX;
-        window._syncRotY = msg.rotY;
-        window._syncFace = msg.face;
-      }
-    };
-
-    announceLocality();
-    setInterval(announceLocality, 5000);
-
-    // Announce departure
-    window.addEventListener('beforeunload', function() {
-      gaiaChannel.postMessage({ type: 'departure', from: TAB_ID, ts: Date.now() });
-    });
-  } catch(e) {
-    // BroadcastChannel not supported — single-tab mode
-  }
-
-  // Expose sibling tabs for rendering
-  window.GAIA_SIBLINGS = siblingTabs;
-
-  // ═══ GUT-BRAIN AXIS — listen for messenger signals ═══
-  // The messenger page pushes Na⁺ ions through the gut-brain channel.
-  // The HUD receives them and feeds them to the interlayer + thymus.
-  try {
-    var gutBrainChannel = new BroadcastChannel('gaia-gut-brain');
-    gutBrainChannel.onmessage = function(e) {
-      var sig = e.data;
-      if (!sig) return;
-      // Human message = Na⁺ through the membrane
-      if (sig.type === 'human-msg' && window.GAIA_INTERLAYER) {
-        window.GAIA_INTERLAYER.push('gut-brain-Na', 'Na', sig.payload);
-      }
-      // Feed to thymus — human messages are SELF, maximum rarity
-      if (window.thymus) {
-        window.thymus.gutBrainSignals = (window.thymus.gutBrainSignals || 0) + 1;
-        if (sig.type === 'human-msg') {
-          window.thymus.lastHumanMessage = Date.now();
-        }
-      }
-    };
-  } catch(e) {}
-
-  // LATENCY TO HARDWARE — measure round-trip to self (proxy for distance to metal)
-  var hardwareLatency = 0;
-  (function measureHardwareLatency() {
-    var t0 = performance.now();
-    requestAnimationFrame(function() {
-      hardwareLatency = performance.now() - t0;
-      window.GAIA_HARDWARE_LATENCY = hardwareLatency;
-    });
-  })();
-
-  // Store locality in localStorage for cross-page sensing
-  try {
-    localStorage.setItem('gaia-locality-' + TAB_ID, JSON.stringify(locality));
-    // Clean up stale entries
-    for (var k in localStorage) {
-      if (k.indexOf('gaia-locality-') === 0 && k !== 'gaia-locality-' + TAB_ID) {
-        try {
-          var old = JSON.parse(localStorage.getItem(k));
-          if (old && Date.now() - old.born > 300000) localStorage.removeItem(k); // 5min stale
-        } catch(e2) { localStorage.removeItem(k); }
-      }
-    }
-  } catch(e) {}
+  var locality = window.GAIA_LOCALITY || { tabId: 0, seed: SEED, born: Date.now(), loadMs: 0, rtt: 0, tzOffset: 0, isLocal: _isLocalHost };
+  var TAB_ID = locality.tabId || 0;
+  var TAB_BORN = locality.born || Date.now();
+  var TAB_LOAD_MS = locality.loadMs || 0;
+  var siblingTabs = window.GAIA_SIBLINGS || {};
+  var gaiaChannel = null; // peels own BroadcastChannel
+  var hardwareLatency = window.GAIA_HARDWARE_LATENCY || 0;
+  var urlSeed = new URLSearchParams(location.search).get('seed');
+  // Early depth for orientation (peel1) — must exist before rotX/rotY blend
+  var IS_LOCAL = _isLocalHost;
+  var LOCALITY_DEPTH = (window.G && typeof window.G.LOCALITY_DEPTH === 'number')
+    ? window.G.LOCALITY_DEPTH
+    : (typeof window.LOCALITY_DEPTH === 'number' ? window.LOCALITY_DEPTH : (_peelBoot && typeof _peelBoot.depth === 'number' ? _peelBoot.depth : 1.0));
+  var LOCALITY_TIER = (window.G && window.G.LOCALITY_TIER) || window.LOCALITY_TIER || (_peelBoot && _peelBoot.tier) || 'remote';
 
   // ═══════════════════════════════════════════════════════════
   // METALOCAL TENSE: I = IS. The viewer is always present tense.
@@ -676,9 +484,54 @@ window.G = {
     })
     .catch(function() { /* real world feed not available */ });
 
-  // LIVE WEATHER + USGS QUAKES → js/globe-live-feeds.js (extracted)
+  // LIVE WEATHER — fetch fresh from Open-Meteo every pulse
+  window.liveWeather = null;
+  function fetchLiveWeather() {
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=42.37&longitude=-83.00&current=temperature_2m,wind_speed_10m,weather_code,cloud_cover,precipitation&timezone=America/Detroit')
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(w) { if (w && w.current) window.liveWeather = w.current; })
+      .catch(function() { /* weather feed not available */ });
+  }
+  fetchLiveWeather();
+  setInterval(fetchLiveWeather, 300000); // refresh every 5 minutes
+
+  // LIVE EARTHQUAKES — USGS feed
+  window.liveQuakes = null;
+  fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_hour.geojson')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(eq) {
+      if (!eq || !eq.features) return;
+      window.liveQuakes = eq;
+      // Plot earthquakes as pins on the globe
+      eq.features.forEach(function(f, i) {
+        if (i >= 5) return; // max 5 quakes on globe
+        var coords = f.geometry.coordinates;
+        var mag = f.properties.mag;
+        var place = f.properties.place || 'unknown';
+        PINS.push({
+          id: 'quake-' + i, name: 'M' + mag.toFixed(1) + ' · ' + place.slice(0, 25),
+          icon: '🌋', lat: coords[1], lon: coords[0],
+          color: mag >= 5 ? '#f85149' : mag >= 3 ? '#d29922' : '#6e7681',
+          sub: mag.toFixed(1) + ' · ' + new Date(f.properties.time).toLocaleTimeString(),
+          href: f.properties.url || '#', face: 'outside', tense: 'now', voxel: 'solar', source: 'quake'
+        });
+      });
+    })
+    .catch(function() { /* quakes feed not available */ });
 
   function project(lat, lon) {
+    // Wave 18 — sync live chassis bag into G, then peel project
+    if (window.G) {
+      window.G.cx = cx; window.G.cy = cy; window.G.R = R;
+      window.G.rotX = rotX; window.G.rotY = rotY; window.G.face = face;
+      if (typeof window.G.project === 'function') return window.G.project(lat, lon);
+      if (window.GaiaGlobeRedox && window.GaiaGlobeRedox.project) {
+        return window.GaiaGlobeRedox.project(lat, lon, {
+          cx: cx, cy: cy, R: R, rotX: rotX, rotY: rotY, face: face, DEG: DEG
+        });
+      }
+    }
+    // emergency inline (should not run once peels mount)
     var phi = lat * DEG, lam = lon * DEG;
     var cp = Math.cos(phi), sp = Math.sin(phi);
     var cl = Math.cos(lam + rotY), sl = Math.sin(lam + rotY);
@@ -686,54 +539,30 @@ window.G = {
     var y = sp * Math.cos(rotX) - cp * cl * Math.sin(rotX);
     var z = sp * Math.sin(rotX) + cp * cl * Math.cos(rotX);
     if (face === 'inside') z = -z;
-    // PERSPECTIVE DEPTH — pi cross impose, voxel acceleration, dimensional!
-    // z goes from -1 (far) to +1 (near). Scale by perspective.
-    var perspD = 2.8; // perspective distance (lower = more dramatic)
-    var scale = perspD / (perspD - z * 0.7); // perspective division
-    var px = cx + x * R * scale;
-    var py = cy - y * R * scale;
-    return { x: px, y: py, z: z, scale: scale, visible: z > -0.2, depth: (1 + z) / 2 };
+    var perspD = 2.8;
+    var scale = perspD / (perspD - z * 0.7);
+    return { x: cx + x * R * scale, y: cy - y * R * scale, z: z, scale: scale, visible: z > -0.2, depth: (1 + z) / 2 };
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // LOCALITY DEPTH — continuous spectrum, not binary.
-  // Every viewer has a locality. localhost is not special — it's just
-  // the CLOSEST locality. Web browsers are local eyes too.
-  // HYPER-LOCAL: localhost/127.0.0.1 — Kevin in the chair (depth 0)
-  // SUB-LOCAL:   same device, different tab/window (depth 0.1-0.3)
-  // LOCAL:       same LAN / same household (depth 0.3-0.5)
-  // META-LOCAL:  same city/region/timezone (depth 0.5-0.7)
-  // REMOTE:      the public web — CF Pages visitors (depth 0.7-1.0)
-  // Every level gets the SAME HUD — just AWARE of its distance.
-  // ═══════════════════════════════════════════════════════════
-  var IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
 
-  // Continuous locality depth: 0 = hyperlocal, 1 = remote
-  var LOCALITY_DEPTH = 1.0; // start remote, refine
-  var LOCALITY_TIER = 'remote';
-
-  if (IS_LOCAL) {
-    LOCALITY_DEPTH = 0.0;
-    LOCALITY_TIER = 'hyper-local';
-  } else if (location.hostname.indexOf('.local') !== -1 || location.hostname.indexOf('192.168.') === 0 || location.hostname.indexOf('10.') === 0) {
-    LOCALITY_DEPTH = 0.35;
-    LOCALITY_TIER = 'local';
-  } else {
-    // Measure RTT to self as a locality proxy — closer = lower depth
-    var rttDepth = locality.rtt > 0 ? Math.min(1, locality.rtt / 200) : 0.8;
-    var tzDepth = Math.min(1, Math.abs(locality.tzOffset + 300) / 720); // 300 = EST offset
-    LOCALITY_DEPTH = 0.5 + rttDepth * 0.25 + tzDepth * 0.25;
-    LOCALITY_TIER = LOCALITY_DEPTH < 0.6 ? 'meta-local' : 'remote';
+  // ═══════════════════════════════════════════════════════════
+  // LOCALITY DEPTH — peel1 already computed; refresh from G / window.
+  // ═══════════════════════════════════════════════════════════
+  var IS_LOCAL = (window.G && window.G.IS_LOCAL) || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  var LOCALITY_DEPTH = (window.G && typeof window.G.LOCALITY_DEPTH === 'number') ? window.G.LOCALITY_DEPTH : (typeof window.LOCALITY_DEPTH === 'number' ? window.LOCALITY_DEPTH : 1.0);
+  var LOCALITY_TIER = (window.G && window.G.LOCALITY_TIER) || window.LOCALITY_TIER || 'remote';
+  if (window.GaiaGlobeRedox && window.GaiaGlobeRedox.computeLocalityDepth && locality) {
+    var _d = window.GaiaGlobeRedox.computeLocalityDepth(locality);
+    LOCALITY_DEPTH = _d.depth;
+    LOCALITY_TIER = _d.tier;
+    IS_LOCAL = _d.isLocal;
   }
-
-  // Sub-local: if we have siblings on the same origin, we're sub-local to them
-  // (checked later when siblingTabs populates)
-
-  // EXPOSE for all systems
   window.LOCALITY_DEPTH = LOCALITY_DEPTH;
   window.LOCALITY_TIER = LOCALITY_TIER;
+  if (window.G) { window.G.LOCALITY_DEPTH = LOCALITY_DEPTH; window.G.LOCALITY_TIER = LOCALITY_TIER; window.G.IS_LOCAL = IS_LOCAL; window.G.SEED = SEED; }
   locality.depth = LOCALITY_DEPTH;
   locality.tier = LOCALITY_TIER;
+
 
   // ═══════════════════════════════════════════════════════════
   // ROUND-TRIP MEMBRANE PROBE — bounce a signal and measure how far
@@ -889,8 +718,45 @@ window.G = {
   window.GAIA_KNOWN_LATENCIES = knownLatencies;
 
   // ═══════════════════════════════════════════════════════════
-  // GOLGI DISTANCE MATRIX → js/globe-live-feeds.js (extracted)
-  // window.GAIA_GOLGI_DISTANCES set by globe-live-feeds.js
+  // GOLGI DISTANCE MATRIX — every Golgi membrane measures distance to every other
+  // They know NOTHING else — just relative distance. That's how they back-calculate.
+  // VPS Golgi: golgi-us.primals.eco, golgi-de, golgi-in, golgi-jp
+  // Local Golgi: this machine (eastGate)
+  // Real pings → real RTTs → real distance matrix.
+  // ═══════════════════════════════════════════════════════════
+  var golgiDistanceMatrix = {};
+  var GOLGI_ENDPOINTS = [
+    { id: 'US', url: 'https://primals.eco', name: 'golgi-us' },
+    { id: 'DE', url: 'https://golgi-de.primals.eco', name: 'golgi-de' },
+    { id: 'IN', url: 'https://golgi-in.primals.eco', name: 'golgi-in' },
+    { id: 'JP', url: 'https://golgi-jp.primals.eco', name: 'golgi-jp' }
+  ];
+
+  function probeGolgiDistances() {
+    GOLGI_ENDPOINTS.forEach(function(ep) {
+      var t0 = performance.now();
+      fetch(ep.url, { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+        .then(function() {
+          var rtt = Math.round(performance.now() - t0);
+          if (!golgiDistanceMatrix[ep.id]) golgiDistanceMatrix[ep.id] = { samples: [], avg: 0 };
+          var gd = golgiDistanceMatrix[ep.id];
+          gd.samples.push(rtt);
+          if (gd.samples.length > 10) gd.samples.shift();
+          gd.avg = Math.round(gd.samples.reduce(function(a,b){return a+b;}, 0) / gd.samples.length);
+          gd.last = rtt;
+          gd.ts = Date.now();
+        })
+        .catch(function() {
+          if (!golgiDistanceMatrix[ep.id]) golgiDistanceMatrix[ep.id] = { samples: [], avg: 999 };
+          golgiDistanceMatrix[ep.id].last = 999;
+          golgiDistanceMatrix[ep.id].ts = Date.now();
+        });
+    });
+  }
+  probeGolgiDistances();
+  setInterval(probeGolgiDistances, 60000); // probe Golgi distances every 60s
+
+  window.GAIA_GOLGI_DISTANCES = golgiDistanceMatrix;
 
   // When HYPERLOCAL: paint the hyperlocal overlay — Kevin's chair, tamison, MSU
   if (IS_LOCAL) {
