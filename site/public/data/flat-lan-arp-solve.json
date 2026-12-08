@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-08T14:28:42Z",
+  "as_of": "2026-12-08T14:31:48Z",
   "goal": "LAN1 + LAN2 = JUST LAN (one L2 / flat ARP)",
-  "geometry": "flat plane → Klein face fold → pyramid roles (see lan-klein-pyramid.json)",
+  "geometry": "flat plane \u2192 Klein face fold \u2192 pyramid roles (see lan-klein-pyramid.json)",
   "kevin_now": {
     "milk": "PINS not passthrough",
     "mokerlink": "FROM indoor Tik TO Omada on 1000M",
@@ -9,43 +9,37 @@
   },
   "done": {
     "milk_enP2p1s0": "detached from br-gaia + systemd oneshot milk-pins-not-passthrough",
-    "path_law": "FORE↔HIND copper = Tik → MokerLink gig → Omada — milk is a client pin on end0 only",
-    "east_ear": "moved off ATT onto Aperture Science (2026-12-08)"
+    "path_law": "FORE\u2194HIND copper = Tik \u2192 MokerLink gig \u2192 Omada \u2014 milk is a client pin on end0 only",
+    "east_ear": "moved off ATT onto Aperture Science (2026-12-08)",
+    "att_dual_ip": "stripped 192.168.1.248/24 from enp3s0",
+    "east_wifi_static": "Aperture Science \u2192 192.168.4.249/22 gw .3",
+    "klein_bridge": "biome wlo2 \u2192 .248 OK",
+    "northgate_remap": ".147 dark \u2192 .106 ALIVE (northgate.lan / polaris.lan)"
   },
   "arp_blockers_still": [
+    {
+      "id": "northgate-legacy-147",
+      "detail": "DNS/docs still mention .147; live lease is .106",
+      "fix": "Use .106 everywhere; reserve DHCP; update Hickory/DNS if needed"
+    },
     {
       "id": "router-1-dead",
       "detail": "GL-MT6000 192.168.4.1 ICMP/ARP dead from eastGate and biomeGate. DHCP default GW seen as sporeGate .3 on biome.",
       "fix": "SSH root@192.168.4.1 or .9.1; power-cycle if needed; keep plane flat with .3 as temp GW"
     },
     {
-      "id": "northgate-147-silent",
-      "detail": "192.168.4.147 ARP INCOMPLETE from eastGate and biomeGate — Polaris not on mapped IP or asleep NIC",
-      "fix": "On northGate: ip addr; router client list; remap lan-klein-pyramid when real lease found; Cursor target remains .248"
-    },
-    {
-      "id": "east-att-dual-ip",
-      "detail": "enp3s0 carried 192.168.1.248/24 ATT identity beside .248/24 — confuses ARP/plane",
-      "fix": "ip addr del 192.168.1.248/24 dev enp3s0; persist via nmcli (phase1)"
-    },
-    {
-      "id": "east-wifi-100-clash",
-      "detail": "eastGate WiFi DHCP grabbed .100 (historic blueGate / swiftGate). Plane pollution.",
-      "fix": "DHCP reservation or static WiFi IP != .100 (e.g. .249)"
-    },
-    {
       "id": "omada-absent",
-      "detail": "Omada MAC ec:75:0c:4c:98:08 never ARPs on .4 — TRANS Klein face dark",
+      "detail": "Omada MAC ec:75:0c:4c:98:08 never ARPs on .4 \u2014 TRANS Klein face dark",
       "check": [
         "Omada powered? link LED on MokerLink gig port toward Omada?",
-        "Cable on MokerLink port 9 or 10 (true 1000M) — NOT a 100M PoE jack labeled wrong",
+        "Cable on MokerLink port 9 or 10 (true 1000M) \u2014 NOT a 100M PoE jack labeled wrong",
         "DIP = DEFAULT",
         "Omada port VLAN = same untagged as Tik side (no Omada isolation / guest VLAN)"
       ]
     },
     {
       "id": "flint7-ghost-111",
-      "detail": "ARP .111 → Flint7 twin can poison classic Omada .111. ICMP/HTTP dead.",
+      "detail": "ARP .111 \u2192 Flint7 twin can poison classic Omada .111. ICMP/HTTP dead.",
       "fix": "On Flint7 admin: drop guest/WAN alias on .111 OR reserve Omada at .121 and keep Flint7 only on .108"
     }
   ],
@@ -54,8 +48,30 @@
     "lan2_towers": false,
     "router_1": false,
     "north_147": false,
-    "midbrain": ["milk .160 DOWN", "flint7 .108?", "outdoorTik .109?"],
-    "alive_pulse": [".2 Tik", ".3 spore", ".113/.114 biome", ".131 flint2", ".248 east"]
+    "midbrain": [
+      "milk .160 DOWN",
+      "flint7 .108?",
+      "outdoorTik .109?"
+    ],
+    "alive_pulse": [
+      ".2",
+      ".3",
+      ".106 north",
+      ".113/.114 biome",
+      ".131",
+      ".248",
+      ".249 ear"
+    ],
+    "north_106": true,
+    "klein_bridge": true
   },
-  "next_kevin_physical": "Confirm Omada link light on the SAME MokerLink switch as Tik gig. Wake/find northGate real IP on Black Mesa. Power-check GL-MT6000 (.1)."
+  "physical_hinge_2026_12_08": {
+    "omada_111": "DOWN — no ARP",
+    "flint7_108": "DOWN — no ARP",
+    "outdoorTik_109": "DOWN",
+    "omada_alt_121": "DOWN",
+    "law": "TRANS Klein face still dark until Tik→MokerLink→Omada copper lights",
+    "defer": "CRS310 / desk MikroTik move until Cursor path north→.248 stays green"
+  },
+  "next_kevin_physical": "Confirm Omada link light on the SAME MokerLink switch as Tik gig. Power-check GL-MT6000 (.1). northGate FOUND at .106 — reserve DHCP."
 }
