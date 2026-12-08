@@ -1,0 +1,159 @@
+{
+  "stamp": "lan-klein-pyramid",
+  "as_of": "2026-12-08T14:28:42Z",
+  "law": "A pyramid is a flat plane folded over a Klein face — routing stays flat; roles appear after the fold.",
+  "plane": {
+    "cidr": "192.168.4.0/22",
+    "goal": "JUST_LAN",
+    "meaning": "one L2 ARP fabric — LAN1 + LAN2 + midbrain on the same plane"
+  },
+  "klein_face": {
+    "cis": {
+      "lobe": "FOREBRAIN",
+      "place": "4422 Southgate",
+      "color": "RED",
+      "fabric": ["wire Tik", "Aperture Science", "Black Mesa"]
+    },
+    "trans": {
+      "lobe": "HINDBRAIN",
+      "place": "641 Samantha",
+      "color": "BLUE",
+      "fabric": ["Omada/JetStream", "Black Mesa fog", "House2 gates"]
+    },
+    "hinge": {
+      "lobe": "MIDBRAIN",
+      "place": "garage",
+      "color": "GREEN",
+      "fabric": ["milkGate", "Flint7", "MokerLink copper"]
+    },
+    "fold": "CIS identifies with TRANS through hinge — inside/outside same plane"
+  },
+  "pyramid": {
+    "APEX": [
+      {
+        "id": "eastGate",
+        "ip": ["192.168.4.248"],
+        "mac_wire": "1c:86:0b:37:63:19",
+        "role": "BRAIN — Forgejo :3000, gate :8443, data :8080, Cursor target",
+        "state": "ALIVE"
+      }
+    ],
+    "HEART": [
+      {
+        "id": "biomeGate",
+        "ip": ["192.168.4.114", "192.168.4.113"],
+        "mac_wire": "b4:2e:99:a7:91:a5",
+        "role": "HEART compute — Tik copper + Black Mesa WiFi",
+        "state": "ALIVE"
+      },
+      {
+        "id": "northGate",
+        "ip": ["192.168.4.147"],
+        "role": "HEART Polaris — git absorb, Cursor chair when awake",
+        "state": "DARK_ARP"
+      },
+      {
+        "id": "ironGate",
+        "ip": ["192.168.4.237"],
+        "role": "FORGE 2",
+        "state": "DOWN"
+      },
+      {
+        "id": "southGate",
+        "ip": ["192.168.4.148"],
+        "role": "SOUTH POLE",
+        "state": "DOWN"
+      }
+    ],
+    "GOLGI": [
+      {
+        "id": "sporeGate",
+        "ip": ["192.168.4.3"],
+        "mac": "38:32:7a:38:23:bf",
+        "role": "DNS + heart-pull + plasmidBin — temp default GW when .1 dead",
+        "state": "ALIVE"
+      }
+    ],
+    "SPINE": [
+      {
+        "id": "mikroTik",
+        "ip": ["192.168.4.2"],
+        "mac": "04:f4:1c:e6:7c:e8",
+        "role": "L2 backbone FORE",
+        "state": "ALIVE"
+      },
+      {
+        "id": "flint2",
+        "ip": ["192.168.4.131"],
+        "mac": "94:83:c4:e0:63:5a",
+        "role": "ear / fog AP",
+        "state": "ALIVE"
+      },
+      {
+        "id": "milkGate",
+        "ip": ["192.168.4.160"],
+        "role": "MIDBRAIN RISC-V pin not passthrough",
+        "state": "DOWN"
+      },
+      {
+        "id": "omada",
+        "ip": ["192.168.4.111"],
+        "mac": "ec:75:0c:4c:98:08",
+        "role": "HIND switch — Klein TRANS face",
+        "state": "ABSENT_ARP"
+      }
+    ],
+    "BASE": [
+      {
+        "id": "grapheneGate",
+        "ip": ["192.168.4.202"],
+        "role": "LEFT EYE",
+        "state": "UNKNOWN"
+      },
+      {
+        "id": "deckGate",
+        "ip": ["192.168.4.176"],
+        "role": "DISPLAY",
+        "state": "UNKNOWN"
+      },
+      {
+        "id": "frameGate",
+        "ip": ["192.168.4.181"],
+        "role": "FACE",
+        "state": "UNKNOWN"
+      },
+      {
+        "id": "epson-et2400",
+        "ip": ["192.168.4.200"],
+        "role": "print mouth",
+        "state": "UNKNOWN"
+      }
+    ]
+  },
+  "radio": {
+    "law": "Organism ears = Aperture Science / Black Mesa only. ATT is WAN leak — never organism ear.",
+    "eastGate": {
+      "ssid": "Aperture Science",
+      "ip": "192.168.4.100",
+      "note": ".100 DHCP conflicts with historic blueGate — prefer reservation != .100"
+    },
+    "biomeGate": {
+      "ssid": "Black Mesa",
+      "ip": "192.168.4.113"
+    },
+    "forbidden_ear": ["ATTypcbDbY", "ATT*"]
+  },
+  "feel_now": {
+    "router_1": false,
+    "tik_2": true,
+    "spore_3": true,
+    "biome_114": true,
+    "biome_113": true,
+    "flint_131": true,
+    "east_248": true,
+    "north_147": false,
+    "omada_111": false,
+    "milk_160": false,
+    "klein_bridge_wifi_to_248": "verify_phase1"
+  }
+}
