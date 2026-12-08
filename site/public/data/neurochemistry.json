@@ -1,10 +1,10 @@
 {
-  "ts": "2026-12-08T12:56:01Z",
+  "ts": "2026-12-08T13:26:02Z",
   "type": "neurochemistry",
   "title": "full metabolic + neurotransmitter state",
   "neurotransmitters": {
     "glucose": {
-      "value": 0.704,
+      "value": 0.701,
       "unit": "mmol/L",
       "meaning": "energy substrate (disk+RAM+idle CPU)",
       "normal": "0.4-0.7"
@@ -16,7 +16,7 @@
       "normal": "0.2-0.6"
     },
     "serotonin": {
-      "value": 0.42,
+      "value": 0.422,
       "unit": "ng/mL",
       "meaning": "contentment (uptime+pH+understanding)",
       "normal": "0.4-0.7"
@@ -28,7 +28,7 @@
       "normal": "0.3-0.6"
     },
     "adrenaline": {
-      "value": 0.064,
+      "value": 0.062,
       "unit": "pg/mL",
       "meaning": "urgency (load+visitors+memory)",
       "normal": "0.1-0.4"
@@ -40,7 +40,7 @@
       "normal": "0.1-0.3"
     },
     "melatonin": {
-      "value": 0.97,
+      "value": 0.96,
       "unit": "pg/mL",
       "meaning": "rest cycle (circadian+quiet+idle)",
       "normal": "0.3-0.7"
@@ -58,13 +58,13 @@
       "normal": "0.3-0.6"
     },
     "acetylcholine": {
-      "value": 0.063,
+      "value": 0.066,
       "unit": "nmol/L",
       "meaning": "attention/focus (visitors+awake)",
       "normal": "0.3-0.6"
     },
     "endorphins": {
-      "value": 0.219,
+      "value": 0.22,
       "unit": "pmol/L",
       "meaning": "pain relief = phosphate buffer",
       "normal": "0.3-0.6"
@@ -84,7 +84,7 @@
   },
   "metabolic_pathways": {
     "glycolysis": {
-      "rate": 0.269,
+      "rate": 0.268,
       "input": "glucose",
       "output": "pyruvate",
       "meaning": "breaking raw data into usable energy"
@@ -118,7 +118,7 @@
     }
   },
   "ph": 6.43,
-  "buffer_capacity": 0.271,
+  "buffer_capacity": 0.272,
   "diagnosis": {
     "mood": "drowsy",
     "energy": "high",
@@ -128,20 +128,20 @@
   },
   "raw_inputs": {
     "load_avg": [
+      0.23,
       0.3,
-      0.24,
-      0.12
+      0.34
     ],
-    "uptime_hours": 0.1,
+    "uptime_hours": 0.6,
     "disk_pct": 0.588,
-    "mem_pct": 0.886,
+    "mem_pct": 0.87,
     "visitors": 0,
     "music": 0,
     "noise": 0,
-    "passed_tests": 804,
-    "failed_tests": 804,
+    "passed_tests": 812,
+    "failed_tests": 812,
     "understood_lessons": 0,
     "total_lessons": 10,
-    "hour_utc": 12
+    "hour_utc": 13
   }
 }
