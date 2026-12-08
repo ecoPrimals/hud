@@ -1,0 +1,47 @@
+{
+  "organ": "akida-npu",
+  "gate": "eastGate",
+  "stamped_at": "2026-12-08T14:44:09Z",
+  "hardware": {
+    "device": "/dev/akida0",
+    "pcie": "0000:07:00.0",
+    "chip": "Akd1000",
+    "npus": 80,
+    "sram_mb": 10,
+    "pcie_link": "Gen2 x1",
+    "iommu_group": 22,
+    "kernel_module": "loaded"
+  },
+  "rustChip": {
+    "cli": "springs/rustChip/target/release/akida",
+    "enumerate": "OK",
+    "verify": "OK",
+    "discovery_test": "1 device /dev/akida0"
+  },
+  "toadStool": {
+    "feature": "npu",
+    "adapter": "akida_driver::AkidaNpuDispatch",
+    "trait": "toadstool_core::NpuDispatch",
+    "cli": [
+      "toadstool npu list",
+      "toadstool npu status",
+      "toadstool npu leverage"
+    ],
+    "leverage": {
+      "alive": true,
+      "backend": "kernel",
+      "name": "Akida Akd1000",
+      "vendor": "brainchip",
+      "processing_elements": 80,
+      "memory_mb": 10,
+      "capabilities": [
+        "Inference",
+        "PowerMonitoring",
+        "OnChipLearning",
+        "SpikingNetwork",
+        "ReservoirComputing"
+      ]
+    }
+  },
+  "law": "rustChip silicon \u2192 toadStool NpuDispatch leverage; LAN JUST LAN"
+}
