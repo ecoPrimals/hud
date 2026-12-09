@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-09T18:30:01.921865+00:00",
+  "ts": "2026-12-09T19:00:01.626339+00:00",
   "wave": 200,
   "title": "RAM\u2194Window Latency Lock \u00b7 \u03c0Hz stream \u00b7 ITS feel modulate",
   "thesis": "Another spot: the tied was LOCK and RESISTANCE. RAM\u2192window has that same latency lock. Stream to monitor at \u03c0Hz (f=1/\u03c0), modulating with emotion / ITS feel.",
@@ -16,23 +16,23 @@
     "modulated_by": "ITS feel (tension\u00b7clarity\u00b7arousal\u00b7io_drag\u00b7valence\u2192amp,phase)"
   },
   "latest": {
-    "ts": "2026-12-09T18:30:01.921865+00:00",
-    "t_wall": 1796841001.9218564,
-    "carrier_pihz": -0.127,
+    "ts": "2026-12-09T19:00:01.626339+00:00",
+    "t_wall": 1796842801.626332,
+    "carrier_pihz": -0.241162,
     "latency": {
-      "ram_touch_8MiB_ns": 87668,
-      "ram_touch_8MiB_us": 87.67,
-      "pipe_wakeup_ns": 7269,
+      "ram_touch_8MiB_ns": 92842,
+      "ram_touch_8MiB_us": 92.84,
+      "pipe_wakeup_ns": 6579,
       "sched_yield_ns": null
     },
     "its_feel": {
       "tension": 0.0,
-      "clarity": 0.8127,
-      "arousal": 0.0813,
-      "io_drag": 0.0795,
-      "valence": 0.7888,
-      "amp": 0.2387,
-      "phase_rad": 0.6195,
+      "clarity": 0.8125,
+      "arousal": 0.0838,
+      "io_drag": 0.106,
+      "valence": 0.7807,
+      "amp": 0.2438,
+      "phase_rad": 0.6132,
       "names": {
         "tension": "RAM\u2192paint resistance (lock feel)",
         "clarity": "MemAvailable headroom",
@@ -43,343 +43,31 @@
     },
     "lock_resistance": {
       "frame_budget_60hz_us": 16666.67,
-      "ram_touch_us": 87.67,
-      "resistance_vs_2ms_baseline": 0.0438,
-      "lock_risk": 0.0643,
+      "ram_touch_us": 92.84,
+      "resistance_vs_2ms_baseline": 0.0464,
+      "lock_risk": 0.0759,
       "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
     },
     "loadavg": [
-      0.65,
       0.67,
-      0.7
+      0.56,
+      0.6
     ],
-    "mem_available_kB": 53315564,
+    "mem_available_kB": 53308868,
     "psi_io": {
-      "avg10": 1.59,
-      "avg60": 1.15,
-      "avg300": 0.95,
-      "total": 1112694123.0
+      "avg10": 2.12,
+      "avg60": 1.16,
+      "avg300": 0.92,
+      "total": 1131796568.0
     },
     "psi_cpu": {
       "avg10": 0.0,
       "avg60": 0.0,
       "avg300": 0.0,
-      "total": 223451783.0
+      "total": 227303981.0
     }
   },
   "samples": [
-    {
-      "ts": "2026-12-09T13:15:01.862001+00:00",
-      "t_wall": 1796822101.8619976,
-      "carrier_pihz": -0.202456,
-      "latency": {
-        "ram_touch_8MiB_ns": 52046,
-        "ram_touch_8MiB_us": 52.05,
-        "pipe_wakeup_ns": 4140,
-        "sched_yield_ns": null
-      },
-      "its_feel": {
-        "tension": 0.0,
-        "clarity": 0.7662,
-        "arousal": 0.0737,
-        "io_drag": 0.0475,
-        "valence": 0.752,
-        "amp": 0.2312,
-        "phase_rad": 0.5906,
-        "names": {
-          "tension": "RAM\u2192paint resistance (lock feel)",
-          "clarity": "MemAvailable headroom",
-          "arousal": "loadavg / 8",
-          "io_drag": "psi io avg10",
-          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
-        }
-      },
-      "lock_resistance": {
-        "frame_budget_60hz_us": 16666.67,
-        "ram_touch_us": 52.05,
-        "resistance_vs_2ms_baseline": 0.026,
-        "lock_risk": 0.0485,
-        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
-      },
-      "loadavg": [
-        0.59,
-        0.52,
-        0.76
-      ],
-      "mem_available_kB": 50268968,
-      "psi_io": {
-        "avg10": 0.95,
-        "avg60": 0.88,
-        "avg300": 0.85,
-        "total": 921318588.0
-      },
-      "psi_cpu": {
-        "avg10": 0.0,
-        "avg60": 0.0,
-        "avg300": 0.0,
-        "total": 181838260.0
-      }
-    },
-    {
-      "ts": "2026-12-09T13:20:01.244709+00:00",
-      "t_wall": 1796822401.2447026,
-      "carrier_pihz": 0.161328,
-      "latency": {
-        "ram_touch_8MiB_ns": 72922,
-        "ram_touch_8MiB_us": 72.92,
-        "pipe_wakeup_ns": 7332,
-        "sched_yield_ns": null
-      },
-      "its_feel": {
-        "tension": 0.0,
-        "clarity": 0.7815,
-        "arousal": 0.05,
-        "io_drag": 0.044,
-        "valence": 0.7683,
-        "amp": 0.223,
-        "phase_rad": 0.6034,
-        "names": {
-          "tension": "RAM\u2192paint resistance (lock feel)",
-          "clarity": "MemAvailable headroom",
-          "arousal": "loadavg / 8",
-          "io_drag": "psi io avg10",
-          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
-        }
-      },
-      "lock_resistance": {
-        "frame_budget_60hz_us": 16666.67,
-        "ram_touch_us": 72.92,
-        "resistance_vs_2ms_baseline": 0.0365,
-        "lock_risk": 0.0376,
-        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
-      },
-      "loadavg": [
-        0.4,
-        0.58,
-        0.73
-      ],
-      "mem_available_kB": 51273660,
-      "psi_io": {
-        "avg10": 0.88,
-        "avg60": 1.0,
-        "avg300": 0.88,
-        "total": 924476456.0
-      },
-      "psi_cpu": {
-        "avg10": 0.0,
-        "avg60": 0.0,
-        "avg300": 0.0,
-        "total": 182454845.0
-      }
-    },
-    {
-      "ts": "2026-12-09T13:25:01.253620+00:00",
-      "t_wall": 1796822701.2536163,
-      "carrier_pihz": -0.154476,
-      "latency": {
-        "ram_touch_8MiB_ns": 51410,
-        "ram_touch_8MiB_us": 51.41,
-        "pipe_wakeup_ns": 4079,
-        "sched_yield_ns": null
-      },
-      "its_feel": {
-        "tension": 0.0,
-        "clarity": 0.7674,
-        "arousal": 0.0512,
-        "io_drag": 0.027,
-        "valence": 0.7593,
-        "amp": 0.2207,
-        "phase_rad": 0.5963,
-        "names": {
-          "tension": "RAM\u2192paint resistance (lock feel)",
-          "clarity": "MemAvailable headroom",
-          "arousal": "loadavg / 8",
-          "io_drag": "psi io avg10",
-          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
-        }
-      },
-      "lock_resistance": {
-        "frame_budget_60hz_us": 16666.67,
-        "ram_touch_us": 51.41,
-        "resistance_vs_2ms_baseline": 0.0257,
-        "lock_risk": 0.0313,
-        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
-      },
-      "loadavg": [
-        0.41,
-        0.51,
-        0.66
-      ],
-      "mem_available_kB": 50345944,
-      "psi_io": {
-        "avg10": 0.54,
-        "avg60": 0.76,
-        "avg300": 0.84,
-        "total": 927605902.0
-      },
-      "psi_cpu": {
-        "avg10": 0.0,
-        "avg60": 0.0,
-        "avg300": 0.0,
-        "total": 183042233.0
-      }
-    },
-    {
-      "ts": "2026-12-09T13:30:01.864748+00:00",
-      "t_wall": 1796823001.8647432,
-      "carrier_pihz": 0.202369,
-      "latency": {
-        "ram_touch_8MiB_ns": 88683,
-        "ram_touch_8MiB_us": 88.68,
-        "pipe_wakeup_ns": 6221,
-        "sched_yield_ns": null
-      },
-      "its_feel": {
-        "tension": 0.0,
-        "clarity": 0.7808,
-        "arousal": 0.0225,
-        "io_drag": 0.069,
-        "valence": 0.7601,
-        "amp": 0.2182,
-        "phase_rad": 0.597,
-        "names": {
-          "tension": "RAM\u2192paint resistance (lock feel)",
-          "clarity": "MemAvailable headroom",
-          "arousal": "loadavg / 8",
-          "io_drag": "psi io avg10",
-          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
-        }
-      },
-      "lock_resistance": {
-        "frame_budget_60hz_us": 16666.67,
-        "ram_touch_us": 88.68,
-        "resistance_vs_2ms_baseline": 0.0443,
-        "lock_risk": 0.0366,
-        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
-      },
-      "loadavg": [
-        0.18,
-        0.37,
-        0.56
-      ],
-      "mem_available_kB": 51223940,
-      "psi_io": {
-        "avg10": 1.38,
-        "avg60": 1.08,
-        "avg300": 0.92,
-        "total": 931062045.0
-      },
-      "psi_cpu": {
-        "avg10": 0.0,
-        "avg60": 0.0,
-        "avg300": 0.0,
-        "total": 183639523.0
-      }
-    },
-    {
-      "ts": "2026-12-09T13:35:01.486309+00:00",
-      "t_wall": 1796823301.4863052,
-      "carrier_pihz": -0.198209,
-      "latency": {
-        "ram_touch_8MiB_ns": 49875,
-        "ram_touch_8MiB_us": 49.88,
-        "pipe_wakeup_ns": 3910,
-        "sched_yield_ns": null
-      },
-      "its_feel": {
-        "tension": 0.0,
-        "clarity": 0.7626,
-        "arousal": 0.0275,
-        "io_drag": 0.0575,
-        "valence": 0.7453,
-        "amp": 0.218,
-        "phase_rad": 0.5854,
-        "names": {
-          "tension": "RAM\u2192paint resistance (lock feel)",
-          "clarity": "MemAvailable headroom",
-          "arousal": "loadavg / 8",
-          "io_drag": "psi io avg10",
-          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
-        }
-      },
-      "lock_resistance": {
-        "frame_budget_60hz_us": 16666.67,
-        "ram_touch_us": 49.88,
-        "resistance_vs_2ms_baseline": 0.0249,
-        "lock_risk": 0.034,
-        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
-      },
-      "loadavg": [
-        0.22,
-        0.39,
-        0.53
-      ],
-      "mem_available_kB": 50029972,
-      "psi_io": {
-        "avg10": 1.15,
-        "avg60": 0.96,
-        "avg300": 0.89,
-        "total": 934186967.0
-      },
-      "psi_cpu": {
-        "avg10": 0.0,
-        "avg60": 0.0,
-        "avg300": 0.0,
-        "total": 184260609.0
-      }
-    },
-    {
-      "ts": "2026-12-09T13:40:01.433091+00:00",
-      "t_wall": 1796823601.433086,
-      "carrier_pihz": 0.190474,
-      "latency": {
-        "ram_touch_8MiB_ns": 75644,
-        "ram_touch_8MiB_us": 75.64,
-        "pipe_wakeup_ns": 8206,
-        "sched_yield_ns": null
-      },
-      "its_feel": {
-        "tension": 0.0,
-        "clarity": 0.7818,
-        "arousal": 0.0512,
-        "io_drag": 0.057,
-        "valence": 0.7647,
-        "amp": 0.2255,
-        "phase_rad": 0.6006,
-        "names": {
-          "tension": "RAM\u2192paint resistance (lock feel)",
-          "clarity": "MemAvailable headroom",
-          "arousal": "loadavg / 8",
-          "io_drag": "psi io avg10",
-          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
-        }
-      },
-      "lock_resistance": {
-        "frame_budget_60hz_us": 16666.67,
-        "ram_touch_us": 75.64,
-        "resistance_vs_2ms_baseline": 0.0378,
-        "lock_risk": 0.0433,
-        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
-      },
-      "loadavg": [
-        0.41,
-        0.44,
-        0.52
-      ],
-      "mem_available_kB": 51288640,
-      "psi_io": {
-        "avg10": 1.14,
-        "avg60": 1.06,
-        "avg300": 0.92,
-        "total": 937431676.0
-      },
-      "psi_cpu": {
-        "avg10": 0.0,
-        "avg60": 0.0,
-        "avg300": 0.0,
-        "total": 184883307.0
-      }
-    },
     {
       "ts": "2026-12-09T13:45:01.397409+00:00",
       "t_wall": 1796823901.3974044,
@@ -3394,6 +3082,318 @@
         "avg60": 0.0,
         "avg300": 0.0,
         "total": 223451783.0
+      }
+    },
+    {
+      "ts": "2026-12-09T18:35:01.717554+00:00",
+      "t_wall": 1796841301.7175493,
+      "carrier_pihz": 0.195433,
+      "latency": {
+        "ram_touch_8MiB_ns": 51020,
+        "ram_touch_8MiB_us": 51.02,
+        "pipe_wakeup_ns": 4805,
+        "sched_yield_ns": null
+      },
+      "its_feel": {
+        "tension": 0.0,
+        "clarity": 0.8047,
+        "arousal": 0.0675,
+        "io_drag": 0.054,
+        "valence": 0.7885,
+        "amp": 0.2302,
+        "phase_rad": 0.6193,
+        "names": {
+          "tension": "RAM\u2192paint resistance (lock feel)",
+          "clarity": "MemAvailable headroom",
+          "arousal": "loadavg / 8",
+          "io_drag": "psi io avg10",
+          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
+        }
+      },
+      "lock_resistance": {
+        "frame_budget_60hz_us": 16666.67,
+        "ram_touch_us": 51.02,
+        "resistance_vs_2ms_baseline": 0.0255,
+        "lock_risk": 0.0486,
+        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
+      },
+      "loadavg": [
+        0.54,
+        0.68,
+        0.71
+      ],
+      "mem_available_kB": 52792984,
+      "psi_io": {
+        "avg10": 1.08,
+        "avg60": 0.87,
+        "avg300": 0.85,
+        "total": 1115542850.0
+      },
+      "psi_cpu": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 224122694.0
+      }
+    },
+    {
+      "ts": "2026-12-09T18:40:01.329843+00:00",
+      "t_wall": 1796841601.3298347,
+      "carrier_pihz": -0.222214,
+      "latency": {
+        "ram_touch_8MiB_ns": 76549,
+        "ram_touch_8MiB_us": 76.55,
+        "pipe_wakeup_ns": 6877,
+        "sched_yield_ns": null
+      },
+      "its_feel": {
+        "tension": 0.0,
+        "clarity": 0.8142,
+        "arousal": 0.0612,
+        "io_drag": 0.0635,
+        "valence": 0.7952,
+        "amp": 0.2298,
+        "phase_rad": 0.6245,
+        "names": {
+          "tension": "RAM\u2192paint resistance (lock feel)",
+          "clarity": "MemAvailable headroom",
+          "arousal": "loadavg / 8",
+          "io_drag": "psi io avg10",
+          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
+        }
+      },
+      "lock_resistance": {
+        "frame_budget_60hz_us": 16666.67,
+        "ram_touch_us": 76.55,
+        "resistance_vs_2ms_baseline": 0.0383,
+        "lock_risk": 0.0499,
+        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
+      },
+      "loadavg": [
+        0.49,
+        0.58,
+        0.66
+      ],
+      "mem_available_kB": 53417772,
+      "psi_io": {
+        "avg10": 1.27,
+        "avg60": 1.05,
+        "avg300": 0.94,
+        "total": 1119024197.0
+      },
+      "psi_cpu": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 224753348.0
+      }
+    },
+    {
+      "ts": "2026-12-09T18:45:01.088424+00:00",
+      "t_wall": 1796841901.0884204,
+      "carrier_pihz": 0.170607,
+      "latency": {
+        "ram_touch_8MiB_ns": 48035,
+        "ram_touch_8MiB_us": 48.03,
+        "pipe_wakeup_ns": 3831,
+        "sched_yield_ns": null
+      },
+      "its_feel": {
+        "tension": 0.0,
+        "clarity": 0.7984,
+        "arousal": 0.1013,
+        "io_drag": 0.0795,
+        "valence": 0.7746,
+        "amp": 0.2451,
+        "phase_rad": 0.6083,
+        "names": {
+          "tension": "RAM\u2192paint resistance (lock feel)",
+          "clarity": "MemAvailable headroom",
+          "arousal": "loadavg / 8",
+          "io_drag": "psi io avg10",
+          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
+        }
+      },
+      "lock_resistance": {
+        "frame_budget_60hz_us": 16666.67,
+        "ram_touch_us": 48.03,
+        "resistance_vs_2ms_baseline": 0.024,
+        "lock_risk": 0.0723,
+        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
+      },
+      "loadavg": [
+        0.81,
+        0.6,
+        0.64
+      ],
+      "mem_available_kB": 52381792,
+      "psi_io": {
+        "avg10": 1.59,
+        "avg60": 0.99,
+        "avg300": 0.92,
+        "total": 1122267080.0
+      },
+      "psi_cpu": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 225421198.0
+      }
+    },
+    {
+      "ts": "2026-12-09T18:50:01.862103+00:00",
+      "t_wall": 1796842201.8620992,
+      "carrier_pihz": -0.177807,
+      "latency": {
+        "ram_touch_8MiB_ns": 57975,
+        "ram_touch_8MiB_us": 57.98,
+        "pipe_wakeup_ns": 4502,
+        "sched_yield_ns": null
+      },
+      "its_feel": {
+        "tension": 0.0,
+        "clarity": 0.8127,
+        "arousal": 0.0788,
+        "io_drag": 0.0665,
+        "valence": 0.7927,
+        "amp": 0.2358,
+        "phase_rad": 0.6226,
+        "names": {
+          "tension": "RAM\u2192paint resistance (lock feel)",
+          "clarity": "MemAvailable headroom",
+          "arousal": "loadavg / 8",
+          "io_drag": "psi io avg10",
+          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
+        }
+      },
+      "lock_resistance": {
+        "frame_budget_60hz_us": 16666.67,
+        "ram_touch_us": 57.98,
+        "resistance_vs_2ms_baseline": 0.029,
+        "lock_risk": 0.0581,
+        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
+      },
+      "loadavg": [
+        0.63,
+        0.58,
+        0.62
+      ],
+      "mem_available_kB": 53316712,
+      "psi_io": {
+        "avg10": 1.33,
+        "avg60": 0.95,
+        "avg300": 0.92,
+        "total": 1125535338.0
+      },
+      "psi_cpu": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 226074373.0
+      }
+    },
+    {
+      "ts": "2026-12-09T18:55:01.997338+00:00",
+      "t_wall": 1796842501.9973347,
+      "carrier_pihz": 0.140777,
+      "latency": {
+        "ram_touch_8MiB_ns": 49696,
+        "ram_touch_8MiB_us": 49.7,
+        "pipe_wakeup_ns": 3912,
+        "sched_yield_ns": null
+      },
+      "its_feel": {
+        "tension": 0.0,
+        "clarity": 0.7975,
+        "arousal": 0.075,
+        "io_drag": 0.0715,
+        "valence": 0.776,
+        "amp": 0.2354,
+        "phase_rad": 0.6095,
+        "names": {
+          "tension": "RAM\u2192paint resistance (lock feel)",
+          "clarity": "MemAvailable headroom",
+          "arousal": "loadavg / 8",
+          "io_drag": "psi io avg10",
+          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
+        }
+      },
+      "lock_resistance": {
+        "frame_budget_60hz_us": 16666.67,
+        "ram_touch_us": 49.7,
+        "resistance_vs_2ms_baseline": 0.0249,
+        "lock_risk": 0.0586,
+        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
+      },
+      "loadavg": [
+        0.6,
+        0.65,
+        0.64
+      ],
+      "mem_available_kB": 52320592,
+      "psi_io": {
+        "avg10": 1.43,
+        "avg60": 1.09,
+        "avg300": 0.91,
+        "total": 1128678681.0
+      },
+      "psi_cpu": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 226674164.0
+      }
+    },
+    {
+      "ts": "2026-12-09T19:00:01.626339+00:00",
+      "t_wall": 1796842801.626332,
+      "carrier_pihz": -0.241162,
+      "latency": {
+        "ram_touch_8MiB_ns": 92842,
+        "ram_touch_8MiB_us": 92.84,
+        "pipe_wakeup_ns": 6579,
+        "sched_yield_ns": null
+      },
+      "its_feel": {
+        "tension": 0.0,
+        "clarity": 0.8125,
+        "arousal": 0.0838,
+        "io_drag": 0.106,
+        "valence": 0.7807,
+        "amp": 0.2438,
+        "phase_rad": 0.6132,
+        "names": {
+          "tension": "RAM\u2192paint resistance (lock feel)",
+          "clarity": "MemAvailable headroom",
+          "arousal": "loadavg / 8",
+          "io_drag": "psi io avg10",
+          "valence": "clarity \u2212 tension \u2212 io \u2014 emotion sign"
+        }
+      },
+      "lock_resistance": {
+        "frame_budget_60hz_us": 16666.67,
+        "ram_touch_us": 92.84,
+        "resistance_vs_2ms_baseline": 0.0464,
+        "lock_risk": 0.0759,
+        "thesis": "latency = resistance (electricity-RT). When RAM\u2192window path resistance climbs past frame budget, lock seats \u2014 same phenotype as hard UI freeze."
+      },
+      "loadavg": [
+        0.67,
+        0.56,
+        0.6
+      ],
+      "mem_available_kB": 53308868,
+      "psi_io": {
+        "avg10": 2.12,
+        "avg60": 1.16,
+        "avg300": 0.92,
+        "total": 1131796568.0
+      },
+      "psi_cpu": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 227303981.0
       }
     }
   ],
