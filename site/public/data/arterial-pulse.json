@@ -1,24 +1,24 @@
 {
-  "ts": "2026-12-09T12:58:06Z",
+  "ts": "2026-12-09T13:28:06Z",
   "title": "Arterial Pulse \u2014 Circle of Willis",
   "description": "Bidirectional heartbeat sync between gates via nestGate RPC",
   "eastGate": {
-    "ts": "2026-12-09T12:58:06Z",
+    "ts": "2026-12-09T13:28:06Z",
     "gate": "eastGate",
     "type": "arterial-pulse",
     "system": {
       "ram_total_mb": 64069,
-      "ram_avail_mb": 50104,
-      "ram_used_mb": 13965,
-      "load": 1.34,
+      "ram_avail_mb": 50120,
+      "ram_used_mb": 13949,
+      "load": 0.43,
       "disk_pct": 65,
-      "uptime_secs": 86987,
+      "uptime_secs": 88787,
       "gpu": {
         "name": "NVIDIA GeForce RTX 4070",
         "vram_used_mb": 414,
         "vram_total_mb": 12282,
-        "temp_c": 30,
-        "util_pct": 0
+        "temp_c": 31,
+        "util_pct": 2
       }
     },
     "primals_alive": {
@@ -64,7 +64,9 @@
       "bingocube": true,
       "dromedary": true
     },
-    "gates_alive": [],
+    "gates_alive": [
+      "grapheneGate"
+    ],
     "dns": {
       "primals_eco": "162.226.225.148",
       "nestgate_io": "162.226.225.148",
@@ -72,9 +74,9 @@
     },
     "message": "eastGate heart beating. arterial open.",
     "signed": {
-      "message": "eastGate arterial 2026-12-09T12:58:06Z",
-      "message_b64": "ZWFzdEdhdGUgYXJ0ZXJpYWwgMjAyNi0xMi0wOVQxMjo1ODowNlo=",
-      "signature": "SZhN2ArfUF4nFOmbFEei1v87CJMDRhpNhEHOlRXf0i17PPIw/THDId7Oc5fx2ri08d97ZccUGWlxKjk+bIZxAw==",
+      "message": "eastGate arterial 2026-12-09T13:28:06Z",
+      "message_b64": "ZWFzdEdhdGUgYXJ0ZXJpYWwgMjAyNi0xMi0wOVQxMzoyODowNlo=",
+      "signature": "Pagtuv0knyyxU/hPP566xoYX1HMFLHJvriX/VmsrSIwvSKNa4+OHeh4aLXKwmkXLwQWvQZ2FVq2BvPBR6u+FAg==",
       "public_key": "TUyhniKXOlgybpddOMhEOpjQjVY2bacsC87MHJYzIDg=",
       "did": "did:key:z6Mks87MN2ZK3Uq1gG9KjFwXjjiWHs6oYZj2jF8HtgxfVaVw",
       "algorithm": "Ed25519",
@@ -88,7 +90,7 @@
     "pipe": "nestGate JSON-RPC (192.168.4.147:8080)",
     "protocol": "storage.store/retrieve @ namespace=pulse"
   },
-  "gates_total": 0,
+  "gates_total": 1,
   "primals_total": 41,
-  "sync_wave": 21094
+  "sync_wave": 22894
 }
