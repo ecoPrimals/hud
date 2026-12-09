@@ -1,0 +1,45 @@
+{
+  "id": "akida-medulla",
+  "organ": "medulla",
+  "law": "present · watching · routing · preparing · capabilities OPEN",
+  "updated_unix": "1796775516",
+  "silicon": {
+    "device": "/dev/akida0",
+    "gate": "eastGate",
+    "backend": "kernel:/dev/akida0",
+    "hw_hz": 7736.405501218696,
+    "hw_p50_us": 128
+  },
+  "watch": {
+    "features": ["prompt_len","stream","heavy_hint","membrane_rtt","pressure","size_bin","think","cross"],
+    "classes": ["east_fast","north_heavy","edge_akida","defer_prep"],
+    "hz": 125980.28408554061,
+    "p50_us": 4,
+    "membrane_rtt_ms": 1.08,
+    "votes": {
+      "east_fast": 0,
+      "north_heavy": 8,
+      "edge_akida": 0,
+      "defer_prep": 0
+    },
+    "dominant": "north_heavy"
+  },
+  "route": {
+    "prefer_default": "northGate",
+    "bias": {
+      "eastGate": 0.4,
+      "northGate": 1,
+      "akida0": 0.2
+    },
+    "scenarios": [{"name":"triage chat","class":"north_heavy","score":0.039998,"prefer":"northGate","feat":[0.0450,1.0000,0.0000,0.0216,0.2000,0.2000,0.0000,0.0000],"prep":{"truncate_hint":"pass","stream":true,"batch":false,"edge_first":false,"wake_cortex":true}},{"name":"reason oracle","class":"north_heavy","score":0.389397,"prefer":"northGate","feat":[0.5500,0.0000,1.0000,0.0216,0.4000,0.8000,1.0000,0.0000],"prep":{"truncate_hint":"pass","stream":false,"batch":false,"edge_first":false,"wake_cortex":true}},{"name":"wake / edge","class":"north_heavy","score":0.406518,"prefer":"northGate","feat":[0.0100,0.0000,0.0000,0.0216,0.1000,0.1000,0.0000,0.0000],"prep":{"truncate_hint":"pass","stream":false,"batch":false,"edge_first":false,"wake_cortex":true}},{"name":"cross pair","class":"north_heavy","score":0.616816,"prefer":"northGate","feat":[0.1500,0.0000,1.0000,0.0216,0.5000,0.5000,0.0000,1.0000],"prep":{"truncate_hint":"pass","stream":false,"batch":false,"edge_first":false,"wake_cortex":true}},{"name":"long forge","class":"north_heavy","score":0.982065,"prefer":"northGate","feat":[1.0000,1.0000,1.0000,0.0216,0.7000,0.9000,1.0000,0.0000],"prep":{"truncate_hint":"compress_context","stream":true,"batch":false,"edge_first":false,"wake_cortex":true}},{"name":"local code","class":"north_heavy","score":1.029028,"prefer":"northGate","feat":[0.1000,1.0000,0.0000,0.0216,0.1500,0.3000,0.0000,0.0000],"prep":{"truncate_hint":"pass","stream":true,"batch":false,"edge_first":false,"wake_cortex":true}},{"name":"batch prep","class":"north_heavy","score":1.121655,"prefer":"northGate","feat":[0.3000,0.0000,0.0000,0.0216,0.9000,0.4000,0.0000,0.0000],"prep":{"truncate_hint":"pass","stream":false,"batch":false,"edge_first":false,"wake_cortex":true}},{"name":"heart dream","class":"north_heavy","score":1.383027,"prefer":"northGate","feat":[0.3750,0.0000,1.0000,0.0216,0.3000,0.7000,1.0000,0.0000],"prep":{"truncate_hint":"pass","stream":false,"batch":false,"edge_first":false,"wake_cortex":true}}]
+  },
+  "prep": {
+    "ingress": "taste features before cortex wake; reshape / batch when defer_prep",
+    "egress": "tag latency class + route feedback for next watch tick",
+    "open_question": "how far medulla can co-steer CPU/GPU model I/O — not closed"
+  },
+  "absorb": {
+    "fleet": "runtime/ollama-fleet-proxy.py reads this plate for pick_gate bias",
+    "paths": ["data/fleet/akida-medulla.json","/tmp/akida-play/akida-medulla.json"]
+  }
+}
