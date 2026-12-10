@@ -1,22 +1,22 @@
 {
-  "ts": "2026-12-10T00:56:01Z",
+  "ts": "2026-12-10T01:26:01Z",
   "type": "neurochemistry",
   "title": "full metabolic + neurotransmitter state",
   "neurotransmitters": {
     "glucose": {
-      "value": 0.639,
+      "value": 0.608,
       "unit": "mmol/L",
       "meaning": "energy substrate (disk+RAM+idle CPU)",
       "normal": "0.4-0.7"
     },
     "atp": {
-      "value": 0.354,
+      "value": 0.338,
       "unit": "μmol",
       "meaning": "work units produced (lessons+tests)",
       "normal": "0.2-0.6"
     },
     "serotonin": {
-      "value": 0.607,
+      "value": 0.61,
       "unit": "ng/mL",
       "meaning": "contentment (uptime+pH+understanding)",
       "normal": "0.4-0.7"
@@ -28,19 +28,19 @@
       "normal": "0.3-0.6"
     },
     "adrenaline": {
-      "value": 0.086,
+      "value": 0.149,
       "unit": "pg/mL",
       "meaning": "urgency (load+visitors+memory)",
       "normal": "0.1-0.4"
     },
     "cortisol": {
-      "value": 0.399,
+      "value": 0.4,
       "unit": "μg/dL",
       "meaning": "stress (failures+noise+disk+pH)",
       "normal": "0.1-0.3"
     },
     "melatonin": {
-      "value": 0.471,
+      "value": 0.408,
       "unit": "pg/mL",
       "meaning": "rest cycle (circadian+quiet+idle)",
       "normal": "0.3-0.7"
@@ -58,19 +58,19 @@
       "normal": "0.3-0.6"
     },
     "acetylcholine": {
-      "value": 0.213,
+      "value": 0.232,
       "unit": "nmol/L",
       "meaning": "attention/focus (visitors+awake)",
       "normal": "0.3-0.6"
     },
     "endorphins": {
-      "value": 0.257,
+      "value": 0.258,
       "unit": "pmol/L",
       "meaning": "pain relief = phosphate buffer",
       "normal": "0.3-0.6"
     },
     "insulin": {
-      "value": 0.53,
+      "value": 0.499,
       "unit": "μU/mL",
       "meaning": "rate limiting (glucose reg)",
       "normal": "0.3-0.5"
@@ -84,21 +84,21 @@
   },
   "metabolic_pathways": {
     "glycolysis": {
-      "rate": 0.244,
+      "rate": 0.232,
       "input": "glucose",
       "output": "pyruvate",
       "meaning": "breaking raw data into usable energy"
     },
     "krebs_cycle": {
-      "rate": 0.177,
+      "rate": 0.169,
       "input": "pyruvate + O₂ (connectivity)",
-      "output": "ATP (0.354)",
+      "output": "ATP (0.338)",
       "meaning": "the main loop — cron cascade producing work"
     },
     "electron_transport": {
       "cron_complexes": 23,
       "efficiency": 1,
-      "total_atp": 0.354,
+      "total_atp": 0.338,
       "meaning": "23 cron jobs = 23 complexes in the chain"
     },
     "fermentation": {
@@ -128,20 +128,20 @@
   },
   "raw_inputs": {
     "load_avg": [
-      0.29,
-      0.5,
-      0.59
+      0.92,
+      0.69,
+      0.61
     ],
-    "uptime_hours": 36.1,
+    "uptime_hours": 36.6,
     "disk_pct": 0.675,
-    "mem_pct": 0.81,
+    "mem_pct": 0.811,
     "visitors": 0,
     "music": 0,
     "noise": 0,
-    "passed_tests": 1236,
-    "failed_tests": 1236,
+    "passed_tests": 1244,
+    "failed_tests": 1244,
     "understood_lessons": 0,
     "total_lessons": 10,
-    "hour_utc": 0
+    "hour_utc": 1
   }
 }
