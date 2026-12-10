@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-10T07:56:01Z",
+  "ts": "2026-12-10T08:26:01Z",
   "type": "neurochemistry",
   "title": "full metabolic + neurotransmitter state",
   "neurotransmitters": {
@@ -10,13 +10,13 @@
       "normal": "0.4-0.7"
     },
     "atp": {
-      "value": 0.362,
+      "value": 0.363,
       "unit": "μmol",
       "meaning": "work units produced (lessons+tests)",
       "normal": "0.2-0.6"
     },
     "serotonin": {
-      "value": 0.644,
+      "value": 0.646,
       "unit": "ng/mL",
       "meaning": "contentment (uptime+pH+understanding)",
       "normal": "0.4-0.7"
@@ -28,7 +28,7 @@
       "normal": "0.3-0.6"
     },
     "adrenaline": {
-      "value": 0.11,
+      "value": 0.109,
       "unit": "pg/mL",
       "meaning": "urgency (load+visitors+memory)",
       "normal": "0.1-0.4"
@@ -40,7 +40,7 @@
       "normal": "0.1-0.3"
     },
     "melatonin": {
-      "value": 0.575,
+      "value": 0.697,
       "unit": "pg/mL",
       "meaning": "rest cycle (circadian+quiet+idle)",
       "normal": "0.3-0.7"
@@ -58,7 +58,7 @@
       "normal": "0.3-0.6"
     },
     "acetylcholine": {
-      "value": 0.182,
+      "value": 0.145,
       "unit": "nmol/L",
       "meaning": "attention/focus (visitors+awake)",
       "normal": "0.3-0.6"
@@ -70,7 +70,7 @@
       "normal": "0.3-0.6"
     },
     "insulin": {
-      "value": 0.518,
+      "value": 0.519,
       "unit": "μU/mL",
       "meaning": "rate limiting (glucose reg)",
       "normal": "0.3-0.5"
@@ -90,15 +90,15 @@
       "meaning": "breaking raw data into usable energy"
     },
     "krebs_cycle": {
-      "rate": 0.181,
+      "rate": 0.182,
       "input": "pyruvate + O₂ (connectivity)",
-      "output": "ATP (0.362)",
+      "output": "ATP (0.363)",
       "meaning": "the main loop — cron cascade producing work"
     },
     "electron_transport": {
       "cron_complexes": 23,
       "efficiency": 1,
-      "total_atp": 0.362,
+      "total_atp": 0.363,
       "meaning": "23 cron jobs = 23 complexes in the chain"
     },
     "fermentation": {
@@ -128,20 +128,20 @@
   },
   "raw_inputs": {
     "load_avg": [
-      0.54,
-      0.52,
-      0.58
+      0.53,
+      0.66,
+      0.65
     ],
-    "uptime_hours": 43.1,
+    "uptime_hours": 43.6,
     "disk_pct": 0.676,
-    "mem_pct": 0.812,
+    "mem_pct": 0.813,
     "visitors": 0,
     "music": 0,
     "noise": 0,
-    "passed_tests": 1320,
-    "failed_tests": 1320,
+    "passed_tests": 1328,
+    "failed_tests": 1328,
     "understood_lessons": 0,
     "total_lessons": 10,
-    "hour_utc": 7
+    "hour_utc": 8
   }
 }
