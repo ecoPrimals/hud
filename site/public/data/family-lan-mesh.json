@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "ts": "2026-12-10T15:58:01Z",
+  "ts": "2026-12-10T16:28:01Z",
   "from": "eastGate",
   "family_id": "mitoBeacon",
   "trust": "family",
@@ -8,7 +8,8 @@
   "offer": "compute_and_coords",
   "heard": [
     "eastGate",
-    "sporeGate"
+    "sporeGate",
+    "milkGate"
   ],
   "sharing_compute": [
     "eastGate"
@@ -102,7 +103,7 @@
       "see": true,
       "hear": true,
       "talk": true,
-      "rtt_ms": 0.2,
+      "rtt_ms": 0.18,
       "band": "same-switch",
       "ears": [
         22,
@@ -140,12 +141,14 @@
       "trust": "family",
       "cell_m": 1000,
       "offer": "compute_and_coords",
-      "see": false,
-      "hear": false,
-      "talk": false,
-      "rtt_ms": null,
-      "band": "silent",
-      "ears": [],
+      "see": true,
+      "hear": true,
+      "talk": true,
+      "rtt_ms": 0.13,
+      "band": "same-switch",
+      "ears": [
+        22
+      ],
       "compute": {
         "shared": false,
         "kind": null,
