@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-13T19:56:01Z",
+  "ts": "2026-12-13T20:26:01Z",
   "type": "neurochemistry",
   "title": "full metabolic + neurotransmitter state",
   "neurotransmitters": {
@@ -10,13 +10,13 @@
       "normal": "0.4-0.7"
     },
     "atp": {
-      "value": 0.326,
+      "value": 0.327,
       "unit": "μmol",
       "meaning": "work units produced (lessons+tests)",
       "normal": "0.2-0.6"
     },
     "serotonin": {
-      "value": 0.526,
+      "value": 0.529,
       "unit": "ng/mL",
       "meaning": "contentment (uptime+pH+understanding)",
       "normal": "0.4-0.7"
@@ -28,19 +28,19 @@
       "normal": "0.3-0.6"
     },
     "adrenaline": {
-      "value": 0.096,
+      "value": 0.095,
       "unit": "pg/mL",
       "meaning": "urgency (load+visitors+memory)",
       "normal": "0.1-0.4"
     },
     "cortisol": {
-      "value": 0.398,
+      "value": 0.399,
       "unit": "μg/dL",
       "meaning": "stress (failures+noise+disk+pH)",
       "normal": "0.1-0.3"
     },
     "melatonin": {
-      "value": 0.456,
+      "value": 0.458,
       "unit": "pg/mL",
       "meaning": "rest cycle (circadian+quiet+idle)",
       "normal": "0.3-0.7"
@@ -70,7 +70,7 @@
       "normal": "0.3-0.6"
     },
     "insulin": {
-      "value": 0.531,
+      "value": 0.532,
       "unit": "μU/mL",
       "meaning": "rate limiting (glucose reg)",
       "normal": "0.3-0.5"
@@ -92,13 +92,13 @@
     "krebs_cycle": {
       "rate": 0.163,
       "input": "pyruvate + O₂ (connectivity)",
-      "output": "ATP (0.326)",
+      "output": "ATP (0.327)",
       "meaning": "the main loop — cron cascade producing work"
     },
     "electron_transport": {
       "cron_complexes": 23,
       "efficiency": 1,
-      "total_atp": 0.326,
+      "total_atp": 0.327,
       "meaning": "23 cron jobs = 23 complexes in the chain"
     },
     "fermentation": {
@@ -128,20 +128,20 @@
   },
   "raw_inputs": {
     "load_avg": [
-      0.44,
-      0.48,
-      0.51
+      0.42,
+      0.35,
+      0.37
     ],
-    "uptime_hours": 20.9,
+    "uptime_hours": 21.4,
     "disk_pct": 0.647,
-    "mem_pct": 0.826,
+    "mem_pct": 0.825,
     "visitors": 0,
     "music": 0,
     "noise": 0,
-    "passed_tests": 2094,
-    "failed_tests": 2218,
+    "passed_tests": 2100,
+    "failed_tests": 2228,
     "understood_lessons": 0,
     "total_lessons": 10,
-    "hour_utc": 19
+    "hour_utc": 20
   }
 }
