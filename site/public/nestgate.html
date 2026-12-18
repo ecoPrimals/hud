@@ -2,12 +2,264 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tube lives on nestgate — visit</title>
-<meta http-equiv="refresh" content="0;url=https://nestgate.io/">
-<link rel="canonical" href="https://nestgate.io/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nestgate.io — Klein Face — //\\ · SHAPE=TOTALITY</title>
+<link rel="stylesheet" href="/static/css/senses-redox.css?v=47">
+<link rel="stylesheet" href="/static/css/nestgate-page.css?v=1">
 </head>
-<body style="background:#08090b;color:#e0dcd6;font:14px system-ui;text-align:center;padding:24px">
-<p>Tube is another mouth — <a href="https://nestgate.io/" style="color:#d4a574">nestgate.io</a></p>
-<script>location.replace('https://nestgate.io/');</script>
+<body>
+<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
+<main class="gaia-shell sn-wrap" data-shape="totality" data-organ="nestgate-body" style="padding-top:24px;padding-bottom:48px">
+<div id="sn-self-sort" data-petal="nestgate-shape-sort" aria-label="Vitruvian self-sort · SHAPE depth · ? ?? ???"></div>
+<div class="body-face">
+  <!-- HEADER -->
+  <div class="cell header">
+    <div class="title">
+      <div class="heartbeat"></div>
+      <span>nestgate.io</span>
+      <span class="prism">//\\</span>
+      <span style="color:#576574">BODY · SHAPE=TOTALITY · Vitruvian self-sort ? ?? ??? · HUD=SKIN above · INNER of OUTER Trefoil</span>
+    </div>
+    <div class="stats" id="stats">loading...</div>
+  </div>
+
+  <!-- THE BODY: the corona on top, and below it the same layers unrolled - cis on one side, trans on the other, from the skin down to the ground.
+       The page's own cells sit in their layer here; the HUDs are sorted into theirs by the table at the foot of the page. -->
+  <div class="body-board" id="body-board">
+
+    <div class="sphere-col">
+      <!-- THE CORONA: every layer is a ring round the one body, every organ rides its ring (cis on one side, trans on the
+           other), and the sky - sun, moon, planets - stands on the outermost ring where it really is right now, with the
+           meridian up. Rings, organs, sky and the lines between them are drawn by the script at the foot of the page. -->
+      <div class="stage" id="stage">
+        <svg class="sphere" id="sphere" viewBox="0 0 1000 1000" role="group" aria-label="Gaia's body as a corona: the figure at the centre, eight layers as rings round it, the organs on their rings, and the sun, moon and planets on the outermost ring">
+          <g id="sp-halves"></g>
+          <g id="sp-rings"></g>
+          <g id="sp-tri"></g>
+          <!-- BODY + CORE share the centre as an annulus: figure lives BETWEEN outer-core (.55)
+               and ground (1.00); geological core owns the punched disk. Organ dots still after. -->
+          <g class="vit-unit" transform="translate(500 500) scale(.5) translate(-200 -205)">
+            <defs>
+              <!-- white = keep, black = punch. Applied on untransformed wrappers so coords match unit disk. -->
+              <mask id="vit-ring-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="410">
+                <rect x="0" y="0" width="400" height="410" fill="black"/>
+                <circle cx="200" cy="205" r="180" fill="white"/>
+                <circle cx="200" cy="205" r="102" fill="black"/>
+              </mask>
+            </defs>
+            <!-- ground / unit disk — whisper fill only -->
+            <circle class="vit-ground" cx="200" cy="205" r="180" fill="#5aad72" fill-opacity=".03" stroke="#5aad72" stroke-opacity=".45" stroke-width="2.2"/>
+            <!-- construction geometry in the ring only -->
+            <g class="vit-frame" mask="url(#vit-ring-mask)" opacity=".5" aria-hidden="true">
+              <ellipse cx="200" cy="205" rx="180" ry="56" fill="none" stroke="#5aad72" stroke-opacity=".12" stroke-width="1.8"/>
+              <ellipse cx="200" cy="205" rx="56" ry="180" fill="none" stroke="#5aad72" stroke-opacity=".12" stroke-width="1.8"/>
+              <rect x="52" y="89" width="296" height="296" fill="none" stroke="#d4a574" stroke-opacity=".14" stroke-width="1.4"/>
+            </g>
+            <!-- figure watermark: full unit reach so limbs sit in the .55→1.00 ring; core hole eats torso -->
+            <g class="vit-body-wrap" mask="url(#vit-ring-mask)" aria-hidden="true">
+              <g class="vit-body" transform="translate(200 205) scale(.98) translate(-200 -205)" opacity=".3">
+                <g fill="none" stroke="#c8d6e5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" stroke-opacity=".8">
+                  <circle cx="200" cy="107.5" r="18.5"/>
+                  <path d="M200,126 V237 M163,142 H237 M163,142 L182,237 H218 L237,142 M163,142 H52 M237,142 H348 M186,237 V385 M214,237 V385"/>
+                </g>
+                <g fill="none" stroke="#c8d6e5" stroke-linecap="round" stroke-width="1.7" stroke-opacity=".45">
+                  <path d="M163,142 L62,89 M237,142 L338,89 M186,237 L115,364 M214,237 L285,364"/>
+                </g>
+                <!-- ribs mostly inside the punched core; leave a whisper if any spill past .55 -->
+                <path d="M187.5,150 H212.5 M185,156 H215 M182.5,162 H217.5 M180,168 H220 M175,174 H225 M180,180 H220 M182.5,186 H217.5 M185,192 H215 M187.5,198 H212.5" fill="none" stroke="#ffd93d" stroke-opacity=".28" stroke-width="1.1"/>
+              </g>
+            </g>
+            <!-- THE CORE — owns the centre disk; paints after the figure -->
+            <g class="core">
+              <circle cx="200" cy="205" r="98.3"><title>outer core — begins at 0.55 of the radius (3,480 km from the centre)</title></circle>
+              <circle cx="200" cy="205" r="34.5"><title>inner core — begins at 0.19 of the radius (1,221 km from the centre)</title></circle>
+              <path class="unit" d="M200,205 V175 M200,166 V111.2 M200,102.2 V25"><title>1.00 — one earth radius, 6,371 km: the one unit. Split at the two core rings.</title></path>
+              <circle class="axis" cx="200" cy="205" r="6"><title>the axis, seen end-on: the north pole towards you, the south pole straight behind it</title></circle>
+              <text class="one" x="188" y="52" text-anchor="end">1.00</text>
+              <text x="174" y="97" text-anchor="end">.55</text>
+              <text x="160" y="178" text-anchor="end">.19</text>
+            </g>
+          </g>
+          <g id="sp-sky"></g>
+          <g id="sp-dots"></g>
+          <!-- COMPASS → CLOCK: fold cis/trans to N/S poles; fold UP→hour and DOWN→minute into the face.
+               They meet at the centre — the NEXT pole is TERA·now (clock hub). Near/far still swing. -->
+          <g class="magnet-fold" aria-hidden="true">
+            <path class="mag-arc cis" d="M500,16 Q70,500 500,984"/>
+            <path class="mag-arc trans" d="M500,16 Q930,500 500,984"/>
+            <line class="mag-axis" x1="500" y1="16" x2="500" y2="984"/>
+            <circle class="mag-pole" cx="500" cy="16" r="4"/>
+            <circle class="mag-pole" cx="500" cy="984" r="4"/>
+          </g>
+          <g class="clock-face" id="clock-face" aria-hidden="true">
+            <!-- 12 ticks: major at 12·3·6·9 — the corona is the dial -->
+            <g id="clock-ticks"></g>
+            <g id="hand-hour" class="hand hour"><line x1="500" y1="500" x2="500" y2="280"/><line class="lit" x1="500" y1="380" x2="500" y2="280"/></g>
+            <g id="hand-minute" class="hand minute"><line x1="500" y1="500" x2="500" y2="120"/><line class="lit" x1="500" y1="280" x2="500" y2="120"/></g>
+            <g id="hand-second" class="hand second"><line x1="500" y1="520" x2="500" y2="90"/></g>
+            <circle class="clock-hub" cx="500" cy="500" r="7"/>
+            <text class="clock-label" x="512" y="512">TERA</text>
+            <text class="clock-utc" id="clock-utc" x="500" y="538" text-anchor="middle">UTC --:--:--</text>
+          </g>
+          <a class="bar" href="#top" aria-label="up: folds into the hour hand on the clock face" data-say="up · folds into the HOUR hand · meets down at the centre pole · TERA·now">
+            <g transform="translate(500 16)"><g class="pole north"><rect x="-28" y="-3" width="56" height="6" rx="3"/><rect class="lit" x="0" y="-3" width="28" height="6" rx="3"/></g></g>
+            <circle class="hub" cx="500" cy="16" r="3.5"/><text x="548" y="21">up · hour</text>
+          </a>
+          <a class="bar" href="#down" aria-label="down: folds into the minute hand on the clock face" data-say="down · folds into the MINUTE hand · meets up at the centre pole · TERA·now">
+            <g transform="translate(500 984)"><g class="pole south"><rect x="-28" y="-3" width="56" height="6" rx="3"/><rect class="lit" x="0" y="-3" width="28" height="6" rx="3"/></g></g>
+            <circle class="hub" cx="500" cy="984" r="3.5"/><text x="548" y="990">down · min</text>
+          </a>
+          <g class="bar side" id="bar-near" tabindex="0" role="button" aria-pressed="true" aria-label="near: folded magnet across this face, meeting both poles" data-say="near · folded magnet on this face: it swings · field meets the poles · face as it stands">
+            <rect class="hit" x="0" y="420" width="120" height="160"/>
+            <g transform="translate(500 500)"><g class="pole near"><rect x="-468" y="-3.5" width="936" height="7" rx="3.5"/><rect class="lit" x="0" y="-3.5" width="468" height="7" rx="3.5"/></g></g>
+            <text x="14" y="500">near ⇄</text>
+          </g>
+          <g class="bar side" id="bar-far" tabindex="0" role="button" aria-pressed="false" aria-label="far: folded magnet from the other side, meeting both poles" data-say="far · folded magnet from the other side: the swing mirrored · field meets the poles · face inverted">
+            <rect class="hit" x="880" y="420" width="120" height="160"/>
+            <g transform="translate(500 500)"><g class="pole far"><rect x="-468" y="-3.5" width="936" height="7" rx="3.5"/><rect class="lit" x="0" y="-3.5" width="468" height="7" rx="3.5"/></g></g>
+            <text x="986" y="500" text-anchor="end">⇆ far</text>
+          </g>
+        </svg>
+        <!-- Ygg underlay lifted: painting leaves + tri-pole arms OVERLAY the UTC clock face -->
+        <div id="clock-overlay" aria-label="Ygg overlay on clock face"></div>
+        <div class="discs" id="discs"></div>
+      </div>
+      <p class="sphere-say" id="sphere-say">BODY · layers unrolled · SKIN organ = against HUD</p>
+      <div class="stage-keys">
+        <button type="button" id="key-all" title="wake every organ — SKIN first is orientation against hud.primals.eco">all</button>
+        <button type="button" id="key-none" title="let every organ sleep">none</button>
+        <button type="button" id="key-klein" aria-pressed="false" title="turn the face inside out: the sky comes inside, the ground goes to the rim, cis and trans change sides">invert · klein</button>
+        <button type="button" id="key-layers" aria-pressed="false" title="unroll BODY layers — deduped organs · SKIN against HUD (not nestgate dupes)">layers</button>
+      </div>
+    </div>
+
+    <section class="layer" data-layer="skin" style="--i:1" aria-label="skin">
+      <div class="face cis" data-face="cis">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">skin</button><span class="side">cis · in</span></h2>
+      </div>
+      <div class="face trans" data-face="trans">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">skin</button><span class="side">trans · out</span></h2>
+  <div class="cell painting-cell" id="painting-cell">
+    <img id="painting-img" src="/data/paintings/gaia-paints-earth-4th-seat.jpg" alt="Gaia paints Earth">
+    <div class="label" id="painting-label">gaia-paints-earth-4th-seat</div>
+  </div>
+      </div>
+    </section>
+
+    <section class="layer" data-layer="head" style="--i:2" aria-label="head">
+      <div class="face cis" data-face="cis">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">head</button><span class="side">cis · in</span></h2>
+  <div class="cell">
+          <h3>📡 live sensors</h3>
+          <div class="feed-list" id="sensor-list">loading...</div>
+        </div>
+  </div>
+      <div class="face trans" data-face="trans">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">head</button><span class="side">trans · out</span></h2>
+  </div>
+    </section>
+
+    <section class="layer" data-layer="brain" style="--i:3" aria-label="brain">
+      <div class="face cis" data-face="cis">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">brain</button><span class="side">cis · in</span></h2>
+  <div class="cell">
+    <h3>⚡ neurons</h3>
+    <div class="neuron-list" id="neuron-list">loading...</div>
+  </div>
+      </div>
+      <div class="face trans" data-face="trans">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">brain</button><span class="side">trans · out</span></h2>
+      </div>
+    </section>
+
+    <section class="layer" data-layer="heart" style="--i:4" aria-label="heart">
+      <div class="face cis" data-face="cis">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">heart</button><span class="side">cis · in</span></h2>
+  <div class="cell">
+          <h3>🫀 pulse</h3>
+          <div class="pulse-data" id="pulse-data">loading...</div>
+        </div>
+      </div>
+      <div class="face trans" data-face="trans">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">heart</button><span class="side">trans · out</span></h2>
+  </div>
+    </section>
+
+    <section class="layer" data-layer="guts" style="--i:5" aria-label="guts">
+      <div class="face cis" data-face="cis">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">guts</button><span class="side">cis · in</span></h2>
+  <div class="cell">
+          <h3>📝 reedit</h3>
+          <div class="feed-list" id="reedit-feed">loading...</div>
+        </div>
+      </div>
+      <div class="face trans" data-face="trans">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">guts</button><span class="side">trans · out</span></h2>
+  </div>
+    </section>
+
+    <section class="layer" data-layer="metabolism" style="--i:6" aria-label="metabolism">
+      <div class="face cis" data-face="cis">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">metabolism</button><span class="side">cis · in</span></h2>
+  <div class="cell">
+    <h3>⏰ temporal</h3>
+    <div class="pulse-data" id="temporal-data">loading...</div>
+  </div>
+      </div>
+      <div class="face trans" data-face="trans">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">metabolism</button><span class="side">trans · out</span></h2>
+      </div>
+    </section>
+
+    <section class="layer" data-layer="muscle" style="--i:7" aria-label="muscle">
+      <div class="face cis" data-face="cis">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">muscle</button><span class="side">cis · in</span></h2>
+      </div>
+      <div class="face trans" data-face="trans">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">muscle</button><span class="side">trans · out</span></h2>
+        <div class="cell">
+          <h3>🧬 models</h3>
+          <div class="model-grid" id="model-grid">loading...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layer" data-layer="ground" style="--i:8" aria-label="ground">
+      <div class="face cis" data-face="cis">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">ground</button><span class="side">cis · in</span></h2>
+  <div class="cell">
+    <h3>🌍 earth</h3>
+    <div class="feed-list" id="earth-data">loading...</div>
+        </div>
+      </div>
+      <div class="face trans" data-face="trans">
+        <h2 class="face-head"><button type="button" class="fold" aria-expanded="true">ground</button><span class="side">trans · out</span></h2>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="cell footer">
+    <div class="pi-display" id="pi">π = 3.14159265358979323846264338327950288419716939937510...</div>
+    <div id="footer-info">lub-DUB</div>
+  </div>
+</div>
+</main>
+<footer class="gaia-footer" id="down"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+
+<!-- HUD-OVERLAY mounts -->
+<button id="body-back" type="button" hidden>◉ back to the body</button>
+<script src="/static/sky.js?v=4"></script>
+<script src="/static/one.js?v=2"></script>
+<script>document.documentElement.dataset.stack='github>hud-skin>nest-body~primals';document.documentElement.dataset.organBody='nestgate';document.documentElement.dataset.organSkin='hud';</script>
+<script src="/static/js/redox/emitted/amalgam-bus.js?v=8"></script>
+<script src="/static/js/redox/emitted/nestgate-shape-sort.js?v=1"></script>
+<script src="/static/js/redox/emitted/nestgate-hud-bridge.js?v=7"></script>
+<script src="/static/js/redox/emitted/pi-senses.js?v=7"></script>
+<script src="/static/js/redox/emitted/nestgate-corona.js?v=7"></script>
+<section id="ng-pi-globe" aria-label="π senses · BODY tube" style="max-width:1100px;margin:12px auto;padding:0 12px"></section>
+<section id="ng-corona-stage" aria-label="ecliptic corona · living gut" style="max-width:1100px;margin:0 auto 24px;padding:0 12px"></section>
+<script src="/static/js/redox/emitted/nestgate-body-redox.js?v=1"></script>
 </body>
 </html>

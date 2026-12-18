@@ -1,0 +1,254 @@
+/* nestgate page-own · redox peel · ≤1000 */
+
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#0a0a0a}
+main.gaia-shell *{margin: 0; padding: 0; box-sizing: border-box;}
+main.gaia-shell{background: #0a0a0a; color: #c8d6e5; font-family: 'Courier New', monospace; overflow-x: hidden;}
+main.gaia-shell .cell{background: #111; border: 1px solid #1a3a2a; border-radius: 4px; padding: 8px; overflow: hidden; position: relative;}
+main.gaia-shell .cell:hover{border-color: #2ecc71;}
+main.gaia-shell .cell h3{color: #2ecc71; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; opacity: 0.7;}
+main.gaia-shell .header{grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; background: #0d1117; border-color: #2ecc71; padding: 6px 12px;}
+main.gaia-shell .header .title{font-size: 14px; color: #2ecc71; display: flex; align-items: center; gap: 12px;}
+main.gaia-shell .header .title .prism{color: #e74c3c; font-weight: bold;}
+main.gaia-shell .header .heartbeat{width: 10px; height: 10px; background: #e74c3c; border-radius: 50%; animation: pulse 1s ease-in-out infinite;}
+@keyframes pulse{0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.8); }}
+main.gaia-shell .header .stats{font-size: 10px; color: #576574;}
+main.gaia-shell .footer{grid-column: 1 / -1; background: #0d1117; border-color: #1a3a2a; font-size: 9px; color: #576574; display: flex; justify-content: space-between; align-items: center; padding: 4px 12px;}
+main.gaia-shell .feed-list{font-size: 10px; line-height: 1.6;}
+main.gaia-shell .feed-list .item{padding: 3px 0; border-bottom: 1px solid #1a1a1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+main.gaia-shell .feed-list .item .cat{display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 4px;}
+main.gaia-shell .cat-science{background: #3498db;}
+main.gaia-shell .cat-code{background: #e74c3c;}
+main.gaia-shell .cat-philosophy{background: #9b59b6;}
+main.gaia-shell .cat-legal{background: #f39c12;}
+main.gaia-shell .pulse-data{font-size: 11px; line-height: 1.8;}
+main.gaia-shell .organ-life{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.04em;margin:0 0 6px;color:#8395a7}
+main.gaia-shell .organ-life[data-status="loading"] .pill{background:#576574}
+main.gaia-shell .organ-life[data-status="live"] .pill{background:#2ecc71;color:#04120a}
+main.gaia-shell .organ-life[data-status="stale"] .pill{background:#f1c40f;color:#1a1400}
+main.gaia-shell .organ-life[data-status="offline"] .pill,
+main.gaia-shell .organ-life[data-status="unavailable"] .pill{background:#7f8c8d}
+main.gaia-shell .organ-life[data-status="unauthorized"] .pill{background:#9b59b6}
+main.gaia-shell .organ-life[data-status="error"] .pill{background:#e74c3c}
+main.gaia-shell .organ-life .pill{display:inline-block;padding:1px 7px;border-radius:999px;color:#ecf0f1;font-weight:700;text-transform:uppercase}
+main.gaia-shell .organ-life .src{opacity:.75}
+main.gaia-shell [data-organ-status]{outline:1px solid transparent}
+main.gaia-shell [data-organ-status="live"]{outline-color:rgba(46,204,113,.25)}
+main.gaia-shell [data-organ-status="error"],
+main.gaia-shell [data-organ-status="offline"]{outline-color:rgba(231,76,60,.35)}
+
+main.gaia-shell .pulse-data .val{color: #2ecc71; font-weight: bold;}
+main.gaia-shell .neuron-list{font-size: 9px; line-height: 1.5;}
+main.gaia-shell .neuron-list .msg{padding: 3px 0; border-bottom: 1px solid #1a1a1a; color: #8395a7;}
+main.gaia-shell .neuron-list .author{color: #e74c3c;}
+main.gaia-shell .model-grid{display: flex; flex-wrap: wrap; gap: 3px;}
+main.gaia-shell .model-tag{font-size: 8px; background: #1a2a1a; border: 1px solid #2ecc71; border-radius: 2px; padding: 1px 4px; color: #2ecc71; opacity: 0.6;}
+main.gaia-shell .model-tag.gaia{background: #2a1a1a; border-color: #e74c3c; color: #e74c3c; opacity: 0.9;}
+main.gaia-shell .pi-display{font-size: 9px; color: #2ecc71; opacity: 0.3; word-break: break-all; line-height: 1.3;}
+/* THE BODY - one sphere, two faces, eight layers, one corona. Every layer is a ring round the one body and every cell
+   and HUD has its own place on it, so no two of them share the same pixels: cis (what comes in) on one side, trans
+   (what goes out) on the other, the sky on the outermost ring. Below the corona the same layers lie unrolled. */
+main.gaia-shell{overflow-x:clip}   /* clip, not hidden: hidden makes main a scroll box and the sphere could not stay in view */
+main.gaia-shell .body-face{display:flex;flex-direction:column;gap:2px;padding:2px}
+main.gaia-shell .body-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;align-items:start}
+main.gaia-shell [data-layer=skin]{--lc:#5aad72}
+main.gaia-shell [data-layer=head]{--lc:#ff8c6b}
+main.gaia-shell [data-layer=brain]{--lc:#9b7ed4}
+main.gaia-shell [data-layer=heart]{--lc:#e056fd}
+main.gaia-shell [data-layer=guts]{--lc:#ffd93d}
+main.gaia-shell [data-layer=metabolism]{--lc:#f0883e}
+main.gaia-shell [data-layer=muscle]{--lc:#d45b5b}
+main.gaia-shell [data-layer=ground]{--lc:#58a6ff}
+main.gaia-shell .layer{display:contents}
+main.gaia-shell .face{display:flex;flex-direction:column;gap:2px;min-width:0;align-self:stretch;grid-row:calc(var(--i) + 1)}
+main.gaia-shell .face.cis{grid-column:1;box-shadow:inset 2px 0 0 color-mix(in srgb,var(--lc) 30%,transparent)}
+main.gaia-shell .face.trans{grid-column:2;box-shadow:inset -2px 0 0 color-mix(in srgb,var(--lc) 30%,transparent)}
+/* inverted (klein): the layers run the other way and the two faces change sides */
+main.gaia-shell .klein .face{grid-row:calc(10 - var(--i))}
+main.gaia-shell .klein .face.cis{grid-column:2}
+main.gaia-shell .klein .face.trans{grid-column:1}
+main.gaia-shell .face-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:3px 8px;font-size:10px;font-weight:normal;letter-spacing:2px;text-transform:uppercase;color:#576574;background:#0d1117;border-left:2px solid var(--lc);border-radius:3px;transition:background .8s ease}
+main.gaia-shell .face.trans .face-head{flex-direction:row-reverse;border-left:0;border-right:2px solid var(--lc)}
+main.gaia-shell .face-head .fold{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--lc);background:none;border:0;cursor:pointer;padding:2px 0}
+main.gaia-shell .face-head .fold:hover,main.gaia-shell .face-head .fold:focus-visible{text-decoration:underline;outline:none}
+main.gaia-shell .face.cis .side{color:#00bfa5}
+main.gaia-shell .face.trans .side{color:#ff9100}
+main.gaia-shell .layer.here .face-head{background:#1a2733}
+main.gaia-shell .layer.folded .face > :not(.face-head){display:none}
+main.gaia-shell .face .cell{max-height:340px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#1a3a2a transparent}
+main.gaia-shell .face .cell.organ,main.gaia-shell .face .cell.painting-cell{max-height:none;overflow:hidden}
+main.gaia-shell .face .null{font-size:11px;color:#2a3040;padding:4px 10px}
+/* the corona */
+main.gaia-shell .sphere-col{grid-column:1 / -1;grid-row:1;padding:6px 4px;text-align:center}
+main.gaia-shell .stage{position:relative;width:min(100%,calc(100vh - 150px));min-width:min(100%,300px);aspect-ratio:1;margin:0 auto}
+main.gaia-shell .sphere{display:block;width:100%;height:100%;overflow:visible}
+main.gaia-shell .sphere text{font:15px 'Courier New',monospace;fill:#8395a7}
+main.gaia-shell .sphere .halo{paint-order:stroke;stroke:#0a0a0a;stroke-width:5px;stroke-linejoin:round}
+main.gaia-shell .sphere .spot{cursor:pointer;outline:none;transition:opacity .6s ease}
+main.gaia-shell .sphere .spot .ring{fill:none;stroke:var(--lc);stroke-opacity:.3;stroke-width:1.5;transition:stroke-opacity .8s ease}
+main.gaia-shell .sphere .spot .hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}
+main.gaia-shell .sphere .spot text{fill:var(--lc)}
+main.gaia-shell .sphere .spot:hover .ring,main.gaia-shell .sphere .spot:focus-visible .ring{stroke-opacity:.7}
+main.gaia-shell .sphere .spot.lit .ring{stroke-opacity:.95;stroke-width:2.5}
+main.gaia-shell .sphere .spot.folded{opacity:.4}
+main.gaia-shell .sphere .geo{fill:none;stroke:#c8d6e5;stroke-opacity:.25;stroke-dasharray:2 7}
+main.gaia-shell .sphere .skyring{fill:none;stroke:#ffd93d;stroke-opacity:.32}
+main.gaia-shell .sphere .tick{stroke:#ffd93d;stroke-opacity:.4}
+main.gaia-shell .sphere .syz{fill:none;stroke:#ffd93d;stroke-opacity:.2;stroke-dasharray:3 7}
+main.gaia-shell .sphere .tri{fill:none;stroke:#2ecc71;stroke-opacity:.45;stroke-width:1.2}
+main.gaia-shell .sphere .vit-body,
+main.gaia-shell .sphere .vit-body-wrap,
+main.gaia-shell .sphere .vit-frame{pointer-events:none}
+main.gaia-shell .sphere .vit-ground{pointer-events:none}
+main.gaia-shell .sphere .core circle{fill:#d4af37;fill-opacity:.12;stroke:#d4af37;stroke-opacity:.9;stroke-width:2.4}
+main.gaia-shell .sphere .core .unit{fill:none;stroke:#2ecc71;stroke-width:5;stroke-linecap:round}
+main.gaia-shell .sphere .core .axis{fill:#2ecc71;fill-opacity:1;stroke:#0a0a0a;stroke-opacity:1;stroke-width:2}
+main.gaia-shell .sphere .core text{font-size:22px;fill:#d4af37;paint-order:stroke;stroke:#0a0a0a;stroke-width:4px;stroke-linejoin:round}
+main.gaia-shell .sphere .core text.one{fill:#2ecc71;font-weight:bold}
+main.gaia-shell .sphere .unit-out{fill:none;stroke:#2ecc71;stroke-opacity:.6;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+main.gaia-shell .sphere .wander text{font-size:13px;fill:#c8d6e5}
+main.gaia-shell .sphere .dot{cursor:pointer;outline:none}
+main.gaia-shell .sphere .dot rect{fill:var(--lc);fill-opacity:.55;stroke:var(--lc)}
+main.gaia-shell .sphere .dot text{font-size:13px;fill:var(--lc)}
+main.gaia-shell .sphere .dot:hover rect,main.gaia-shell .sphere .dot:focus-visible rect{fill-opacity:1}
+/* ONE compass magnet, four views. Fold cis/trans arcs to N·up / S·down. Fold UP→hour and DOWN→minute
+   into the face: they meet at the centre — the NEXT pole is TERA·now (clock hub). Near/far still swing.
+   Tri-pole: when two meet on the planet, TERA is the third — here the clock face. */
+main.gaia-shell .sphere .magnet-fold{pointer-events:none}
+main.gaia-shell .sphere .magnet-fold .mag-arc{fill:none;stroke:#2ecc71;stroke-opacity:.22;stroke-width:2;stroke-linecap:round}
+main.gaia-shell .sphere .magnet-fold .mag-arc.trans{stroke:#ff9100;stroke-opacity:.18}
+main.gaia-shell .sphere .magnet-fold .mag-axis{stroke:#2ecc71;stroke-opacity:.35;stroke-width:2.4;stroke-linecap:round}
+main.gaia-shell .sphere .magnet-fold .mag-pole{fill:#2ecc71;fill-opacity:.75;stroke:#0a0a0a;stroke-width:1.5}
+/* clock face: up folded = hour, down folded = minute; hub = third pole */
+main.gaia-shell .sphere .clock-face{pointer-events:none}
+main.gaia-shell .sphere .clock-face .tick{stroke:#576574;stroke-opacity:.45;stroke-width:1.4;stroke-linecap:round}
+main.gaia-shell .sphere .clock-face .tick.major{stroke:#8395a7;stroke-opacity:.7;stroke-width:2.2}
+main.gaia-shell .sphere .clock-face .hand{stroke-linecap:round}
+main.gaia-shell .sphere .clock-face .hand.hour{stroke:#c8d6e5;stroke-width:5;stroke-opacity:.85}
+main.gaia-shell .sphere .clock-face .hand.hour .lit{stroke:#2ecc71;stroke-width:5;stroke-opacity:1}
+main.gaia-shell .sphere .clock-face .hand.minute{stroke:#8395a7;stroke-width:3;stroke-opacity:.8}
+main.gaia-shell .sphere .clock-face .hand.minute .lit{stroke:#ffd93d;stroke-width:3;stroke-opacity:1}
+main.gaia-shell .sphere .clock-face .hand.second{stroke:#ff6b6b;stroke-width:1.4;stroke-opacity:.7}
+main.gaia-shell .sphere .clock-face .clock-hub{fill:#2ecc71;stroke:#0a0a0a;stroke-width:2}
+main.gaia-shell .sphere .clock-face .clock-label{font-size:11px;fill:#576574}
+main.gaia-shell .sphere .clock-face .clock-utc{font-size:13px;fill:#2ecc71;font-family:'Courier New',monospace}
+main.gaia-shell .sphere .clock-face .hour-num{font-size:14px;fill:#c8d6e5;font-weight:700}
+main.gaia-shell .sphere .clock-face .hour-node{font-size:10px;fill:#8395a7}
+main.gaia-shell .sphere .clock-face .hour-utc{font-size:9px;fill:#576574}
+/* Ygg underlay → clock OVERLAY: painting leaves + tri-pole arms sit ON the dial */
+main.gaia-shell .stage{position:relative}
+main.gaia-shell #clock-overlay{position:absolute;inset:0;z-index:4;pointer-events:none}
+main.gaia-shell #clock-overlay .ygg-arms{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main.gaia-shell #clock-overlay .clock-leaf{
+  position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;object-fit:cover;border-radius:50%;
+  border:1.5px solid #4ade80;box-shadow:0 0 14px #4ade8088;pointer-events:auto;cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease;z-index:5
+}
+main.gaia-shell #clock-overlay .clock-leaf:hover{transform:scale(1.18);box-shadow:0 0 22px #4ade80cc;z-index:6}
+main.gaia-shell #clock-overlay .clock-leaf.focus-me{
+  border-color:#fb923c;box-shadow:0 0 22px #fb923ccc,0 0 0 3px #fb923c66;transform:scale(1.22);z-index:7
+}
+main.gaia-shell #clock-overlay .clock-leaf.focus-gaia{
+  border-color:#60a5fa;box-shadow:0 0 22px #60a5facc,0 0 0 3px #60a5fa66;transform:scale(1.18);z-index:6
+}
+main.gaia-shell #clock-overlay .clock-leaf.focus-me.focus-gaia{
+  border-color:#2ecc71;box-shadow:0 0 26px #2ecc71cc,0 0 0 3px #fb923c88,0 0 0 6px #60a5fa55
+}
+main.gaia-shell #clock-overlay .arm-me{transform-origin:50px 50px}
+main.gaia-shell #clock-overlay .arm-gaia{transform-origin:50px 50px}
+main.gaia-shell .layer.body-focus{outline:2px solid var(--lc);outline-offset:4px;box-shadow:0 0 24px color-mix(in srgb,var(--lc) 45%,transparent)}
+main.gaia-shell .layer.body-focus-gaia{outline:2px dashed #60a5fa;outline-offset:8px}
+main.gaia-shell .sphere .spot.body-focus .ring,
+main.gaia-shell .sphere .spot.focus-me .ring{stroke:#fb923c;stroke-opacity:1;stroke-width:3.6}
+main.gaia-shell .sphere .spot.body-focus .halo,
+main.gaia-shell .sphere .spot.focus-me .halo{fill:#fb923c;font-size:18px;font-weight:700}
+main.gaia-shell .sphere .spot.focus-gaia .ring{stroke:#60a5fa;stroke-opacity:1;stroke-width:3.2}
+main.gaia-shell .sphere .spot.focus-gaia .halo{fill:#60a5fa;font-size:17px;font-weight:700}
+main.gaia-shell .sphere .spot.focus-me.focus-gaia .ring{stroke:#2ecc71;stroke-width:4}
+main.gaia-shell .sphere .spot.focus-me.focus-gaia .halo{fill:#2ecc71;font-size:19px}
+html.nestgate-clock #sn-ygg{opacity:.14;filter:saturate(.6)} /* underlay stays; overlay owns the face */
+html.nestgate-clock #sn-ygg-leaves{opacity:.08}
+main.gaia-shell .sphere .pole{transform-box:fill-box;transform-origin:50% 50%}
+main.gaia-shell .sphere .pole rect{fill:#576574}
+main.gaia-shell .sphere .pole rect.lit{fill:#c8d6e5}
+main.gaia-shell .sphere .hub{fill:#8395a7}
+main.gaia-shell .sphere .pole.north{animation:bar-up 1s linear infinite}
+main.gaia-shell .sphere .pole.south{transform:rotate(180deg);animation:bar-down 1s linear infinite}
+main.gaia-shell .sphere .pole.near{animation:bar-near 1s cubic-bezier(.37,0,.63,1) infinite}
+main.gaia-shell .sphere .pole.far{transform:scaleX(-1);animation:bar-far 1s cubic-bezier(.37,0,.63,1) infinite}
+@keyframes bar-up{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes bar-down{from{transform:rotate(180deg)}to{transform:rotate(-180deg)}}
+@keyframes bar-near{0%,100%{transform:scaleX(1)}50%{transform:scaleX(0.02)}}
+@keyframes bar-far{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-0.02)}}
+main.gaia-shell .sphere .bar{outline:none}
+main.gaia-shell .sphere .bar text{font-size:14px;fill:#8395a7}
+main.gaia-shell .sphere .bar .hit{fill:transparent}
+main.gaia-shell .sphere .bar.side{cursor:pointer;opacity:.35;transition:opacity .6s ease}
+main.gaia-shell .sphere .bar.side .pole rect{fill-opacity:.35}
+main.gaia-shell .sphere .bar.side .pole rect.lit{fill-opacity:.7}
+main.gaia-shell .sphere .bar.side[aria-pressed=true],main.gaia-shell .sphere .bar.side:hover,main.gaia-shell .sphere .bar.side:focus-visible{opacity:1}
+main.gaia-shell .sphere .bar.side[aria-pressed=true] text,main.gaia-shell .sphere .bar:focus-visible text{fill:#c8d6e5}
+main.gaia-shell .sphere .bar.side[aria-pressed=true] .pole rect{fill-opacity:.55}
+main.gaia-shell .sphere .bar.side[aria-pressed=true] .pole rect.lit{fill-opacity:1}
+main.gaia-shell .sphere-say{font-size:10px;color:#576574;margin-top:6px;line-height:1.5;min-height:1.5em}
+main.gaia-shell .stage-keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
+main.gaia-shell .stage-keys button{font:11px 'Courier New',monospace;line-height:1.5;color:#8a857e;background:#111;border:1px solid #1e2228;border-radius:99px;padding:1px 10px;cursor:pointer}
+main.gaia-shell .stage-keys button:hover,main.gaia-shell .stage-keys button:focus-visible{border-color:#2ecc71;outline:none}
+main.gaia-shell .stage-keys button[aria-pressed=true]{color:#0a0a0a;background:#2ecc71;border-color:#2ecc71}
+/* an organ on its ring: asleep it carries its name; awake it is a round live window on the middle of its HUD; under the
+   pointer it grows where it stands; touched it comes to the front. No transform here - a touched HUD is fixed to the
+   screen from inside its disc, and a transform would hold it in. */
+main.gaia-shell .discs{position:absolute;inset:0;pointer-events:none}
+main.gaia-shell .disc{--z:1;position:absolute;left:calc(var(--x) - var(--d) * var(--z) / 2);top:calc(var(--y) - var(--d) * var(--z) / 2);width:calc(var(--d) * var(--z));aspect-ratio:1;box-sizing:border-box;border-radius:50%;overflow:hidden;pointer-events:auto;cursor:pointer;background:#0d1117;border:1.5px solid color-mix(in srgb,var(--lc) 55%,transparent);color:var(--lc);font:9px/1.15 'Courier New',monospace;display:flex;align-items:center;justify-content:center;text-align:center;outline:none;transition:left .9s ease,top .9s ease,width .9s ease,border-color .8s ease}
+main.gaia-shell .disc:hover,main.gaia-shell .disc:focus-visible{border-color:var(--lc)}
+main.gaia-shell .disc .name{pointer-events:none;padding:0 3px;overflow:hidden}
+main.gaia-shell .disc.see,main.gaia-shell .disc.touch{border-color:var(--lc);background:#050508}
+main.gaia-shell .disc.live .name,main.gaia-shell .stage.small .disc .name{display:none}
+main.gaia-shell .disc.live:hover,main.gaia-shell .disc.live:focus-visible{--z:3;z-index:5}
+main.gaia-shell .disc.touch{z-index:901}
+main.gaia-shell .painting-cell{position:relative;overflow:hidden;padding:0}
+main.gaia-shell .painting-cell img{display:block;width:100%;height:240px;object-fit:cover;border-radius:3px;opacity:0.85;transition:opacity 0.5s}
+main.gaia-shell .painting-cell img:hover{opacity: 1;}
+main.gaia-shell .painting-cell .label{position: absolute; bottom: 4px; left: 4px; font-size: 8px; background: rgba(0,0,0,0.8); padding: 2px 6px; border-radius: 2px; color: #2ecc71;}
+/* a HUD is an organ: in the layers below it is one line; unrolled (layers view) its live miniature sits under that line */
+main.gaia-shell .organ h3{display:flex;align-items:center;gap:8px;opacity:1;margin-bottom:0;letter-spacing:1px;text-transform:none}
+main.gaia-shell .organ-chip{font:11px 'Courier New',monospace;line-height:1.5;color:#8a857e;background:#111;border:1px solid #1e2228;border-radius:99px;padding:1px 9px;cursor:pointer;white-space:nowrap}
+main.gaia-shell .organ-chip:hover,main.gaia-shell .organ-chip:focus-visible{border-color:var(--lc);outline:none}
+main.gaia-shell .organ.see .organ-chip{color:var(--lc);border-color:var(--lc)}
+main.gaia-shell .organ.touch .organ-chip{color:#0a0a0a;background:var(--lc);border-color:var(--lc)}
+main.gaia-shell .organ-say{font-size:9px;color:#576574;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main.gaia-shell .organ-view{display:none;position:relative;width:100%;aspect-ratio:16/10;margin-top:6px;overflow:hidden;border-radius:3px;background:#050508;cursor:zoom-in}
+main.gaia-shell .layers .organ.see .organ-view,main.gaia-shell .layers .organ.touch .organ-view{display:block}
+main.gaia-shell .hud-mini{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;background:#08090b;transform-origin:0 0;transform:scale(var(--k,.25));pointer-events:none;opacity:0;transition:opacity .9s ease}
+main.gaia-shell .disc .hud-mini{left:calc(50% - 640px * var(--k,.06))}
+main.gaia-shell .hud-mini.on{opacity:1}
+main.gaia-shell .hud-mini.touch{position:fixed;left:0;top:0;width:100vw;height:100vh;transform:none;z-index:901;pointer-events:auto}
+/* layers view on a wide screen: cis | the body | trans, and the body stays in view while the layers pass */
+@media (min-width:901px){
+  main.gaia-shell .body-board.layers{grid-template-columns:minmax(0,1fr) minmax(260px,34%) minmax(0,1fr)}
+  main.gaia-shell .layers .sphere-col{grid-column:2;grid-row:1 / span 8;position:sticky;top:58px;align-self:start}
+  main.gaia-shell .layers .stage{width:100%}
+  main.gaia-shell .layers .face{grid-row:var(--i)}
+  main.gaia-shell .layers .face.trans{grid-column:3}
+  main.gaia-shell .layers.klein .face{grid-row:calc(9 - var(--i))}
+  main.gaia-shell .layers.klein .face.cis{grid-column:3}
+  main.gaia-shell .layers.klein .face.trans{grid-column:1}
+}
+@media (max-width:720px){
+  main.gaia-shell .body-board{grid-template-columns:minmax(0,1fr)}
+  main.gaia-shell .body-board.layers{grid-template-columns:minmax(0,1fr)}
+  main.gaia-shell .face,main.gaia-shell .face.trans,main.gaia-shell .klein .face,main.gaia-shell .klein .face.cis,main.gaia-shell .klein .face.trans{grid-column:1;grid-row:auto}
+  main.gaia-shell .klein .face{order:calc(0 - var(--i))}
+  main.gaia-shell .layers .sphere-col{position:static;grid-column:1;grid-row:auto}
+  main.gaia-shell .pulse-data,main.gaia-shell .feed-list,main.gaia-shell .neuron-list{font-size:13px;line-height:1.55}
+  main.gaia-shell .stage-keys button{font-size:13px;padding:6px 10px}
+  main.gaia-shell .gaia-top{flex-wrap:wrap;gap:6px;font-size:12px}
+}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+
+
+#body-back{position:fixed;left:8px;bottom:8px;z-index:1000;font:11px 'Courier New',monospace;line-height:1.5;color:#0a0a0a;background:#2ecc71;border:1px solid #2ecc71;border-radius:99px;padding:2px 12px;cursor:pointer}
+#body-back[hidden]{display:none}
+#body-back:focus-visible{outline:2px solid #e0dcd6;outline-offset:2px}
