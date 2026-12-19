@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-19T03:56:01Z",
+  "ts": "2026-12-19T04:26:01Z",
   "type": "neurochemistry",
   "title": "full metabolic + neurotransmitter state",
   "neurotransmitters": {
@@ -28,7 +28,7 @@
       "normal": "0.3-0.6"
     },
     "adrenaline": {
-      "value": 0.097,
+      "value": 0.096,
       "unit": "pg/mL",
       "meaning": "urgency (load+visitors+memory)",
       "normal": "0.1-0.4"
@@ -40,7 +40,7 @@
       "normal": "0.1-0.3"
     },
     "melatonin": {
-      "value": 0.458,
+      "value": 0.459,
       "unit": "pg/mL",
       "meaning": "rest cycle (circadian+quiet+idle)",
       "normal": "0.3-0.7"
@@ -70,7 +70,7 @@
       "normal": "0.3-0.6"
     },
     "insulin": {
-      "value": 0.528,
+      "value": 0.529,
       "unit": "μU/mL",
       "meaning": "rate limiting (glucose reg)",
       "normal": "0.3-0.5"
@@ -90,7 +90,7 @@
       "meaning": "breaking raw data into usable energy"
     },
     "krebs_cycle": {
-      "rate": 0.183,
+      "rate": 0.184,
       "input": "pyruvate + O₂ (connectivity)",
       "output": "ATP (0.367)",
       "meaning": "the main loop — cron cascade producing work"
@@ -108,7 +108,7 @@
     },
     "hpa_axis": {
       "active": true,
-      "cortisol_adrenaline": 0.041,
+      "cortisol_adrenaline": 0.04,
       "meaning": "stress response — cortisol triggers adrenaline triggers GABA brake"
     },
     "reward_pathway": {
@@ -128,20 +128,20 @@
   },
   "raw_inputs": {
     "load_avg": [
-      0.42,
-      0.36,
-      0.42
+      0.41,
+      0.49,
+      0.48
     ],
-    "uptime_hours": 148.9,
+    "uptime_hours": 149.4,
     "disk_pct": 0.656,
-    "mem_pct": 0.817,
+    "mem_pct": 0.818,
     "visitors": 0,
     "music": 0,
     "noise": 0,
-    "passed_tests": 3246,
-    "failed_tests": 4138,
+    "passed_tests": 3252,
+    "failed_tests": 4148,
     "understood_lessons": 0,
     "total_lessons": 10,
-    "hour_utc": 3
+    "hour_utc": 4
   }
 }
