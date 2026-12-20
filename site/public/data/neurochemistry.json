@@ -1,16 +1,16 @@
 {
-  "ts": "2026-12-20T04:26:01Z",
+  "ts": "2026-12-20T04:56:01Z",
   "type": "neurochemistry",
   "title": "full metabolic + neurotransmitter state",
   "neurotransmitters": {
     "glucose": {
-      "value": 0.63,
+      "value": 0.645,
       "unit": "mmol/L",
       "meaning": "energy substrate (disk+RAM+idle CPU)",
       "normal": "0.4-0.7"
     },
     "atp": {
-      "value": 0.358,
+      "value": 0.367,
       "unit": "μmol",
       "meaning": "work units produced (lessons+tests)",
       "normal": "0.2-0.6"
@@ -28,7 +28,7 @@
       "normal": "0.3-0.6"
     },
     "adrenaline": {
-      "value": 0.121,
+      "value": 0.092,
       "unit": "pg/mL",
       "meaning": "urgency (load+visitors+memory)",
       "normal": "0.1-0.4"
@@ -40,7 +40,7 @@
       "normal": "0.1-0.3"
     },
     "melatonin": {
-      "value": 0.434,
+      "value": 0.463,
       "unit": "pg/mL",
       "meaning": "rest cycle (circadian+quiet+idle)",
       "normal": "0.3-0.7"
@@ -58,7 +58,7 @@
       "normal": "0.3-0.6"
     },
     "acetylcholine": {
-      "value": 0.215,
+      "value": 0.206,
       "unit": "nmol/L",
       "meaning": "attention/focus (visitors+awake)",
       "normal": "0.3-0.6"
@@ -70,7 +70,7 @@
       "normal": "0.3-0.6"
     },
     "insulin": {
-      "value": 0.516,
+      "value": 0.53,
       "unit": "μU/mL",
       "meaning": "rate limiting (glucose reg)",
       "normal": "0.3-0.5"
@@ -84,21 +84,21 @@
   },
   "metabolic_pathways": {
     "glycolysis": {
-      "rate": 0.233,
+      "rate": 0.239,
       "input": "glucose",
       "output": "pyruvate",
       "meaning": "breaking raw data into usable energy"
     },
     "krebs_cycle": {
-      "rate": 0.179,
+      "rate": 0.183,
       "input": "pyruvate + O₂ (connectivity)",
-      "output": "ATP (0.358)",
+      "output": "ATP (0.367)",
       "meaning": "the main loop — cron cascade producing work"
     },
     "electron_transport": {
       "cron_complexes": 23,
       "efficiency": 1,
-      "total_atp": 0.358,
+      "total_atp": 0.367,
       "meaning": "23 cron jobs = 23 complexes in the chain"
     },
     "fermentation": {
@@ -108,7 +108,7 @@
     },
     "hpa_axis": {
       "active": true,
-      "cortisol_adrenaline": 0.051,
+      "cortisol_adrenaline": 0.039,
       "meaning": "stress response — cortisol triggers adrenaline triggers GABA brake"
     },
     "reward_pathway": {
@@ -128,18 +128,18 @@
   },
   "raw_inputs": {
     "load_avg": [
-      0.66,
-      0.54,
-      0.53
+      0.37,
+      0.48,
+      0.48
     ],
-    "uptime_hours": 173.4,
+    "uptime_hours": 173.9,
     "disk_pct": 0.659,
-    "mem_pct": 0.817,
+    "mem_pct": 0.818,
     "visitors": 0,
     "music": 0,
     "noise": 0,
-    "passed_tests": 3468,
-    "failed_tests": 4508,
+    "passed_tests": 3471,
+    "failed_tests": 4513,
     "understood_lessons": 0,
     "total_lessons": 10,
     "hour_utc": 4
