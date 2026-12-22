@@ -1,81 +1,52 @@
 {
-  "ts": "2026-12-22T00:28:04Z",
+  "ts": "2026-12-22T01:00:01Z",
   "gate": "eastGate",
-  "type": "arterial-pulse",
+  "type": "klein-face",
+  "purpose": "the inner vacuole made visible. on a Klein bottle there is no inside.",
   "system": {
+    "ram_used_mb": 12510,
     "ram_total_mb": 64069,
-    "ram_avail_mb": 51689,
-    "ram_used_mb": 12380,
-    "load": 1.63,
+    "load": 0.81,
     "disk_pct": 69,
-    "uptime_secs": 782806,
-    "gpu": {
-      "name": "NVIDIA GeForce RTX 4070",
-      "vram_used_mb": 631,
-      "vram_total_mb": 12282,
-      "temp_c": 38,
-      "util_pct": 2
-    }
+    "disk_free_gb": 551,
+    "uptime_secs": 784723,
+    "syslog_mb": 11271
   },
-  "primals_alive": {
-    "compute-tarpc": true,
-    "swarmvine": true,
-    "network": true,
-    "x25519": true,
-    "ed25519": true,
-    "crypto": true,
-    "btsp": true,
-    "biomeos-neural": true,
-    "songbird": true,
-    "network-mitoBeacon": true,
-    "songbird-mitoBeacon": true,
-    "security-mitoBeacon": true,
-    "x25519-mitoBeacon": true,
-    "ed25519-mitoBeacon": true,
-    "btsp-mitoBeacon": true,
-    "crypto-mitoBeacon": true,
-    "beardog": true,
-    "beardog-health": true,
-    "biomeos-api-3734663138326532": true,
-    "ai": true,
-    "squirrel": true,
-    "toadstool": true,
-    "provenance": true,
-    "sweetgrass": true,
-    "visualization": true,
-    "petaltongue": true,
-    "petaltongue.negotiate": true,
-    "storage": true,
-    "nestgate": true,
-    "shader": true,
-    "coralreef": true,
-    "dag": true,
-    "rhizocrypt": true,
-    "permanence": true,
-    "ledger": true,
-    "loamspine": true,
-    "barracuda": true,
-    "security": true,
-    "skunkbat": true,
-    "bingocube": true,
-    "dromedary": true
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4070",
+    "vram_total_mb": 12282,
+    "vram_used_mb": 631,
+    "vram_free_mb": 11243,
+    "temp_c": 35,
+    "util_pct": 2,
+    "power_w": 28.41
   },
-  "gates_alive": [
-    "grapheneGate"
-  ],
-  "dns": {
-    "primals_eco": "162.226.225.148",
-    "nestgate_io": "162.226.225.148",
-    "status": "SOVEREIGN"
+  "primals": {
+    "sockets_alive": 36,
+    "sockets_dead": 4,
+    "sockets_total": 40,
+    "alive": ["ai","barracuda","beardog-health","beardog","bingocube","biomeos-neural","btsp-mitoBeacon","btsp","coralreef","crypto-mitoBeacon","crypto","dag","ed25519-mitoBeacon","ed25519","ledger","loamspine","nestgate","network-mitoBeacon","network","permanence","petaltongue","provenance","rhizocrypt","security-mitoBeacon","security","shader","skunkbat","songbird-mitoBeacon","songbird","squirrel","storage","sweetgrass","toadstool","visualization","x25519-mitoBeacon","x25519"],
+    "services_running": 0,
+    "services": []
   },
-  "message": "eastGate heart beating. arterial open.",
-  "signed": {
-    "message": "eastGate arterial 2026-12-22T00:28:04Z",
-    "message_b64": "ZWFzdEdhdGUgYXJ0ZXJpYWwgMjAyNi0xMi0yMlQwMDoyODowNFo=",
-    "signature": "hESkz5sfTt0MnM66ZcgpBMQ3ltEPv43WsRr2qNKhsQHQFbNbaE3VnFeQuSNicQN+xjNHbq7Inantb0Pd9TwAAA==",
-    "public_key": "TUyhniKXOlgybpddOMhEOpjQjVY2bacsC87MHJYzIDg=",
-    "did": "did:key:z6Mks87MN2ZK3Uq1gG9KjFwXjjiWHs6oYZj2jF8HtgxfVaVw",
-    "algorithm": "Ed25519",
-    "verify": "crypto.verify_ed25519(message_b64, signature, public_key) \u2192 {valid: true}"
-  }
+  "ollama": {
+    "count": 16,
+    "serving": true,
+    "host": "192.168.4.244:11434",
+    "models": [{"name": "qwen3.8:27b", "size_gb": 17.7, "family": "qwen35", "params": "27.3B"}, {"name": "gemma3:12b", "size_gb": 8.2, "family": "gemma3", "params": "11.8B"}, {"name": "codestral:22b", "size_gb": 12.6, "family": "llama", "params": "22.2B"}, {"name": "qwen2.5-coder:32b", "size_gb": 19.9, "family": "qwen2", "params": "32.8B"}, {"name": "mistral-nemo:12b", "size_gb": 7.1, "family": "llama", "params": "12.2B"}, {"name": "qwen3:14b", "size_gb": 9.3, "family": "qwen3", "params": "14.8B"}, {"name": "qwen2.5-coder:14b", "size_gb": 9.0, "family": "qwen2", "params": "14.8B"}, {"name": "nomic-embed-text:latest", "size_gb": 0.3, "family": "nomic-bert", "params": "137M"}, {"name": "mistral-7b:latest", "size_gb": 4.4, "family": "llama", "params": "7.2B"}, {"name": "qwen2.5-7b:latest", "size_gb": 4.7, "family": "qwen2", "params": "7.6B"}, {"name": "deepseek-coder-v2-16b:latest", "size_gb": 8.9, "family": "deepseek2", "params": "15.7B"}, {"name": "deepseek-coder-v2:16b", "size_gb": 8.9, "family": "deepseek2", "params": "15.7B"}, {"name": "mistral:7b", "size_gb": 4.4, "family": "llama", "params": "7.2B"}, {"name": "qwen2.5:7b", "size_gb": 4.7, "family": "qwen2", "params": "7.6B"}, {"name": "phi3:latest", "size_gb": 2.2, "family": "phi3", "params": "3.8B"}, {"name": "llama3.2:3b", "size_gb": 2.0, "family": "llama", "params": "3.2B"}]
+  },
+  "wireguard": {
+    "peers": 0,
+    "latest_handshake": "disabled"
+  },
+  "pi": {
+    "ratio": 0.9,
+    "range": 2.8274,
+    "gas_ratio": 0.1,
+    "remainder": 0.68169,
+    "meaning": "ratio = alive/total. range = ratio × π. gas = dead/total. the remainder is what stays after the integer is removed."
+  },
+  "fold": "klein",
+  "wave": 180,
+  "vacuole": "eastGate is the inner vacuole. this pulse makes it a Klein face. inside = outside."
 }
